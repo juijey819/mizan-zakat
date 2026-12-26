@@ -160,7 +160,7 @@ INPUT["$defs"]["business"]["properties"]["corporate_legal_form"] = {
 }
 INPUT["$defs"]["business"]["properties"]["entity_zakat_settled"] = {"enum": ["TRUE", "FALSE", "UNKNOWN"]}
 INPUT["$defs"]["business"]["properties"]["corporate_tax_deductible"] = {"enum": ["TRUE", "FALSE", "UNKNOWN"]}
-INPUT["$defs"]["statement"]["properties"]["calendar_basis"] = {"enum": ["HIJRI", "GREGORIAN"]}
+INPUT["$defs"]["statement"]["properties"]["calendar_basis"] = {"enum": ["HIJRI", "GREGORIAN", "UNKNOWN"]}
 INPUT["$defs"]["statement"]["properties"]["sector_code"] = {
     "enum": [
         "TRADING",

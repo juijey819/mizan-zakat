@@ -713,12 +713,22 @@ def convert(data):
                 invalid("Nilai tidak valid pada " + field["label"])
             if x and field["type"] in {"decimal", "integer"}:
                 parsed = _normalize_number(x, field["key"], mod, get("kind", ""))
-                pat = r"^-?(0|[1-9]\d*)$" if field["type"] == "integer" else r"^-?(0|[1-9]\d*)(\.\d+)?$"
-                if parsed is None or not re.fullmatch(pat, parsed):
-                    invalid(
-                        f"Format angka pada '{field['label']}' (kartu #{i}) tidak valid: '{x}'. "
-                        "Gunakan angka misalnya 10000000, 10.000.000, atau 10 jt."
-                    )
+                allow_negative = field["key"] == "net_profit"
+                if field["type"] == "integer":
+                    if parsed is None or not re.fullmatch(r"^(0|[1-9]\d*)$", parsed):
+                        invalid(
+                            f"Format angka pada '{field['label']}' (kartu #{i}) harus bilangan bulat 0 atau lebih (misalnya 0, 1, atau 2)."
+                        )
+                else:
+                    if parsed is None or not re.fullmatch(r"^-?(0|[1-9]\d*)(\.\d+)?$", parsed):
+                        invalid(
+                            f"Format angka pada '{field['label']}' (kartu #{i}) tidak valid: '{x}'. "
+                            "Gunakan angka misalnya 10000000, 10.000.000, atau 10 jt."
+                        )
+                    if not allow_negative and Decimal(parsed) < 0:
+                        invalid(
+                            f"Nilai '{field['label']}' pada kartu #{i} tidak boleh negatif (isi 0 atau lebih)."
+                        )
 
         def put(t, d):
             c.setdefault(t, []).append({ENTITY_IDS[t]: key, **d})
@@ -1159,8 +1169,8 @@ def convert(data):
                 evidence_ids=ev,
             )
             if mod == "CORP":
-                cal_b = get("calendar_basis", "HIJRI")
-                if cal_b in {"HIJRI", "GREGORIAN"}:
+                cal_b = get("calendar_basis", "UNKNOWN")
+                if cal_b in {"HIJRI", "GREGORIAN", "UNKNOWN"}:
                     stmt_obj["calendar_basis"] = cal_b
             c.setdefault("statements", []).append(stmt_obj)
         if mod == "FIT":

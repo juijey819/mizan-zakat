@@ -835,6 +835,56 @@ def run_browser_uat():
                         shutil.rmtree(m_tmp, ignore_errors=True)
             rec("REV-V21-MONEY", v21_seeded_money_consolidation)
 
+            def ui_input_guards_and_layout():
+                p = b.new_page(viewport={"width": 1366, "height": 860})
+                p.set_default_timeout(15000)
+                try:
+                    # 1. Fitrah decimal guard ("1.5" must stay "1.5", never "15" -> "16 jiwa" / "NaN jiwa")
+                    p.goto(url + "/#penilaian/FIT")
+                    deps = p.locator('#item-1 [data-field="dependents"]')
+                    deps.fill("1.5")
+                    assert deps.input_value() == "1.5"
+                    p.locator("#item-1 .input-warn").get_by_text("bilangan bulat", exact=False).wait_for()
+                    summary_txt = p.locator(".summary .row strong").inner_text()
+                    assert "16 jiwa" not in summary_txt and "NaN" not in summary_txt
+                    p.get_by_role("button", name="Jalankan penilaian").click()
+                    p.locator('aside.summary [role="alert"]').get_by_text("bilangan bulat", exact=False).wait_for()
+
+                    # 2. Negative income blocks cleanly without leaking /income_events/0/...
+                    p.goto(url + "/#penilaian/INC")
+                    p.locator('#item-1 [data-field="amount"]').fill("-10.000.000")
+                    p.locator("#item-1 .input-warn").get_by_text("tidak boleh negatif", exact=False).wait_for()
+                    p.get_by_role("button", name="Jalankan penilaian").click()
+                    alert_txt = p.locator('aside.summary [role="alert"]').inner_text()
+                    assert "tidak boleh negatif" in alert_txt and "/income_events" not in alert_txt
+                    assert not p.get_by_label("Asal harta atau penerimaan").count()
+
+                    # 3. Master case Catatan Anda amounts stay single-line (no Rp10.000 / .000 split)
+                    p.goto(url + "/#penilaian/studi-kasus")
+                    strongs = p.locator("aside.summary .row > strong")
+                    count = strongs.count()
+                    assert count >= 6
+                    for idx in range(count):
+                        rect_count = strongs.nth(idx).evaluate(
+                            "el => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length; }"
+                        )
+                        assert rect_count == 1, f"Nominal wrapped at row {idx}: {strongs.nth(idx).inner_text()}"
+
+                    # 4. Corporate blank calendar_basis withholds rate instead of guessing HIJRI 2.5%
+                    p.goto(url + "/#penilaian/CORP")
+                    p.get_by_label("Tanggal penilaian (WIB)").fill("2026-12-25")
+                    p.locator('#item-1 [data-field="amount"]').fill("200.000.000")
+                    p.locator('#item-1 [data-field="price"]').fill("1.500.000")
+                    p.locator('#item-1 [data-field="held"]').fill("2024-01-01")
+                    p.locator('#item-1 [data-field="calendar_basis"]').select_option("")
+                    res_blank = submit_t3(p)
+                    assert res_blank["assessments"][0]["decision_status"] == "UNDETERMINED"
+                    assert any(i["code"] == "STATEMENT_CALENDAR_BASIS_REQUIRED" for i in res_blank["issues"])
+                    return "Fitrah 1.5 guard, negative block, hidden Asal harta, single-line summary, CORP calendar guard verified"
+                finally:
+                    p.close()
+            rec("REV-UI-GUARDS", ui_input_guards_and_layout)
+
             b.close()
     finally:
         if proc is not None:

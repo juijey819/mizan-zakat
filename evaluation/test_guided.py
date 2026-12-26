@@ -52,6 +52,7 @@ samples = {
         "CORP",
         legal_form="PT",
         kind="CORPORATE_TRADING_MANUFACTURING",
+        calendar_basis="HIJRI",
         fraction="1",
         balance_mode="TOTAL",
         cycle="2027-12-13",

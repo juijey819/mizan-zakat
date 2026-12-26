@@ -158,10 +158,10 @@ def check_livestock_form(browser, base_url, target):
     advanced_box.wait_for()
     assert not confirmation.count()
     assert not subject.count() and not religion.count() and not age.count()
-    assert not origin.is_visible()
+    assert not origin.count()
     assert not page.get_by_label("Hak atas harta").is_visible()
     advanced_box.click()
-    assert origin.is_visible()
+    assert not origin.count()
     page.get_by_text("Mode akademik", exact=True).click()
     page.get_by_role("button", name="Klasifikasi harta", exact=True).click()
     page.get_by_role("button", name="Perhitungan zakat", exact=True).click()
@@ -178,12 +178,35 @@ def check_livestock_form(browser, base_url, target):
     known = evaluate()
     calculation = known["assessments"][0]["calculations"][0]["raw_result"]
     assert calculation["value"] == "1" and calculation["unit"] == "HEAD"
-    page.get_by_role("button", name="Ubah fakta").click()
-    if not origin.is_visible():
-        advanced_box.click()
-    assert origin.is_visible()
-    origin.select_option("")
-    unknown = evaluate()
+    assert known["audit"]["raw"]["herds"][0]["source_facts"]["declared_lawfulness"] == "LAWFUL"
+
+    # Keep backend/Pellet lawfulness UNKNOWN verification via API without exposing the redundant dropdown in public UI
+    unknown_resp = page.request.post(
+        base_url + "/v1/tasks/T3",
+        data={
+            "guided": {
+                "date": "2026-12-14",
+                "muslim": "TRUE",
+                "age": "ADULT",
+                "items": [
+                    {
+                        "module": "LIV",
+                        "kind": "GOAT",
+                        "husbandry": "PUBLIC_GRAZING",
+                        "purpose": "BREEDING",
+                        "amount": "40",
+                        "held": "2025-01-01",
+                        "continuous": "TRUE",
+                        "owner": "OWN",
+                        "lawful": "UNKNOWN",
+                        "complete": "TRUE",
+                    }
+                ],
+            }
+        },
+    )
+    assert unknown_resp.ok, unknown_resp.text()
+    unknown = unknown_resp.json()
     raw = unknown["audit"]["raw"]
     assert raw["subjects"][0]["muslim_status"] == "TRUE" and raw["subjects"][0]["age_role"] == "ADULT"
     assert raw["herds"][0]["source_facts"]["declared_lawfulness"] == "UNKNOWN"

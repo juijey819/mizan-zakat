@@ -1168,9 +1168,9 @@ def _apply_corporate_share(scope, raw_basis, s, *, rec=None):
         scope.operands["entity_zakat_settled"] = True
     if row.get("corporate_tax_deductible") == "TRUE":
         scope.operands["corporate_tax_deductible"] = True
-    cal_basis = s.get("calendar_basis") or "HIJRI"
+    cal_basis = s.get("calendar_basis") or "UNKNOWN"
     if cal_basis not in {"HIJRI", "GREGORIAN"}:
-        cal_basis = "HIJRI"
+        cal_basis = "UNKNOWN"
     scope.operands["corporate_calendar_basis"] = cal_basis
     frac_raw = scope.subject.get("business_muslim_ownership_fraction")
     frac = Decimal(frac_raw) if frac_raw is not None else Decimal(1)
@@ -1182,7 +1182,20 @@ def _apply_corporate_share(scope, raw_basis, s, *, rec=None):
         scope.basis = raw_basis
     if scope.basis <= 0:
         scope.operands["corporate_loss"] = True
-    rate_pct = "2,575%" if cal_basis == "GREGORIAN" else "2,5%"
+    elif cal_basis == "UNKNOWN":
+        scope.flag(
+            "STATEMENT_CALENDAR_BASIS_REQUIRED",
+            "Tahun buku / dasar haul laporan perusahaan (Hijriah 2,5% atau Masehi 2,575%) belum dipilih.",
+            severity="MISSING",
+        )
+        scope.ask(
+            f"fq-{scope.id}-calendar-basis",
+            "/statements/*/calendar_basis",
+            "Apakah tutup buku perusahaan mengikuti tahun Hijriah (2,5%) atau tahun buku Masehi (2,575%)?",
+            "Panduan BAZNAS Zakat Perusahaan menetapkan tarif 2,5% untuk tahun Hijriah dan 2,575% untuk tahun buku Masehi.",
+            "Pilih opsi tahun Hijriah atau tahun buku Masehi pada kolom Tahun buku / dasar haul laporan.",
+        )
+    rate_pct = "2,575%" if cal_basis == "GREGORIAN" else ("2,5%" if cal_basis == "HIJRI" else "belum dipilih")
     reconciliation = dict(
         rec or {},
         net_before_share=str(raw_basis),

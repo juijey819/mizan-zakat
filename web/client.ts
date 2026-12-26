@@ -56,11 +56,7 @@ export async function api(
   if (res.status === 204) return null;
   const out = await res.json();
   if (!res.ok)
-    throw Error(
-      (out.message || out.detail || "Permintaan gagal") +
-        " " +
-        (out.field_pointers || []).join(" "),
-    );
+    throw Error(out.message || out.detail || "Permintaan gagal");
   return out;
 }
 export const load = () =>

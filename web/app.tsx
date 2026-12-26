@@ -912,14 +912,42 @@ function parseHumanNumber(raw: any, key = "", mod = "", kind = "") {
   return s;
 }
 // Group only rupiah and whole counts. Leave weights, purity and ratios untouched.
-function groupDigits(value: string) {
+function groupDigits(value: string, prevValue = "") {
   if (!/^-?[\d.]+(?:,\d*)?$/.test(value)) return value;
+  if (value.includes(".") && !/\.\d{3}(?:[.,]|$)/.test(value) && !/\.\d{3}/.test(prevValue)) {
+    return value;
+  }
   const [whole, fraction] = value.split(",");
   const digits = whole.replace(/\./g, "").replace(/^(-?)0+(?=\d)/, "$1");
   return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (fraction === undefined ? "" : ","+fraction);
 }
+function validateNumericField(def: any, rawVal: string, d: any) {
+  const s = String(rawVal || "").trim();
+  if (!s) return { valid: true, normalized: "", message: "" };
+  const normalized = parseHumanNumber(s, def.key, d.module || "", d.kind || "");
+  if (def.type === "integer") {
+    if (!/^(0|[1-9]\d*)$/.test(normalized)) {
+      return { valid: false, normalized, message: "Isi bilangan bulat 0 atau lebih (misalnya 0, 1, atau 2)." };
+    }
+    if (def.key === "dependents" && Number(normalized) > 100) {
+      return { valid: false, normalized, message: "Jumlah tanggungan maksimal 100 jiwa." };
+    }
+    return { valid: true, normalized, message: "" };
+  }
+  const allowNegative = def.key === "net_profit";
+  if (!/^-?(0|[1-9]\d*)(\.\d+)?$/.test(normalized)) {
+    return { valid: false, normalized, message: "Gunakan angka yang valid (misalnya 10.000.000 atau 10 jt)." };
+  }
+  if (!allowNegative && Number(normalized) < 0) {
+    return { valid: false, normalized, message: "Nominal atau jumlah tidak boleh negatif (isi 0 atau lebih)." };
+  }
+  if (["purity", "fraction", "share_fraction"].includes(def.key) && Number(normalized) > 1) {
+    return { valid: false, normalized, message: "Isi angka antara 0 dan 1 (misalnya 0,75 atau 1)." };
+  }
+  return { valid: true, normalized, message: "" };
+}
 function Field({ def, d, change }: any) {
-  const group = def.type==="integer" || CURRENCY_KEYS.has(def.key) ||
+  const group = (def.type==="integer" && def.key!=="dependents") || CURRENCY_KEYS.has(def.key) ||
     (def.key==="amount" && (["INC","MON","TRD","FSH","MIN","IND","RIK","CORP"].includes(d.module)
       || d.kind==="OTHER_PRECIOUS_METAL"));
   const value = d[def.key] || "";
@@ -935,7 +963,7 @@ function Field({ def, d, change }: any) {
     const input = e.currentTarget;
     const raw = input.value;
     if (!group || e.nativeEvent.isComposing) return change(def.key,raw);
-    const formatted = groupDigits(raw);
+    const formatted = groupDigits(raw, value);
     if (raw !== formatted) {
       const before = raw.slice(0,input.selectionStart).replace(/\./g,"").length;
       let offset=0, count=0;
@@ -948,18 +976,14 @@ function Field({ def, d, change }: any) {
   }
   const props = {
     "data-field": def.key,
-    value: group ? groupDigits(value) : value,
+    value: group ? groupDigits(value, value) : value,
     onChange,
   };
   const isNum = ["decimal", "integer"].includes(def.type);
   const rawVal = String(d[def.key] || "").trim();
-  const normalizedNum = isNum && rawVal ? parseHumanNumber(rawVal, def.key, d.module || "", d.kind || "") : "";
-  const validNum =
-    !isNum ||
-    !rawVal ||
-    (def.type === "integer"
-      ? /^-?(0|[1-9]\d*)$/.test(normalizedNum)
-      : /^-?(0|[1-9]\d*)(\.\d+)?$/.test(normalizedNum));
+  const numCheck = isNum ? validateNumericField(def, rawVal, d) : { valid: true, normalized: "", message: "" };
+  const normalizedNum = numCheck.normalized;
+  const validNum = numCheck.valid;
   const showIdrPreview =
     isNum &&
     rawVal &&
@@ -1018,14 +1042,18 @@ function Field({ def, d, change }: any) {
                           ? "Misal: 10.000.000 atau 10 jt"
                           : "Misal: 10.000.000 atau 10000000"
               : def.type === "integer"
-                ? def.key === "amount" && d.module === "LIV" ? "Misal: 40" : "Masukkan jumlah"
+                ? def.key === "amount" && d.module === "LIV"
+                  ? "Misal: 40"
+                  : def.key === "dependents"
+                    ? "Misal: 0 atau 3"
+                    : "Masukkan jumlah"
                 : ""
           }
         />
       )}
       {!validNum && (
         <small className="input-warn">
-          Gunakan angka yang valid (misalnya 10.000.000 atau 10 jt).
+          {numCheck.message}
         </small>
       )}
       {showIdrPreview && (
@@ -1181,6 +1209,7 @@ function splitEntryFields(m: any, row: any, academic = false, singleIncome = tru
   if (m.fields.some(f => f.key === "owner") && row.owner === "OWN") advancedKeys.add("owner");
   const filtered = m.fields
     .filter((x: any) => {
+      if (x.key === "lawful") return false;
       if (x.key.startsWith("proof_")) return Boolean(proofFor);
       if (x.key === "document") return Boolean(row.price || row.paddy || row.document) && !["FIT","RIK"].includes(m.key);
       if (x.key === "share_fraction" && row.owner !== "JOINT") return false;
@@ -1281,7 +1310,7 @@ function splitEntryFields(m: any, row: any, academic = false, singleIncome = tru
   const primary = filtered.filter((f: any) => !advancedKeys.has(f.key));
   const advanced = filtered.filter((f: any) => advancedKeys.has(f.key));
   const hasAdvancedValues = Boolean(row.minimum || row.peak || row.since || row.previously_accounted ||
-    row.month || row.personal_debt || (row.lawful && row.lawful !== "LAWFUL") ||
+    row.month || row.personal_debt ||
     row.owner_scope === "SECONDARY" || row.pledged === "TRUE" || row.group ||
     (row.costs && row.costs !== "NONE") || (row.quality && row.quality !== "TRUE"));
   return { primary, advanced, hasAdvancedValues };
@@ -1403,6 +1432,9 @@ function InputForm({ d, set, add, remove, task }: any) {
         const kindLabel = m.fields
           .find((f: any) => f.key === "kind")
           ?.options?.find(([v]: any) => v === row.kind)?.[1];
+        const cardTitle = row.label || (m.key === "CORP"
+          ? (row.kind === "CORPORATE_SERVICE_PROFIT" ? "Perusahaan · Laba Bersih" : "Perusahaan · Aktiva Lancar Neto")
+          : kindLabel || m.title);
         const valTag = summaryDisplay(row);
         const eligible = (link, other) => {
           if (link === "FROM_INCOME") return m.key === "MON" && other.module === "INC" &&
@@ -1422,7 +1454,7 @@ function InputForm({ d, set, add, remove, task }: any) {
           <section key={i} className="sheet" id={"item-"+(i+1)}>
             <div className="split">
               <h3>
-                <Icon /> {row.label || kindLabel || m.title}{" "}
+                <Icon /> {cardTitle}{" "}
                 <small>
                   #{i + 1} ·{" "}
                   {valTag !== "—" ? valTag : "nominal/nilai belum diisi"}
@@ -1645,8 +1677,10 @@ function defaultItemFor(key: string, assessDate = todayWib()) {
 function summaryDisplay(item: any) {
   const m = item.module;
   if (m === "FIT") {
-    const jiwa = 1 + Number(item.dependents || 0);
-    return jiwa + " jiwa";
+    const rawDeps = String(item.dependents ?? "").trim();
+    const norm = rawDeps ? parseHumanNumber(rawDeps, "dependents", "FIT") : "0";
+    if (!/^(0|[1-9]\d*)$/.test(norm)) return "—";
+    return 1 + Number(norm) + " jiwa";
   }
   if (m === "CORP" && item.kind === "CORPORATE_SERVICE_PROFIT") {
     const np = parseHumanNumber(item.net_profit || "", "net_profit", "CORP");
@@ -1741,9 +1775,16 @@ function Assessment({ initial, done, config, prior, comprehensive = false, initi
   const presets = quickScenarios(data);
   function request() {
     if (advanced) return JSON.parse(raw);
+    const guidedPayload = {
+      ...data,
+      items: (data.items || []).map((row: any) => {
+        const hasLawful = moduleOf(row.module)?.fields?.some((f: any) => f.key === "lawful");
+        return hasLawful && !row.lawful ? { ...row, lawful: "LAWFUL" } : row;
+      }),
+    };
     if (task === "T4" && fits && policy)
       return {
-        guided: data,
+        guided: guidedPayload,
         scenario: {
           schema_version: "1.0",
           label: "Alternatif fitrah",
@@ -1755,12 +1796,39 @@ function Assessment({ initial, done, config, prior, comprehensive = false, initi
         },
       };
     return {
-      guided: data,
+      guided: guidedPayload,
       ...(task === "T4" && alt ? { alternative: alt } : {}),
     };
   }
   async function submit() {
     error("");
+    if (!advanced) {
+      for (let i = 0; i < (currentData.items || []).length; i++) {
+        const row = currentData.items[i];
+        const m = moduleOf(row.module);
+        const { primary, advanced: advFields } = splitEntryFields(
+          m,
+          row,
+          task === "T4",
+          currentData.items.filter((x: any) => x.module === "INC").length === 1,
+        );
+        for (const def of [...primary, ...advFields]) {
+          if (!["decimal", "integer"].includes(def.type)) continue;
+          const check = validateNumericField(def, row[def.key] || "", row);
+          if (!check.valid) {
+            const label = def.label.replace(/\s*\(.*$/, "");
+            error(`Periksa kolom "${label}" pada ${row.label || m.title} (#${i + 1}): ${check.message}`);
+            const cardEl = document.getElementById("item-" + (i + 1));
+            const det = cardEl?.querySelector("details.form-details");
+            if (det && advFields.some((f: any) => f.key === def.key)) det.setAttribute("open", "");
+            const inputEl = cardEl?.querySelector(`[data-field="${def.key}"]`) as HTMLElement | null;
+            cardEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => inputEl?.focus(), 60);
+            return;
+          }
+        }
+      }
+    }
     try {
       const payload = request();
       if (!connected()) {
@@ -2206,7 +2274,7 @@ function CorporateReconciliation({ operands, calculations }: any) {
         .map(([name,v, subtract]) => <tr key={name}><th scope="row">{name}</th><td>{subtract ? "− " : ""}{money(v)}</td></tr>)}</tbody>
     </table>
     <p className="equation">{money(rec.net_before_share)} × {format(rec.muslim_fraction)} = {money(rec.basis_after_share)}</p>
-    <p>Tahun buku {rec.calendar_basis === "GREGORIAN" ? "Masehi" : "Hijriah"} · kadar {rec.rate_percent}.</p>
+    <p>Tahun buku {rec.calendar_basis === "GREGORIAN" ? "Masehi" : rec.calendar_basis === "HIJRI" ? "Hijriah" : "belum dipilih"} · kadar {rec.rate_percent}.</p>
     {rate && due && <p className="equation">{money(rec.basis_after_share)} × {rec.rate_percent} = {measure(due)}</p>}
     {operands.corporate_loss && <p><strong>Dasar penilaian nihil atau negatif.</strong> Lihat keputusan dan syarat pada kartu ini.</p>}
     {operands.excluded_components?.length > 0 && <details className="tech-details">
@@ -2327,6 +2395,7 @@ function NextSteps({ a, form, r, reuse, issues, questions }: any) {
     completeness_declarations: "complete", holding_intent: "intent", issuer_sector: "sector",
     issuer_coverage: "issuer", recovered_on: "recovery_date", net_profit_before_tax: "net_profit",
     normal_operating_cycle_end: "cycle", current_liabilities: "due", collectability: "receivables",
+    calendar_basis: "calendar_basis",
     valuation_at: "date", components: "balance_mode", "*": "amount", herds: "kind",
     purity_fraction: "purity", requested_unit: "unit", personal_debts: "personal_debt",
     sharia_evidence_ids: "proof_locator", conversion_record_id: "kind",
@@ -2336,6 +2405,7 @@ function NextSteps({ a, form, r, reuse, issues, questions }: any) {
   const codes: Record<string,string> = {
     MARKET_OBSERVATION_REQUIRED: a.category_id === "industrialService" ? "paddy" : "price",
     MARKET_EVIDENCE_REQUIRED: a.category_id === "industrialService" ? "paddy" : "price",
+    STATEMENT_CALENDAR_BASIS_REQUIRED: "calendar_basis",
     INCOME_AMOUNT_REQUIRED: "amount", INCOME_PERIOD_REQUIRED: "month",
     INCOME_LEDGER_SCOPE: "month", GROUP_INCOMPLETE: "complete",
     MINING_RIGHTS_REVIEW: "rights", RIKAZ_RIGHT_OR_HERITAGE_REVIEW: "rights",

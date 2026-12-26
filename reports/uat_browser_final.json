@@ -1,7 +1,7 @@
 {
   "phase": "final",
-  "total": 19,
-  "passed": 19,
+  "total": 20,
+  "passed": 20,
   "failed": 0,
   "records": [
     {
@@ -98,6 +98,11 @@
       "uat_id": "REV-V21-MONEY",
       "status": "PASS",
       "detail": "Multi-asset seeded benchmark + 7-day projection + Rp16.155.000 consolidated IDR total verified"
+    },
+    {
+      "uat_id": "REV-UI-GUARDS",
+      "status": "PASS",
+      "detail": "Fitrah 1.5 guard, negative block, hidden Asal harta, single-line summary, CORP calendar guard verified"
     }
   ]
 }

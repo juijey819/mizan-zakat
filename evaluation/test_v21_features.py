@@ -240,6 +240,7 @@ def run():
                         "label": "PT Niaga Maju",
                         "legal_form": "PT",
                         "kind": "CORPORATE_TRADING_MANUFACTURING",
+                        "calendar_basis": "HIJRI",
                         "balance_mode": "COMPONENTS",
                         "inventory": "120000000",
                         "operating_cash": "80000000",
@@ -287,6 +288,7 @@ def run():
                         "label": "PT Jasa Digital",
                         "legal_form": "PT",
                         "kind": "CORPORATE_SERVICE_PROFIT",
+                        "calendar_basis": "HIJRI",
                         "net_profit": "300000000",
                         "fraction": "0.7",
                         "entity_zakat_settled": "TRUE",
@@ -652,6 +654,48 @@ def run():
             validate(r_cl)
             assert r_cl["assessments"][0]["decision_status"] == "NOT_ESTABLISHED"
             assert "rugi" in r_cl["assessments"][0]["summary"].lower()
+
+            # Blank calendar_basis on profitable CORP must NOT default to HIJRI 2.5%
+            corp_blank_cal = {
+                "guided": {
+                    "date": "2026-12-25",
+                    "items": [
+                        {
+                            "module": "CORP",
+                            "label": "PT Tanpa Tahun Buku",
+                            "legal_form": "PT",
+                            "kind": "CORPORATE_TRADING_MANUFACTURING",
+                            "calendar_basis": "",
+                            "balance_mode": "TOTAL",
+                            "amount": "200.000.000",
+                            "debt": "0",
+                            "fraction": "1",
+                            "price": "1500000",
+                            "held": "2024-01-01",
+                        }
+                    ],
+                }
+            }
+            r_blank_cal = c_seed.post("/v1/tasks/T3", json=corp_blank_cal).json()
+            validate(r_blank_cal)
+            assert r_blank_cal["assessments"][0]["decision_status"] == "UNDETERMINED"
+            assert any(i["code"] == "STATEMENT_CALENDAR_BASIS_REQUIRED" for i in r_blank_cal["issues"])
+            assert not r_blank_cal["assessments"][0]["calculations"]
+
+            # Decimal fitrah dependents & negative income amount must fail validation cleanly
+            bad_fit = c_seed.post(
+                "/v1/tasks/T3",
+                json={"guided": {"date": "2026-03-21", "items": [{"module": "FIT", "unit": "KG_FOOD", "dependents": "1.5", "surplus_declared": "TRUE"}]}},
+            )
+            assert bad_fit.status_code == 422
+            assert "bilangan bulat" in bad_fit.json()["message"]
+
+            bad_neg = c_seed.post(
+                "/v1/tasks/T3",
+                json={"guided": {"date": "2026-12-14", "items": [{"module": "INC", "kind": "SALARY", "amount": "-10.000.000", "receipt_status": "RECEIVED", "received": "2026-12-14"}]}},
+            )
+            assert bad_neg.status_code == 422
+            assert "tidak boleh negatif" in bad_neg.json()["message"]
 
     api.DATABASE = old_db
     if old_tok is None:
