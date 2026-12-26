@@ -225,7 +225,7 @@ def run_browser_uat():
                 p.get_by_label("Tanggal penilaian (WIB)").fill("2026-12-14")
                 p.get_by_label("Instrumen").wait_for()
                 p.get_by_label("Instrumen").select_option("BANK_BALANCE")
-                p.get_by_label("Nilai bagian yang dimiliki (Rp)").fill("150.000.000")
+                p.locator('#item-1 [data-field="amount"]').fill("150.000.000")
                 p.get_by_label("Harga emas acuan saat penilaian (Rp/gram)").fill("1.500.000")
                 p.get_by_text("Nisab 85 g emas = Rp127.500.000", exact=False).wait_for()
                 p.get_by_label("Saldo stabil di atas nisab sejak tanggal").fill("2025-01-01")
@@ -246,7 +246,7 @@ def run_browser_uat():
                 p.get_by_label("Tanggal penilaian (WIB)").fill("2026-12-14")
                 p.get_by_label("Instrumen").wait_for()
                 p.get_by_label("Instrumen").select_option("BANK_BALANCE")
-                p.get_by_label("Nilai bagian yang dimiliki (Rp)").fill("150.000.000")
+                p.locator('#item-1 [data-field="amount"]').fill("150.000.000")
                 p.get_by_label("Porsi dana titipan milik orang lain", exact=False).fill("20.000.000")
                 p.get_by_label("Harga emas acuan saat penilaian (Rp/gram)").fill("2.000.000")
                 p.get_by_label("Saldo stabil di atas nisab sejak tanggal").fill("2025-01-01")
@@ -463,7 +463,7 @@ def run_browser_uat():
                 errors = []
                 p.on("pageerror", lambda e: errors.append(str(e)))
                 p.goto(url)
-                p.get_by_text("Baru mengenal zakat?", exact=False).wait_for()
+                p.get_by_text("Mulai dari kondisi Anda", exact=False).wait_for()
                 p.get_by_role("button", name="Periksa seluruh harta saya").click()
                 p.locator(".tile").filter(has_text="Penghasilan").first.click()
                 p.get_by_label("Tanggal penilaian (WIB)").fill(example["date"])
@@ -521,7 +521,7 @@ def run_browser_uat():
                 p.locator("#item-2").wait_for()
                 p.locator('#item-1 [data-field="amount"]').fill("10000000")
                 p.locator('#item-2 [data-field="amount"]').fill("150000000")
-                p.locator('#item-2').get_by_role("button", name="Pakai acuan simulasi Rp1.500.000/g").click()
+                p.locator('#item-2 [data-field="price"]').fill("1.500.000")
                 p.locator('#item-2').get_by_text("Nisab 85 g emas = Rp127.500.000", exact=False).wait_for()
                 r = submit_t3(p)
                 by_cat = {a["category_id"]: a for a in r["assessments"]}
@@ -622,8 +622,8 @@ def run_browser_uat():
                 p.locator('#item-1 [data-field="held"]').fill("2024-01-01")
                 res_corp = submit_t3(p)
                 assert res_corp["assessments"][0]["decision_status"] == "ESTABLISHED"
-                assert res_corp["assessments"][0]["calculations"][0]["raw_result"]["value"] == "3500000.0000" or res_corp["assessments"][0]["calculations"][0]["raw_result"]["value"] == "3500000"
-                p.get_by_text("Rp3.500.000", exact=False).first.wait_for()
+                assert Decimal(res_corp["assessments"][0]["calculations"][0]["raw_result"]["value"]) == Decimal("3605000")
+                p.get_by_text("Rp3.605.000", exact=False).first.wait_for()
                 p.locator(".corporate-reconciliation tr", has_text="Neto sebelum porsi kepemilikan").get_by_text("Rp200.000.000").wait_for()
                 p.get_by_text("Rp200.000.000 × 0,7 = Rp140.000.000", exact=True).wait_for()
                 p.screenshot(path=shots / "v21-corp-result.jpg", full_page=True)
@@ -671,9 +671,9 @@ def run_browser_uat():
                     advanced = card.locator("details.form-details > summary")
                     p.get_by_label("Tanggal penilaian (WIB)").fill("2026-12-25")
                     assert field("balance_mode").input_value() == "TOTAL"
-                    assert field("calendar_basis").input_value() == "HIJRI"
                     assert field("debt").input_value() == "0"
-                    field("calendar_basis").select_option("GREGORIAN")
+                    advanced.click()
+                    assert field("calendar_basis").input_value() == "GREGORIAN"
                     field("balance_mode").select_option("COMPONENTS")
                     for key, value in {
                         "inventory": "150000000", "operating_cash": "200000000",
@@ -681,7 +681,6 @@ def run_browser_uat():
                         "held": "2024-01-01", "price": "1500000", "fraction": "0,8",
                     }.items():
                         field(key).fill(value)
-                    advanced.click()
                     for key, value in {
                         "short_term_investments": "40 jt", "non_halal_income": "10000000",
                         "fixed_operational": "800000000", "doubtful_receivables": "15000000",
@@ -734,6 +733,7 @@ def run_browser_uat():
                     field("price").fill("1500000")
                     field("held").fill("2024-01-01")
                     advanced.click()
+                    field("calendar_basis").select_option("HIJRI")
                     field("tax_payable").fill("20000000")
                     service = submit_t3(p)
                     assert Decimal(service["assessments"][0]["calculations"][0]["raw_result"]["value"]) == Decimal("4500000")
@@ -876,6 +876,7 @@ def run_browser_uat():
                     p.locator('#item-1 [data-field="amount"]').fill("200.000.000")
                     p.locator('#item-1 [data-field="price"]').fill("1.500.000")
                     p.locator('#item-1 [data-field="held"]').fill("2024-01-01")
+                    p.locator('#item-1 details.form-details > summary').click()
                     p.locator('#item-1 [data-field="calendar_basis"]').select_option("")
                     res_blank = submit_t3(p)
                     assert res_blank["assessments"][0]["decision_status"] == "UNDETERMINED"

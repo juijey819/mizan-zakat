@@ -1,5 +1,12 @@
 # Status tugas Mizan v2.1.0 (Integrasi KBR v2.1.0)
 
+## Final Round · Audit Produk, Desain Editorial & Perbaikan Logika · 27 Desember 2026
+
+- [x] **Checkpoint Git & Audit Baseline Nyata:** Tag & cabang `checkpoint/pre-final-round-20261226` dibuat di `6dc509f34754acdc5a57868d298d75ad6fdcadb5` dan dipush; dogfooding 16 tangkapan layar pada situs produksi dilakukan sebelum suntingan (`DEF-21`..`DEF-27`).
+- [x] **Perbaikan Logika `CUSTODY`, Bahasa Hasil & Default `CORP` (`zakat/methods.py`, `zakat/explanations.py`, `zakat/forms.py`, `web/app.tsx`):** Basis pribadi `CUSTODY`/`BORROWED` diset `0` (saran `shortfall` dihapus), narasi pembayaran berlebih pada kasus baru disederhanakan, `CORP` memakai default tahun buku Masehi `GREGORIAN` (`2,575%`) tanpa bias teks `%` di dropdown, dan false-positive *dhammul-amwal* pada titipan diperbaiki.
+- [x] **Redesain Editorial, Viewport CTA & Performa (`web/app.tsx`, `web/style.css`, `web/client.ts`, `web/index.html`, `web/build.mjs`, `PRODUCT.md`):** `/knowledge.json` dimuat statis lebih dulu, hero WebP (`126 KB`), **Ruang operator** dipindah ke footer, Hero/Triage/Mode akademik ditenangkan, `.summary` memakai inner scroll agar CTA selalu dalam viewport `1366×860`, partial total `Rp250.000` muncul saat ada blokir overlap terpisah, `#riwayat` menampilkan status muat, serta 0 peringatan `impeccable detect` + dukungan `prefers-reduced-motion` & `overscroll-behavior`.
+- [x] **Suite Regresi & Deployment Akhir (`evaluation/test_final_round.py`, `tests/e2e/test_uat_browser.py`):** Penambahan uji TDD terpadu di `scripts/test_native.py` (`test.ps1` + `tests/test_proxy.mjs`).
+
 ## Revisi Terpadu UX Awam, Peternakan BAZNAS & Zakat Perusahaan (`S58`) · 26 Desember 2026
 
 - [x] **Penghapusan form subjek berulang & perbaikan label (`zakat/forms.py`, `web/app.tsx`):** Form *Kondisi khusus, anak atau perwalian* dihapus dari antarmuka publik (default aman `TRUE`/`ADULT`), label `"Awal kepemilikan terakhir"` diubah menjadi `"Mulai dimiliki sejak tanggal"` / `"Saldo stabil di atas nisab sejak tanggal"`, placeholder `MET`/`AGR`/`LIV` & whitespace grid kemurnian diperbaiki, serta dinding teks 8 komoditas diganti `CardPrice` kontekstual per kartu.

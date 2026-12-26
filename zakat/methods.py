@@ -944,9 +944,10 @@ def money(scope):
     rows = [i.row for i in scope.items]
     # Separate CUSTODY/BORROWED rows evaluated for ownership exclusion via SW_CUSTODY_OWNERSHIP_FAIL
     if any(row.get("owner", {}).get("relationship") in {"CUSTODY", "BORROWED"} for row in rows):
-        scope.basis = sum_known([amount(row["quantity"], "IDR") for row in rows])
-        scope.operands["custody_excluded_amount"] = str(scope.basis) if scope.basis is not None else None
+        raw_custody = sum_known([amount(row["quantity"], "IDR") for row in rows])
+        scope.operands["custody_excluded_amount"] = str(raw_custody) if raw_custody is not None else None
         scope.operands["ownership_relationship_code"] = "CUSTODY"
+        scope.basis = Decimal(0)
         return
     if not scope.complete():
         scope.flag(

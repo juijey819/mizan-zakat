@@ -496,8 +496,8 @@ module(
         sel(
             "calendar_basis",
             "Tahun buku / dasar haul laporan",
-            "HIJRI=Tahun Hijriah — 354/355 hari (kadar 2,5%)|GREGORIAN=Tahun buku Masehi — Jan s.d. Des (kadar 2,575%)",
-            "Panduan BAZNAS Zakat Perusahaan membolehkan 2,5% untuk tahun Hijriah atau 2,575% bila perusahaan memakai tutup buku Masehi.",
+            "GREGORIAN=Tahun buku Masehi — Jan s.d. Des|HIJRI=Tahun Hijriah — 354/355 hari",
+            "Default perusahaan Indonesia memakai tutup buku Masehi (kadar 2,575%); pilih Hijriah hanya bila pembukuan resmi memakai penanggalan Hijriah (kadar 2,5%).",
         ),
         dec("Laba bersih tahunan sebelum pembagian (Rp)", "net_profit", "Diisi untuk metode Jasa / Rumah Sakit / Properti Sewa (Al-Mustaghallat)."),
         f("profit_definition", "Keterangan dasar laba perusahaan (opsional)", hint="Misal: Laba bersih komersial sebelum pajak sesuai laporan keuangan tahunan."),

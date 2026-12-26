@@ -109,6 +109,13 @@ def threshold(scope, status, missing, derived, issues):
         return " ".join(blockers) or "Belum dapat membandingkan " + " dan ".join(missing or ["dasar dan ambang yang sepadan"]) + "."
     if scope.limit is None or scope.basis is None:
         return "Hasil uji nisab mengikuti kondisi khusus kelompok ini."
+    if op.get("ownership_relationship_code") == "CUSTODY":
+        excluded = op.get("custody_excluded_amount")
+        amt = fmt(excluded, scope.unit) if excluded is not None else "Rp0"
+        return (
+            f"Seluruh dana tercatat ({amt}) berstatus bukan milik penuh (titipan/pinjaman), "
+            "sehingga dasar wajib zakat pribadi Anda Rp0 dan tidak dibandingkan terhadap nisab."
+        )
     if scope.category == "corporate" and op.get("corporate_loss") and status == "NOT_SATISFIED":
         if scope.spec["basis"] == "NET_PROFIT":
             return (
@@ -241,10 +248,12 @@ def actions(scope, assessment, conditions, issues, task):
                           "trade": "periode usaha", "industrialGoods": "periode usaha", "industrialService": "periode usaha",
                           "corporate": "tahun buku perusahaan",
                           "securities": "posisi saham", "mining": "hasil tambang"}.get(scope.category, "kelompok harta")
-            result.append(f"Cocokkan hasil {amounts} dengan pembayaran untuk {unit_scope} yang sama sebelum menunaikannya.")
+            result.append(f"Tunaikan zakat sebesar {amounts} untuk {unit_scope} ini melalui amil atau lembaga zakat resmi bila belum disalurkan.")
     elif task == "T2" and assessment["decision_status"] == "ESTABLISHED":
         result.append("Gunakan perhitungan T3 untuk menentukan besaran.")
     if assessment["decision_status"] == "NOT_ESTABLISHED":
+        if scope.operands.get("ownership_relationship_code") == "CUSTODY":
+            return ["Dana titipan atau pinjaman bukan milik penuh Anda sehingga tidak dikenai zakat; jaga atau salurkan sesuai amanah pemilik aslinya."]
         return result or ["Nilai kembali jika fakta yang menyebabkan syarat gagal berubah."]
     result.extend(q["question"] for q in scope.follow_ups if task != "T2" or "T2" in q["blocking_tasks"])
     if "MARKET_OBSERVATION_REQUIRED" in issues:
@@ -357,7 +366,10 @@ def explain(items, classes, scopes, assessments, trace, task):
         for calc in a["calculations"]:
             if calc["kind"] not in ("NO_AMOUNT_DUE", "CONDITIONAL_ESTIMATE"):
                 v = calc["raw_result"]
-                summary.append("Besaran yang dinilai sebelum pengurang pembayaran sebesar " + fmt(v["value"], v["unit"]) + ".")
+                if scope.accounted_prior is not None:
+                    summary.append("Besaran yang dinilai sebelum pengurang pembayaran sebesar " + fmt(v["value"], v["unit"]) + ".")
+                else:
+                    summary.append("Zakat yang ditetapkan sebesar " + fmt(v["value"], v["unit"]) + ".")
         a["summary"] = " ".join(dict.fromkeys(summary)) or a["statement"]
         ids = a["reasoning_step_ids"] + [i for c in a["criteria"] + a["calculations"] for i in c["reasoning_step_ids"]]
         rules = sorted({r for i in ids for r in steps[i]["rule_ids"] if r in POLICIES})

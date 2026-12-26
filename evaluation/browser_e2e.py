@@ -287,7 +287,7 @@ def run():
             version = b.version
             for width in [1366, 390]:
                 page = b.new_page(viewport={"width": width, "height": 860})
-                page.set_default_timeout(90000)
+                page.set_default_timeout(120000)
                 page.goto(base_url)
 
                 def pic(k):

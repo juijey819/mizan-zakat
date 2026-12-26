@@ -1,5 +1,19 @@
 # Handoff pengembangan Mizan · Zakat Expert System v2.1.0
 
+## Final Round · Audit Produk, Desain Editorial & Perbaikan Logika · 27 Desember 2026
+
+- **Checkpoint & Rollback Aman:** Tag dan cabang Git `checkpoint/pre-final-round-20261226` dibuat pada commit `6dc509f34754acdc5a57868d298d75ad6fdcadb5` (tag sudah dipush ke `origin`) sebelum perubahan Final Round. Rollback kapan saja: `git reset --hard checkpoint/pre-final-round-20261226` (atau buat branch dari tag tersebut).
+- **Perbaikan Pengetahuan & Logika Backend ([zakat/methods.py](zakat/methods.py), [zakat/explanations.py](zakat/explanations.py), [zakat/forms.py](zakat/forms.py)):**
+  - **Dana titipan / pinjaman (`CUSTODY` / `BORROWED`):** `money()` kini menetapkan basis wajib pribadi `0 IDR` (sambil menyimpan nilai terpisah di `custody_excluded_amount` dan saksi `SW_CUSTODY_OWNERSHIP_FAIL`), dan `threshold()` + `actions()` pada [zakat/explanations.py](zakat/explanations.py) meniadakan saran keliru *"Nilai kelompok masih kurang Rp..."* untuk dana bukan milik penuh.
+  - **Bahasa hasil & default tahun buku perusahaan:** Menghapus frasa janggal *"sebelum pengurang pembayaran"* / *"Cocokkan hasil..."* saat pengguna tidak melaporkan pembayaran sebelumnya; menyetel default `CORP` `calendar_basis` menjadi `GREGORIAN` (tutup buku Masehi `2,575%`, selaras `cycle` 31 Desember), memindahkannya ke *Rincian lanjutan*, serta menghapus label angka `%` yang memicu bias pemilihan tarif pada dropdown opsi.
+- **Performa Boot & Aset Hero ([web/client.ts](web/client.ts), [web/index.html](web/index.html), [web/build.mjs](web/build.mjs), [web/landscape.webp](web/landscape.webp)):**
+  - `load()` membaca `/knowledge.json` statis lebih dahulu (fallback ke `/v1/knowledge`) sehingga aplikasi langsung siap tanpa menunggu unduhan `590 KB` dari terowongan backend; ilustrasi hero `landscape.png` (3,33 MB) dikompresi ke `landscape.webp` (**126 KB**, ter-preload + cache-bust hash, cadangan `landscape-islamic.png` & `landscape-pertanian.png` tetap terjaga).
+- **Desain Editorial & Kebergunaan Antarmuka ([web/app.tsx](web/app.tsx), [web/style.css](web/style.css), [PRODUCT.md](PRODUCT.md)):**
+  - Memindahkan tombol **Ruang operator** ke footer publik, merapikan Hero menjadi 2 CTA utama + tautan contoh ringan, menghapus strip pengulang *"Baru mengenal zakat?"*, mengganti label teknis *"Triage situasi awam"* → **"Mulai dari kondisi Anda"**, dan menenangkan gaya *Mode akademik*.
+  - Memperbaiki panel lengket `.summary` agar daftar `.summary-items` menggulir mandiri sehingga tombol **"Jalankan penilaian"** selalu terlihat di viewport `1366×860` tanpa perlu scroll ke bawah, menjaga kelipatan *Rincian lanjutan* tetap tertutup saat `INC.month` sesuai tanggal terima, serta menekan tombol simulasi `Rp1.500.000/g` ketika harga resmi aktif (Antam `24K`) sudah termuat.
+  - Pada `#hasil` & `#riwayat`: `buildMonetarySummary` tetap menampilkan pos kewajiban yang sudah sah (mis. `Rp250.000` pada Studi Kasus Utama) terpisah dari kelompok tumpang tindih tanpa menjumlahkannya menjadi satu total akhir; memperbaiki false-positive *dhammul-amwal* agar tidak dipicu oleh dana titipan `CUSTODY`; menghilangkan pengulangan nominal; menambah status loading di `#riwayat`; menghapus seluruh peringatan `side-tab` (`border-left` tebal) dari `impeccable detect` dan menambah `overscroll-behavior: contain` + `prefers-reduced-motion`.
+- **Regresi Baru:** [evaluation/test_final_round.py](evaluation/test_final_round.py) terintegrasi ke [scripts/test_native.py](scripts/test_native.py) (reproduksi lengkap Windows: `test.ps1` + `node --test tests/test_proxy.mjs`).
+
 ## Revisi Terpadu UX Awam, Peternakan BAZNAS & Zakat Perusahaan (`S58`) · 26 Desember 2026
 
 - **Penghapusan Pertanyaan Subjek Berulang & Perbaikan Label ([zakat/forms.py](zakat/forms.py), [zakat/explanations.py](zakat/explanations.py), [web/app.tsx](web/app.tsx)):**

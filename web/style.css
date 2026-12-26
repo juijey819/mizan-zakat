@@ -68,9 +68,18 @@ a {
 a,
 button {
   transition:
-    background 0.18s,
-    color 0.18s,
-    border-color 0.18s;
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    opacity 0.16s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 :focus-visible {
   outline: 3px solid var(--gold);
@@ -273,7 +282,7 @@ nav a.active:after {
   position: absolute;
   inset: 0 0 0 41%;
   /* Rollback persawahan: Copy-Item web\landscape-pertanian.png web\landscape.png; npm run build --prefix web */
-  background: url(landscape.png) center center/cover no-repeat;
+  background: url(landscape.webp) center center/cover no-repeat;
   mix-blend-mode: multiply;
   mask-image: linear-gradient(to right, transparent 0%, #000 28%, #000);
   pointer-events: none;
@@ -425,12 +434,12 @@ nav a.active:after {
   margin: 0.25rem 0;
 }
 .page {
-  padding: 3.2rem 0 6rem;
+  padding: 2.25rem 0 5rem;
   min-height: 72vh;
   overflow-wrap: anywhere;
 }
 .heading {
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.15rem;
 }
 .tabs {
   border-bottom: 1px solid var(--hair);
@@ -630,21 +639,55 @@ form .btn {
   background: #f1f4ec;
   position: sticky;
   top: 1rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.35rem;
+  max-height: calc(100vh - 2rem);
+}
+.summary-items {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: clamp(135px, 21vh, 195px);
+  padding-right: 0.25rem;
+  margin-bottom: 0.35rem;
+}
+.summary-items .row {
+  padding: 0.55rem 0;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+.summary-footer {
+  flex-shrink: 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--hair);
+}
+.summary-sec-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.95rem;
+  margin-top: 0.55rem;
+}
+.summary-sec-links .plain {
+  width: auto;
+  margin-top: 0;
+  font-size: 0.84rem;
 }
 .full {
   width: 100%;
 }
 .summary h3 {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 .summary .plain,
-.summary > small {
+.summary > small,
+.summary-footer > small {
   display: flex;
   width: 100%;
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
 }
 .summary p {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 .error,
 .alert {
@@ -652,9 +695,10 @@ form .btn {
 }
 .notice,
 .alert {
-  border-left: 3px solid var(--gold);
+  border: 1px solid #dfd3b5;
   background: #f7f1e4;
-  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  padding: 0.95rem 1.2rem;
   line-height: 1.6;
   margin: 1rem 0;
   gap: 1rem;
@@ -792,6 +836,7 @@ dialog {
   width: min(860px, 94vw);
   max-height: 90vh;
   overflow: auto;
+  overscroll-behavior: contain;
   background: #fffefa;
   color: var(--ink);
   border: 1px solid var(--hair);
@@ -1009,6 +1054,7 @@ footer {
   }
   .summary {
     position: static;
+    max-height: none;
   }
   .tiles {
     grid-template-columns: repeat(2, 1fr);
@@ -1245,10 +1291,10 @@ footer {
 .faq-item summary {display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; cursor:pointer}
 .edu-short {font-weight: 500; color: var(--pine)}
 .edu-meta-links {margin-top: 0.55rem; font-size: 0.9rem; font-weight: 600}
-.field-guide {margin-top: 0.5rem; padding: 0.5rem 0.75rem; background: var(--ivory); border: 1px solid var(--hair); border-radius: 8px; border-bottom: 1px solid var(--hair); font-weight: 450}
-.field-guide summary {display:flex; align-items:center; gap:0.4rem; font-size:0.84rem; cursor:pointer; font-weight:600}
-.field-guide p {margin: 0.45rem 0 0.25rem; font-size: 0.85rem; line-height: 1.5}
-.edu-callout {margin: 1rem 0; padding: 0.95rem 1.15rem; background: #f8f4e8; border-left: 3px solid var(--gold); border-radius: 6px}
+.field-guide {margin-top: 0.35rem; padding: 0; background: transparent; border: 0; border-bottom: 0; font-weight: 450}
+.field-guide summary {display:inline-flex; align-items:center; gap:0.35rem; font-size:0.82rem; color: var(--green); cursor:pointer; font-weight:600; min-height: 28px}
+.field-guide p {margin: 0.45rem 0 0.25rem; padding: 0.55rem 0.75rem; background: var(--ivory); border: 1px solid var(--hair); border-radius: 6px; font-size: 0.85rem; line-height: 1.5}
+.edu-callout {margin: 1rem 0; padding: 0.95rem 1.15rem; background: #f8f4e8; border: 1px solid #dfd3b5; border-radius: 8px}
 .edu-callout-item + .edu-callout-item {margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--hair)}
 .edu-callout-item p {margin: 0.3rem 0; font-size: 0.92rem; line-height: 1.55}
 .edu-legend {display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1rem}
@@ -1267,7 +1313,7 @@ footer {
 .table-scroll table {width: 100%; min-width: 660px; border-collapse: collapse; font-size: 0.91rem}
 .table-scroll th, .table-scroll td {padding: 0.75rem; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top}
 .table-scroll th {background: var(--ivory); color: var(--pine); font-weight: 650}
-.money-total-card {margin: 1rem 0 0.85rem; padding: 1.05rem 1.2rem; background: #f3f7f2; border: 1px solid #c9dcd0; border-left: 4px solid var(--pine); border-radius: 10px}
+.money-total-card {margin: 1rem 0 0.85rem; padding: 1.05rem 1.2rem; background: #f3f7f2; border: 1px solid #c9dcd0; border-top: 2px solid var(--pine); border-radius: 8px}
 .money-total-figure {display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 1.9rem; line-height: 1.15; color: var(--pine); margin: 0.25rem 0 0.35rem; font-variant-numeric: tabular-nums}
 .money-breakdown {list-style: none; padding: 0; margin: 0.65rem 0 0; border-top: 1px solid #d5e3da}
 .money-breakdown li {display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; padding: 0.45rem 0; border-bottom: 1px solid #e3ede7; font-size: 0.94rem}
@@ -1282,7 +1328,12 @@ footer {
 .obligation-groups:has(> :nth-child(2)) {grid-template-columns: repeat(2,minmax(0,1fr))}
 .obligation-summary {min-width: 0}
 .obligation-summary:has(> h3) {border: 1px solid var(--hair); padding: .9rem; border-radius: .5rem}
-.decision-next {margin: 1rem 0; padding: .85rem 1rem; border-left: 3px solid var(--pine); background: #f3f7f2}
+.decision-next {margin: 1rem 0; padding: .85rem 1rem; border: 1px solid #c9dcd0; border-radius: 8px; background: #f3f7f2}
+.copy-aux {display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.4rem; margin-top: 1.1rem; font-size: 0.92rem; color: var(--muted)}
+.copy-aux .plain {font-size: 0.9rem; color: var(--muted)}
+.copy-aux .plain:hover {color: var(--pine)}
+.footer-actions {display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap}
+.academic-whisper {opacity: 0.82; border-bottom: 1px dashed var(--hair); padding: 0.35rem 0 0.55rem; margin-bottom: 0.85rem; font-size: 0.88rem}
 .decision-next h3, .decision-note p {margin: 0 0 .55rem}
 .decision-note + .decision-note {border-top: 1px solid var(--hair); margin-top: .8rem; padding-top: .8rem}
 .decision-next .btn {white-space: normal; text-align: left}

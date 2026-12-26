@@ -1,5 +1,15 @@
 # Laporan UAT Akhir (Final UAT Report) — Mizan Zakat Expert System
 
+## Final Round — Audit Produk, Redesain UX/UI & Deployment · 27 Desember 2026
+
+- **Pra-kondisi & Checkpoint:** Baseline didogfood langsung pada `https://mizan-zakat-id.vercel.app` (16 tangkapan layar) dan seluruh perubahan diawali checkpoint Git `checkpoint/pre-final-round-20261226` (`6dc509f`).
+- **Uji Regresi Baru (`evaluation.test_final_round`):** **PASS** — memverifikasi `CUSTODY` basis `0` tanpa shortfall, teks natural Gaji Rp250.000 tanpa klausa pembayaran terdahulu, Hero WebP `< 250 KB` (126 KB), `load()` membaca `/knowledge.json`, `0` warning `side-tab` dari `impeccable detect`, `Ruang operator` tidak menonjol di header publik, CTA `Jalankan penilaian` di dalam viewport `1366×860` pada Studi Kasus Utama 8 entri, ringkasan parsial `Rp250.000` tetap tampil tanpa false-positive *dhammul-amwal*, loading state `#riwayat`, serta default `CORP` `GREGORIAN` & penyembunyian chip simulasi ketika harga Admin aktif.
+- **UAT Browser Playwright (`tests/e2e/test_uat_browser.py`):** **20 / 20 PASS, 0 FAIL** (`UAT-01`..`UAT-20` + `REV-BENCHMARK`, `REV-TRIAGE`, `REV-EDUCATION`, `REV-V21-FEATURES`, `REV-CORP-S58`, `REV-V21-MONEY`, `REV-UI-GUARDS`).
+- **Uji Proxy Vercel (`tests/test_proxy.mjs`):** **1 / 1 PASS**; seluruh suite backend, `evaluation.m0`, `probes_native`, `test_education`, `test_v21_features`, `evaluation.test_web`, `scripts.coverage`, `evaluation.browser_e2e`, `evaluation.browser_reasoning`, dan `test_uat_reasoning` dijalankan dalam satu eksekusi akhir `test.ps1` sebelum push & sinkronisasi server backend.
+- **NOT_RUN / Batas Tersisa:** Validasi resmi pakar fikih/BAZNAS/MUI secara langsung terhadap cabang khilafiyah, peninjauan GUI manual Protégé Desktop 5.2.0 terhadap OWL `7d03be85...`, serta uji pengguna akhir eksternal skala luas belum dilakukan.
+
+---
+
 ## Pusat Pengetahuan Zakat, Bantuan Kontekstual & Perbaikan `DEF-14`/`DEF-15` · 15 Desember 2026
 
 **PASS (`cmd /c test.cmd` exit `0` pasca-suntingan akhir kode/UI/CSS).**

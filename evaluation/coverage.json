@@ -782,6 +782,7 @@
     "SW_CORP_CLASS": {
       "positive_probe": "PASS",
       "witness_in_primary_regression": [
+        "v21\\corp_baznas_s58_gregorian.json",
         "v21\\corp_net_assets_70.json",
         "v21\\corp_profit_antidouble.json"
       ]
@@ -789,6 +790,7 @@
     "SW_CORP_MIXED_OWNERSHIP_SUBJECT": {
       "positive_probe": "PASS",
       "witness_in_primary_regression": [
+        "v21\\corp_baznas_s58_gregorian.json",
         "v21\\corp_net_assets_70.json",
         "v21\\corp_profit_antidouble.json"
       ]
@@ -796,6 +798,7 @@
     "SW_CORP_POLICY_NET_ASSETS": {
       "positive_probe": "PASS",
       "witness_in_primary_regression": [
+        "v21\\corp_baznas_s58_gregorian.json",
         "v21\\corp_net_assets_70.json"
       ]
     },
@@ -837,7 +840,8 @@
         "runs\\fit-policy-pma.json",
         "runs\\fit-volume.json",
         "v21\\fitrah_fallback.json",
-        "v21\\fitrah_jabar.json"
+        "v21\\fitrah_jabar.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_CRITERION_NA": {
@@ -997,6 +1001,7 @@
         "trd-net",
         "v21\\admin_gold_expired.json",
         "v21\\admin_gold_valid.json",
+        "v21\\corp_baznas_s58_gregorian.json",
         "v21\\corp_net_assets_70.json",
         "v21\\corp_profit_antidouble.json",
         "v21\\fitrah_fallback.json",
@@ -1004,7 +1009,8 @@
         "v21\\liv_baznas_buffalo_42.json",
         "v21\\liv_baznas_cattle_120.json",
         "v21\\liv_baznas_cattle_35.json",
-        "v21\\liv_baznas_sheep_45.json"
+        "v21\\liv_baznas_sheep_45.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_CUSTODY_OWNERSHIP_FAIL": {
@@ -1050,7 +1056,8 @@
         "runs\\fit-policy-pma.json",
         "runs\\fit-volume.json",
         "v21\\fitrah_fallback.json",
-        "v21\\fitrah_jabar.json"
+        "v21\\fitrah_jabar.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_INTERNAL_TRANSFER_EXCLUDED": {
@@ -1104,8 +1111,10 @@
       "positive_probe": "PASS",
       "witness_in_primary_regression": [
         "v21\\admin_gold_valid.json",
+        "v21\\corp_baznas_s58_gregorian.json",
         "v21\\corp_net_assets_70.json",
-        "v21\\corp_profit_antidouble.json"
+        "v21\\corp_profit_antidouble.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R002_LAWFUL": {
@@ -1119,6 +1128,7 @@
         "acceptance\\owner.json",
         "acceptance\\purpose.json",
         "acceptance\\three-harvests.json",
+        "acceptance\\unknown-age.json",
         "agr-at-threshold",
         "agr-below",
         "agr-coffee",
@@ -1179,7 +1189,6 @@
         "mon-share-coverage-mismatch",
         "mon-share-covered",
         "mon-share-trading",
-        "rik-heritage",
         "rik-no-nisab",
         "rik-no-proof",
         "runs\\agr-at-threshold.json",
@@ -1221,7 +1230,6 @@
         "runs\\mon-share-coverage-mismatch.json",
         "runs\\mon-share-covered.json",
         "runs\\mon-share-trading.json",
-        "runs\\rik-heritage.json",
         "runs\\rik-no-nisab.json",
         "runs\\rik-no-proof.json",
         "runs\\scenario-above.json",
@@ -1242,12 +1250,14 @@
         "trd-net",
         "v21\\admin_gold_expired.json",
         "v21\\admin_gold_valid.json",
+        "v21\\corp_baznas_s58_gregorian.json",
         "v21\\corp_net_assets_70.json",
         "v21\\corp_profit_antidouble.json",
         "v21\\liv_baznas_buffalo_42.json",
         "v21\\liv_baznas_cattle_120.json",
         "v21\\liv_baznas_cattle_35.json",
-        "v21\\liv_baznas_sheep_45.json"
+        "v21\\liv_baznas_sheep_45.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R002_OWNERSHIP": {
@@ -1261,6 +1271,7 @@
         "acceptance\\owner.json",
         "acceptance\\purpose.json",
         "acceptance\\three-harvests.json",
+        "acceptance\\unknown-age.json",
         "agr-at-threshold",
         "agr-below",
         "agr-coffee",
@@ -1320,7 +1331,6 @@
         "mon-share-coverage-mismatch",
         "mon-share-covered",
         "mon-share-trading",
-        "rik-heritage",
         "rik-no-nisab",
         "runs\\agr-at-threshold.json",
         "runs\\agr-below.json",
@@ -1361,7 +1371,6 @@
         "runs\\mon-share-coverage-mismatch.json",
         "runs\\mon-share-covered.json",
         "runs\\mon-share-trading.json",
-        "runs\\rik-heritage.json",
         "runs\\rik-no-nisab.json",
         "runs\\scenario-above.json",
         "runs\\scenario-before.json",
@@ -1381,12 +1390,14 @@
         "trd-net",
         "v21\\admin_gold_expired.json",
         "v21\\admin_gold_valid.json",
+        "v21\\corp_baznas_s58_gregorian.json",
         "v21\\corp_net_assets_70.json",
         "v21\\corp_profit_antidouble.json",
         "v21\\liv_baznas_buffalo_42.json",
         "v21\\liv_baznas_cattle_120.json",
         "v21\\liv_baznas_cattle_35.json",
-        "v21\\liv_baznas_sheep_45.json"
+        "v21\\liv_baznas_sheep_45.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R004": {
@@ -1399,6 +1410,7 @@
         "acceptance\\owner.json",
         "acceptance\\purpose.json",
         "acceptance\\three-harvests.json",
+        "acceptance\\unknown-age.json",
         "agr-at-threshold",
         "agr-mixed-irrigation",
         "agr-paid",
@@ -1470,12 +1482,14 @@
         "subject-unknown",
         "trd-net",
         "v21\\admin_gold_valid.json",
+        "v21\\corp_baznas_s58_gregorian.json",
         "v21\\corp_net_assets_70.json",
         "v21\\corp_profit_antidouble.json",
         "v21\\liv_baznas_buffalo_42.json",
         "v21\\liv_baznas_cattle_120.json",
         "v21\\liv_baznas_cattle_35.json",
-        "v21\\liv_baznas_sheep_45.json"
+        "v21\\liv_baznas_sheep_45.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R005": {
@@ -1569,12 +1583,14 @@
         "trd-net",
         "v21\\admin_gold_expired.json",
         "v21\\admin_gold_valid.json",
+        "v21\\corp_baznas_s58_gregorian.json",
         "v21\\corp_net_assets_70.json",
         "v21\\corp_profit_antidouble.json",
         "v21\\liv_baznas_buffalo_42.json",
         "v21\\liv_baznas_cattle_120.json",
         "v21\\liv_baznas_cattle_35.json",
-        "v21\\liv_baznas_sheep_45.json"
+        "v21\\liv_baznas_sheep_45.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R007": {
@@ -1666,7 +1682,8 @@
         "split-harvest",
         "subject-unknown",
         "v21\\fitrah_fallback.json",
-        "v21\\fitrah_jabar.json"
+        "v21\\fitrah_jabar.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R009_SET_1": {
@@ -1719,12 +1736,14 @@
         "runs\\trd-net.json",
         "trd-net",
         "v21\\admin_gold_valid.json",
+        "v21\\corp_baznas_s58_gregorian.json",
         "v21\\corp_net_assets_70.json",
         "v21\\corp_profit_antidouble.json",
         "v21\\liv_baznas_buffalo_42.json",
         "v21\\liv_baznas_cattle_120.json",
         "v21\\liv_baznas_cattle_35.json",
-        "v21\\liv_baznas_sheep_45.json"
+        "v21\\liv_baznas_sheep_45.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R009_SET_3": {
@@ -1756,7 +1775,8 @@
         "runs\\split-harvest.json",
         "scenario-above",
         "scenario-before",
-        "split-harvest"
+        "split-harvest",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R009_SET_4": {
@@ -1825,7 +1845,8 @@
         "runs\\met-gold.json",
         "runs\\met-haul-missing.json",
         "runs\\met-just-acquired.json",
-        "runs\\met-low-mass-short-circuit.json"
+        "runs\\met-low-mass-short-circuit.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R018_OTHER": {
@@ -1863,7 +1884,8 @@
         "runs\\mon-price-conflict.json",
         "runs\\mon-price-missing.json",
         "v21\\admin_gold_expired.json",
-        "v21\\admin_gold_valid.json"
+        "v21\\admin_gold_valid.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R025": {
@@ -1934,7 +1956,8 @@
         "scenario-before",
         "scenario-below",
         "split-harvest",
-        "subject-unknown"
+        "subject-unknown",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R035": {
@@ -1952,7 +1975,8 @@
         "runs\\split-harvest.json",
         "scenario-above",
         "scenario-before",
-        "split-harvest"
+        "split-harvest",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R036": {
@@ -1985,7 +2009,8 @@
         "v21\\liv_baznas_buffalo_42.json",
         "v21\\liv_baznas_cattle_120.json",
         "v21\\liv_baznas_cattle_35.json",
-        "v21\\liv_baznas_sheep_45.json"
+        "v21\\liv_baznas_sheep_45.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R040": {
@@ -2042,7 +2067,8 @@
         "inc-jan-unavailable",
         "runs\\inc-2026-month.json",
         "runs\\inc-digital.json",
-        "runs\\inc-jan-unavailable.json"
+        "runs\\inc-jan-unavailable.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R062": {
@@ -2086,7 +2112,8 @@
         "runs\\rik-no-nisab.json",
         "runs\\rik-no-proof.json",
         "v21\\fitrah_fallback.json",
-        "v21\\fitrah_jabar.json"
+        "v21\\fitrah_jabar.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     },
     "SW_R100": {
@@ -2287,7 +2314,8 @@
         "v21\\liv_baznas_buffalo_42.json",
         "v21\\liv_baznas_cattle_120.json",
         "v21\\liv_baznas_cattle_35.json",
-        "v21\\liv_baznas_sheep_45.json"
+        "v21\\liv_baznas_sheep_45.json",
+        "v21\\multi_asset_seeded_20261225.json"
       ]
     }
   },
@@ -2313,7 +2341,8 @@
       "runs\\scenario-before.json",
       "runs\\scenario-below.json",
       "runs\\split-harvest.json",
-      "runs\\subject-unknown.json"
+      "runs\\subject-unknown.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-ASSESS-BRIDGE": [
       "acceptance\\incomplete.json",
@@ -2364,7 +2393,8 @@
       "runs\\rik-no-proof.json",
       "runs\\subject-unknown.json",
       "runs\\trd-cycle-missing.json",
-      "v21\\admin_gold_expired.json"
+      "v21\\admin_gold_expired.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-BALANCE-SHEET": [
       "extended\\AT18.json",
@@ -2376,6 +2406,7 @@
       "runs\\trd-cycle-missing.json",
       "runs\\trd-negative-basis.json",
       "runs\\trd-net.json",
+      "v21\\corp_baznas_s58_gregorian.json",
       "v21\\corp_net_assets_70.json",
       "v21\\corp_profit_antidouble.json"
     ],
@@ -2464,12 +2495,14 @@
       "runs\\trd-net.json",
       "v21\\admin_gold_expired.json",
       "v21\\admin_gold_valid.json",
+      "v21\\corp_baznas_s58_gregorian.json",
       "v21\\corp_net_assets_70.json",
       "v21\\corp_profit_antidouble.json",
       "v21\\liv_baznas_buffalo_42.json",
       "v21\\liv_baznas_cattle_120.json",
       "v21\\liv_baznas_cattle_35.json",
-      "v21\\liv_baznas_sheep_45.json"
+      "v21\\liv_baznas_sheep_45.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-DECIMAL": [
       "acceptance\\T3.json",
@@ -2523,6 +2556,7 @@
       "runs\\trd-negative-basis.json",
       "runs\\trd-net.json",
       "v21\\admin_gold_valid.json",
+      "v21\\corp_baznas_s58_gregorian.json",
       "v21\\corp_net_assets_70.json",
       "v21\\corp_profit_antidouble.json",
       "v21\\fitrah_fallback.json",
@@ -2530,7 +2564,8 @@
       "v21\\liv_baznas_buffalo_42.json",
       "v21\\liv_baznas_cattle_120.json",
       "v21\\liv_baznas_cattle_35.json",
-      "v21\\liv_baznas_sheep_45.json"
+      "v21\\liv_baznas_sheep_45.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-EVENT-OUTPUT": [
       "runs\\fsh-cost-conflict.json",
@@ -2552,7 +2587,8 @@
       "runs\\fit-policy-pma.json",
       "runs\\fit-volume.json",
       "v21\\fitrah_fallback.json",
-      "v21\\fitrah_jabar.json"
+      "v21\\fitrah_jabar.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-FOUND": [
       "extended\\AT42.json",
@@ -2660,6 +2696,7 @@
       "runs\\trd-net.json",
       "v21\\admin_gold_expired.json",
       "v21\\admin_gold_valid.json",
+      "v21\\corp_baznas_s58_gregorian.json",
       "v21\\corp_net_assets_70.json",
       "v21\\corp_profit_antidouble.json",
       "v21\\fitrah_fallback.json",
@@ -2667,7 +2704,8 @@
       "v21\\liv_baznas_buffalo_42.json",
       "v21\\liv_baznas_cattle_120.json",
       "v21\\liv_baznas_cattle_35.json",
-      "v21\\liv_baznas_sheep_45.json"
+      "v21\\liv_baznas_sheep_45.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-HAUL": [
       "acceptance\\T4.json",
@@ -2717,12 +2755,14 @@
       "runs\\trd-net.json",
       "v21\\admin_gold_expired.json",
       "v21\\admin_gold_valid.json",
+      "v21\\corp_baznas_s58_gregorian.json",
       "v21\\corp_net_assets_70.json",
       "v21\\corp_profit_antidouble.json",
       "v21\\liv_baznas_buffalo_42.json",
       "v21\\liv_baznas_cattle_120.json",
       "v21\\liv_baznas_cattle_35.json",
-      "v21\\liv_baznas_sheep_45.json"
+      "v21\\liv_baznas_sheep_45.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-IDENTITY": [
       "acceptance\\T1.json",
@@ -2829,6 +2869,7 @@
       "runs\\trd-net.json",
       "v21\\admin_gold_expired.json",
       "v21\\admin_gold_valid.json",
+      "v21\\corp_baznas_s58_gregorian.json",
       "v21\\corp_net_assets_70.json",
       "v21\\corp_profit_antidouble.json",
       "v21\\fitrah_fallback.json",
@@ -2836,7 +2877,8 @@
       "v21\\liv_baznas_buffalo_42.json",
       "v21\\liv_baznas_cattle_120.json",
       "v21\\liv_baznas_cattle_35.json",
-      "v21\\liv_baznas_sheep_45.json"
+      "v21\\liv_baznas_sheep_45.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-INCOME": [
       "acceptance\\from-income.json",
@@ -2848,7 +2890,8 @@
       "extended\\AT63.json",
       "runs\\inc-2026-month.json",
       "runs\\inc-digital.json",
-      "runs\\inc-jan-unavailable.json"
+      "runs\\inc-jan-unavailable.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-LIVESTOCK": [
       "extended\\AT17.json",
@@ -2862,7 +2905,8 @@
       "v21\\liv_baznas_buffalo_42.json",
       "v21\\liv_baznas_cattle_120.json",
       "v21\\liv_baznas_cattle_35.json",
-      "v21\\liv_baznas_sheep_45.json"
+      "v21\\liv_baznas_sheep_45.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-MARKET": [
       "acceptance\\from-income.json",
@@ -2891,8 +2935,10 @@
       "runs\\trd-net.json",
       "v21\\admin_gold_expired.json",
       "v21\\admin_gold_valid.json",
+      "v21\\corp_baznas_s58_gregorian.json",
       "v21\\corp_net_assets_70.json",
-      "v21\\corp_profit_antidouble.json"
+      "v21\\corp_profit_antidouble.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-METAL": [
       "acceptance\\T4.json",
@@ -2909,7 +2955,8 @@
       "runs\\met-haul-missing.json",
       "runs\\met-just-acquired.json",
       "runs\\met-low-mass-short-circuit.json",
-      "runs\\met-silver.json"
+      "runs\\met-silver.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-MONEY": [
       "acceptance\\from-income.json",
@@ -2928,7 +2975,8 @@
       "runs\\mon-price-conflict.json",
       "runs\\mon-price-missing.json",
       "v21\\admin_gold_expired.json",
-      "v21\\admin_gold_valid.json"
+      "v21\\admin_gold_valid.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-PARAMETER": [
       "acceptance\\T2.json",
@@ -3027,6 +3075,7 @@
       "runs\\trd-net.json",
       "v21\\admin_gold_expired.json",
       "v21\\admin_gold_valid.json",
+      "v21\\corp_baznas_s58_gregorian.json",
       "v21\\corp_net_assets_70.json",
       "v21\\corp_profit_antidouble.json",
       "v21\\fitrah_fallback.json",
@@ -3034,7 +3083,8 @@
       "v21\\liv_baznas_buffalo_42.json",
       "v21\\liv_baznas_cattle_120.json",
       "v21\\liv_baznas_cattle_35.json",
-      "v21\\liv_baznas_sheep_45.json"
+      "v21\\liv_baznas_sheep_45.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-SCENARIO": [
       "acceptance\\T4.json",
@@ -3162,6 +3212,7 @@
       "runs\\trd-net.json",
       "v21\\admin_gold_expired.json",
       "v21\\admin_gold_valid.json",
+      "v21\\corp_baznas_s58_gregorian.json",
       "v21\\corp_net_assets_70.json",
       "v21\\corp_profit_antidouble.json",
       "v21\\fitrah_fallback.json",
@@ -3169,7 +3220,8 @@
       "v21\\liv_baznas_buffalo_42.json",
       "v21\\liv_baznas_cattle_120.json",
       "v21\\liv_baznas_cattle_35.json",
-      "v21\\liv_baznas_sheep_45.json"
+      "v21\\liv_baznas_sheep_45.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ],
     "BP-T1-SELECT": [
       "acceptance\\conflict.json",
@@ -3284,6 +3336,7 @@
       "runs\\trd-net.json",
       "v21\\admin_gold_expired.json",
       "v21\\admin_gold_valid.json",
+      "v21\\corp_baznas_s58_gregorian.json",
       "v21\\corp_net_assets_70.json",
       "v21\\corp_profit_antidouble.json",
       "v21\\fitrah_fallback.json",
@@ -3291,7 +3344,8 @@
       "v21\\liv_baznas_buffalo_42.json",
       "v21\\liv_baznas_cattle_120.json",
       "v21\\liv_baznas_cattle_35.json",
-      "v21\\liv_baznas_sheep_45.json"
+      "v21\\liv_baznas_sheep_45.json",
+      "v21\\multi_asset_seeded_20261225.json"
     ]
   }
 }

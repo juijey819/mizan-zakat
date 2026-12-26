@@ -60,7 +60,9 @@ export async function api(
   return out;
 }
 export const load = () =>
-  hosted ? fetch("/knowledge.json").then((r) => r.json()) : api("knowledge");
+  fetch("/knowledge.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("knowledge.json unavailable"))))
+    .catch(() => api("knowledge"));
 export function save(name: string, obj: any) {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(

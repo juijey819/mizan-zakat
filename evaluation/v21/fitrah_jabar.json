@@ -24,9 +24,9 @@
     "artifact_kind": "ENGINE_RESULT",
     "case_id": "case-form",
     "case_revision": 1,
-    "run_id": "run-32b0df3f08bc48559b76",
+    "run_id": "run-d4eb4df3acfb4b329f5c",
     "execution_status": "SUCCESS",
-    "generated_at": "2026-12-26T10:27:05.705401+00:00",
+    "generated_at": "2026-12-26T18:00:37.617592+00:00",
     "ontology_version": "sha256:7d03be856d0257b85da2c2ac2a3641709ac5327df6a4d94a0f95d7a9d53019c7",
     "ruleset_version": "sha256:dc0619f03aa135951a4cdb72df0207c31c0d11e6f8904e6e51dd4bca3258c862",
     "parameter_dataset_ids": [
@@ -39,7 +39,7 @@
     "synthetic": false,
     "contexts": [
       {
-        "assessment_context_id": "context-run-32b0df3f08bc48559b76-1",
+        "assessment_context_id": "context-run-d4eb4df3acfb4b329f5c-1",
         "subject_id": "subject-form",
         "profile_id": "profile_ID_MAIN_v1",
         "profile_version": "1.0.0",
@@ -53,7 +53,7 @@
     "classifications": [
       {
         "classification_id": "classification-1",
-        "assessment_context_id": "context-run-32b0df3f08bc48559b76-1",
+        "assessment_context_id": "context-run-d4eb4df3acfb4b329f5c-1",
         "classified_entity_ids": [
           "item-1"
         ],
@@ -104,7 +104,7 @@
     "assessments": [
       {
         "assessment_id": "assessment-1",
-        "assessment_context_id": "context-run-32b0df3f08bc48559b76-1",
+        "assessment_context_id": "context-run-d4eb4df3acfb4b329f5c-1",
         "category_id": "fitrah",
         "category_policy_id": "policy_FIT_PMA_MAIN_fitrah_v1",
         "group_member_ids": [
@@ -456,7 +456,7 @@
           "step-15"
         ],
         "statement": "Kewajiban terbukti dalam lingkup penilaian.",
-        "summary": "Pembayar menyatakan surplus mencukupi. Besaran yang dinilai sebelum pengurang pembayaran sebesar Rp80.000.",
+        "summary": "Pembayar menyatakan surplus mencukupi. Zakat yang ditetapkan sebesar Rp80.000.",
         "evidence": {
           "decision_id": "assessment-1",
           "scope": [
@@ -648,7 +648,7 @@
             "classification-1"
           ],
           "recommendations": [
-            "Cocokkan hasil Rp80.000 dengan pembayaran untuk kelompok jiwa yang sama sebelum menunaikannya."
+            "Tunaikan zakat sebesar Rp80.000 untuk kelompok jiwa ini melalui amil atau lembaga zakat resmi bila belum disalurkan."
           ]
         },
         "status": "ESTABLISHED"
@@ -725,10 +725,10 @@
           "S21-2e15ff30cb"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_FIT_CLASS",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
             "r": "classification-1",
             "event": "classification-1-object"
@@ -741,7 +741,7 @@
           "head_assertion_ids": [
             "fact-e3b4fd33906ad7c91914"
           ],
-          "checked_at": "2026-12-26T10:27:03.868535+00:00",
+          "checked_at": "2026-12-26T18:00:36.209169+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -851,23 +851,23 @@
           "S02-bd3f1b23f8"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_SUBJECT_PERSON",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
-            "subject": "context-run-32b0df3f08bc48559b76-1-subject",
-            "ss": "context-run-32b0df3f08bc48559b76-1-subject-snap",
+            "subject": "context-run-d4eb4df3acfb4b329f5c-1-subject",
+            "ss": "context-run-d4eb4df3acfb4b329f5c-1-subject-snap",
             "a": "assessment-1",
             "cp": "policy_FIT_PMA_MAIN_fitrah_v1",
             "e": "assessment-1-criterion-1"
           },
           "antecedent_fact_ids": [
             "fact-0cc8371ea3f22d8cae56",
-            "fact-bf4d6f4029072f258d97",
-            "fact-a11b0a9000ddc1438d04",
-            "fact-88b2f8961a74960fd093",
-            "fact-b1cc0366c4097ea07bce",
+            "fact-97d0ca1731d6567fa07c",
+            "fact-41532442e8e46ee28b47",
+            "fact-de969dd5acc20cc98f85",
+            "fact-ba49f262a1964d87370b",
             "fact-04dbaa9a4c5d1a76924c",
             "fact-8b7bc5bbe3e702be301f",
             "fact-5285b5328ef2ee5a5f5a",
@@ -877,7 +877,7 @@
           "head_assertion_ids": [
             "fact-129366809b5a5dd68da3"
           ],
-          "checked_at": "2026-12-26T10:27:05.705401+00:00",
+          "checked_at": "2026-12-26T18:00:37.617592+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -909,10 +909,10 @@
           "S37-d1599ee738"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_NA",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-2"
@@ -925,7 +925,7 @@
           "head_assertion_ids": [
             "fact-6807cb45cac7b5ed083a"
           ],
-          "checked_at": "2026-12-26T10:27:05.705401+00:00",
+          "checked_at": "2026-12-26T18:00:37.617592+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -957,10 +957,10 @@
           "S37-d1599ee738"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_NA",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-3"
@@ -973,7 +973,7 @@
           "head_assertion_ids": [
             "fact-9f219923767a62d33554"
           ],
-          "checked_at": "2026-12-26T10:27:05.705401+00:00",
+          "checked_at": "2026-12-26T18:00:37.617592+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1004,10 +1004,10 @@
           "S02-b2a95eabcc"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_R064_NISAB",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
             "a": "assessment-1",
             "cp": "policy_FIT_PMA_MAIN_fitrah_v1",
@@ -1026,7 +1026,7 @@
           "head_assertion_ids": [
             "fact-40138a6b73cb52593367"
           ],
-          "checked_at": "2026-12-26T10:27:05.705401+00:00",
+          "checked_at": "2026-12-26T18:00:37.617592+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1058,10 +1058,10 @@
           "S37-d1599ee738"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_R008",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
             "a": "assessment-1",
             "cp": "policy_FIT_PMA_MAIN_fitrah_v1",
@@ -1080,7 +1080,7 @@
           "head_assertion_ids": [
             "fact-b7dc141a2302140ce358"
           ],
-          "checked_at": "2026-12-26T10:27:05.705401+00:00",
+          "checked_at": "2026-12-26T18:00:37.617592+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1114,10 +1114,10 @@
           "S37-21d393d887"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_MET",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-6"
@@ -1130,7 +1130,7 @@
           "head_assertion_ids": [
             "fact-b7a92e32cef4bb43144d"
           ],
-          "checked_at": "2026-12-26T10:27:05.705401+00:00",
+          "checked_at": "2026-12-26T18:00:37.617592+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1164,10 +1164,10 @@
           "S37-21d393d887"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_MET",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-7"
@@ -1180,7 +1180,7 @@
           "head_assertion_ids": [
             "fact-c955a55c2ce521bb57bf"
           ],
-          "checked_at": "2026-12-26T10:27:05.705401+00:00",
+          "checked_at": "2026-12-26T18:00:37.617592+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1214,10 +1214,10 @@
           "S37-21d393d887"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_MET",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-8"
@@ -1230,7 +1230,7 @@
           "head_assertion_ids": [
             "fact-ad503870bfbe850557f4"
           ],
-          "checked_at": "2026-12-26T10:27:05.705401+00:00",
+          "checked_at": "2026-12-26T18:00:37.617592+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1276,10 +1276,10 @@
           "S50-ddecbddff0"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_R009_SET_4",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
             "a": "assessment-1",
             "cp": "policy_FIT_PMA_MAIN_fitrah_v1",
@@ -1313,7 +1313,7 @@
           "head_assertion_ids": [
             "fact-a581add7a0993b1a6edb"
           ],
-          "checked_at": "2026-12-26T10:27:05.705401+00:00",
+          "checked_at": "2026-12-26T18:00:37.617592+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1344,13 +1344,13 @@
           "SRC_BAZNAS_JABAR_SE085_2026-452a4e596b"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-32b0df3f08bc48559b76:Pellet",
+        "engine_evidence_ref": "run-d4eb4df3acfb4b329f5c:Pellet",
         "witness": {
           "rule_id": "SW_FITRAH_REGIONAL_MATCH",
-          "run_id": "run-32b0df3f08bc48559b76",
+          "run_id": "run-d4eb4df3acfb4b329f5c",
           "variable_bindings": {
             "a": "assessment-1",
-            "ctx": "context-run-32b0df3f08bc48559b76-1",
+            "ctx": "context-run-d4eb4df3acfb4b329f5c-1",
             "reg": "RegionJawaBarat",
             "t": "FitrahTariff_JawaBarat_Bandung_1447H",
             "cash": "d:40000"
@@ -1358,8 +1358,8 @@
           "antecedent_fact_ids": [
             "fact-e07a75ccf0b8853cfdde",
             "fact-8b7bc5bbe3e702be301f",
-            "fact-f9c1ea9d2e03c7eff273",
-            "fact-e9789903b1d2ba2cb630",
+            "fact-8f1180c0f93d2c7e858b",
+            "fact-2dedb5ca3bd3ae08c93d",
             "fact-7d93e6c42cb85700fad0",
             "fact-8ccb982a0a3ea93be4e4",
             "fact-55f28917bd2149e914aa",
@@ -1368,7 +1368,7 @@
           "head_assertion_ids": [
             "fact-4c38d4e06a7a78be5f0b"
           ],
-          "checked_at": "2026-12-26T10:27:05.705401+00:00",
+          "checked_at": "2026-12-26T18:00:37.617592+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1926,7 +1926,7 @@
             [
               "classification-1",
               "resultContext",
-              "context-run-32b0df3f08bc48559b76-1"
+              "context-run-d4eb4df3acfb4b329f5c-1"
             ],
             [
               "classification-1",
@@ -1939,7 +1939,7 @@
               "eventIsFitrah"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "contextStandard",
               "profile_ID_MAIN_v1"
             ],
@@ -2041,7 +2041,7 @@
               "fitrah"
             ]
           ],
-          "milliseconds": 306
+          "milliseconds": 210
         },
         {
           "phase": "T2_criteria_swrl",
@@ -2054,12 +2054,12 @@
             [
               "assessment-1",
               "assessmentContext",
-              "context-run-32b0df3f08bc48559b76-1"
+              "context-run-d4eb4df3acfb4b329f5c-1"
             ],
             [
               "assessment-1",
               "assessmentSubjectSnapshot",
-              "context-run-32b0df3f08bc48559b76-1-subject-snap"
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap"
             ],
             [
               "assessment-1",
@@ -2167,47 +2167,47 @@
               "fitrahSurplusCriterion"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "assessmentRegion",
               "RegionJawaBarat"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "contextPeriod",
-              "context-run-32b0df3f08bc48559b76-1-period"
+              "context-run-d4eb4df3acfb4b329f5c-1-period"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "contextStandard",
               "profile_ID_MAIN_v1"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "contextSubject",
-              "context-run-32b0df3f08bc48559b76-1-subject"
+              "context-run-d4eb4df3acfb4b329f5c-1-subject"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "type",
               "AssessmentContext"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject",
               "type",
               "Person"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject-snap",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap",
               "muslimSubject",
               "b:true"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject-snap",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap",
               "subjectSnapshotOf",
-              "context-run-32b0df3f08bc48559b76-1-subject"
+              "context-run-d4eb4df3acfb4b329f5c-1-subject"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject-snap",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap",
               "type",
               "SubjectSnapshot"
             ]
@@ -2379,7 +2379,7 @@
               "FitrahTariff_JawaBarat_Bandung_1447H"
             ]
           ],
-          "milliseconds": 1138
+          "milliseconds": 926
         },
         {
           "phase": "T2_criteria_T3_parameters",
@@ -2392,12 +2392,12 @@
             [
               "assessment-1",
               "assessmentContext",
-              "context-run-32b0df3f08bc48559b76-1"
+              "context-run-d4eb4df3acfb4b329f5c-1"
             ],
             [
               "assessment-1",
               "assessmentSubjectSnapshot",
-              "context-run-32b0df3f08bc48559b76-1-subject-snap"
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap"
             ],
             [
               "assessment-1",
@@ -2545,47 +2545,47 @@
               "met"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "assessmentRegion",
               "RegionJawaBarat"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "contextPeriod",
-              "context-run-32b0df3f08bc48559b76-1-period"
+              "context-run-d4eb4df3acfb4b329f5c-1-period"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "contextStandard",
               "profile_ID_MAIN_v1"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "contextSubject",
-              "context-run-32b0df3f08bc48559b76-1-subject"
+              "context-run-d4eb4df3acfb4b329f5c-1-subject"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "type",
               "AssessmentContext"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject",
               "type",
               "Person"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject-snap",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap",
               "muslimSubject",
               "b:true"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject-snap",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap",
               "subjectSnapshotOf",
-              "context-run-32b0df3f08bc48559b76-1-subject"
+              "context-run-d4eb4df3acfb4b329f5c-1-subject"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject-snap",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap",
               "type",
               "SubjectSnapshot"
             ]
@@ -2782,7 +2782,7 @@
               "FitrahTariff_JawaBarat_Bandung_1447H"
             ]
           ],
-          "milliseconds": 374,
+          "milliseconds": 241,
           "materialized_from_previous_phase": [
             [
               "assessment-1-criterion-1",
@@ -2812,12 +2812,12 @@
             [
               "assessment-1",
               "assessmentContext",
-              "context-run-32b0df3f08bc48559b76-1"
+              "context-run-d4eb4df3acfb4b329f5c-1"
             ],
             [
               "assessment-1",
               "assessmentSubjectSnapshot",
-              "context-run-32b0df3f08bc48559b76-1-subject-snap"
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap"
             ],
             [
               "assessment-1",
@@ -2990,47 +2990,47 @@
               "met"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "assessmentRegion",
               "RegionJawaBarat"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "contextPeriod",
-              "context-run-32b0df3f08bc48559b76-1-period"
+              "context-run-d4eb4df3acfb4b329f5c-1-period"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "contextStandard",
               "profile_ID_MAIN_v1"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "contextSubject",
-              "context-run-32b0df3f08bc48559b76-1-subject"
+              "context-run-d4eb4df3acfb4b329f5c-1-subject"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1",
+              "context-run-d4eb4df3acfb4b329f5c-1",
               "type",
               "AssessmentContext"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject",
               "type",
               "Person"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject-snap",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap",
               "muslimSubject",
               "b:true"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject-snap",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap",
               "subjectSnapshotOf",
-              "context-run-32b0df3f08bc48559b76-1-subject"
+              "context-run-d4eb4df3acfb4b329f5c-1-subject"
             ],
             [
-              "context-run-32b0df3f08bc48559b76-1-subject-snap",
+              "context-run-d4eb4df3acfb4b329f5c-1-subject-snap",
               "type",
               "SubjectSnapshot"
             ]
@@ -3057,7 +3057,7 @@
               "decisionEstablished"
             ]
           ],
-          "milliseconds": 299,
+          "milliseconds": 226,
           "materialized_from_previous_phase": [
             [
               "assessment-1-criterion-1",

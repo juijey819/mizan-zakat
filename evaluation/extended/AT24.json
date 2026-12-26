@@ -209,9 +209,9 @@
     "artifact_kind": "ENGINE_RESULT",
     "case_id": "case-example",
     "case_revision": 1,
-    "run_id": "run-9a8366bd3bee447a8ffe",
+    "run_id": "run-8a91ffb0174e413d8b77",
     "execution_status": "SUCCESS",
-    "generated_at": "2026-12-26T10:18:44.194448+00:00",
+    "generated_at": "2026-12-26T17:56:58.419950+00:00",
     "ontology_version": "sha256:7d03be856d0257b85da2c2ac2a3641709ac5327df6a4d94a0f95d7a9d53019c7",
     "ruleset_version": "sha256:dc0619f03aa135951a4cdb72df0207c31c0d11e6f8904e6e51dd4bca3258c862",
     "parameter_dataset_ids": [
@@ -224,7 +224,7 @@
     "synthetic": true,
     "contexts": [
       {
-        "assessment_context_id": "context-run-9a8366bd3bee447a8ffe-1",
+        "assessment_context_id": "context-run-8a91ffb0174e413d8b77-1",
         "subject_id": "subject-example",
         "profile_id": "profile_ID_MAIN_v1",
         "profile_version": "1.0.0",
@@ -238,7 +238,7 @@
     "classifications": [
       {
         "classification_id": "classification-1",
-        "assessment_context_id": "context-run-9a8366bd3bee447a8ffe-1",
+        "assessment_context_id": "context-run-8a91ffb0174e413d8b77-1",
         "classified_entity_ids": [
           "metal-example"
         ],
@@ -289,7 +289,7 @@
       },
       {
         "classification_id": "classification-2",
-        "assessment_context_id": "context-run-9a8366bd3bee447a8ffe-1",
+        "assessment_context_id": "context-run-8a91ffb0174e413d8b77-1",
         "classified_entity_ids": [
           "a-pledged"
         ],
@@ -343,7 +343,7 @@
     "assessments": [
       {
         "assessment_id": "assessment-1",
-        "assessment_context_id": "context-run-9a8366bd3bee447a8ffe-1",
+        "assessment_context_id": "context-run-8a91ffb0174e413d8b77-1",
         "category_id": "gold",
         "category_policy_id": "policy_MET_PMA_PLAIN_gold_v1",
         "group_member_ids": [
@@ -674,7 +674,7 @@
           "step-22"
         ],
         "statement": "Kewajiban terbukti dalam lingkup penilaian.",
-        "summary": "Dasar 90 g emas melebihi nisab 85 g emas (105,88%). Sejak tanggal perolehan 2024-01-01 telah berlalu 1077 hari. Riwayat yang diterima memenuhi uji satu tahun Hijriah dalam profil ini. Besaran yang dinilai sebelum pengurang pembayaran sebesar 2,25 g emas.",
+        "summary": "Dasar 90 g emas melebihi nisab 85 g emas (105,88%). Sejak tanggal perolehan 2024-01-01 telah berlalu 1077 hari. Riwayat yang diterima memenuhi uji satu tahun Hijriah dalam profil ini. Zakat yang ditetapkan sebesar 2,25 g emas.",
         "evidence": {
           "decision_id": "assessment-1",
           "scope": [
@@ -878,7 +878,7 @@
             "classification-2"
           ],
           "recommendations": [
-            "Cocokkan hasil 2,25 g emas dengan pembayaran untuk kelompok harta yang sama sebelum menunaikannya."
+            "Tunaikan zakat sebesar 2,25 g emas untuk kelompok harta ini melalui amil atau lembaga zakat resmi bila belum disalurkan."
           ]
         },
         "status": "ESTABLISHED"
@@ -926,7 +926,7 @@
         "parameter_ids": [],
         "source_passage_ids": [],
         "evidence_basis": "VERIFIED_ENTAILMENT",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": null
       },
       {
@@ -945,7 +945,7 @@
         "parameter_ids": [],
         "source_passage_ids": [],
         "evidence_basis": "VERIFIED_ENTAILMENT",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": null
       },
       {
@@ -964,7 +964,7 @@
         "parameter_ids": [],
         "source_passage_ids": [],
         "evidence_basis": "VERIFIED_ENTAILMENT",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": null
       },
       {
@@ -983,7 +983,7 @@
         "parameter_ids": [],
         "source_passage_ids": [],
         "evidence_basis": "VERIFIED_ENTAILMENT",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": null
       },
       {
@@ -1031,13 +1031,13 @@
           "S16-f5aaf4c159"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_R017",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
             "r": "classification-1",
-            "ctx": "context-run-9a8366bd3bee447a8ffe-1",
+            "ctx": "context-run-8a91ffb0174e413d8b77-1",
             "p": "profile_ID_MAIN_v1",
             "s": "classification-1-snapshot",
             "asset": "classification-1-object",
@@ -1046,8 +1046,8 @@
           "antecedent_fact_ids": [
             "fact-47d4c75b9e48434cabcf",
             "fact-16b2105deea5de59f153",
-            "fact-42e9d3f177da3b721aee",
-            "fact-263b3fe4a3a27643d0a0",
+            "fact-e1d62f935eeb1e1745b5",
+            "fact-8d3839240f0e04de72f6",
             "fact-2394aedf984a3ac7f848",
             "fact-d576f192c02d7651107d",
             "fact-ecbcf3c4e77f26a3e5a9",
@@ -1060,7 +1060,7 @@
           "head_assertion_ids": [
             "fact-aab7415a5ba5eabc0a2e"
           ],
-          "checked_at": "2026-12-26T10:18:42.536471+00:00",
+          "checked_at": "2026-12-26T17:56:56.889130+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1110,13 +1110,13 @@
           "S16-f5aaf4c159"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_R017",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
             "r": "classification-2",
-            "ctx": "context-run-9a8366bd3bee447a8ffe-1",
+            "ctx": "context-run-8a91ffb0174e413d8b77-1",
             "p": "profile_ID_MAIN_v1",
             "s": "classification-2-snapshot",
             "asset": "classification-2-object",
@@ -1125,8 +1125,8 @@
           "antecedent_fact_ids": [
             "fact-47d4c75b9e48434cabcf",
             "fact-0ca0722d2044ec3e2f2e",
-            "fact-aaacc5d5ecfd18b132c7",
-            "fact-263b3fe4a3a27643d0a0",
+            "fact-d8384de544855cdbd53c",
+            "fact-8d3839240f0e04de72f6",
             "fact-569ba84ab814db5afcdf",
             "fact-64b6d4a5f985be8cb097",
             "fact-6efd655d6e2f25a3196b",
@@ -1139,7 +1139,7 @@
           "head_assertion_ids": [
             "fact-c4a9c7a82fb75c5cf4f5"
           ],
-          "checked_at": "2026-12-26T10:18:42.536471+00:00",
+          "checked_at": "2026-12-26T17:56:56.889130+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1277,23 +1277,23 @@
           "S02-bd3f1b23f8"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_SUBJECT_PERSON",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
-            "subject": "context-run-9a8366bd3bee447a8ffe-1-subject",
-            "ss": "context-run-9a8366bd3bee447a8ffe-1-subject-snap",
+            "subject": "context-run-8a91ffb0174e413d8b77-1-subject",
+            "ss": "context-run-8a91ffb0174e413d8b77-1-subject-snap",
             "a": "assessment-1",
             "cp": "policy_MET_PMA_PLAIN_gold_v1",
             "e": "assessment-1-criterion-1"
           },
           "antecedent_fact_ids": [
             "fact-0cc8371ea3f22d8cae56",
-            "fact-58ff5db0678fb8e3262c",
-            "fact-f40fdfa843989bccb812",
-            "fact-e65ba4671473aae875e0",
-            "fact-368fa0a9c50e443a5ec7",
+            "fact-b258ca1ab048ac03d8a3",
+            "fact-939d786607ebb6c3086e",
+            "fact-ccac0908042df5c6e5eb",
+            "fact-5b9d18f973fdbc6db3cd",
             "fact-04dbaa9a4c5d1a76924c",
             "fact-b879190b34aa30192f65",
             "fact-7ebac76fb7cadfebb738",
@@ -1303,7 +1303,7 @@
           "head_assertion_ids": [
             "fact-129366809b5a5dd68da3"
           ],
-          "checked_at": "2026-12-26T10:18:44.194448+00:00",
+          "checked_at": "2026-12-26T17:56:58.419950+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1336,10 +1336,10 @@
           "S37-21d393d887"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_R002_OWNERSHIP",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
             "a": "assessment-1",
             "n": "i:2",
@@ -1360,7 +1360,7 @@
           "head_assertion_ids": [
             "fact-bb82624c215f2d079007"
           ],
-          "checked_at": "2026-12-26T10:18:44.194448+00:00",
+          "checked_at": "2026-12-26T17:56:58.419950+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1393,10 +1393,10 @@
           "S37-21d393d887"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_R002_LAWFUL",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
             "a": "assessment-1",
             "n": "i:2",
@@ -1417,7 +1417,7 @@
           "head_assertion_ids": [
             "fact-0f05a17450e4e6f2d6df"
           ],
-          "checked_at": "2026-12-26T10:18:44.194448+00:00",
+          "checked_at": "2026-12-26T17:56:58.419950+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1449,10 +1449,10 @@
           "S02-859f14a32a"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_R004",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
             "a": "assessment-1",
             "unit": "gram",
@@ -1480,7 +1480,7 @@
           "head_assertion_ids": [
             "fact-4404b0709a6e064b5bdd"
           ],
-          "checked_at": "2026-12-26T10:18:44.194448+00:00",
+          "checked_at": "2026-12-26T17:56:58.419950+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1515,10 +1515,10 @@
           "S62-8e5cfb5be6"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_R006",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
             "a": "assessment-1",
             "cp": "policy_MET_PMA_PLAIN_gold_v1",
@@ -1538,7 +1538,7 @@
           "head_assertion_ids": [
             "fact-c7df3e0cdeafa047d27d"
           ],
-          "checked_at": "2026-12-26T10:18:44.194448+00:00",
+          "checked_at": "2026-12-26T17:56:58.419950+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1571,10 +1571,10 @@
           "S37-d1599ee738"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_NA",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-6"
@@ -1587,7 +1587,7 @@
           "head_assertion_ids": [
             "fact-f3d67edff1ea92f41dcb"
           ],
-          "checked_at": "2026-12-26T10:18:44.194448+00:00",
+          "checked_at": "2026-12-26T17:56:58.419950+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1620,10 +1620,10 @@
           "S37-d1599ee738"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_NA",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-7"
@@ -1636,7 +1636,7 @@
           "head_assertion_ids": [
             "fact-fff17f9614403dd6821d"
           ],
-          "checked_at": "2026-12-26T10:18:44.194448+00:00",
+          "checked_at": "2026-12-26T17:56:58.419950+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1669,10 +1669,10 @@
           "S37-d1599ee738"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_NA",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-8"
@@ -1685,7 +1685,7 @@
           "head_assertion_ids": [
             "fact-dc46c185ebb539477255"
           ],
-          "checked_at": "2026-12-26T10:18:44.194448+00:00",
+          "checked_at": "2026-12-26T17:56:58.419950+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1726,10 +1726,10 @@
           "S37-82a08b48df"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-9a8366bd3bee447a8ffe:Pellet",
+        "engine_evidence_ref": "run-8a91ffb0174e413d8b77:Pellet",
         "witness": {
           "rule_id": "SW_R009_SET_2",
-          "run_id": "run-9a8366bd3bee447a8ffe",
+          "run_id": "run-8a91ffb0174e413d8b77",
           "variable_bindings": {
             "a": "assessment-1",
             "cp": "policy_MET_PMA_PLAIN_gold_v1",
@@ -1767,7 +1767,7 @@
           "head_assertion_ids": [
             "fact-a581add7a0993b1a6edb"
           ],
-          "checked_at": "2026-12-26T10:18:44.194448+00:00",
+          "checked_at": "2026-12-26T17:56:58.419950+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -2354,7 +2354,7 @@
             [
               "classification-1",
               "resultContext",
-              "context-run-9a8366bd3bee447a8ffe-1"
+              "context-run-8a91ffb0174e413d8b77-1"
             ],
             [
               "classification-1",
@@ -2379,7 +2379,7 @@
             [
               "classification-1-right",
               "recordOwner",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
               "classification-1-snapshot",
@@ -2394,7 +2394,7 @@
             [
               "classification-1-snapshot",
               "snapshotOwner",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
               "classification-2",
@@ -2404,7 +2404,7 @@
             [
               "classification-2",
               "resultContext",
-              "context-run-9a8366bd3bee447a8ffe-1"
+              "context-run-8a91ffb0174e413d8b77-1"
             ],
             [
               "classification-2",
@@ -2429,7 +2429,7 @@
             [
               "classification-2-right",
               "recordOwner",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
               "classification-2-snapshot",
@@ -2444,27 +2444,27 @@
             [
               "classification-2-snapshot",
               "snapshotOwner",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextIncludesOwnership",
               "classification-1-right"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextIncludesOwnership",
               "classification-2-right"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextStandard",
               "profile_ID_MAIN_v1"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextSubject",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
               "profile_ID_MAIN_v1",
@@ -2689,7 +2689,7 @@
               "gold"
             ]
           ],
-          "milliseconds": 151
+          "milliseconds": 150
         },
         {
           "phase": "T2_criteria_swrl",
@@ -2702,12 +2702,12 @@
             [
               "assessment-1",
               "assessmentContext",
-              "context-run-9a8366bd3bee447a8ffe-1"
+              "context-run-8a91ffb0174e413d8b77-1"
             ],
             [
               "assessment-1",
               "assessmentSubjectSnapshot",
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap"
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap"
             ],
             [
               "assessment-1",
@@ -2865,42 +2865,42 @@
               "fitrahSurplusCriterion"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextPeriod",
-              "context-run-9a8366bd3bee447a8ffe-1-period"
+              "context-run-8a91ffb0174e413d8b77-1-period"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextStandard",
               "profile_ID_MAIN_v1"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextSubject",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "type",
               "AssessmentContext"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject",
+              "context-run-8a91ffb0174e413d8b77-1-subject",
               "type",
               "Person"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap",
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap",
               "muslimSubject",
               "b:true"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap",
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap",
               "subjectSnapshotOf",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap",
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap",
               "type",
               "SubjectSnapshot"
             ]
@@ -3057,7 +3057,7 @@
               "met"
             ]
           ],
-          "milliseconds": 1277
+          "milliseconds": 1117
         },
         {
           "phase": "T2_criteria_T3_parameters",
@@ -3070,12 +3070,12 @@
             [
               "assessment-1",
               "assessmentContext",
-              "context-run-9a8366bd3bee447a8ffe-1"
+              "context-run-8a91ffb0174e413d8b77-1"
             ],
             [
               "assessment-1",
               "assessmentSubjectSnapshot",
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap"
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap"
             ],
             [
               "assessment-1",
@@ -3273,42 +3273,42 @@
               "notRequired"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextPeriod",
-              "context-run-9a8366bd3bee447a8ffe-1-period"
+              "context-run-8a91ffb0174e413d8b77-1-period"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextStandard",
               "profile_ID_MAIN_v1"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextSubject",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "type",
               "AssessmentContext"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject",
+              "context-run-8a91ffb0174e413d8b77-1-subject",
               "type",
               "Person"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap",
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap",
               "muslimSubject",
               "b:true"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap",
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap",
               "subjectSnapshotOf",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap",
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap",
               "type",
               "SubjectSnapshot"
             ]
@@ -3480,7 +3480,7 @@
               "notRequired"
             ]
           ],
-          "milliseconds": 191,
+          "milliseconds": 186,
           "materialized_from_previous_phase": [
             [
               "assessment-1-criterion-1",
@@ -3520,12 +3520,12 @@
             [
               "assessment-1",
               "assessmentContext",
-              "context-run-9a8366bd3bee447a8ffe-1"
+              "context-run-8a91ffb0174e413d8b77-1"
             ],
             [
               "assessment-1",
               "assessmentSubjectSnapshot",
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap"
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap"
             ],
             [
               "assessment-1",
@@ -3738,42 +3738,42 @@
               "notRequired"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextPeriod",
-              "context-run-9a8366bd3bee447a8ffe-1-period"
+              "context-run-8a91ffb0174e413d8b77-1-period"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextStandard",
               "profile_ID_MAIN_v1"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "contextSubject",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1",
+              "context-run-8a91ffb0174e413d8b77-1",
               "type",
               "AssessmentContext"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject",
+              "context-run-8a91ffb0174e413d8b77-1-subject",
               "type",
               "Person"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap",
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap",
               "muslimSubject",
               "b:true"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap",
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap",
               "subjectSnapshotOf",
-              "context-run-9a8366bd3bee447a8ffe-1-subject"
+              "context-run-8a91ffb0174e413d8b77-1-subject"
             ],
             [
-              "context-run-9a8366bd3bee447a8ffe-1-subject-snap",
+              "context-run-8a91ffb0174e413d8b77-1-subject-snap",
               "type",
               "SubjectSnapshot"
             ]
@@ -3800,7 +3800,7 @@
               "decisionEstablished"
             ]
           ],
-          "milliseconds": 181,
+          "milliseconds": 200,
           "materialized_from_previous_phase": [
             [
               "assessment-1-criterion-1",

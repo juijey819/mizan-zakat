@@ -407,22 +407,6 @@ function buildMonetarySummary(r: any, pricesObj: any) {
       "FITRAH_SCOPE_OVERLAP",
     ].includes(i.code),
   );
-  if (blockingT4) {
-    return {
-      blockedByOverlap: true,
-      entries: [],
-      unconverted: [],
-      grossTotal: 0,
-      netDueTotal: 0,
-      priorPaid: 0,
-      day7Total: 0,
-      day7Low: 0,
-      day7High: 0,
-      day7Date: "",
-      hasConverted: false,
-      hasDay7Diff: false,
-    };
-  }
   const entries: any[] = [];
   const unconverted: any[] = [];
   let grossTotal = 0;
@@ -467,7 +451,7 @@ function buildMonetarySummary(r: any, pricesObj: any) {
     Math.abs(Math.round(day7Total) - Math.round(netDueTotal)) >= 100 ||
     Math.abs(Math.round(day7High) - Math.round(day7Low)) >= 100;
   return {
-    blockedByOverlap: false,
+    blockedByOverlap: blockingT4,
     entries,
     unconverted,
     grossTotal,
@@ -595,14 +579,6 @@ function Header({ page, config }) {
               {connected() ? <Link2 /> : <Unplug />}
             </button>
           )}
-          <a
-            href="#operator"
-            className="btn line operator"
-            aria-label="Ruang operator"
-          >
-            <UserRound />
-            <span>Ruang operator</span>
-          </a>
           <button
             aria-label="Menu"
             className="mobile plain"
@@ -701,32 +677,27 @@ function Home({ onStartSituations }: any) {
               berapa jumlahnya, dan apa yang masih perlu diperiksa.
             </p>
             <div className="actions">
-              <button className="btn" onClick={() => document.getElementById("jenis")?.scrollIntoView()}>
-                <Calculator /> Periksa satu jenis harta
-              </button>
-              <button className="btn line" onClick={() => go("penilaian/menyeluruh")}>
+              <button className="btn" onClick={() => go("penilaian/menyeluruh")}>
                 <Layers /> Periksa seluruh harta saya
               </button>
+              <button className="btn line" onClick={() => document.getElementById("jenis")?.scrollIntoView()}>
+                <Calculator /> Periksa satu jenis harta
+              </button>
+            </div>
+            <div className="copy-aux">
               <button className="plain" onClick={() => go("penilaian/studi-kasus")}>
-                <FolderOpen /> Muat Studi Kasus Utama
+                <FolderOpen size={16} /> Muat Studi Kasus Utama
               </button>
               <button className="plain" onClick={() => go("contoh/T3")}>
-                <PlayCircle />
-                Lihat contoh
+                <PlayCircle size={16} /> Lihat contoh hasil
               </button>
             </div>
           </div>
         </div>
       </section>
       <main className="wrap home">
-        <div className="purity-chips" aria-label="Panduan cepat pemula">
-          <small>Baru mengenal zakat? Pilih sesuai kondisi Anda:</small>
-          <button type="button" className="chip-btn" onClick={() => go("penilaian/INC")}>Gaji / Freelance → Penghasilan</button>
-          <button type="button" className="chip-btn" onClick={() => go("penilaian/menyeluruh")}>Tabungan, Emas &amp; Saham → Portofolio</button>
-          <button type="button" className="chip-btn" onClick={() => go("penilaian/FIT")}>Zakat Fitrah Keluarga</button>
-        </div>
         <section className="sheet triage-box" aria-label="Panduan situasi saya">
-          <div className="eyebrow">Triage situasi awam</div>
+          <div className="eyebrow">Mulai dari kondisi Anda</div>
           <h2>Tidak yakin mana yang perlu dizakati? Centang kondisi Anda.</h2>
           <p>Pilih satu atau beberapa keadaan keuangan Anda di bawah. Sistem menyiapkan formulir khusus tanpa istilah fikih yang membingungkan.</p>
           <div className="triage-list">
@@ -946,7 +917,7 @@ function validateNumericField(def: any, rawVal: string, d: any) {
   }
   return { valid: true, normalized, message: "" };
 }
-function Field({ def, d, change }: any) {
+function Field({ def, d, change, useAdminPrice = true }: any) {
   const group = (def.type==="integer" && def.key!=="dependents") || CURRENCY_KEYS.has(def.key) ||
     (def.key==="amount" && (["INC","MON","TRD","FSH","MIN","IND","RIK","CORP"].includes(d.module)
       || d.kind==="OTHER_PRECIOUS_METAL"));
@@ -1070,7 +1041,24 @@ function Field({ def, d, change }: any) {
             : `Nisab 653 kg gabah = Rp${format(String(Math.round(Number(normalizedNum) * 653)))}`}
         </small>
       )}
-      {(def.key === "price" || def.key === "paddy") && !rawVal && (
+      {(def.key === "price" || def.key === "paddy") && !rawVal && (() => {
+        const expectedCode =
+          def.key === "paddy"
+            ? d.kind === "CORN" ? "CORN" : "PADDY"
+            : d.module === "MET" && d.kind === "SILVER" && d.purpose !== "RESALE"
+              ? "SILVER_999"
+              : "GOLD_MAAL";
+        const adminCovered =
+          useAdminPrice &&
+          livePrices?.prices?.some((p: any) => p.commodity === expectedCode);
+        if (adminCovered) {
+          return (
+            <small className="parsed-preview">
+              Kosongkan kolom ini untuk otomatis memakai harga resmi aktif di atas.
+            </small>
+          );
+        }
+        return (
           <span className="purity-chips">
             <button
               type="button"
@@ -1083,7 +1071,8 @@ function Field({ def, d, change }: any) {
             </button>
             <small>Isian simulasi; sesuaikan dengan harga pasar pada tanggal penilaian sebelum menunaikan zakat.</small>
           </span>
-      )}
+        );
+      })()}
       {def.key === "purity" && d.kind === "GOLD" && (
         <span className="purity-chips">
           {[
@@ -1182,9 +1171,9 @@ function splitEntryFields(m: any, row: any, academic = false, singleIncome = tru
     ["owner", "fraction", "continuous"].forEach((k) => advancedKeys.add(k));
   } else if (m.key === "CORP") {
     const extra = row.kind === "CORPORATE_SERVICE_PROFIT"
-      ? ["calendar_basis", "fraction", "entity_zakat_settled", "tax_payable"]
+      ? ["fraction", "entity_zakat_settled", "tax_payable"]
       : CORPORATE_BALANCE_EXTRAS;
-    ["owner", "continuous", "lawful", "tax_deductible", "profit_definition", "cycle", ...extra]
+    ["calendar_basis", "owner", "continuous", "lawful", "tax_deductible", "profit_definition", "cycle", ...extra]
       .forEach(k => advancedKeys.add(k));
   } else if (m.key === "AGR") {
     ["group", "quality", "costs", "complete"].forEach((k) => advancedKeys.add(k));
@@ -1278,8 +1267,19 @@ function splitEntryFields(m: any, row: any, academic = false, singleIncome = tru
     .map((field: any) => {
       if (field.key==="proof_issuer") return {...field, hint:"Opsional untuk mencatat rujukan "+proofFor+". Jika kosong, penilaian tetap memakai data yang Anda isi."};
       if (field.key==="price" || field.key==="paddy") return {...field, hint:"Gunakan harga pada tanggal penilaian. Mizan menghitung berdasarkan angka yang Anda masukkan."};
-      if (m.key === "MON" && field.key === "amount" && !security)
-        return {...field, hint:"Isi saldo yang tertera di rekening, termasuk dana titipan. Pisahkan titipan pada kolom berikutnya."};
+      if (m.key === "MON" && field.key === "amount" && !security) {
+        return {
+          ...field,
+          label: ["CUSTODY", "BORROWED"].includes(row.owner)
+            ? "Nominal dana titipan / pinjaman (Rp)"
+            : row.owner === "JOINT"
+              ? "Nilai porsi milik Anda (Rp)"
+              : "Total saldo rekening / kas (Rp)",
+          hint: ["CUSTODY", "BORROWED"].includes(row.owner)
+            ? "Dana pihak lain tidak wajib Anda zakati; tetap dicatat agar terpisah jelas."
+            : "Isi saldo sesuai rekening (termasuk titipan jika tercampur). Porsi titipan dipisahkan pada kolom berikutnya.",
+        };
+      }
       if (m.key === "MON" && field.key === "held" && !security)
         return {...field, label: "Saldo stabil di atas nisab sejak tanggal",
           hint:"Jika riwayatnya belum diketahui, catat tanggal mulai memiliki dana dan pilih riwayat yang sesuai di bawah."};
@@ -1310,7 +1310,7 @@ function splitEntryFields(m: any, row: any, academic = false, singleIncome = tru
   const primary = filtered.filter((f: any) => !advancedKeys.has(f.key));
   const advanced = filtered.filter((f: any) => advancedKeys.has(f.key));
   const hasAdvancedValues = Boolean(row.minimum || row.peak || row.since || row.previously_accounted ||
-    row.month || row.personal_debt ||
+    (row.month && row.month !== String(row.received || "").slice(0, 7)) || row.personal_debt ||
     row.owner_scope === "SECONDARY" || row.pledged === "TRUE" || row.group ||
     (row.costs && row.costs !== "NONE") || (row.quality && row.quality !== "TRUE"));
   return { primary, advanced, hasAdvancedValues };
@@ -1481,6 +1481,7 @@ function InputForm({ d, set, add, remove, task }: any) {
                   key={x.key}
                   def={x}
                   d={row}
+                  useAdminPrice={d.use_admin_price !== false}
                   change={(k, v) => update(i, k, v)}
                 />
               ))}
@@ -1528,6 +1529,7 @@ function InputForm({ d, set, add, remove, task }: any) {
                       key={x.key}
                       def={x}
                       d={row}
+                      useAdminPrice={d.use_admin_price !== false}
                       change={(k, v) => update(i, k, v)}
                     />
                   ))}
@@ -1644,7 +1646,7 @@ function defaultItemFor(key: string, assessDate = todayWib()) {
     item.legal_form = "PT";
     item.kind = "CORPORATE_TRADING_MANUFACTURING";
     item.balance_mode = "TOTAL";
-    item.calendar_basis = "HIJRI";
+    item.calendar_basis = "GREGORIAN";
     item.debt = "0";
     item.fraction = "1";
     item.owner = "OWN";
@@ -1855,7 +1857,7 @@ function Assessment({ initial, done, config, prior, comprehensive = false, initi
           : "Isi fakta yang diketahui. Data yang belum lengkap tidak ditebak menjadi nol; sistem tetap menghitung bagian yang sudah cukup.",
       )}
       {!connected() && <Offline config={config} />}
-      <details className="form-details academic">
+      <details className="form-details academic academic-whisper">
       <summary>Mode akademik</summary>
       {db.profiles && <label className="academic-profile">
         Profil acuan zakat
@@ -2034,81 +2036,88 @@ function Assessment({ initial, done, config, prior, comprehensive = false, initi
             {!advanced && currentData.synthetic && (
               <p className="flag">Simulasi sintetis</p>
             )}
-            {!advanced &&
-              currentData.items.map((item, i) => (
-                <div className="row" key={i}>
-                  <span>
-                    <a href={"#"+location.hash.slice(1)} onClick={e=>{e.preventDefault(); document.getElementById("item-"+(i+1))?.scrollIntoView();}}>{item.label || moduleOf(item.module).title} · {i+1}</a>
-                    {item.label && <small>{moduleOf(item.module).title}</small>}
-                  </span>
-                  <strong>{summaryDisplay(item)}</strong>
-                </div>
-              ))}
-            <p>
-              {(db.profiles || []).find((p: any) => p.id === (currentData.profile || "profile_ID_MAIN_v1"))?.label || `Profil Indonesia · ${db.version}`}
-              <br />
-              Waktu Indonesia Barat
-            </p>
-            {msg && (
-              <p className="error" role="alert">
-                {msg}
+            {!advanced && currentData.items.length > 0 && (
+              <div className="summary-items">
+                {currentData.items.map((item, i) => (
+                  <div className="row" key={i}>
+                    <span>
+                      <a href={"#"+location.hash.slice(1)} onClick={e=>{e.preventDefault(); document.getElementById("item-"+(i+1))?.scrollIntoView();}}>{item.label || moduleOf(item.module).title}{"\u00A0·\u00A0"}{i+1}</a>
+                      {item.label && <small>{moduleOf(item.module).title}</small>}
+                    </span>
+                    <strong>{summaryDisplay(item)}</strong>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="summary-footer">
+              <p>
+                {(db.profiles || []).find((p: any) => p.id === (currentData.profile || "profile_ID_MAIN_v1"))?.label || `Profil Indonesia · ${db.version}`}
+                <br />
+                Waktu Indonesia Barat
               </p>
-            )}
-            <button disabled={busy} className="btn full" onClick={submit}>
-              {busy ? (
-                <>
-                  <LoaderCircle className="spin" />
-                  {task === "T4"
-                    ? "Membandingkan skenario dengan Pellet…"
-                    : currentData.items.length > 1
-                      ? `Menilai ${currentData.items.length} harta secara paralel di Pellet…`
-                      : "Menjalankan penalaran Pellet…"}
-                </>
-              ) : connected() ? (
-                <>
-                  <Calculator />
-                  Jalankan penilaian
-                </>
-              ) : (
-                <>
-                  <Link2 />
-                  Hubungkan FastAPI
-                </>
+              {msg && (
+                <p className="error" role="alert">
+                  {msg}
+                </p>
               )}
-            </button>
-            <button
-              className="plain"
-              onClick={() => {
-                try {
-                  save("mizan-" + task, request());
-                } catch {
-                  error("Periksa format JSON.");
-                }
-              }}
-            >
-              <Download />
-              Unduh input
-            </button>
-            {!which && !advanced && db.master_case_template && (
-              <button
-                className="plain"
-                onClick={() => change(structuredClone(db.master_case_template))}
-              >
-                <FolderOpen />
-                Muat Studi Kasus Utama
+              <button disabled={busy} className="btn full" onClick={submit}>
+                {busy ? (
+                  <>
+                    <LoaderCircle className="spin" />
+                    {task === "T4"
+                      ? "Membandingkan skenario dengan Pellet…"
+                      : currentData.items.length > 1
+                        ? `Menilai ${currentData.items.length} harta secara paralel di Pellet…`
+                        : "Menjalankan penalaran Pellet…"}
+                  </>
+                ) : connected() ? (
+                  <>
+                    <Calculator />
+                    Jalankan penilaian
+                  </>
+                ) : (
+                  <>
+                    <Link2 />
+                    Hubungkan FastAPI
+                  </>
+                )}
               </button>
-            )}
-            {!which && !advanced && currentData.items.length === 1 && examples[currentData.items[0].module] && (
-              <button
-                className="plain"
-                onClick={() =>
-                  change(structuredClone(examples[currentData.items[0].module]))
-                }
-              >
-                <FileText />
-                Isi contoh sintetis
-              </button>
-            )}
+              <div className="summary-sec-links">
+                <button
+                  className="plain"
+                  onClick={() => {
+                    try {
+                      save("mizan-" + task, request());
+                    } catch {
+                      error("Periksa format JSON.");
+                    }
+                  }}
+                >
+                  <Download size={15} />
+                  Unduh input
+                </button>
+                {!which && !advanced && db.master_case_template && (
+                  <button
+                    className="plain"
+                    onClick={() => change(structuredClone(db.master_case_template))}
+                  >
+                    <FolderOpen size={15} />
+                    Muat Studi Kasus Utama
+                  </button>
+                )}
+                {!which && !advanced && currentData.items.length === 1 && examples[currentData.items[0].module] && (
+                  <button
+                    className="plain"
+                    onClick={() =>
+                      change(structuredClone(examples[currentData.items[0].module]))
+                    }
+                  >
+                    <FileText size={15} />
+                    Isi contoh sintetis
+                  </button>
+                )}
+              </div>
+            </div>
           </aside>
         </div>
       )}
@@ -2546,7 +2555,13 @@ function Decision({ a, form, r, reuse, prices }: any) {
           {c.kind === "NO_AMOUNT_DUE" && (
             <small>Tidak ada kewajiban yang ditetapkan pada tanggal penilaian ini</small>
           )}
-          {["ASSESSED_AMOUNT","IN_KIND_DUE"].includes(c.kind) && <small>Besaran zakat yang dinilai sebelum memperhitungkan pembayaran</small>}
+          {["ASSESSED_AMOUNT","IN_KIND_DUE"].includes(c.kind) && (
+            <small>
+              {c.previously_accounted && Number(c.previously_accounted.value) > 0
+                ? "Besaran zakat sebelum pengurang pembayaran terdahulu"
+                : "Zakat yang perlu ditunaikan"}
+            </small>
+          )}
           <strong>{measure(c.display_result)}</strong>
           {c.basis && c.rate && c.display_result.unit===c.basis.unit && c.kind==="ASSESSED_AMOUNT" &&
             <p className="equation">{measure(c.basis)} × {measure({value:c.rate,unit:"RATIO"})} = {measure(c.raw_result)}</p>}
@@ -2557,7 +2572,7 @@ function Decision({ a, form, r, reuse, prices }: any) {
             </p>
           )}
           <div className="calc-meta">
-            {c.basis && (
+            {!(c.basis && c.rate && c.display_result.unit === c.basis.unit && c.kind === "ASSESSED_AMOUNT") && c.basis && (
               <span>
                 Dasar perhitungan:{" "}
                 {a.category_id === "fitrah" && c.basis.unit === "HEAD"
@@ -2565,7 +2580,7 @@ function Decision({ a, form, r, reuse, prices }: any) {
                   : measure(c.basis)}
               </span>
             )}
-            {c.rate && (
+            {!(c.basis && c.rate && c.display_result.unit === c.basis.unit && c.kind === "ASSESSED_AMOUNT") && c.rate && (
               <span>
                 {" "}
                 ×{" "}
@@ -2669,11 +2684,17 @@ function ObligationSummary({ title, assessments, r, prices }: any) {
       <div className="stat-pill"><small>Tidak / belum wajib</small><strong>{assessments.length - due.length - pending} kelompok</strong></div>
       <div className="stat-pill"><small>Menunggu kelengkapan</small><strong>{pending} kelompok</strong></div>
     </div>
-    {money.blockedByOverlap && <p className="notice">Total uang belum digabungkan karena ada catatan yang berpotensi bertindihan.</p>}
-    {!money.blockedByOverlap && money.entries.length > 0 && money.netDueTotal > 0 && (
+    {money.blockedByOverlap && <p className="notice">Sebagian harta memiliki catatan potensi tumpang tindih atau pemeriksaan lanjutan, sehingga tidak digabungkan ke dalam satu total akhir.</p>}
+    {money.entries.length > 0 && money.netDueTotal > 0 && (
       <div className="money-total-card">
         <div className="money-total-head"><div>
-          <small className="eyebrow">{money.hasConverted ? "Taksiran setara rupiah" : "Besaran dalam rupiah"}</small>
+          <small className="eyebrow">
+            {money.blockedByOverlap
+              ? "Kewajiban yang sudah dapat ditetapkan (terpisah dari potensi tumpang tindih)"
+              : money.hasConverted
+                ? "Taksiran setara rupiah"
+                : "Besaran dalam rupiah"}
+          </small>
           <strong className="money-total-figure">{money.hasConverted ? "≈ " : ""}Rp{format(String(Math.round(money.netDueTotal)))}</strong>
           {money.priorPaid > 0 && <small>Sisa setelah Rp{format(String(Math.round(money.priorPaid)))} yang tercatat dibayar. Besaran awal Rp{format(String(Math.round(money.grossTotal)))}.</small>}
         </div></div>
@@ -2691,7 +2712,7 @@ function ObligationSummary({ title, assessments, r, prices }: any) {
         {money.unconverted.length > 0 && <small className="money-note">Acuan konversi belum tersedia untuk {money.unconverted.map(u => u.category + " (" + u.display + ")").join(", ")}.</small>}
       </div>
     )}
-    {totals.length > 0 && <div className="totals-box">
+    {totals.length > 0 && !(money.entries.length > 0 && money.unconverted.length === 0 && !money.hasConverted && totals.length === 1 && totals[0]?.amount?.unit === "IDR") && <div className="totals-box">
       {totals.map(t => <div key={t.total_id} className="amount">
         <small>{labels[t.kind] || t.kind}</small><strong>{measure(t.amount)}</strong>
       </div>)}
@@ -2906,7 +2927,23 @@ function Result({ result, example, reuse, simulate }: any) {
               {(r.issues || []).filter(i => !issueScope(i, r) && i.code !== "CRITERIA_INCOMPLETE" &&
                 i.severity !== "INFO").map(i => <div key={i.issue_id} className="alert">{i.message}</div>)}
 
-              {(relationships.some(rel=>rel.kind!=="EMBEDDED_CUSTODY_DEDUCTION") || (assessments.some(x=>["gold","silver"].includes(x.category_id) && x.decision_status==="NOT_ESTABLISHED") && assessments.some(x=>x.category_id==="money" && x.decision_status==="NOT_ESTABLISHED"))) && (
+              {(() => {
+                const belowMetal = assessments.some(
+                  (x) =>
+                    ["gold", "silver"].includes(x.category_id) &&
+                    x.decision_status === "NOT_ESTABLISHED" &&
+                    (x.criteria || []).some((c: any) => c.criterion_id === "nisab" && c.status === "NOT_SATISFIED"),
+                );
+                const belowMoney = assessments.some(
+                  (x) =>
+                    x.category_id === "money" &&
+                    x.decision_status === "NOT_ESTABLISHED" &&
+                    (x.criteria || []).some((c: any) => c.criterion_id === "nisab" && c.status === "NOT_SATISFIED") &&
+                    (x.criteria || []).some((c: any) => c.criterion_id === "ownership" && c.status === "SATISFIED"),
+                );
+                const showDhammul = belowMetal && belowMoney;
+                if (!relationships.some((rel) => rel.kind !== "EMBEDDED_CUSTODY_DEDUCTION") && !showDhammul) return null;
+                return (
                 <section className="sheet">
                   <div className="eyebrow">Hal yang perlu diperhatikan</div>
                   <h3>Hubungan &amp; interaksi antarharta</h3>
@@ -2926,15 +2963,16 @@ function Result({ result, example, reuse, simulate }: any) {
                       {rel.causal_effect && <small>{rel.causal_effect}</small>}
                     </div>
                   ))}
-                  {assessments.some(x=>["gold","silver"].includes(x.category_id) && x.decision_status==="NOT_ESTABLISHED") && assessments.some(x=>x.category_id==="money" && x.decision_status==="NOT_ESTABLISHED") && (
+                  {showDhammul && (
                     <div className="rel-card">
                       <strong>Pemisahan uji emas/perak &amp; tabungan (PMA 52/2014 vs dhammul-amwal)</strong>
-                      <p>Sesuai profil standar Indonesia (PMA 52/2014 Pasal 4–10), simpanan emas dan tabungan uang diuji pada kelompok terpisah sehingga masing-masing berstatus belum mencapai nisab.</p>
+                      <p>Sesuai profil standar Indonesia (PMA 52/2014 Pasal 4–10), simpanan emas dan tabungan uang pribadi diuji pada kelompok terpisah sehingga masing-masing berstatus belum mencapai nisab.</p>
                       <small>Catatan fikih alternatif: sebagian ulama menggabungkan harta bernilai tukar sejenis (dhammul-amwal) bila digabungkan melampaui nilai 85 g emas. Konsultasikan kepada amil bila ingin mengambil sikap kehati-hatian.</small>
                     </div>
                   )}
                 </section>
-              )}
+                );
+              })()}
 
               {[...assessments]
                 .sort((x: any, y: any) => {
@@ -3669,13 +3707,18 @@ function Knowledge() {
 }
 function Runs({ config, done }) {
   const [rows, set] = useState<any[]>([]),
+    [loading, setLoading] = useState<boolean>(connected()),
     [msg, error] = useState("");
-  const reload = () =>
-    api("runs")
-      .then(set)
-      .catch((e) => error(e.message));
+  const reload = () => {
+    setLoading(true);
+    return api("runs")
+      .then((res) => { set(Array.isArray(res) ? res : res?.runs || []); error(""); })
+      .catch((e) => error(e.message))
+      .finally(() => setLoading(false));
+  };
   useEffect(() => {
     if (connected()) reload();
+    else setLoading(false);
   }, [current()]);
   return (
     <main className="wrap page">
@@ -3686,7 +3729,12 @@ function Runs({ config, done }) {
       )}
       {!connected() && <Offline config={config} />}
       <p>{msg}</p>
-      {!rows.length && (
+      {loading && (
+        <section className="sheet">
+          <p>Memuat riwayat penilaian…</p>
+        </section>
+      )}
+      {!loading && !rows.length && (
         <section className="sheet">
           <h3>
             <History />
@@ -4240,11 +4288,17 @@ function App() {
             <small>Profil akademik Indonesia · v{db.version}</small>
             <small>Hasil penilaian memerlukan verifikasi ahli.</small>
           </div>
-          {hosted && (
-            <button className="plain" onClick={shared.config}>
-              {connected() ? "Kelola koneksi" : "Hubungkan FastAPI"}
-            </button>
-          )}
+          <div className="footer-actions">
+            <a className="plain" href="#operator">
+              <UserRound size={15} />
+              Ruang operator
+            </a>
+            {hosted && (
+              <button className="plain" onClick={shared.config}>
+                {connected() ? "Kelola koneksi" : "Hubungkan FastAPI"}
+              </button>
+            )}
+          </div>
         </div>
       </footer>
       {modal && (
@@ -4284,7 +4338,7 @@ Promise.all([
   .then(([data, samples, prices]) => {
     db = data;
     examples = samples;
-    livePrices = prices || { prices: [], regional_fitrah_tariffs: [] };
+    livePrices = prices ? { ...prices, requestDate: todayWib(), requestRegion: "" } : { prices: [], regional_fitrah_tariffs: [] };
     root.render(<App />);
   })
   .catch(() =>

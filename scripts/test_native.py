@@ -17,7 +17,7 @@ try:
     module('evaluation.m0')
     probes()
     os.environ['ZAKAT_SKIP_M0'] = '1'
-    for name in ('test_system', 'test_overlap', 'test_guided', 'test_api', 'test_policy', 'test_extended', 'test_ablation', 'test_master_and_acceptance', 'test_consultation', 'test_trace_consultation', 'test_explanations', 'test_education', 'test_v21_features'):
+    for name in ('test_system', 'test_overlap', 'test_guided', 'test_api', 'test_policy', 'test_extended', 'test_ablation', 'test_master_and_acceptance', 'test_consultation', 'test_trace_consultation', 'test_explanations', 'test_education', 'test_v21_features', 'test_final_round'):
         module('evaluation.' + name)
     for args in (['ci'], ['test'], ['run', 'build']):
         subprocess.run(['npm.cmd' if os.name == 'nt' else 'npm', *args], cwd='web', check=True)
