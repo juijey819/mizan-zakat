@@ -1,0 +1,153 @@
+{
+  "namespace": "https://example.org/ahaf/zakat#",
+  "main_profile_id": "profile_ID_MAIN_v1",
+  "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+  "profile_input_path": "/context/requested_profile_id",
+  "mapping_rule": "ProfileID must resolve against published bundle whitelist; no arbitrary IRI concatenation from public input. Example fixtures use isolated registered test profiles, allowed only synthetic=true and modeSIMULATION.",
+  "category_ids": {
+    "FIT": [
+      "fitrah"
+    ],
+    "MET": [
+      "gold",
+      "silver",
+      "otherMetal",
+      "metalGroup"
+    ],
+    "MON": [
+      "money",
+      "securities",
+      "moneyGroup"
+    ],
+    "TRD": [
+      "trade"
+    ],
+    "AGR": [
+      "agriculture"
+    ],
+    "LIV": [
+      "livestock"
+    ],
+    "FSH": [
+      "fishery"
+    ],
+    "MIN": [
+      "mining"
+    ],
+    "IND": [
+      "industrialGoods",
+      "industrialService"
+    ],
+    "INC": [
+      "income"
+    ],
+    "RIK": [
+      "rikaz"
+    ]
+  },
+  "classification_status": {
+    "UNIQUE": "classificationUnique",
+    "AMBIGUOUS": "classificationAmbiguous",
+    "UNCLASSIFIED": "classificationUnclassified"
+  },
+  "decision_status": {
+    "ESTABLISHED": "decisionEstablished",
+    "NOT_ESTABLISHED": "decisionNotEstablished",
+    "UNDETERMINED": "decisionUndetermined"
+  },
+  "epistemic_boolean": "TRUE/FALSE become corresponding data literals only when asserted; UNKNOWN remains input-record status and no boolean value literal is asserted. It is never encoded asfalse.",
+  "fixture_profile_id": "FIXTURE-PMA-AGR-1",
+  "fixture_exclusion": "Must never be published as official Indonesia default or accepted in real public decision.",
+  "category_mapping_semantics": "Domain code is UI/domain scope only. One-to-many lists are permitted canonical candidates; T1 selects using raw facts and CategoryPolicy. Do not choose the first element or add category results together.",
+  "cross_domain_codes": {
+    "GEN": "No separate zakat category; common knowledge.",
+    "XAS": "No separate zakat category; multi-asset/scenario task contexts."
+  },
+  "input_status": {
+    "INCOMPLETE": "inputIncomplete",
+    "INVALID": "inputInvalid",
+    "VALID": "inputValid"
+  },
+  "readiness": {
+    "REVIEW_REQUIRED": "readinessReviewRequired",
+    "EXECUTABLE": "readinessExecutable",
+    "UNSUPPORTED": "readinessUnsupported"
+  },
+  "execution_status": {
+    "SUCCESS": "executionSuccess",
+    "FAILED": "executionFailed",
+    "NOT_RUN": "executionNotRun"
+  },
+  "completeness": {
+    "COMPLETE": "completenessComplete",
+    "PARTIAL": "completenessPartial"
+  },
+  "coverage_status": {
+    "CONFIRMED_SAME_OBLIGATION": "coverageConfirmedSameObligation",
+    "NONE": "coverageNone",
+    "UNVERIFIED": "coverageUnverified",
+    "NOT_APPLICABLE": "coverageNotApplicable"
+  },
+  "criterion_status": {
+    "SATISFIED": "met",
+    "NOT_SATISFIED": "notMet",
+    "UNKNOWN": "unknown",
+    "NOT_APPLICABLE": "notRequired",
+    "CONFLICT": "criterionConflict"
+  },
+  "derived_only_public_input_forbidden": [
+    "nisabMet",
+    "nisab_met",
+    "haulMet",
+    "haulSatisfied",
+    "haul_met",
+    "wajib",
+    "obligation",
+    "decision_status",
+    "readiness",
+    "criterion_status",
+    "selected_category_id",
+    "category_policy_id",
+    "eligible_base",
+    "normalized_basis",
+    "threshold_value",
+    "applicable_rate",
+    "rate",
+    "amountDue",
+    "amount_due",
+    "calculations",
+    "reasoning_steps",
+    "source_verification_status",
+    "ruleEnabled",
+    "allDataValid",
+    "requiredCriteriaClosed",
+    "blockingIssueCount"
+  ],
+  "derived_only_enforcement": "Input schemaadditionalProperties=false at every object rejects these derived fields. Backend produces them only in scopedderivedgraphs/results. Parameter dataset/profile IDs may be selected only fromapprovedregistry; their values are not user-editable.",
+  "parameter_snapshot_projection": {
+    "registry.value_decimal": "result.parameters[].value",
+    "registry.value_datetime": "result.parameters[].value_datetime",
+    "registry.value_series": "result.parameters[].value_series",
+    "registry.unit": "result.parameters[].registry_unit; preservecommodity/per_unit, optional normalizedunit for specific measurements",
+    "registry.valid_from_inclusive ifDAY": "valid_from_date; valid_from=null unless exact instant independentlyknown",
+    "registry.valid_to_exclusive ifDAY": "valid_to_date; valid_to=null unless exact instant independentlyknown",
+    "registry.activation_state": "activation_state; not an authorizationtoenable",
+    "null_or_unknown": "Preserve null andprecision; do not synthesize0ormidnight.",
+    "CONDITIONAL_REVIEW": "Explain or conditionallysimulate only; no finalcalculation using this parameter until itsblockingconditionsare resolved."
+  },
+  "unresolved_output_convention": {
+    "canonical_final_result_path": "assessments[].calculations[] where kind is ASSESSED_AMOUNT, IN_KIND_DUE or NO_AMOUNT_DUE; values are calculation.raw_result.value and display_result.value with explicitunits.",
+    "no_due_amount_field": "There is no due_amount/amount_due output property in this API. Such prose/pseudocode means no finalcalculation, not a JSONfield toadd.",
+    "UNDETERMINED": "calculations=[] unless an explicitly permitted calculation has kindCONDITIONAL_ESTIMATE. Never include a finalkind with raw_result.value=null,0,or inventedamount.",
+    "missing_basis_or_threshold": "criterion.basis/threshold and calculation.basis may be null where the schema permits. A measure object, when present, must carry a valid decimalstring value.",
+    "CONDITIONAL_ESTIMATE": "Must state assumptions and supporting profile/parameters; never included in COMPLETE_COMPATIBLE_TOTAL. Not an assertionof finaldue.",
+    "explicit_proven_zero": "Only NO_AMOUNT_DUE after a supportedNOT_ESTABLISHED decision may use value \"0\"; zero never represents missing/unsupported facts."
+  },
+  "task_local_blocker_semantics": {
+    "issue.blocks_tasks": "Use list to determine impact; no blanket readinessREVIEW_REQUIRED=>decisionUNDETERMINED mapping.",
+    "T2_blocker": "UNDETERMINED unless another conclusive branch-local proof is independent of this issue.",
+    "T3_only_blocker": "Preserve independently establishedT2; permitESTABLISHED+REVIEW_REQUIRED and nofinalcalculation for affectedoutput.",
+    "FIT_example": "Verified physicalsurplus+eligiblepersons+cutoff can establish obligation without cash tariff. P30held then blocks onlymoneyT3. If tariff is necessary to prove surplus, blockT2aswell.",
+    "reasoner_bridge": "Validity and blocker count used in T2rules are T2path-specific. Calculation gate separately checksT3issues; retain allissues fordisplay."
+  }
+}

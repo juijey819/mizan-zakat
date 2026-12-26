@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "baseline_run_id": "run-demo-baseline",
+  "baseline_case_revision": 1,
+  "scenario_id": "scenario-demo-652",
+  "label": "Panen turun menjadi 652 kg",
+  "comparison_kind": "FACT_CHANGE",
+  "changes": [
+    {
+      "target_entity_id": "harvest-demo",
+      "field_path": "/quantity/value",
+      "expected_old_value": "653",
+      "new_value": "652",
+      "effective_at": "2026-01-01T10:00:00+07:00"
+    }
+  ],
+  "alternative_profile_id": null,
+  "alternative_parameter_dataset_id": null
+}

@@ -1,0 +1,17 @@
+PREFIX z: <https://example.org/ahaf/zakat#>
+SELECT ?assessment ?result ?amount ?unit ?animalItem ?species ?count ?age ?parameter ?parameterVersion WHERE {
+  ?assessment z:assessmentContext ?context .
+  FILTER(BOUND(?requestedContext) && ?context = ?requestedContext)
+  OPTIONAL {
+    ?assessment z:hasCalculationResult ?result .
+    OPTIONAL { ?result z:amountDue ?amount }
+    OPTIONAL { ?result z:resultUnit ?unit }
+    OPTIONAL {
+      ?result z:hasAnimalDueItem ?animalItem .
+      ?animalItem z:animalDueSpecies ?species ; z:animalDueCount ?count .
+      OPTIONAL { ?animalItem z:animalDueAgeRequirement ?age }
+    }
+  }
+  OPTIONAL { ?assessment z:usesParameter ?parameter . ?parameter z:parameterVersion ?parameterVersion }
+}
+ORDER BY ?assessment ?result ?parameter

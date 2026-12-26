@@ -1,0 +1,3413 @@
+{
+ "request": {
+  "guided": {
+   "date": "2026-12-15",
+   "profile": "profile_ID_MAIN_v1",
+   "use_admin_price": true,
+   "items": [
+    {
+     "module": "MON",
+     "lawful": "LAWFUL",
+     "owner": "OWN",
+     "continuous": "TRUE",
+     "complete": "TRUE",
+     "kind": "SHARE",
+     "amount": "100.000.000",
+     "shares": "150",
+     "price": "1.500.000",
+     "held": "2026-12-01",
+     "intent": "UNKNOWN",
+     "sector": "INDUSTRY",
+     "issuer": "FALSE"
+    }
+   ]
+  }
+ },
+ "result": {
+  "schema_version": "1.0",
+  "artifact_kind": "ENGINE_RESULT",
+  "case_id": "case-form",
+  "case_revision": 1,
+  "run_id": "run-9dcb966948b84ed8a9a0",
+  "execution_status": "SUCCESS",
+  "generated_at": "2026-12-26T10:32:14.341003+00:00",
+  "ontology_version": "sha256:7d03be856d0257b85da2c2ac2a3641709ac5327df6a4d94a0f95d7a9d53019c7",
+  "ruleset_version": "sha256:dc0619f03aa135951a4cdb72df0207c31c0d11e6f8904e6e51dd4bca3258c862",
+  "parameter_dataset_ids": [
+   "ID-ACADEMIC-2026-v1"
+  ],
+  "input_hash": "1a9961dc0d487cd2b0333c67b639ce4547c66064dcf4e80cb5c2d5ac657f8823",
+  "profile_ids": [
+   "profile_ID_MAIN_v1"
+  ],
+  "synthetic": false,
+  "contexts": [
+   {
+    "assessment_context_id": "context-run-9dcb966948b84ed8a9a0-1",
+    "subject_id": "subject-form",
+    "profile_id": "profile_ID_MAIN_v1",
+    "profile_version": "1.0.0",
+    "period_start": "2026-12-15T00:00:00+07:00",
+    "period_end": "2026-12-16T00:00:00+07:00",
+    "assessment_at": "2026-12-15T23:59:59+07:00",
+    "jurisdiction_id": "ID",
+    "scenario_id": null
+   }
+  ],
+  "classifications": [
+   {
+    "classification_id": "classification-1",
+    "assessment_context_id": "context-run-9dcb966948b84ed8a9a0-1",
+    "classified_entity_ids": [
+     "item-1"
+    ],
+    "candidate_category_ids": [
+     "securities"
+    ],
+    "selected_category_id": "securities",
+    "status": "UNIQUE",
+    "reasoning_step_ids": [
+     "step-5"
+    ],
+    "explanation": "Instrumen dikenali sebagai saham. Tujuan kepemilikan belum diketahui.",
+    "facts_used": [
+     "jenis aset=SHARE",
+     "tujuan=UNKNOWN",
+     "hak=OWN",
+     "tujuan_saham=UNKNOWN",
+     "sektor_emiten=INDUSTRY"
+    ],
+    "consequences": "Pilihan antara nilai pasar dan hasil investasi belum dapat ditentukan.",
+    "recommended_branch": null,
+    "alternatives_considered": [],
+    "follow_up_needed": [
+     "Apakah saham ini untuk jual beli atau investasi jangka panjang?"
+    ],
+    "disposition": null,
+    "evidence": {
+     "decision_id": "classification-1",
+     "task": "T1",
+     "scope": [
+      "item-1"
+     ],
+     "asserted_fact_pointers": [
+      "/assets/0"
+     ],
+     "inferred_facts": [
+      {
+       "step_id": "step-2",
+       "assertion": "Pellet membuktikan tipe SecurityAsset pada classification-1-object melalui ShareAsset."
+      },
+      {
+       "step_id": "step-5",
+       "assertion": "classification-1 → proposedCategory → securities"
+      }
+     ],
+     "source_passage_ids": [
+      "S42-acb54c2cd2",
+      "S02-a0bee40bfa",
+      "S02-776747afa4"
+     ],
+     "policy": null,
+     "missing_facts": [
+      "Apakah saham ini untuk jual beli atau investasi jangka panjang?"
+     ],
+     "conflict": false
+    }
+   }
+  ],
+  "assessments": [
+   {
+    "assessment_id": "assessment-1",
+    "assessment_context_id": "context-run-9dcb966948b84ed8a9a0-1",
+    "category_id": "securities",
+    "category_policy_id": null,
+    "group_member_ids": [
+     "item-1"
+    ],
+    "input_status": "INCOMPLETE",
+    "decision_status": "UNDETERMINED",
+    "readiness": "EXECUTABLE",
+    "completeness": "PARTIAL",
+    "coverage_status": "UNVERIFIED",
+    "criteria": [
+     {
+      "criterion_id": "muslim",
+      "status": "SATISFIED",
+      "basis": null,
+      "threshold": null,
+      "reason_codes": [],
+      "reasoning_step_ids": [
+       "step-7"
+      ],
+      "evidence": {
+       "name": "Kelayakan subjek",
+       "applicable": true,
+       "status": "SATISFIED",
+       "user_fact_pointers": [
+        "/subjects/0"
+       ],
+       "derived_facts": {
+        "component_count": 1
+       },
+       "required_condition": "Subjek Muslim atau kepemilikan usaha Muslim sesuai profil",
+       "reason": "Profil menyatakan subjek Muslim.",
+       "missing_facts": [],
+       "source_passage_ids": [
+        "S01-7515315ac8"
+       ],
+       "effect": "Mendukung penetapan kewajiban."
+      }
+     },
+     {
+      "criterion_id": "ownership",
+      "status": "SATISFIED",
+      "basis": null,
+      "threshold": null,
+      "reason_codes": [],
+      "reasoning_step_ids": [
+       "step-8"
+      ],
+      "evidence": {
+       "name": "Kepemilikan",
+       "applicable": true,
+       "status": "SATISFIED",
+       "user_fact_pointers": [
+        "/assets/0",
+        "/context/assessment_at",
+        "/context/period"
+       ],
+       "derived_facts": {
+        "component_count": 1
+       },
+       "required_condition": "Hak milik penuh atas bagian yang dinilai",
+       "reason": "Hak milik penuh tercatat pada 1 entri yang dinilai.",
+       "missing_facts": [],
+       "source_passage_ids": [
+        "S02-b39e01ba1b"
+       ],
+       "effect": "Mendukung penetapan kewajiban."
+      }
+     },
+     {
+      "criterion_id": "lawfulness",
+      "status": "SATISFIED",
+      "basis": null,
+      "threshold": null,
+      "reason_codes": [],
+      "reasoning_step_ids": [
+       "step-9"
+      ],
+      "evidence": {
+       "name": "Asal harta",
+       "applicable": true,
+       "status": "SATISFIED",
+       "user_fact_pointers": [
+        "/assets/0",
+        "/context/assessment_at",
+        "/context/period"
+       ],
+       "derived_facts": {
+        "component_count": 1
+       },
+       "required_condition": "Perolehan yang dinyatakan sah pada seluruh komponen",
+       "reason": "Perolehan 1 entri dinyatakan sah oleh pemilik.",
+       "missing_facts": [],
+       "source_passage_ids": [
+        "S02-b39e01ba1b"
+       ],
+       "effect": "Mendukung penetapan kewajiban."
+      }
+     },
+     {
+      "criterion_id": "nisab",
+      "status": "UNKNOWN",
+      "basis": null,
+      "threshold": null,
+      "reason_codes": [
+       "FACTS_OR_PARAMETER_REQUIRED"
+      ],
+      "reasoning_step_ids": [
+       "step-10"
+      ],
+      "evidence": {
+       "name": "Nisab",
+       "applicable": null,
+       "status": "UNKNOWN",
+       "user_fact_pointers": [
+        "/assets/0",
+        "/context/assessment_at",
+        "/context/period",
+        "/market_observations/0"
+       ],
+       "derived_facts": {},
+       "required_condition": null,
+       "reason": "Metode belum dipilih. Tujuan kepemilikan saham belum diketahui.",
+       "missing_facts": [
+        "Apakah saham ini untuk jual beli atau investasi jangka panjang?"
+       ],
+       "source_passage_ids": [
+        "S42-62521228da"
+       ],
+       "effect": "Belum dapat digunakan sebagai bukti terpenuhi atau gagal."
+      }
+     },
+     {
+      "criterion_id": "haul",
+      "status": "UNKNOWN",
+      "basis": null,
+      "threshold": null,
+      "reason_codes": [
+       "FACTS_OR_PARAMETER_REQUIRED"
+      ],
+      "reasoning_step_ids": [
+       "step-11"
+      ],
+      "evidence": {
+       "name": "Haul",
+       "applicable": null,
+       "status": "UNKNOWN",
+       "user_fact_pointers": [
+        "/assets/0",
+        "/context/assessment_at",
+        "/context/period"
+       ],
+       "derived_facts": {},
+       "required_condition": null,
+       "reason": "Metode belum dipilih. Tujuan kepemilikan saham belum diketahui.",
+       "missing_facts": [
+        "Apakah saham ini untuk jual beli atau investasi jangka panjang?"
+       ],
+       "source_passage_ids": [
+        "S42-ede6e93ec4"
+       ],
+       "effect": "Belum dapat digunakan sebagai bukti terpenuhi atau gagal."
+      }
+     },
+     {
+      "criterion_id": "fitrah-time",
+      "status": "NOT_APPLICABLE",
+      "basis": null,
+      "threshold": null,
+      "reason_codes": [],
+      "reasoning_step_ids": [
+       "step-12"
+      ],
+      "evidence": {
+       "name": "Waktu fitrah",
+       "applicable": false,
+       "status": "NOT_APPLICABLE",
+       "user_fact_pointers": [
+        "/assets/0",
+        "/context/assessment_at",
+        "/context/period"
+       ],
+       "derived_facts": {},
+       "required_condition": null,
+       "reason": "Waktu fitrah tidak disyaratkan oleh metode kelompok ini.",
+       "missing_facts": [],
+       "source_passage_ids": [
+        "S42-62521228da"
+       ],
+       "effect": "Tidak memengaruhi keputusan kelompok ini."
+      }
+     },
+     {
+      "criterion_id": "responsibility",
+      "status": "NOT_APPLICABLE",
+      "basis": null,
+      "threshold": null,
+      "reason_codes": [],
+      "reasoning_step_ids": [
+       "step-13"
+      ],
+      "evidence": {
+       "name": "Tanggungan",
+       "applicable": false,
+       "status": "NOT_APPLICABLE",
+       "user_fact_pointers": [
+        "/assets/0",
+        "/context/assessment_at",
+        "/context/period"
+       ],
+       "derived_facts": {},
+       "required_condition": null,
+       "reason": "Tanggungan tidak disyaratkan oleh metode kelompok ini.",
+       "missing_facts": [],
+       "source_passage_ids": [
+        "S42-62521228da"
+       ],
+       "effect": "Tidak memengaruhi keputusan kelompok ini."
+      }
+     },
+     {
+      "criterion_id": "fitrah-surplus",
+      "status": "NOT_APPLICABLE",
+      "basis": null,
+      "threshold": null,
+      "reason_codes": [],
+      "reasoning_step_ids": [
+       "step-14"
+      ],
+      "evidence": {
+       "name": "Surplus kebutuhan pokok",
+       "applicable": false,
+       "status": "NOT_APPLICABLE",
+       "user_fact_pointers": [
+        "/assets/0",
+        "/context/assessment_at",
+        "/context/period"
+       ],
+       "derived_facts": {},
+       "required_condition": null,
+       "reason": "Surplus kebutuhan pokok tidak disyaratkan oleh metode kelompok ini.",
+       "missing_facts": [],
+       "source_passage_ids": [
+        "S42-62521228da"
+       ],
+       "effect": "Tidak memengaruhi keputusan kelompok ini."
+      }
+     }
+    ],
+    "calculations": [],
+    "reason_codes": [
+     "SHARE_METHOD_REVIEW"
+    ],
+    "issue_ids": [
+     "issue-1"
+    ],
+    "reasoning_step_ids": [
+     "step-6",
+     "step-15"
+    ],
+    "statement": "Kewajiban belum dapat diputuskan dalam lingkup penilaian.",
+    "summary": "Metode belum dipilih. Tujuan kepemilikan saham belum diketahui.",
+    "evidence": {
+     "decision_id": "assessment-1",
+     "scope": [
+      "item-1"
+     ],
+     "tasks": [
+      "T2",
+      "T3"
+     ],
+     "asserted_fact_pointers": [
+      "/assets/0",
+      "/context/assessment_at",
+      "/context/period",
+      "/subjects/0"
+     ],
+     "assumptions": [
+      "Profil perorangan Muslim dewasa sesuai data kasus.",
+      "Asal harta dinyatakan sah dalam data kasus.",
+      "Rujukan mandiri tidak membuktikan verifikasi dokumen eksternal."
+     ],
+     "inferred_facts": [
+      {
+       "step_id": "step-2",
+       "assertion": "Pellet membuktikan tipe SecurityAsset pada classification-1-object melalui ShareAsset."
+      },
+      {
+       "step_id": "step-5",
+       "assertion": "classification-1 → proposedCategory → securities"
+      },
+      {
+       "step_id": "step-7",
+       "assertion": "assessment-1-criterion-1 → criterionStatus → met"
+      },
+      {
+       "step_id": "step-8",
+       "assertion": "assessment-1-criterion-2 → criterionStatus → met"
+      },
+      {
+       "step_id": "step-9",
+       "assertion": "assessment-1-criterion-3 → criterionStatus → met"
+      },
+      {
+       "step_id": "step-12",
+       "assertion": "assessment-1-criterion-6 → criterionStatus → notRequired"
+      },
+      {
+       "step_id": "step-13",
+       "assertion": "assessment-1-criterion-7 → criterionStatus → notRequired"
+      },
+      {
+       "step_id": "step-14",
+       "assertion": "assessment-1-criterion-8 → criterionStatus → notRequired"
+      }
+     ],
+     "policy": null,
+     "method": "Instrumen dikenali sebagai saham. Tujuan kepemilikan belum diketahui.",
+     "basis_method": null,
+     "condition_ids": [
+      "muslim",
+      "ownership",
+      "lawfulness",
+      "nisab",
+      "haul",
+      "fitrah-time",
+      "responsibility",
+      "fitrah-surplus"
+     ],
+     "failure_reasons": [],
+     "calculations": [],
+     "missing_facts": [
+      "Apakah saham ini untuk jual beli atau investasi jangka panjang?"
+     ],
+     "issues": [
+      "issue-1"
+     ],
+     "operands": {},
+     "parameters": [],
+     "source_passage_ids": {
+      "method": [
+       "S42-62521228da"
+      ],
+      "aggregation": [
+       "S02-6f99e7eb56"
+      ]
+     },
+     "operational_policies": [
+      {
+       "id": "BP-ASSESS-BRIDGE",
+       "version": "1.2.0-academic"
+      },
+      {
+       "id": "BP-CRITERIA-FACTS",
+       "version": "1.2.0-academic"
+      },
+      {
+       "id": "BP-GROUPING",
+       "version": "1.2.0-academic"
+      }
+     ],
+     "depends_on": [
+      "classification-1"
+     ],
+     "recommendations": [
+      "Apakah saham ini untuk jual beli atau investasi jangka panjang?"
+     ]
+    },
+    "status": "UNKNOWN"
+   }
+  ],
+  "issues": [
+   {
+    "issue_id": "issue-1",
+    "code": "SHARE_METHOD_REVIEW",
+    "severity": "MISSING",
+    "policy_ids": [
+     "BP-SECURITIES"
+    ],
+    "assessment_id": "assessment-1",
+    "message": "Tujuan kepemilikan saham belum diketahui.",
+    "field_pointers": [
+     "/assets/0"
+    ],
+    "blocks_tasks": [
+     "T2",
+     "T3"
+    ],
+    "required_action": "Tujuan kepemilikan saham belum diketahui.",
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa"
+    ]
+   }
+  ],
+  "reasoning_steps": [
+   {
+    "step_id": "step-1",
+    "kind": "VALIDATION",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "BP-VALIDATION"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/context",
+     "/subjects",
+     "/evidence"
+    ],
+    "input_step_ids": [],
+    "output_statement": "Kontrak input, periode, profil, pemilik, anggota kelompok dan rujukan bukti sudah diperiksa.",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S01-4fb39622b9",
+     "S02-170afb95bd"
+    ],
+    "evidence_basis": "INSTRUMENTED_OPERATION",
+    "engine_evidence_ref": null,
+    "witness": null
+   },
+   {
+    "step_id": "step-2",
+    "kind": "OWL_ENTAILMENT",
+    "execution_state": "EXECUTED",
+    "rule_ids": [],
+    "axiom_ids": [
+     "ShareAsset-subtype-SecurityAsset"
+    ],
+    "input_fact_pointers": [
+     "/assets/0"
+    ],
+    "input_step_ids": [],
+    "output_statement": "Pellet membuktikan tipe SecurityAsset pada classification-1-object melalui ShareAsset.",
+    "parameter_ids": [],
+    "source_passage_ids": [],
+    "evidence_basis": "VERIFIED_ENTAILMENT",
+    "engine_evidence_ref": "run-9dcb966948b84ed8a9a0:Pellet",
+    "witness": null
+   },
+   {
+    "step_id": "step-3",
+    "kind": "OWL_ENTAILMENT",
+    "execution_state": "EXECUTED",
+    "rule_ids": [],
+    "axiom_ids": [
+     "recordOwner-domain-OwnershipRecord"
+    ],
+    "input_fact_pointers": [
+     "/assets/0"
+    ],
+    "input_step_ids": [],
+    "output_statement": "Pellet membuktikan tipe OwnershipRecord pada classification-1-right melalui recordOwner.",
+    "parameter_ids": [],
+    "source_passage_ids": [],
+    "evidence_basis": "VERIFIED_ENTAILMENT",
+    "engine_evidence_ref": "run-9dcb966948b84ed8a9a0:Pellet",
+    "witness": null
+   },
+   {
+    "step_id": "step-4",
+    "kind": "VALIDATION",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "BP-T1-FACTS",
+     "BP-IDENTITY"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0"
+    ],
+    "input_step_ids": [],
+    "output_statement": "Proyeksi fakta klasifikasi dari bukti kasus.",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S02-fb0bf76838"
+    ],
+    "evidence_basis": "INSTRUMENTED_OPERATION",
+    "engine_evidence_ref": null,
+    "witness": null
+   },
+   {
+    "step_id": "step-5",
+    "kind": "SWRL_SUPPORT_WITNESS",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "SW_R025"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0"
+    ],
+    "input_step_ids": [
+     "step-4",
+     "step-2"
+    ],
+    "output_statement": "classification-1 → proposedCategory → securities",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa",
+     "S02-776747afa4"
+    ],
+    "evidence_basis": "SWRL_SUPPORT_WITNESS",
+    "engine_evidence_ref": "run-9dcb966948b84ed8a9a0:Pellet",
+    "witness": {
+     "rule_id": "SW_R025",
+     "run_id": "run-9dcb966948b84ed8a9a0",
+     "variable_bindings": {
+      "r": "classification-1",
+      "ctx": "context-run-9dcb966948b84ed8a9a0-1",
+      "p": "profile_ID_MAIN_v1",
+      "s": "classification-1-snapshot",
+      "asset": "classification-1-object",
+      "cp": "policy_SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE_securities_v1"
+     },
+     "antecedent_fact_ids": [
+      "fact-495360b0e5efca2c39f4",
+      "fact-16b2105deea5de59f153",
+      "fact-817dc11addb44e12870a",
+      "fact-1a8168eab447d17fbe06",
+      "fact-2394aedf984a3ac7f848",
+      "fact-ecbcf3c4e77f26a3e5a9",
+      "fact-741b7d270edea705b58c",
+      "fact-cec3ce796bbccf3d2090",
+      "fact-200a691afb671f592ddd",
+      "fact-af0396cd7c95e1faf8d6",
+      "fact-a8da0406a1f7035de572"
+     ],
+     "head_assertion_ids": [
+      "fact-3c42d470762391cd8d83"
+     ],
+     "checked_at": "2026-12-26T10:32:12.911195+00:00",
+     "checker_version": "1.3.2",
+     "interpretation": "Verified supporting rule match; not chronological firing claim"
+    }
+   },
+   {
+    "step_id": "step-6",
+    "kind": "VALIDATION",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "BP-GROUPING",
+     "BP-CRITERIA-FACTS"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0"
+    ],
+    "input_step_ids": [
+     "step-5"
+    ],
+    "output_statement": "Pembentukan fakta kriteria dan pemeriksaan cakupan kelompok.",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa"
+    ],
+    "evidence_basis": "INSTRUMENTED_OPERATION",
+    "engine_evidence_ref": null,
+    "witness": null
+   },
+   {
+    "step_id": "step-7",
+    "kind": "SWRL_SUPPORT_WITNESS",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "SW_CRITERION_MET"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0",
+     "/context/assessment_at",
+     "/context/period"
+    ],
+    "input_step_ids": [
+     "step-6"
+    ],
+    "output_statement": "assessment-1-criterion-1 → criterionStatus → met",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa",
+     "S01-bd3f1b23f8",
+     "S02-21d393d887",
+     "S02-bd3f1b23f8",
+     "S37-21d393d887"
+    ],
+    "evidence_basis": "SWRL_SUPPORT_WITNESS",
+    "engine_evidence_ref": "run-9dcb966948b84ed8a9a0:Pellet",
+    "witness": {
+     "rule_id": "SW_CRITERION_MET",
+     "run_id": "run-9dcb966948b84ed8a9a0",
+     "variable_bindings": {
+      "a": "assessment-1",
+      "e": "assessment-1-criterion-1"
+     },
+     "antecedent_fact_ids": [
+      "fact-04dbaa9a4c5d1a76924c",
+      "fact-7ef352b7bb6c9d916c8a",
+      "fact-63c20ca0c33efbf291bc"
+     ],
+     "head_assertion_ids": [
+      "fact-129366809b5a5dd68da3"
+     ],
+     "checked_at": "2026-12-26T10:32:14.340001+00:00",
+     "checker_version": "1.3.2",
+     "interpretation": "Verified supporting rule match; not chronological firing claim"
+    }
+   },
+   {
+    "step_id": "step-8",
+    "kind": "SWRL_SUPPORT_WITNESS",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "SW_CRITERION_MET"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0",
+     "/context/assessment_at",
+     "/context/period"
+    ],
+    "input_step_ids": [
+     "step-6"
+    ],
+    "output_statement": "assessment-1-criterion-2 → criterionStatus → met",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa",
+     "S01-bd3f1b23f8",
+     "S02-21d393d887",
+     "S02-bd3f1b23f8",
+     "S37-21d393d887"
+    ],
+    "evidence_basis": "SWRL_SUPPORT_WITNESS",
+    "engine_evidence_ref": "run-9dcb966948b84ed8a9a0:Pellet",
+    "witness": {
+     "rule_id": "SW_CRITERION_MET",
+     "run_id": "run-9dcb966948b84ed8a9a0",
+     "variable_bindings": {
+      "a": "assessment-1",
+      "e": "assessment-1-criterion-2"
+     },
+     "antecedent_fact_ids": [
+      "fact-04dbaa9a4c5d1a76924c",
+      "fact-95aeb1d8a81fdea7798f",
+      "fact-470d2e031e3986569c2b"
+     ],
+     "head_assertion_ids": [
+      "fact-bb82624c215f2d079007"
+     ],
+     "checked_at": "2026-12-26T10:32:14.340001+00:00",
+     "checker_version": "1.3.2",
+     "interpretation": "Verified supporting rule match; not chronological firing claim"
+    }
+   },
+   {
+    "step_id": "step-9",
+    "kind": "SWRL_SUPPORT_WITNESS",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "SW_CRITERION_MET"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0",
+     "/context/assessment_at",
+     "/context/period"
+    ],
+    "input_step_ids": [
+     "step-6"
+    ],
+    "output_statement": "assessment-1-criterion-3 → criterionStatus → met",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa",
+     "S01-bd3f1b23f8",
+     "S02-21d393d887",
+     "S02-bd3f1b23f8",
+     "S37-21d393d887"
+    ],
+    "evidence_basis": "SWRL_SUPPORT_WITNESS",
+    "engine_evidence_ref": "run-9dcb966948b84ed8a9a0:Pellet",
+    "witness": {
+     "rule_id": "SW_CRITERION_MET",
+     "run_id": "run-9dcb966948b84ed8a9a0",
+     "variable_bindings": {
+      "a": "assessment-1",
+      "e": "assessment-1-criterion-3"
+     },
+     "antecedent_fact_ids": [
+      "fact-04dbaa9a4c5d1a76924c",
+      "fact-1a0de6c94741dac91420",
+      "fact-e320d3e44bc24a5b606e"
+     ],
+     "head_assertion_ids": [
+      "fact-0f05a17450e4e6f2d6df"
+     ],
+     "checked_at": "2026-12-26T10:32:14.340001+00:00",
+     "checker_version": "1.3.2",
+     "interpretation": "Verified supporting rule match; not chronological firing claim"
+    }
+   },
+   {
+    "step_id": "step-10",
+    "kind": "VALIDATION",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "BP-ASSESS-BRIDGE"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0",
+     "/context/assessment_at",
+     "/context/period"
+    ],
+    "input_step_ids": [
+     "step-6"
+    ],
+    "output_statement": "Fakta atau parameter untuk nisab belum cukup.",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa"
+    ],
+    "evidence_basis": "INSTRUMENTED_OPERATION",
+    "engine_evidence_ref": null,
+    "witness": null
+   },
+   {
+    "step_id": "step-11",
+    "kind": "VALIDATION",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "BP-ASSESS-BRIDGE"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0",
+     "/context/assessment_at",
+     "/context/period"
+    ],
+    "input_step_ids": [
+     "step-6"
+    ],
+    "output_statement": "Fakta atau parameter untuk haul belum cukup.",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa"
+    ],
+    "evidence_basis": "INSTRUMENTED_OPERATION",
+    "engine_evidence_ref": null,
+    "witness": null
+   },
+   {
+    "step_id": "step-12",
+    "kind": "SWRL_SUPPORT_WITNESS",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "SW_CRITERION_NA"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0",
+     "/context/assessment_at",
+     "/context/period"
+    ],
+    "input_step_ids": [
+     "step-6"
+    ],
+    "output_statement": "assessment-1-criterion-6 → criterionStatus → notRequired",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa",
+     "S02-d1599ee738",
+     "S37-d1599ee738"
+    ],
+    "evidence_basis": "SWRL_SUPPORT_WITNESS",
+    "engine_evidence_ref": "run-9dcb966948b84ed8a9a0:Pellet",
+    "witness": {
+     "rule_id": "SW_CRITERION_NA",
+     "run_id": "run-9dcb966948b84ed8a9a0",
+     "variable_bindings": {
+      "a": "assessment-1",
+      "e": "assessment-1-criterion-6"
+     },
+     "antecedent_fact_ids": [
+      "fact-04dbaa9a4c5d1a76924c",
+      "fact-8f63df98193ca3dfc73d",
+      "fact-0f17a45ed1179fd5ad57"
+     ],
+     "head_assertion_ids": [
+      "fact-f3d67edff1ea92f41dcb"
+     ],
+     "checked_at": "2026-12-26T10:32:14.340001+00:00",
+     "checker_version": "1.3.2",
+     "interpretation": "Verified supporting rule match; not chronological firing claim"
+    }
+   },
+   {
+    "step_id": "step-13",
+    "kind": "SWRL_SUPPORT_WITNESS",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "SW_CRITERION_NA"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0",
+     "/context/assessment_at",
+     "/context/period"
+    ],
+    "input_step_ids": [
+     "step-6"
+    ],
+    "output_statement": "assessment-1-criterion-7 → criterionStatus → notRequired",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa",
+     "S02-d1599ee738",
+     "S37-d1599ee738"
+    ],
+    "evidence_basis": "SWRL_SUPPORT_WITNESS",
+    "engine_evidence_ref": "run-9dcb966948b84ed8a9a0:Pellet",
+    "witness": {
+     "rule_id": "SW_CRITERION_NA",
+     "run_id": "run-9dcb966948b84ed8a9a0",
+     "variable_bindings": {
+      "a": "assessment-1",
+      "e": "assessment-1-criterion-7"
+     },
+     "antecedent_fact_ids": [
+      "fact-04dbaa9a4c5d1a76924c",
+      "fact-62808b19ce2464faf607",
+      "fact-4aa6252c8b9bfeca0af7"
+     ],
+     "head_assertion_ids": [
+      "fact-fff17f9614403dd6821d"
+     ],
+     "checked_at": "2026-12-26T10:32:14.340001+00:00",
+     "checker_version": "1.3.2",
+     "interpretation": "Verified supporting rule match; not chronological firing claim"
+    }
+   },
+   {
+    "step_id": "step-14",
+    "kind": "SWRL_SUPPORT_WITNESS",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "SW_CRITERION_NA"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0",
+     "/context/assessment_at",
+     "/context/period"
+    ],
+    "input_step_ids": [
+     "step-6"
+    ],
+    "output_statement": "assessment-1-criterion-8 → criterionStatus → notRequired",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa",
+     "S02-d1599ee738",
+     "S37-d1599ee738"
+    ],
+    "evidence_basis": "SWRL_SUPPORT_WITNESS",
+    "engine_evidence_ref": "run-9dcb966948b84ed8a9a0:Pellet",
+    "witness": {
+     "rule_id": "SW_CRITERION_NA",
+     "run_id": "run-9dcb966948b84ed8a9a0",
+     "variable_bindings": {
+      "a": "assessment-1",
+      "e": "assessment-1-criterion-8"
+     },
+     "antecedent_fact_ids": [
+      "fact-04dbaa9a4c5d1a76924c",
+      "fact-ef7b80c995de89acb1b2",
+      "fact-2475911e8688638477dc"
+     ],
+     "head_assertion_ids": [
+      "fact-dc46c185ebb539477255"
+     ],
+     "checked_at": "2026-12-26T10:32:14.340001+00:00",
+     "checker_version": "1.3.2",
+     "interpretation": "Verified supporting rule match; not chronological firing claim"
+    }
+   },
+   {
+    "step_id": "step-15",
+    "kind": "DECISION_COMBINATION",
+    "execution_state": "EXECUTED",
+    "rule_ids": [
+     "BP-ASSESS-BRIDGE"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+     "/assets/0",
+     "/context/assessment_at",
+     "/context/period"
+    ],
+    "input_step_ids": [
+     "step-7",
+     "step-8",
+     "step-9",
+     "step-10",
+     "step-11",
+     "step-12",
+     "step-13",
+     "step-14",
+     "step-6"
+    ],
+    "output_statement": "Kewajiban belum dapat diputuskan dalam lingkup penilaian.",
+    "parameter_ids": [],
+    "source_passage_ids": [
+     "S42-acb54c2cd2",
+     "S02-a0bee40bfa"
+    ],
+    "evidence_basis": "INSTRUMENTED_OPERATION",
+    "engine_evidence_ref": null,
+    "witness": null
+   }
+  ],
+  "passages": [
+   {
+    "passage_id": "S01-4fb39622b9",
+    "source_id": "S01",
+    "title": "UU 23/2011 Pengelolaan Zakat",
+    "url": "https://peraturan.bpk.go.id/details/39267/uu-no-23-tahun-2011",
+    "locator": "Pasal 1 (definisi)",
+    "version_label": "2011-11-25",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Periksa bagian sumber yang dirujuk.",
+    "retrieved_at": null,
+    "retrieved_date": null,
+    "content_hash": null,
+    "verification_status": "PENDING_PRIMARY"
+   },
+   {
+    "passage_id": "S02-170afb95bd",
+    "source_id": "S02",
+    "title": "PMA 52/2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "locator": "Pasal 1–3 (lingkup domain)",
+    "version_label": "2014-11-28",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "verification_status": "VERIFIED_PRIMARY"
+   },
+   {
+    "passage_id": "S02-fb0bf76838",
+    "source_id": "S02",
+    "title": "PMA 52/2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "locator": "Pasal 1–3; Bab III",
+    "version_label": "2014-11-28",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "verification_status": "VERIFIED_PRIMARY"
+   },
+   {
+    "passage_id": "S42-acb54c2cd2",
+    "source_id": "S42",
+    "title": "Ijtima Ulama VII B2 2021 - Hukum Zakat Saham",
+    "url": "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+    "locator": "Ketentuan Hukum C 1–4",
+    "version_label": "2021-11-11",
+    "evidence_role": "RELIGIOUS_BASIS",
+    "paraphrase": "Trading marketvalue; longtermsector-specific profit or sectorbasis; companycoverage.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": null,
+    "verification_status": "VERIFIED_OFFICIAL_SUMMARY"
+   },
+   {
+    "passage_id": "S02-a0bee40bfa",
+    "source_id": "S02",
+    "title": "PMA 52/2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "locator": "Pasal 9–10",
+    "version_label": "2014-11-28",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "verification_status": "VERIFIED_PRIMARY"
+   },
+   {
+    "passage_id": "S02-776747afa4",
+    "source_id": "S02",
+    "title": "PMA 52/2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "locator": "MON03: Pasal 9",
+    "version_label": "2014-11-28",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "verification_status": "VERIFIED_PRIMARY"
+   },
+   {
+    "passage_id": "S01-bd3f1b23f8",
+    "source_id": "S01",
+    "title": "UU 23/2011 Pengelolaan Zakat",
+    "url": "https://peraturan.bpk.go.id/details/39267/uu-no-23-tahun-2011",
+    "locator": "GEN01: Pasal 1; Pasal 1 angka 1,4",
+    "version_label": "2011-11-25",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Periksa bagian sumber yang dirujuk.",
+    "retrieved_at": null,
+    "retrieved_date": null,
+    "content_hash": null,
+    "verification_status": "PENDING_PRIMARY"
+   },
+   {
+    "passage_id": "S02-21d393d887",
+    "source_id": "S02",
+    "title": "PMA 52/2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "locator": "GEN03: Pasal 2(2) a-b",
+    "version_label": "2014-11-28",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "verification_status": "VERIFIED_PRIMARY"
+   },
+   {
+    "passage_id": "S02-bd3f1b23f8",
+    "source_id": "S02",
+    "title": "PMA 52/2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "locator": "GEN01: Pasal 1; Pasal 1 angka 1,4",
+    "version_label": "2014-11-28",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "verification_status": "VERIFIED_PRIMARY"
+   },
+   {
+    "passage_id": "S37-21d393d887",
+    "source_id": "S37",
+    "title": "Tentang Zakat, Jenis Zakat dan Asnaf Penerima Zakat",
+    "url": "https://baznas.go.id/zakat",
+    "locator": "GEN03: Pasal 2(2) a-b",
+    "version_label": "Tidak tercantum",
+    "evidence_role": "OPERATIONAL_GUIDANCE",
+    "paraphrase": "Periksa bagian sumber yang dirujuk.",
+    "retrieved_at": null,
+    "retrieved_date": null,
+    "content_hash": null,
+    "verification_status": "PENDING_PRIMARY"
+   },
+   {
+    "passage_id": "S02-d1599ee738",
+    "source_id": "S02",
+    "title": "PMA 52/2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "locator": "GEN06: Pasal 2(3)",
+    "version_label": "2014-11-28",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "verification_status": "VERIFIED_PRIMARY"
+   },
+   {
+    "passage_id": "S37-d1599ee738",
+    "source_id": "S37",
+    "title": "Tentang Zakat, Jenis Zakat dan Asnaf Penerima Zakat",
+    "url": "https://baznas.go.id/zakat",
+    "locator": "GEN06: Pasal 2(3)",
+    "version_label": "Tidak tercantum",
+    "evidence_role": "OPERATIONAL_GUIDANCE",
+    "paraphrase": "Periksa bagian sumber yang dirujuk.",
+    "retrieved_at": null,
+    "retrieved_date": null,
+    "content_hash": null,
+    "verification_status": "PENDING_PRIMARY"
+   },
+   {
+    "passage_id": "S42-62521228da",
+    "source_id": "S42",
+    "title": "Ijtima Ulama VII B2 2021 - Hukum Zakat Saham",
+    "url": "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+    "locator": "C.4 (pemilihan metode)",
+    "version_label": "2021-11-11",
+    "evidence_role": "RELIGIOUS_BASIS",
+    "paraphrase": "Trading marketvalue; longtermsector-specific profit or sectorbasis; companycoverage.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": null,
+    "verification_status": "VERIFIED_OFFICIAL_SUMMARY"
+   },
+   {
+    "passage_id": "S02-6f99e7eb56",
+    "source_id": "S02",
+    "title": "PMA 52/2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "locator": "Pasal 2–3; Pasal 7–29 (lingkup masing-masing aset)",
+    "version_label": "2014-11-28",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "verification_status": "VERIFIED_PRIMARY"
+   },
+   {
+    "passage_id": "S01-7515315ac8",
+    "source_id": "S01",
+    "title": "UU 23/2011 Pengelolaan Zakat",
+    "url": "https://peraturan.bpk.go.id/details/39267/uu-no-23-tahun-2011",
+    "locator": "Pasal 1 angka 5",
+    "version_label": "2011-11-25",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Periksa bagian sumber yang dirujuk.",
+    "retrieved_at": null,
+    "retrieved_date": null,
+    "content_hash": null,
+    "verification_status": "PENDING_PRIMARY"
+   },
+   {
+    "passage_id": "S02-b39e01ba1b",
+    "source_id": "S02",
+    "title": "PMA 52/2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "locator": "Pasal 2(2) a-b",
+    "version_label": "2014-11-28",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "verification_status": "VERIFIED_PRIMARY"
+   },
+   {
+    "passage_id": "S02-5aa9179fd7",
+    "source_id": "S02",
+    "title": "PMA 52/2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "locator": "Pasal 1 angka 7",
+    "version_label": "2014-11-28",
+    "evidence_role": "LEGAL_BASIS",
+    "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "verification_status": "VERIFIED_PRIMARY"
+   },
+   {
+    "passage_id": "S42-ede6e93ec4",
+    "source_id": "S42",
+    "title": "Ijtima Ulama VII B2 2021 - Hukum Zakat Saham",
+    "url": "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+    "locator": "C.1.c–e dan C.3.d (haul dan kalender Hijriah)",
+    "version_label": "2021-11-11",
+    "evidence_role": "RELIGIOUS_BASIS",
+    "paraphrase": "Trading marketvalue; longtermsector-specific profit or sectorbasis; companycoverage.",
+    "retrieved_at": null,
+    "retrieved_date": "2026-12-13",
+    "content_hash": null,
+    "verification_status": "VERIFIED_OFFICIAL_SUMMARY"
+   }
+  ],
+  "parameters": [],
+  "comparisons": [],
+  "totals": [],
+  "follow_up_questions": [
+   {
+    "question_id": "fq-assessment-1-intent",
+    "scope_id": "assessment-1",
+    "category_id": "securities",
+    "field_path": "/assets/*/security/holding_intent",
+    "question": "Apakah saham ini untuk jual beli atau investasi jangka panjang?",
+    "why_needed": "Tujuan menentukan metode penilaian saham menurut Ijtima Ulama MUI 2021.",
+    "material_effect": "Tujuan menentukan metode penilaian saham menurut Ijtima Ulama MUI 2021.",
+    "options": [],
+    "blocking_tasks": [
+     "T2",
+     "T3"
+    ]
+   }
+  ],
+  "asset_relationships": [],
+  "notice": "Penilaian akademik menurut profil dan fakta yang tercatat. Validasi ahli belum dilakukan.",
+  "audit": {
+   "task": "T3",
+   "pellet": [
+    {
+     "phase": "T1",
+     "assertions": [
+      [
+       "classification-1",
+       "classifiedSnapshot",
+       "classification-1-snapshot"
+      ],
+      [
+       "classification-1",
+       "resultContext",
+       "context-run-9dcb966948b84ed8a9a0-1"
+      ],
+      [
+       "classification-1",
+       "type",
+       "ClassificationResult"
+      ],
+      [
+       "classification-1-object",
+       "hasOwnershipRecord",
+       "classification-1-right"
+      ],
+      [
+       "classification-1-object",
+       "type",
+       "ShareAsset"
+      ],
+      [
+       "classification-1-right",
+       "recordAsset",
+       "classification-1-object"
+      ],
+      [
+       "classification-1-right",
+       "recordOwner",
+       "context-run-9dcb966948b84ed8a9a0-1-subject"
+      ],
+      [
+       "classification-1-snapshot",
+       "holdingIntentCode",
+       "s:UNKNOWN"
+      ],
+      [
+       "classification-1-snapshot",
+       "issuerSectorGroup",
+       "s:PRODUCTIVE_NON_TRADING"
+      ],
+      [
+       "classification-1-snapshot",
+       "snapshotOf",
+       "classification-1-object"
+      ],
+      [
+       "classification-1-snapshot",
+       "snapshotOwner",
+       "context-run-9dcb966948b84ed8a9a0-1-subject"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextIncludesOwnership",
+       "classification-1-right"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextStandard",
+       "profile_ID_MAIN_v1"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextSubject",
+       "context-run-9dcb966948b84ed8a9a0-1-subject"
+      ],
+      [
+       "profile_ID_MAIN_v1",
+       "type",
+       "StandardProfile"
+      ]
+     ],
+     "queries": [
+      [
+       "classification-1-right",
+       "type",
+       "OwnershipRecord"
+      ],
+      [
+       "classification-1-object",
+       "type",
+       "SecurityAsset"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "agriculture"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "corporate"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "fitrah"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "fishery"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "income"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "industrialGoods"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "industrialService"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "livestock"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "gold"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "otherMetal"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "silver"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "mining"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "money"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "rikaz"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "securities"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "trade"
+      ],
+      [
+       "classification-1",
+       "proposedCategoryPolicy",
+       "policy_SHARE_MUI_TRADING_PLAIN_securities_v1"
+      ],
+      [
+       "classification-1",
+       "proposedCategoryPolicy",
+       "policy_SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE_securities_v1"
+      ]
+     ],
+     "consistent": true,
+     "rules": 55,
+     "engine": "Pellet",
+     "observed": [
+      [
+       "classification-1-right",
+       "type",
+       "OwnershipRecord"
+      ],
+      [
+       "classification-1-object",
+       "type",
+       "SecurityAsset"
+      ],
+      [
+       "classification-1",
+       "proposedCategory",
+       "securities"
+      ]
+     ],
+     "milliseconds": 181
+    },
+    {
+     "phase": "T2_criteria_swrl",
+     "assertions": [
+      [
+       "assessment-1",
+       "allDataValid",
+       "b:false"
+      ],
+      [
+       "assessment-1",
+       "assessmentContext",
+       "context-run-9dcb966948b84ed8a9a0-1"
+      ],
+      [
+       "assessment-1",
+       "assessmentSubjectSnapshot",
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap"
+      ],
+      [
+       "assessment-1",
+       "blockingIssueCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "fullOwnedComponentCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-1"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-2"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-3"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-4"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-5"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-6"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-7"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-8"
+      ],
+      [
+       "assessment-1",
+       "includedComponentCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "knownLawfulComponentCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "requiredCriteriaClosed",
+       "b:false"
+      ],
+      [
+       "assessment-1",
+       "type",
+       "ObligationAssessment"
+      ],
+      [
+       "assessment-1",
+       "type",
+       "ZakatAssessment"
+      ],
+      [
+       "assessment-1-criterion-1",
+       "evaluatesCriterion",
+       "subjectCriterion"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "evaluatesCriterion",
+       "ownershipCriterion"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "evaluatesCriterion",
+       "lawfulnessCriterion"
+      ],
+      [
+       "assessment-1-criterion-4",
+       "evaluatesCriterion",
+       "nisabCriterion"
+      ],
+      [
+       "assessment-1-criterion-5",
+       "evaluatesCriterion",
+       "haulCriterion"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "evaluatesCriterion",
+       "fitrahTimeCriterion"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "evaluatesCriterion",
+       "responsibilityCriterion"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "evaluatesCriterion",
+       "fitrahSurplusCriterion"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextPeriod",
+       "context-run-9dcb966948b84ed8a9a0-1-period"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextStandard",
+       "profile_ID_MAIN_v1"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextSubject",
+       "context-run-9dcb966948b84ed8a9a0-1-subject"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "type",
+       "AssessmentContext"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject",
+       "type",
+       "Person"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap",
+       "muslimSubject",
+       "b:true"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap",
+       "subjectSnapshotOf",
+       "context-run-9dcb966948b84ed8a9a0-1-subject"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap",
+       "type",
+       "SubjectSnapshot"
+      ]
+     ],
+     "queries": [
+      [
+       "assessment-1-criterion-1",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-1",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-1",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-4",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-4",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-4",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-5",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-5",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-5",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "criterionStatus",
+       "notRequired"
+      ]
+     ],
+     "consistent": true,
+     "rules": 55,
+     "engine": "Pellet",
+     "observed": [],
+     "milliseconds": 569
+    },
+    {
+     "phase": "T2_criteria_T3_parameters",
+     "assertions": [
+      [
+       "assessment-1",
+       "allDataValid",
+       "b:false"
+      ],
+      [
+       "assessment-1",
+       "assessmentContext",
+       "context-run-9dcb966948b84ed8a9a0-1"
+      ],
+      [
+       "assessment-1",
+       "assessmentSubjectSnapshot",
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap"
+      ],
+      [
+       "assessment-1",
+       "blockingIssueCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "fullOwnedComponentCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-1"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-2"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-3"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-4"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-5"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-6"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-7"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-8"
+      ],
+      [
+       "assessment-1",
+       "includedComponentCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "knownLawfulComponentCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "requiredCriteriaClosed",
+       "b:false"
+      ],
+      [
+       "assessment-1",
+       "type",
+       "ObligationAssessment"
+      ],
+      [
+       "assessment-1",
+       "type",
+       "ZakatAssessment"
+      ],
+      [
+       "assessment-1-criterion-1",
+       "evaluatesCriterion",
+       "subjectCriterion"
+      ],
+      [
+       "assessment-1-criterion-1",
+       "reportedCriterion",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "evaluatesCriterion",
+       "ownershipCriterion"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "reportedCriterion",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "evaluatesCriterion",
+       "lawfulnessCriterion"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "reportedCriterion",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-4",
+       "evaluatesCriterion",
+       "nisabCriterion"
+      ],
+      [
+       "assessment-1-criterion-5",
+       "evaluatesCriterion",
+       "haulCriterion"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "evaluatesCriterion",
+       "fitrahTimeCriterion"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "reportedCriterion",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "evaluatesCriterion",
+       "responsibilityCriterion"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "reportedCriterion",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "evaluatesCriterion",
+       "fitrahSurplusCriterion"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "reportedCriterion",
+       "notRequired"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextPeriod",
+       "context-run-9dcb966948b84ed8a9a0-1-period"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextStandard",
+       "profile_ID_MAIN_v1"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextSubject",
+       "context-run-9dcb966948b84ed8a9a0-1-subject"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "type",
+       "AssessmentContext"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject",
+       "type",
+       "Person"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap",
+       "muslimSubject",
+       "b:true"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap",
+       "subjectSnapshotOf",
+       "context-run-9dcb966948b84ed8a9a0-1-subject"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap",
+       "type",
+       "SubjectSnapshot"
+      ]
+     ],
+     "queries": [
+      [
+       "assessment-1-criterion-1",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-1",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-1",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-4",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-4",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-4",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-5",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-5",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-5",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "criterionStatus",
+       "notMet"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "criterionStatus",
+       "notRequired"
+      ]
+     ],
+     "consistent": true,
+     "rules": 55,
+     "engine": "Pellet",
+     "observed": [
+      [
+       "assessment-1-criterion-1",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "criterionStatus",
+       "notRequired"
+      ]
+     ],
+     "milliseconds": 494,
+     "materialized_from_previous_phase": []
+    },
+    {
+     "phase": "T2_decision",
+     "assertions": [
+      [
+       "assessment-1",
+       "allDataValid",
+       "b:false"
+      ],
+      [
+       "assessment-1",
+       "assessmentContext",
+       "context-run-9dcb966948b84ed8a9a0-1"
+      ],
+      [
+       "assessment-1",
+       "assessmentSubjectSnapshot",
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap"
+      ],
+      [
+       "assessment-1",
+       "blockingIssueCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "fullOwnedComponentCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-1"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-2"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-3"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-4"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-5"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-6"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-7"
+      ],
+      [
+       "assessment-1",
+       "hasEvaluation",
+       "assessment-1-criterion-8"
+      ],
+      [
+       "assessment-1",
+       "includedComponentCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "knownLawfulComponentCount",
+       "i:1"
+      ],
+      [
+       "assessment-1",
+       "requiredCriteriaClosed",
+       "b:false"
+      ],
+      [
+       "assessment-1",
+       "type",
+       "ObligationAssessment"
+      ],
+      [
+       "assessment-1",
+       "type",
+       "ZakatAssessment"
+      ],
+      [
+       "assessment-1-criterion-1",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-1",
+       "evaluatesCriterion",
+       "subjectCriterion"
+      ],
+      [
+       "assessment-1-criterion-1",
+       "reportedCriterion",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "evaluatesCriterion",
+       "ownershipCriterion"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "reportedCriterion",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "evaluatesCriterion",
+       "lawfulnessCriterion"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "reportedCriterion",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-4",
+       "evaluatesCriterion",
+       "nisabCriterion"
+      ],
+      [
+       "assessment-1-criterion-5",
+       "evaluatesCriterion",
+       "haulCriterion"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "evaluatesCriterion",
+       "fitrahTimeCriterion"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "reportedCriterion",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "evaluatesCriterion",
+       "responsibilityCriterion"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "reportedCriterion",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "evaluatesCriterion",
+       "fitrahSurplusCriterion"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "reportedCriterion",
+       "notRequired"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextPeriod",
+       "context-run-9dcb966948b84ed8a9a0-1-period"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextStandard",
+       "profile_ID_MAIN_v1"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "contextSubject",
+       "context-run-9dcb966948b84ed8a9a0-1-subject"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1",
+       "type",
+       "AssessmentContext"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject",
+       "type",
+       "Person"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap",
+       "muslimSubject",
+       "b:true"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap",
+       "subjectSnapshotOf",
+       "context-run-9dcb966948b84ed8a9a0-1-subject"
+      ],
+      [
+       "context-run-9dcb966948b84ed8a9a0-1-subject-snap",
+       "type",
+       "SubjectSnapshot"
+      ]
+     ],
+     "queries": [
+      [
+       "assessment-1",
+       "decisionStatus",
+       "decisionEstablished"
+      ],
+      [
+       "assessment-1",
+       "decisionStatus",
+       "decisionNotEstablished"
+      ],
+      [
+       "assessment-1",
+       "coverageStatus",
+       "coverageConfirmedSameObligation"
+      ]
+     ],
+     "consistent": true,
+     "rules": 55,
+     "engine": "Pellet",
+     "observed": [],
+     "milliseconds": 354,
+     "materialized_from_previous_phase": [
+      [
+       "assessment-1-criterion-1",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-2",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-3",
+       "criterionStatus",
+       "met"
+      ],
+      [
+       "assessment-1-criterion-6",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-7",
+       "criterionStatus",
+       "notRequired"
+      ],
+      [
+       "assessment-1-criterion-8",
+       "criterionStatus",
+       "notRequired"
+      ]
+     ]
+    }
+   ],
+   "raw": {
+    "schema_version": "1.0",
+    "case_id": "case-form",
+    "case_revision": 1,
+    "context": {
+     "assessment_at": "2026-12-15T23:59:59+07:00",
+     "timezone": "Asia/Jakarta",
+     "jurisdiction_id": "ID",
+     "institution_scope_id": null,
+     "requested_profile_id": "profile_ID_MAIN_v1",
+     "parameter_dataset_id": "ID-ACADEMIC-2026-v1",
+     "period": {
+      "start": "2026-12-15T00:00:00+07:00",
+      "end": "2026-12-16T00:00:00+07:00",
+      "calendar": "HIJRI",
+      "calendar_dataset_id": "UMM_AL_QURA_HIJRIDATE_2_5_0",
+      "coverage_declared": "COMPLETE"
+     },
+     "mode": "ACADEMIC",
+     "synthetic": false,
+     "use_admin_price": true
+    },
+    "subjects": [
+     {
+      "subject_id": "subject-form",
+      "subject_type": "PERSON",
+      "muslim_status": "TRUE",
+      "age_role": "ADULT",
+      "business_muslim_ownership_fraction": null,
+      "guardian_subject_id": null,
+      "evidence_ids": [
+       "self-report"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "self-report",
+      "kind": "SELF_REPORT",
+      "description": "Fakta yang dinyatakan oleh pemilik.",
+      "source_id": null,
+      "passage_id": null,
+      "document_date": null,
+      "issuer": null
+     },
+     {
+      "evidence_id": "declared-item-1",
+      "kind": "DOCUMENT_REFERENCE",
+      "description": "Pernyataan acuan mandiri oleh muzakki pada formulir tanggal 2026-12-15 (tanpa lampiran dokumen eksternal).",
+      "source_id": null,
+      "passage_id": null,
+      "document_date": null,
+      "issuer": null
+     }
+    ],
+    "market_observations": [
+     {
+      "observation_id": "priceitem-1",
+      "commodity": "GOLD_MAAL",
+      "at": "2026-12-15T23:59:59+07:00",
+      "value": "1500000",
+      "unit": "IDR_PER_G_GOLD",
+      "jurisdiction_id": "ID",
+      "evidence_id": "self-report"
+     }
+    ],
+    "assets": [
+     {
+      "asset_id": "item-1",
+      "snapshot_id": "snapshot-item-1",
+      "snapshot_at": "2026-12-15T23:59:59+07:00",
+      "kind": "SHARE",
+      "purpose": "UNKNOWN",
+      "owner": {
+       "subject_id": "subject-form",
+       "relationship": "OWN",
+       "share_fraction": "1",
+       "disputed": "FALSE",
+       "control_restricted": "FALSE"
+      },
+      "source_facts": {
+       "activity_description": "Pernyataan asal harta.",
+       "declared_lawfulness": "LAWFUL",
+       "evidence_ids": [
+        "self-report"
+       ]
+      },
+      "quantity": {
+       "value": "150",
+       "unit": "SHARE"
+      },
+      "valuation": {
+       "amount": {
+        "value": "100000000",
+        "currency": "IDR"
+       },
+       "at": "2026-12-15T23:59:59+07:00",
+       "price_record_id": "self-report",
+       "basis_description": "Nilai yang dilaporkan pemilik.",
+       "evidence_ids": [
+        "declared-item-1"
+       ]
+      },
+      "history": {
+       "start": "2026-12-01T00:00:00+07:00",
+       "end": "2026-12-15T23:59:59+07:00",
+       "granularity": "EVERY_CHANGE",
+       "coverage_declared": "COMPLETE",
+       "observations": [],
+       "ownership_events": [
+        {
+         "event_id": "acq-item-1",
+         "at": "2026-12-01T00:00:00+07:00",
+         "event_kind": "ACQUIRED",
+         "quantity": null,
+         "counterparty_id": null,
+         "evidence_ids": [
+          "declared-item-1"
+         ]
+        }
+       ],
+       "evidence_ids": [
+        "declared-item-1"
+       ]
+      },
+      "pledge": {
+       "state": "NONE",
+       "sharia_contract_declared": "UNKNOWN",
+       "holder_subject_id": null,
+       "ownership_retained": "UNKNOWN",
+       "evidence_ids": []
+      },
+      "metal": null,
+      "security": {
+       "instrument_kind": "SHARE",
+       "holding_intent": "UNKNOWN",
+       "issuer_id": null,
+       "issuer_sector": "INDUSTRY",
+       "sharia_evidence_ids": [
+        "declared-item-1"
+       ],
+       "market_price_record_id": "self-report",
+       "share_quantity": 150,
+       "net_profit": null,
+       "profit_definition": null,
+       "issuer_coverage": {
+        "declared": "FALSE",
+        "subject_id": null,
+        "asset_id": null,
+        "period": null,
+        "scope_description": null,
+        "evidence_ids": []
+       }
+      },
+      "evidence_ids": [
+       "self-report"
+      ]
+     }
+    ],
+    "completeness_declarations": [
+     {
+      "scope_id": "scope-item-1",
+      "subject_id": "subject-form",
+      "domain_hint": "MON",
+      "period": {
+       "start": "2026-12-15T00:00:00+07:00",
+       "end": "2026-12-16T00:00:00+07:00",
+       "calendar": "HIJRI",
+       "calendar_dataset_id": "UMM_AL_QURA_HIJRIDATE_2_5_0",
+       "coverage_declared": "COMPLETE"
+      },
+      "all_relevant_items_declared": "TRUE",
+      "basis": "SELF_REPORT",
+      "evidence_ids": [
+       "self-report"
+      ],
+      "member_entity_ids": [
+       "item-1"
+      ]
+     }
+    ]
+   },
+   "normalized": [
+    {
+     "id": "item-1",
+     "subject": "subject-form",
+     "path": "/assets/0",
+     "collection": "assets"
+    }
+   ],
+   "scopes": [
+    {
+     "assessment": "assessment-1",
+     "policy": null,
+     "basis": null,
+     "unit": "UNKNOWN",
+     "operands": {},
+     "criteria_facts": {
+      "subjectCriterion": "met",
+      "ownershipCriterion": "met",
+      "lawfulnessCriterion": "met"
+     },
+     "threshold": null
+    }
+   ],
+   "policies": [
+    {
+     "id": "BP-ASSESS-BRIDGE",
+     "implementation": "reasoner.materialize / reasoner.assessment / rules.reason",
+     "input_conditions": "Policy terpilih, kriteria relevan, basis sebanding, issue per task, status dan head teramati.",
+     "conclusion_or_action": "Kirim fakta run saja, gunakan putusan teramati, dan pertahankan incomplete, conflict atau trace incomplete. Pisahkan blocker T2 dan T3.",
+     "citations": [
+      [
+       "S02",
+       "Pasal 2–3 dan Bab III"
+      ],
+      [
+       "S40",
+       "Ketentuan Hukum 1–6 untuk alternatif"
+      ]
+     ],
+     "passages": [
+      "S02-28c87212f2",
+      "S40-c7daf677be"
+     ],
+     "test_cases": [
+      "agr-at-threshold",
+      "agr-missing",
+      "agr-mixed-irrigation",
+      "issuer-coverage",
+      "met-low-mass-short-circuit",
+      "subject-unknown"
+     ],
+     "guard_codes": [
+      "CONFLICT",
+      "CRITERIA_INCOMPLETE",
+      "T3_FACTS_REQUIRED",
+      "TRACE_INCOMPLETE"
+     ],
+     "version": "1.2.0-academic",
+     "authority": "OPERATIONAL",
+     "scope": [
+      "agriculture",
+      "fishery",
+      "fitrah",
+      "gold",
+      "income",
+      "industrialGoods",
+      "industrialService",
+      "livestock",
+      "mining",
+      "money",
+      "otherMetal",
+      "rikaz",
+      "securities",
+      "silver",
+      "trade"
+     ],
+     "exceptions": [
+      "CONFLICT",
+      "CRITERIA_INCOMPLETE",
+      "T3_FACTS_REQUIRED",
+      "TRACE_INCOMPLETE"
+     ],
+     "applicability_period": "Selama profil dan parameter kasus berlaku. Periksa interval parameter sebelum digunakan."
+    },
+    {
+     "id": "BP-CRITERIA-FACTS",
+     "implementation": "methods.subject_criterion / methods.ownership / methods.component_lawfulness / methods.all_status",
+     "input_conditions": "Agama, bentuk subjek, fraksi, perwalian, relasi penguasaan, hak tidak disengketakan dan sumber harta yang dinyatakan.",
+     "conclusion_or_action": "Buat fakta lulus/gagal bila terbukti. Sisakan unknown atau telaah bila campuran, belum cukup, atau ada perwalian.",
+     "citations": [
+      [
+       "S01",
+       "Pasal 1 angka 5"
+      ],
+      [
+       "S02",
+       "Pasal 1–3 (syarat umum)"
+      ]
+     ],
+     "passages": [
+      "S01-7515315ac8",
+      "S02-5ab3325127"
+     ],
+     "test_cases": [
+      "min-rights",
+      "rik-no-proof",
+      "subject-unknown"
+     ],
+     "guard_codes": [
+      "GUARDIAN_REVIEW",
+      "JOINT_OWNERSHIP_REVIEW"
+     ],
+     "version": "1.2.0-academic",
+     "authority": "OPERATIONAL",
+     "scope": [
+      "agriculture",
+      "fishery",
+      "fitrah",
+      "gold",
+      "income",
+      "industrialGoods",
+      "industrialService",
+      "livestock",
+      "mining",
+      "money",
+      "otherMetal",
+      "rikaz",
+      "securities",
+      "silver",
+      "trade"
+     ],
+     "exceptions": [
+      "GUARDIAN_REVIEW",
+      "JOINT_OWNERSHIP_REVIEW"
+     ],
+     "applicability_period": "Selama profil dan parameter kasus berlaku. Periksa interval parameter sebelum digunakan."
+    },
+    {
+     "id": "BP-GROUPING",
+     "implementation": "reasoner.grouping_key / reasoner.build_scopes / methods.Scope.complete",
+     "input_conditions": "Subjek, kategori terpilih, kejadian panen atau spesies, dan deklarasi anggota/lingkup.",
+     "conclusion_or_action": "Agregasikan anggota yang kompatibel. Tahan penggabungan yang belum lengkap, konflik, porsi campuran, taut ganda, transfer internal atau bukti terpisah.",
+     "citations": [
+      [
+       "S02",
+       "Pasal 2–3; Pasal 7–29 (lingkup masing-masing aset)"
+      ]
+     ],
+     "passages": [
+      "S02-6f99e7eb56"
+     ],
+     "test_cases": [
+      "duplicates",
+      "mon-economic-overlap",
+      "mon-group",
+      "mon-incomplete",
+      "mon-mixed-policy-guard",
+      "split-harvest"
+     ],
+     "guard_codes": [
+      "GROUP_INCOMPLETE",
+      "MONETARY_GROUP_METHOD_REVIEW",
+      "ECONOMIC_ASSET_OVERLAP",
+      "BUSINESS_SCOPE_OVERLAP",
+      "FITRAH_SCOPE_OVERLAP",
+      "INTERNAL_TRANSFER_IN_INCOME",
+      "METAL_GROUP_VALUATION_REVIEW",
+      "SEPARATE_SCOPE_REQUIRED",
+      "UNSUPPORTED",
+      "CONFLICT"
+     ],
+     "version": "1.2.0-academic",
+     "authority": "OPERATIONAL",
+     "scope": [
+      "agriculture",
+      "fishery",
+      "fitrah",
+      "gold",
+      "income",
+      "industrialGoods",
+      "industrialService",
+      "livestock",
+      "mining",
+      "money",
+      "otherMetal",
+      "rikaz",
+      "securities",
+      "silver",
+      "trade"
+     ],
+     "exceptions": [
+      "GROUP_INCOMPLETE",
+      "MONETARY_GROUP_METHOD_REVIEW",
+      "ECONOMIC_ASSET_OVERLAP",
+      "BUSINESS_SCOPE_OVERLAP",
+      "FITRAH_SCOPE_OVERLAP",
+      "INTERNAL_TRANSFER_IN_INCOME",
+      "METAL_GROUP_VALUATION_REVIEW",
+      "SEPARATE_SCOPE_REQUIRED",
+      "UNSUPPORTED",
+      "CONFLICT"
+     ],
+     "applicability_period": "Selama profil dan parameter kasus berlaku. Periksa interval parameter sebelum digunakan."
+    },
+    {
+     "id": "BP-IDENTITY",
+     "implementation": "classification.collect / reasoner.contexts_for",
+     "input_conditions": "Jenis koleksi serta ID ekonomi, seluruh nilai baris, ID subjek, periode dan profil.",
+     "conclusion_or_action": "Gabungkan duplikat identik, tandai duplikat berbeda sebagai konflik, bentuk konteks terpisah per subjek.",
+     "citations": [
+      [
+       "S02",
+       "Pasal 2–3 (lingkup pemilik dan kategori)"
+      ]
+     ],
+     "passages": [
+      "S02-eff2b32db0"
+     ],
+     "test_cases": [
+      "duplicates",
+      "split-harvest"
+     ],
+     "guard_codes": [
+      "SUBJECT_ID_CONFLICT",
+      "CONFLICT"
+     ],
+     "version": "1.2.0-academic",
+     "authority": "OPERATIONAL",
+     "scope": [
+      "agriculture",
+      "fishery",
+      "fitrah",
+      "gold",
+      "income",
+      "industrialGoods",
+      "industrialService",
+      "livestock",
+      "mining",
+      "money",
+      "otherMetal",
+      "rikaz",
+      "securities",
+      "silver",
+      "trade"
+     ],
+     "exceptions": [
+      "SUBJECT_ID_CONFLICT",
+      "CONFLICT"
+     ],
+     "applicability_period": "Selama profil dan parameter kasus berlaku. Periksa interval parameter sebelum digunakan."
+    },
+    {
+     "id": "BP-SECURITIES",
+     "implementation": "methods.securities / reasoner.assessment",
+     "input_conditions": "Saham trading, syariah, harga pasar dan tanggal cocok, cakupan kelompok serta bukti klaim emiten yang tepat.",
+     "conclusion_or_action": "Gunakan nilai rupiah saham. Konfirmasi cakupan ganda hanya pada fixture yang identik. Tahan valuasi/klaim belum terverifikasi dan produk yang belum didukung.",
+     "citations": [
+      [
+       "S02",
+       "Pasal 9–10"
+      ],
+      [
+       "S42",
+       "Ketentuan Hukum C 1–4"
+      ]
+     ],
+     "passages": [
+      "S02-a0bee40bfa",
+      "S42-acb54c2cd2"
+     ],
+     "test_cases": [
+      "issuer-coverage",
+      "mon-mixed-policy-guard",
+      "mon-share-trading"
+     ],
+     "guard_codes": [
+      "SECURITY_PROFILE_REVIEW",
+      "SHARE_METHOD_REVIEW",
+      "SHARE_SCOPE_REQUIRED",
+      "SHARE_VALUATION_REQUIRED",
+      "ISSUER_COVERAGE_REVIEW",
+      "ISSUER_COVERED_FIXTURE",
+      "UNSUPPORTED"
+     ],
+     "version": "1.2.0-academic",
+     "authority": "OPERATIONAL",
+     "scope": [
+      "securities"
+     ],
+     "exceptions": [
+      "SECURITY_PROFILE_REVIEW",
+      "SHARE_METHOD_REVIEW",
+      "SHARE_SCOPE_REQUIRED",
+      "SHARE_VALUATION_REQUIRED",
+      "ISSUER_COVERAGE_REVIEW",
+      "ISSUER_COVERED_FIXTURE",
+      "UNSUPPORTED"
+     ],
+     "applicability_period": "Selama profil dan parameter kasus berlaku. Periksa interval parameter sebelum digunakan."
+    },
+    {
+     "id": "BP-T1-FACTS",
+     "implementation": "classification.record_facts",
+     "input_conditions": "Jenis aset, tujuan, pemeliharaan, bukti hak, jenis pendapatan dan identitas peristiwa.",
+     "conclusion_or_action": "Proyeksikan kelas, relasi, dan kode fakta kasus untuk Pellet dan SWRL.",
+     "citations": [
+      [
+       "S02",
+       "Pasal 1–3; Bab III"
+      ]
+     ],
+     "passages": [
+      "S02-fb0bf76838"
+     ],
+     "test_cases": [
+      "agr-at-threshold",
+      "met-daily-jewelry",
+      "min-rights",
+      "mon-share-trading",
+      "rik-no-nisab"
+     ],
+     "guard_codes": [],
+     "version": "1.2.0-academic",
+     "authority": "OPERATIONAL",
+     "scope": [
+      "agriculture",
+      "fishery",
+      "fitrah",
+      "gold",
+      "income",
+      "industrialGoods",
+      "industrialService",
+      "livestock",
+      "mining",
+      "money",
+      "otherMetal",
+      "rikaz",
+      "securities",
+      "silver",
+      "trade"
+     ],
+     "exceptions": [
+      "Jenis aset, tujuan, pemeliharaan, bukti hak, jenis pendapatan dan identitas peristiwa. · Jika prasyarat tidak tersedia, jangan terapkan tindakan."
+     ],
+     "applicability_period": "Selama profil dan parameter kasus berlaku. Periksa interval parameter sebelum digunakan."
+    },
+    {
+     "id": "BP-VALIDATION",
+     "implementation": "contracts.schema_validate / contracts.validate_case / contracts.validate_references",
+     "input_conditions": "Kontrak publik, referensi pemilik/bukti, fraksi, mode, dataset, periode, zona, anggota grup dan basis neraca.",
+     "conclusion_or_action": "Tolak input yang tidak memenuhi kontrak tertutup dan rujukan yang tidak sah sebelum inferensi. Jangan menerima hasil turunan dari pengguna.",
+     "citations": [
+      [
+       "S01",
+       "Pasal 1 (definisi)"
+      ],
+      [
+       "S02",
+       "Pasal 1–3 (lingkup domain)"
+      ]
+     ],
+     "passages": [
+      "S01-4fb39622b9",
+      "S02-170afb95bd"
+     ],
+     "test_cases": [
+      "dataset-injection",
+      "derived-field",
+      "fixture-public",
+      "json-number",
+      "local-api",
+      "negative-value",
+      "ownership-fraction",
+      "unknown-group-member",
+      "unknown-owner"
+     ],
+     "guard_codes": [
+      "SCHEMA_INVALID",
+      "BASIS_MODE_CONFLICT",
+      "CASE_LIMIT",
+      "DATASET_PROFILE_MISMATCH",
+      "FIXTURE_FORBIDDEN",
+      "MODE_MISMATCH",
+      "PERIOD_INVALID",
+      "TIMEZONE_MISMATCH",
+      "UNKNOWN_GROUP_MEMBER",
+      "FRACTION_OUT_OF_RANGE",
+      "UNKNOWN_EVIDENCE",
+      "UNKNOWN_SUBJECT"
+     ],
+     "version": "1.2.0-academic",
+     "authority": "OPERATIONAL",
+     "scope": [
+      "agriculture",
+      "fishery",
+      "fitrah",
+      "gold",
+      "income",
+      "industrialGoods",
+      "industrialService",
+      "livestock",
+      "mining",
+      "money",
+      "otherMetal",
+      "rikaz",
+      "securities",
+      "silver",
+      "trade"
+     ],
+     "exceptions": [
+      "SCHEMA_INVALID",
+      "BASIS_MODE_CONFLICT",
+      "CASE_LIMIT",
+      "DATASET_PROFILE_MISMATCH",
+      "FIXTURE_FORBIDDEN",
+      "MODE_MISMATCH",
+      "PERIOD_INVALID",
+      "TIMEZONE_MISMATCH",
+      "UNKNOWN_GROUP_MEMBER",
+      "FRACTION_OUT_OF_RANGE",
+      "UNKNOWN_EVIDENCE",
+      "UNKNOWN_SUBJECT"
+     ],
+     "applicability_period": "Akhir periode sesudah awal; offset waktu cocok dengan zona yang dinyatakan."
+    }
+   ],
+   "swrl": [
+    {
+     "id": "SW_CRITERION_MET",
+     "legacy": [
+      "R001",
+      "R002"
+     ],
+     "passages": [
+      "S01-bd3f1b23f8",
+      "S02-21d393d887",
+      "S02-bd3f1b23f8",
+      "S37-21d393d887"
+     ],
+     "body": [
+      [
+       "C",
+       "ObligationAssessment",
+       "?a"
+      ],
+      [
+       "O",
+       "hasEvaluation",
+       "?a",
+       "?e"
+      ],
+      [
+       "O",
+       "reportedCriterion",
+       "?e",
+       "met"
+      ]
+     ],
+     "head": [
+      [
+       "O",
+       "criterionStatus",
+       "?e",
+       "met"
+      ]
+     ]
+    },
+    {
+     "id": "SW_CRITERION_NA",
+     "legacy": [
+      "R008"
+     ],
+     "passages": [
+      "S02-d1599ee738",
+      "S37-d1599ee738"
+     ],
+     "body": [
+      [
+       "C",
+       "ObligationAssessment",
+       "?a"
+      ],
+      [
+       "O",
+       "hasEvaluation",
+       "?a",
+       "?e"
+      ],
+      [
+       "O",
+       "reportedCriterion",
+       "?e",
+       "notRequired"
+      ]
+     ],
+     "head": [
+      [
+       "O",
+       "criterionStatus",
+       "?e",
+       "notRequired"
+      ]
+     ]
+    },
+    {
+     "id": "SW_R025",
+     "legacy": [
+      "R025"
+     ],
+     "passages": [
+      "S02-776747afa4"
+     ],
+     "body": [
+      [
+       "C",
+       "ClassificationResult",
+       "?r"
+      ],
+      [
+       "O",
+       "resultContext",
+       "?r",
+       "?ctx"
+      ],
+      [
+       "O",
+       "contextStandard",
+       "?ctx",
+       "?p"
+      ],
+      [
+       "C",
+       "CategoryPolicy",
+       "?cp"
+      ],
+      [
+       "O",
+       "policyOfProfile",
+       "?cp",
+       "?p"
+      ],
+      [
+       "O",
+       "policyCategory",
+       "?cp",
+       "securities"
+      ],
+      [
+       "O",
+       "policyAllowsRule",
+       "?cp",
+       "R025_v1"
+      ],
+      [
+       "D",
+       "ruleEnabled",
+       "R025_v1",
+       "b:true"
+      ],
+      [
+       "O",
+       "classifiedSnapshot",
+       "?r",
+       "?s"
+      ],
+      [
+       "O",
+       "snapshotOf",
+       "?s",
+       "?asset"
+      ],
+      [
+       "C",
+       "SecurityAsset",
+       "?asset"
+      ]
+     ],
+     "head": [
+      [
+       "O",
+       "proposedCategory",
+       "?r",
+       "securities"
+      ]
+     ]
+    }
+   ],
+   "parameter_versions": {},
+   "references": {
+    "S02-28c87212f2": {
+     "id": "S02-28c87212f2",
+     "source_id": "S02",
+     "locator": "Pasal 2–3 dan Bab III",
+     "summary": "",
+     "boundary": ""
+    },
+    "S40-c7daf677be": {
+     "id": "S40-c7daf677be",
+     "source_id": "S40",
+     "locator": "Ketentuan Hukum 1–6 untuk alternatif",
+     "summary": "",
+     "boundary": ""
+    },
+    "S01-7515315ac8": {
+     "id": "S01-7515315ac8",
+     "source_id": "S01",
+     "locator": "Pasal 1 angka 5",
+     "summary": "",
+     "boundary": ""
+    },
+    "S02-5ab3325127": {
+     "id": "S02-5ab3325127",
+     "source_id": "S02",
+     "locator": "Pasal 1–3 (syarat umum)",
+     "summary": "",
+     "boundary": ""
+    },
+    "S02-6f99e7eb56": {
+     "id": "S02-6f99e7eb56",
+     "source_id": "S02",
+     "locator": "Pasal 2–3; Pasal 7–29 (lingkup masing-masing aset)",
+     "summary": "",
+     "boundary": ""
+    },
+    "S02-eff2b32db0": {
+     "id": "S02-eff2b32db0",
+     "source_id": "S02",
+     "locator": "Pasal 2–3 (lingkup pemilik dan kategori)",
+     "summary": "",
+     "boundary": ""
+    },
+    "S02-a0bee40bfa": {
+     "id": "S02-a0bee40bfa",
+     "source_id": "S02",
+     "locator": "Pasal 9–10",
+     "summary": "",
+     "boundary": ""
+    },
+    "S42-acb54c2cd2": {
+     "id": "S42-acb54c2cd2",
+     "source_id": "S42",
+     "locator": "Ketentuan Hukum C 1–4",
+     "summary": "",
+     "boundary": ""
+    },
+    "S02-fb0bf76838": {
+     "id": "S02-fb0bf76838",
+     "source_id": "S02",
+     "locator": "Pasal 1–3; Bab III",
+     "summary": "",
+     "boundary": ""
+    },
+    "S01-4fb39622b9": {
+     "id": "S01-4fb39622b9",
+     "source_id": "S01",
+     "locator": "Pasal 1 (definisi)",
+     "summary": "",
+     "boundary": ""
+    },
+    "S02-170afb95bd": {
+     "id": "S02-170afb95bd",
+     "source_id": "S02",
+     "locator": "Pasal 1–3 (lingkup domain)",
+     "summary": "",
+     "boundary": ""
+    },
+    "S01-bd3f1b23f8": {
+     "id": "S01-bd3f1b23f8",
+     "source_id": "S01",
+     "locator": "GEN01: Pasal 1; Pasal 1 angka 1,4",
+     "summary": "",
+     "boundary": ""
+    },
+    "S02-21d393d887": {
+     "id": "S02-21d393d887",
+     "source_id": "S02",
+     "locator": "GEN03: Pasal 2(2) a-b",
+     "summary": "",
+     "boundary": ""
+    },
+    "S02-bd3f1b23f8": {
+     "id": "S02-bd3f1b23f8",
+     "source_id": "S02",
+     "locator": "GEN01: Pasal 1; Pasal 1 angka 1,4",
+     "summary": "",
+     "boundary": ""
+    },
+    "S37-21d393d887": {
+     "id": "S37-21d393d887",
+     "source_id": "S37",
+     "locator": "GEN03: Pasal 2(2) a-b",
+     "summary": "",
+     "boundary": ""
+    },
+    "S02-d1599ee738": {
+     "id": "S02-d1599ee738",
+     "source_id": "S02",
+     "locator": "GEN06: Pasal 2(3)",
+     "summary": "",
+     "boundary": ""
+    },
+    "S37-d1599ee738": {
+     "id": "S37-d1599ee738",
+     "source_id": "S37",
+     "locator": "GEN06: Pasal 2(3)",
+     "summary": "",
+     "boundary": ""
+    },
+    "S02-776747afa4": {
+     "id": "S02-776747afa4",
+     "source_id": "S02",
+     "locator": "MON03: Pasal 9",
+     "summary": "",
+     "boundary": ""
+    }
+   },
+   "submitted_form": {
+    "date": "2026-12-15",
+    "profile": "profile_ID_MAIN_v1",
+    "use_admin_price": true,
+    "items": [
+     {
+      "module": "MON",
+      "lawful": "LAWFUL",
+      "owner": "OWN",
+      "continuous": "TRUE",
+      "complete": "TRUE",
+      "kind": "SHARE",
+      "amount": "100.000.000",
+      "shares": "150",
+      "price": "1.500.000",
+      "held": "2026-12-01",
+      "intent": "UNKNOWN",
+      "sector": "INDUSTRY",
+      "issuer": "FALSE"
+     }
+    ]
+   }
+  }
+ },
+ "visible": "HASIL PENILAIAN PAKAR\nHasil penilaian Anda\nHasil\nKlasifikasi & Aset\nPenalaran\nSumber\nFakta & mesin\nRINGKASAN KEPUTUSAN MENYELURUH\n\nPer 15 Desember 2026 · Berdasarkan data yang Anda masukkan.\n\nWajib ditetapkan\n0 kelompok\nTidak / belum wajib\n0 kelompok\nMenunggu kelengkapan\n1 kelompok\n1 kelompok masih perlu diperiksa. Lihat isian yang diminta pada kartu masing-masing.\nSURAT BERHARGA · SAHAM (#1 · RP100.000.000)\nBelum dapat diputuskan\nMenunggu fakta\n\nInstrumen dikenali sebagai saham. Tujuan kepemilikan belum diketahui.\n\nMetode belum dipilih. Tujuan kepemilikan saham belum diketahui.\n\nYang perlu diperiksa\n\nTujuan kepemilikan saham belum diketahui.\n\nApakah saham ini untuk jual beli atau investasi jangka panjang?\n\nTujuan menentukan metode penilaian saham menurut Ijtima Ulama MUI 2021.\n\nPerbaiki Tujuan surat berharga\nPahami kriteria ini\nLingkup penilaian\nAsumsi penilaian\n\nBesaran belum dapat ditetapkan.\n\nSyarat yang diperiksa\nDasar keputusan dan rujukan\n\nPenilaian akademik berdasarkan data kasus. Untuk perkara yang memerlukan telaah, konfirmasikan kepada amil atau dewan syariah.\n\nASESMEN\n15 Desember 2026\n\nPenilaian akademik menurut profil dan fakta yang tercatat. Validasi ahli belum dilakukan.\n\nUnduh hasil\nUbah fakta\nBagaimana jika kondisi saya berubah?\nPenilaian baru"
+}

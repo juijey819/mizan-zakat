@@ -1,0 +1,10 @@
+[
+  {
+    "file": "ontology/zakat-integrated-test.owl",
+    "matches": true
+  },
+  {
+    "file": "ontology/zakat-integrated.owl",
+    "matches": true
+  }
+]

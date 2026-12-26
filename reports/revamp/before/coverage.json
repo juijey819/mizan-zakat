@@ -1,0 +1,2432 @@
+{
+  "ontology": "72919430522651c68b4f2c5a3aa3b727eeccd3c8d0941084caaf04c0e47965f7",
+  "acceptance": [
+    {
+      "id": "AT01",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "title": "Panen tepat ambang raw facts",
+      "state": "PASS",
+      "evidence": [
+        "agr-at-threshold"
+      ]
+    },
+    {
+      "id": "AT02",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Skenario melewati batas nisab",
+      "state": "PASS",
+      "evidence": [
+        "scenarios"
+      ]
+    },
+    {
+      "id": "AT03",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "title": "Jenis emas untuk dijual memicu niaga",
+      "state": "PASS",
+      "evidence": "extended/AT03.json"
+    },
+    {
+      "id": "AT04",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Haul tidak diketahui berbeda dari belum haul",
+      "state": "PASS",
+      "evidence": "extended/AT04.json"
+    },
+    {
+      "id": "AT05",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Baru memperoleh aset cukup untuk kesimpulan temporal",
+      "state": "PASS",
+      "evidence": [
+        "met-just-acquired"
+      ]
+    },
+    {
+      "id": "AT06",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Satu komponen dibawah nisab belum membuktikan seluruh grup",
+      "state": "PASS",
+      "evidence": [
+        "mon-incomplete"
+      ]
+    },
+    {
+      "id": "AT07",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Angka tidak diketahui tidak diubah menjadi nol",
+      "state": "PASS",
+      "evidence": [
+        "agr-below"
+      ]
+    },
+    {
+      "id": "AT08",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Nominal negatif ditolak",
+      "state": "PASS",
+      "evidence": [
+        "negative-value"
+      ]
+    },
+    {
+      "id": "AT09",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Nominal finansial harus string desimal",
+      "state": "PASS",
+      "evidence": [
+        "json-number"
+      ]
+    },
+    {
+      "id": "AT10",
+      "tasks": [
+        "T1",
+        "T4"
+      ],
+      "title": "Duplikat identik tidak dihitung dua kali",
+      "state": "PASS",
+      "evidence": [
+        "duplicates"
+      ]
+    },
+    {
+      "id": "AT11",
+      "tasks": [
+        "T1",
+        "T4"
+      ],
+      "title": "Duplikat berbeda nilai memblokir scope",
+      "state": "PASS",
+      "evidence": "extended/AT11.json"
+    },
+    {
+      "id": "AT12",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Transfer internal bukan arus penghasilan baru",
+      "state": "PASS",
+      "evidence": "extended/AT12.json"
+    },
+    {
+      "id": "AT13",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Dua pemilik tidak digabung",
+      "state": "PASS",
+      "evidence": "extended/AT13.json"
+    },
+    {
+      "id": "AT14",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif fitrah tidak cocok tahun",
+      "state": "PASS",
+      "evidence": "extended/AT14.json"
+    },
+    {
+      "id": "AT15",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif lokal tidak cocok wilayah",
+      "state": "PASS",
+      "evidence": "extended/AT15.json"
+    },
+    {
+      "id": "AT16",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Nisab income tidak dipakai untuk tabungan",
+      "state": "PASS",
+      "evidence": [
+        "mon-price-missing"
+      ]
+    },
+    {
+      "id": "AT17",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Tabel ternak usang ditolak",
+      "state": "PASS",
+      "evidence": "extended/AT17.json"
+    },
+    {
+      "id": "AT18",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Perubahan income tidak mengubah industri jasa otomatis",
+      "state": "PASS",
+      "evidence": "extended/AT18.json"
+    },
+    {
+      "id": "AT19",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Dua parameter aktif sama kuat adalah konflik",
+      "state": "PASS",
+      "evidence": "extended/AT19.json"
+    },
+    {
+      "id": "AT20",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Status Muslim unknown tidak menjadi false",
+      "state": "PASS",
+      "evidence": [
+        "subject-unknown"
+      ]
+    },
+    {
+      "id": "AT21",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Fitrah surplus parsial tidak menetapkan semua jiwa",
+      "state": "PASS",
+      "evidence": "extended/AT21.json"
+    },
+    {
+      "id": "AT22",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Waktu lahir setelah cutoff",
+      "state": "PASS",
+      "evidence": [
+        "fit-birth-after"
+      ]
+    },
+    {
+      "id": "AT23",
+      "tasks": [
+        "T3",
+        "T4"
+      ],
+      "title": "Pilihan fitrah kg dan liter tidak dijumlah",
+      "state": "PASS",
+      "evidence": "extended/AT23.json"
+    },
+    {
+      "id": "AT24",
+      "tasks": [
+        "T2",
+        "T4"
+      ],
+      "title": "Gadai mempertahankan owner jika fakta sesuai",
+      "state": "PASS",
+      "evidence": "extended/AT24.json"
+    },
+    {
+      "id": "AT25",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Perhiasan tidak memakai rumus emas murni otomatis",
+      "state": "PASS",
+      "evidence": [
+        "met-daily-jewelry"
+      ]
+    },
+    {
+      "id": "AT26",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Haul tabungan reset terikat profil kontinuitas",
+      "state": "PASS",
+      "evidence": "extended/AT26.json"
+    },
+    {
+      "id": "AT27",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Utang pribadi material tidak dikurangi otomatis",
+      "state": "PASS",
+      "evidence": "extended/AT27.json"
+    },
+    {
+      "id": "AT28",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Coverage saham hanya scope tepat",
+      "state": "PASS",
+      "evidence": [
+        "issuer-coverage"
+      ]
+    },
+    {
+      "id": "AT29",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Coverage terkonfirmasi tidak berarti kewajiban tidak ada",
+      "state": "PASS",
+      "evidence": [
+        "issuer-coverage"
+      ]
+    },
+    {
+      "id": "AT30",
+      "tasks": [
+        "T3"
+      ],
+      "title": "Total neraca dan komponen tidak ditambah",
+      "state": "PASS",
+      "evidence": "extended/AT30.json"
+    },
+    {
+      "id": "AT31",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Basis neto negatif bukan zakat negatif",
+      "state": "PASS",
+      "evidence": [
+        "trd-negative-basis"
+      ]
+    },
+    {
+      "id": "AT32",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Piutang sengketa tidak dianggap0",
+      "state": "PASS",
+      "evidence": "extended/AT32.json"
+    },
+    {
+      "id": "AT33",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Kopi tidak dibandingkan langsung653kg",
+      "state": "PASS",
+      "evidence": [
+        "agr-coffee"
+      ]
+    },
+    {
+      "id": "AT34",
+      "tasks": [
+        "T3"
+      ],
+      "title": "Irigasi campuran tidak otomatis7.5persen",
+      "state": "PASS",
+      "evidence": [
+        "agr-mixed-irrigation"
+      ]
+    },
+    {
+      "id": "AT35",
+      "tasks": [
+        "T1",
+        "T3"
+      ],
+      "title": "Ternak kandang resale memicu niaga",
+      "state": "PASS",
+      "evidence": "extended/AT35.json"
+    },
+    {
+      "id": "AT36",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Batas tabel ternak belum sah ditahan",
+      "state": "PASS",
+      "evidence": "extended/AT36.json"
+    },
+    {
+      "id": "AT37",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Biaya perikanan material",
+      "state": "PASS",
+      "evidence": [
+        "fsh-cost-conflict"
+      ]
+    },
+    {
+      "id": "AT38",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Hak tambang tidak jelas",
+      "state": "PASS",
+      "evidence": [
+        "min-rights-disputed"
+      ]
+    },
+    {
+      "id": "AT39",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "title": "Industri campuran perlu segmen",
+      "state": "PASS",
+      "evidence": "extended/AT39.json"
+    },
+    {
+      "id": "AT40",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Satu bulan rendah bukan keputusan tahunan",
+      "state": "PASS",
+      "evidence": "extended/AT40.json"
+    },
+    {
+      "id": "AT41",
+      "tasks": [
+        "T3"
+      ],
+      "title": "Kalender solar tidak otomatis2.57persen",
+      "state": "PASS",
+      "evidence": "extended/AT41.json"
+    },
+    {
+      "id": "AT42",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "title": "Benda diduga cagar budaya memicu referral",
+      "state": "PASS",
+      "evidence": "extended/AT42.json"
+    },
+    {
+      "id": "AT43",
+      "tasks": [
+        "T1"
+      ],
+      "title": "Dompet bukan rikaz otomatis",
+      "state": "PASS",
+      "evidence": "extended/AT43.json"
+    },
+    {
+      "id": "AT44",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Income dan stok tabungan terhubung bukan otomatis bebas",
+      "state": "PASS",
+      "evidence": "extended/AT44.json"
+    },
+    {
+      "id": "AT45",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Delta beda unit dilarang",
+      "state": "PASS",
+      "evidence": "extended/AT45.json"
+    },
+    {
+      "id": "AT46",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Perubahan kategori membuang inferensi lama",
+      "state": "PASS",
+      "evidence": "extended/AT46.json"
+    },
+    {
+      "id": "AT47",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Simulasi perubahan harga tidak mengubah histori nyata",
+      "state": "PASS",
+      "evidence": "extended/AT47.json"
+    },
+    {
+      "id": "AT48",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Every output can trace actual support",
+      "state": "PASS",
+      "evidence": "extended/AT48.json"
+    },
+    {
+      "id": "AT49",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Engine failure berbeda dari no obligation",
+      "state": "PASS",
+      "evidence": "extended/AT49.json"
+    },
+    {
+      "id": "AT50",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Rule/policy update tidak mengubah hasil lama",
+      "state": "PASS",
+      "evidence": "extended/AT50.json"
+    },
+    {
+      "id": "AT51",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "POST retry idempotent",
+      "state": "PASS",
+      "evidence": [
+        "local-api"
+      ]
+    },
+    {
+      "id": "AT52",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Stale case revision rejected",
+      "state": "PASS",
+      "evidence": [
+        "local-api"
+      ]
+    },
+    {
+      "id": "AT53",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Public API cannot accept inferred status",
+      "state": "PASS",
+      "evidence": [
+        "derived-field"
+      ]
+    },
+    {
+      "id": "AT54",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Public API cannot activate arbitrary parameter",
+      "state": "PASS",
+      "evidence": [
+        "dataset-injection"
+      ]
+    },
+    {
+      "id": "AT55",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Satu scope unresolved tidak menghapus scope valid",
+      "state": "PASS",
+      "evidence": "extended/AT55.json"
+    },
+    {
+      "id": "AT56",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "No cross-user evidence leaks",
+      "state": "PASS",
+      "evidence": [
+        "local-api"
+      ]
+    },
+    {
+      "id": "AT57",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Unknown reference ID not silently fabricated",
+      "state": "PASS",
+      "evidence": [
+        "unknown-owner"
+      ]
+    },
+    {
+      "id": "AT58",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Public result cannot cite fixture as verified primary",
+      "state": "PASS",
+      "evidence": [
+        "fixture-public"
+      ]
+    },
+    {
+      "id": "AT59",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Minimum interval membuktikan kontinuitas",
+      "state": "PASS",
+      "evidence": [
+        "mon-group"
+      ]
+    },
+    {
+      "id": "AT60",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Minimum lebih rendah dari maksimum tidak membuktikan pelanggaran simultan",
+      "state": "PASS",
+      "evidence": [
+        "mon-extrema-not-simultaneous"
+      ]
+    },
+    {
+      "id": "AT61",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Celak interval histori",
+      "state": "PASS",
+      "evidence": "extended/AT61.json"
+    },
+    {
+      "id": "AT62",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "SK15/2026 belum berlaku pada asesmen Januari",
+      "state": "PASS",
+      "evidence": "extended/AT62.json"
+    },
+    {
+      "id": "AT63",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Periode tahunan melewati perubahan kebijakan",
+      "state": "PASS",
+      "evidence": "extended/AT63.json"
+    },
+    {
+      "id": "AT64",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Nisab jelas gagal tidak perlu haul tak relevan",
+      "state": "PASS",
+      "evidence": "extended/AT64.json"
+    },
+    {
+      "id": "AT65",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Ownership fraction tidak boleh lebih1",
+      "state": "PASS",
+      "evidence": [
+        "ownership-fraction"
+      ]
+    },
+    {
+      "id": "AT66",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Basis sudah porsi pemilik tidak dikalikan lagi",
+      "state": "PASS",
+      "evidence": "extended/AT66.json"
+    },
+    {
+      "id": "AT67",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Satu panen dipecah beberapa baris",
+      "state": "PASS",
+      "evidence": [
+        "split-harvest"
+      ]
+    },
+    {
+      "id": "AT68",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Siklus operasi relevan diminta sebelum klasifikasi neraca",
+      "state": "PASS",
+      "evidence": [
+        "trd-cycle-missing"
+      ]
+    },
+    {
+      "id": "AT69",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Deklarasi kelengkapan mempunyai anggota yang jelas",
+      "state": "PASS",
+      "evidence": [
+        "unknown-group-member"
+      ]
+    },
+    {
+      "id": "AT70",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif P30 tertahan tidak mematikan hasil massa atau menjadi nominal final",
+      "state": "PASS",
+      "evidence": [
+        "fit-money-held"
+      ]
+    },
+    {
+      "id": "AT71",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif hilang dapat menghalangi T2 jika diperlukan untuk bukti surplus",
+      "state": "PASS",
+      "evidence": [
+        "fit-no-surplus-proof"
+      ]
+    }
+  ],
+  "swrl": {
+    "SW_CRITERION_FAIL": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "fit-birth-after"
+      ]
+    },
+    "SW_CRITERION_MET": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "fit-mass",
+        "fit-mass",
+        "fit-mass",
+        "fit-volume",
+        "fit-volume",
+        "fit-volume",
+        "fit-money-held",
+        "fit-money-held",
+        "fit-money-held",
+        "fit-partial",
+        "fit-partial",
+        "fit-no-surplus-proof",
+        "fit-no-surplus-proof",
+        "fit-policy-pma",
+        "fit-policy-pma",
+        "fit-policy-pma",
+        "fit-policy-mui",
+        "fit-policy-mui",
+        "fit-policy-mui"
+      ]
+    },
+    "SW_CRITERION_NA": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-at-threshold",
+        "agr-at-threshold",
+        "agr-at-threshold",
+        "fit-mass",
+        "fit-mass",
+        "fit-volume",
+        "fit-volume",
+        "met-gold",
+        "met-gold",
+        "met-gold",
+        "met-silver",
+        "met-silver",
+        "met-silver",
+        "mon-group",
+        "mon-group",
+        "mon-group",
+        "mon-share-trading",
+        "mon-share-trading",
+        "mon-share-trading",
+        "trd-net",
+        "trd-net",
+        "trd-net",
+        "liv-goat",
+        "liv-goat",
+        "liv-goat",
+        "fsh-event",
+        "fsh-event",
+        "fsh-event",
+        "min-rights",
+        "min-rights",
+        "min-rights",
+        "ind-goods",
+        "ind-goods",
+        "ind-goods",
+        "ind-services",
+        "ind-services",
+        "ind-services",
+        "inc-2026-month",
+        "inc-2026-month",
+        "inc-2026-month",
+        "rik-no-nisab",
+        "rik-no-nisab",
+        "rik-no-nisab",
+        "liv-goat-301",
+        "liv-goat-301",
+        "liv-goat-301",
+        "liv-goat-399",
+        "liv-goat-399",
+        "liv-goat-399",
+        "liv-goat-400",
+        "liv-goat-400",
+        "liv-goat-400",
+        "agr-paid",
+        "agr-paid",
+        "agr-paid",
+        "agr-below",
+        "agr-below",
+        "agr-below",
+        "agr-missing",
+        "agr-missing",
+        "agr-missing",
+        "agr-mixed-irrigation",
+        "agr-mixed-irrigation",
+        "agr-mixed-irrigation",
+        "agr-coffee",
+        "agr-coffee",
+        "agr-coffee",
+        "fit-money-held",
+        "fit-money-held",
+        "fit-partial",
+        "fit-partial",
+        "fit-birth-after",
+        "fit-birth-after",
+        "fit-no-surplus-proof",
+        "fit-no-surplus-proof",
+        "met-haul-missing",
+        "met-haul-missing",
+        "met-haul-missing",
+        "met-just-acquired",
+        "met-just-acquired",
+        "met-just-acquired",
+        "met-low-mass-short-circuit",
+        "met-low-mass-short-circuit",
+        "met-low-mass-short-circuit",
+        "met-daily-jewelry",
+        "met-daily-jewelry",
+        "met-daily-jewelry",
+        "mon-extrema-not-simultaneous",
+        "mon-extrema-not-simultaneous",
+        "mon-extrema-not-simultaneous",
+        "mon-incomplete",
+        "mon-incomplete",
+        "mon-incomplete",
+        "mon-price-missing",
+        "mon-price-missing",
+        "mon-price-missing",
+        "mon-price-conflict",
+        "mon-price-conflict",
+        "mon-price-conflict",
+        "trd-negative-basis",
+        "trd-negative-basis",
+        "trd-negative-basis",
+        "trd-cycle-missing",
+        "trd-cycle-missing",
+        "trd-cycle-missing",
+        "liv-39-goat",
+        "liv-39-goat",
+        "liv-39-goat",
+        "liv-cattle-120",
+        "liv-cattle-120",
+        "liv-cattle-120",
+        "fsh-cost-conflict",
+        "fsh-cost-conflict",
+        "fsh-cost-conflict",
+        "min-rights-disputed",
+        "min-rights-disputed",
+        "min-rights-disputed",
+        "ind-below",
+        "ind-below",
+        "ind-below",
+        "inc-jan-unavailable",
+        "inc-jan-unavailable",
+        "inc-jan-unavailable",
+        "inc-digital",
+        "inc-digital",
+        "inc-digital",
+        "rik-heritage",
+        "rik-heritage",
+        "rik-heritage",
+        "rik-no-proof",
+        "rik-no-proof",
+        "rik-no-proof",
+        "subject-unknown",
+        "subject-unknown",
+        "subject-unknown",
+        "fit-policy-pma",
+        "fit-policy-pma",
+        "fit-policy-mui",
+        "fit-policy-mui",
+        "mon-share-covered",
+        "mon-share-covered",
+        "mon-share-covered",
+        "mon-share-coverage-mismatch",
+        "mon-share-coverage-mismatch",
+        "mon-share-coverage-mismatch",
+        "split-harvest",
+        "split-harvest",
+        "split-harvest",
+        "deduplicate",
+        "deduplicate",
+        "deduplicate",
+        "scenario-before",
+        "scenario-before",
+        "scenario-before",
+        "scenario-below",
+        "scenario-below",
+        "scenario-below",
+        "scenario-above",
+        "scenario-above",
+        "scenario-above"
+      ]
+    },
+    "SW_CUSTODY_OWNERSHIP_FAIL": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": []
+    },
+    "SW_FIT_CLASS": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "fit-mass",
+        "fit-volume",
+        "fit-money-held",
+        "fit-partial",
+        "fit-birth-after",
+        "fit-no-surplus-proof",
+        "fit-policy-pma",
+        "fit-policy-mui"
+      ]
+    },
+    "SW_INTERNAL_TRANSFER_EXCLUDED": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": []
+    },
+    "SW_MET_JEWELRY": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "met-daily-jewelry"
+      ]
+    },
+    "SW_MET_RESALE_TO_TRADE": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": []
+    },
+    "SW_MIN_CANDIDATE": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "min-rights-disputed"
+      ]
+    },
+    "SW_R002_LAWFUL": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-at-threshold",
+        "met-gold",
+        "met-silver",
+        "mon-group",
+        "mon-share-trading",
+        "trd-net",
+        "liv-goat",
+        "fsh-event",
+        "min-rights",
+        "ind-goods",
+        "ind-services",
+        "inc-2026-month",
+        "rik-no-nisab",
+        "liv-goat-301",
+        "liv-goat-399",
+        "liv-goat-400",
+        "agr-paid",
+        "agr-below",
+        "agr-missing",
+        "agr-mixed-irrigation",
+        "agr-coffee",
+        "met-haul-missing",
+        "met-just-acquired",
+        "met-low-mass-short-circuit",
+        "met-daily-jewelry",
+        "mon-extrema-not-simultaneous",
+        "mon-incomplete",
+        "mon-price-missing",
+        "mon-price-conflict",
+        "trd-negative-basis",
+        "trd-cycle-missing",
+        "liv-39-goat",
+        "liv-cattle-120",
+        "fsh-cost-conflict",
+        "min-rights-disputed",
+        "ind-below",
+        "inc-jan-unavailable",
+        "inc-digital",
+        "rik-heritage",
+        "rik-no-proof",
+        "mon-share-covered",
+        "mon-share-coverage-mismatch",
+        "split-harvest",
+        "deduplicate",
+        "scenario-before",
+        "scenario-below",
+        "scenario-above"
+      ]
+    },
+    "SW_R002_OWNERSHIP": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-at-threshold",
+        "met-gold",
+        "met-silver",
+        "mon-group",
+        "mon-share-trading",
+        "trd-net",
+        "liv-goat",
+        "fsh-event",
+        "min-rights",
+        "ind-goods",
+        "ind-services",
+        "inc-2026-month",
+        "rik-no-nisab",
+        "liv-goat-301",
+        "liv-goat-399",
+        "liv-goat-400",
+        "agr-paid",
+        "agr-below",
+        "agr-missing",
+        "agr-mixed-irrigation",
+        "agr-coffee",
+        "met-haul-missing",
+        "met-just-acquired",
+        "met-low-mass-short-circuit",
+        "met-daily-jewelry",
+        "mon-extrema-not-simultaneous",
+        "mon-incomplete",
+        "mon-price-missing",
+        "mon-price-conflict",
+        "trd-negative-basis",
+        "trd-cycle-missing",
+        "liv-39-goat",
+        "liv-cattle-120",
+        "fsh-cost-conflict",
+        "min-rights-disputed",
+        "ind-below",
+        "inc-jan-unavailable",
+        "inc-digital",
+        "rik-heritage",
+        "mon-share-covered",
+        "mon-share-coverage-mismatch",
+        "split-harvest",
+        "deduplicate",
+        "scenario-before",
+        "scenario-below",
+        "scenario-above"
+      ]
+    },
+    "SW_R004": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-at-threshold",
+        "met-gold",
+        "met-silver",
+        "mon-group",
+        "mon-share-trading",
+        "trd-net",
+        "liv-goat",
+        "fsh-event",
+        "min-rights",
+        "ind-goods",
+        "ind-services",
+        "inc-2026-month",
+        "liv-goat-301",
+        "liv-goat-399",
+        "liv-goat-400",
+        "agr-paid",
+        "agr-mixed-irrigation",
+        "met-haul-missing",
+        "met-just-acquired",
+        "mon-extrema-not-simultaneous",
+        "liv-cattle-120",
+        "mon-share-covered",
+        "mon-share-coverage-mismatch",
+        "split-harvest",
+        "deduplicate",
+        "scenario-before",
+        "scenario-above"
+      ]
+    },
+    "SW_R005": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-below",
+        "met-low-mass-short-circuit",
+        "trd-negative-basis",
+        "liv-39-goat",
+        "ind-below",
+        "scenario-below"
+      ]
+    },
+    "SW_R006": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "met-gold",
+        "met-silver",
+        "mon-group",
+        "mon-share-trading",
+        "trd-net",
+        "liv-goat",
+        "min-rights",
+        "ind-goods",
+        "ind-services",
+        "liv-goat-301",
+        "liv-goat-399",
+        "liv-goat-400",
+        "mon-price-missing",
+        "mon-price-conflict",
+        "trd-negative-basis",
+        "liv-39-goat",
+        "liv-cattle-120",
+        "ind-below",
+        "mon-share-covered",
+        "mon-share-coverage-mismatch"
+      ]
+    },
+    "SW_R007": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "met-just-acquired"
+      ]
+    },
+    "SW_R008": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-at-threshold",
+        "fit-mass",
+        "fit-volume",
+        "fsh-event",
+        "inc-2026-month",
+        "rik-no-nisab",
+        "agr-paid",
+        "agr-below",
+        "agr-missing",
+        "agr-mixed-irrigation",
+        "agr-coffee",
+        "fit-money-held",
+        "fit-partial",
+        "fit-birth-after",
+        "fit-no-surplus-proof",
+        "fsh-cost-conflict",
+        "inc-jan-unavailable",
+        "inc-digital",
+        "rik-heritage",
+        "rik-no-proof",
+        "subject-unknown",
+        "fit-policy-pma",
+        "fit-policy-mui",
+        "split-harvest",
+        "deduplicate",
+        "scenario-before",
+        "scenario-below",
+        "scenario-above"
+      ]
+    },
+    "SW_R009_SET_1": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "rik-no-nisab"
+      ]
+    },
+    "SW_R009_SET_2": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "met-gold",
+        "met-silver",
+        "mon-group",
+        "mon-share-trading",
+        "trd-net",
+        "liv-goat",
+        "min-rights",
+        "ind-goods",
+        "ind-services",
+        "liv-goat-301",
+        "liv-goat-399",
+        "liv-goat-400",
+        "liv-cattle-120",
+        "mon-share-covered",
+        "mon-share-coverage-mismatch"
+      ]
+    },
+    "SW_R009_SET_3": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-at-threshold",
+        "fsh-event",
+        "inc-2026-month",
+        "agr-paid",
+        "agr-mixed-irrigation",
+        "split-harvest",
+        "deduplicate",
+        "scenario-before",
+        "scenario-above"
+      ]
+    },
+    "SW_R009_SET_4": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "fit-mass",
+        "fit-volume",
+        "fit-money-held",
+        "fit-policy-pma",
+        "fit-policy-mui"
+      ]
+    },
+    "SW_R010_REQUIRED_FAILURE": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-below",
+        "fit-birth-after",
+        "met-just-acquired",
+        "met-low-mass-short-circuit",
+        "trd-negative-basis",
+        "liv-39-goat",
+        "ind-below",
+        "scenario-below"
+      ]
+    },
+    "SW_R017": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "met-gold",
+        "met-haul-missing",
+        "met-just-acquired",
+        "met-low-mass-short-circuit"
+      ]
+    },
+    "SW_R018_OTHER": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": []
+    },
+    "SW_R018_SILVER": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "met-silver"
+      ]
+    },
+    "SW_R024": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "mon-group",
+        "mon-group",
+        "mon-extrema-not-simultaneous",
+        "mon-extrema-not-simultaneous",
+        "mon-incomplete",
+        "mon-incomplete",
+        "mon-price-missing",
+        "mon-price-missing",
+        "mon-price-conflict",
+        "mon-price-conflict"
+      ]
+    },
+    "SW_R025": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "mon-share-trading",
+        "mon-share-covered",
+        "mon-share-coverage-mismatch"
+      ]
+    },
+    "SW_R029": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "trd-net",
+        "trd-negative-basis",
+        "trd-cycle-missing"
+      ]
+    },
+    "SW_R033": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-at-threshold",
+        "agr-paid",
+        "agr-below",
+        "agr-missing",
+        "agr-mixed-irrigation",
+        "agr-coffee",
+        "subject-unknown",
+        "split-harvest",
+        "split-harvest",
+        "deduplicate",
+        "duplicate-conflict",
+        "scenario-before",
+        "scenario-below",
+        "scenario-above"
+      ]
+    },
+    "SW_R035": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-at-threshold",
+        "split-harvest",
+        "deduplicate",
+        "scenario-before",
+        "scenario-above"
+      ]
+    },
+    "SW_R036": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-paid"
+      ]
+    },
+    "SW_R039": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "liv-goat",
+        "liv-goat-301",
+        "liv-goat-399",
+        "liv-goat-400",
+        "liv-39-goat",
+        "liv-cattle-120"
+      ]
+    },
+    "SW_R040": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": []
+    },
+    "SW_R044": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "fsh-event",
+        "fsh-cost-conflict"
+      ]
+    },
+    "SW_R047": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "min-rights"
+      ]
+    },
+    "SW_R050": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "ind-goods"
+      ]
+    },
+    "SW_R051": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "ind-services",
+        "ind-below"
+      ]
+    },
+    "SW_R055": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "inc-2026-month",
+        "inc-jan-unavailable",
+        "inc-digital"
+      ]
+    },
+    "SW_R062": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "rik-no-nisab",
+        "rik-heritage"
+      ]
+    },
+    "SW_R064_NISAB": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "fit-mass",
+        "fit-volume",
+        "rik-no-nisab",
+        "fit-money-held",
+        "fit-partial",
+        "fit-birth-after",
+        "fit-no-surplus-proof",
+        "rik-heritage",
+        "rik-no-proof",
+        "fit-policy-pma",
+        "fit-policy-mui"
+      ]
+    },
+    "SW_R100": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "mon-share-covered"
+      ]
+    },
+    "SW_RIK_CANDIDATE": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "rik-no-proof"
+      ]
+    },
+    "SW_SHARE_LONGTERM_METHOD": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": []
+    },
+    "SW_SHARE_TRADING_METHOD": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "mon-share-trading",
+        "mon-share-covered",
+        "mon-share-coverage-mismatch"
+      ]
+    },
+    "SW_SUBJECT_ENTITY": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "trd-net",
+        "ind-goods",
+        "ind-services",
+        "trd-negative-basis",
+        "trd-cycle-missing",
+        "ind-below"
+      ]
+    },
+    "SW_SUBJECT_PERSON": {
+      "positive_probe": "PASS",
+      "witness_in_primary_regression": [
+        "agr-at-threshold",
+        "fit-mass",
+        "fit-volume",
+        "met-gold",
+        "met-silver",
+        "mon-group",
+        "mon-share-trading",
+        "liv-goat",
+        "fsh-event",
+        "min-rights",
+        "inc-2026-month",
+        "rik-no-nisab",
+        "liv-goat-301",
+        "liv-goat-399",
+        "liv-goat-400",
+        "agr-paid",
+        "agr-below",
+        "agr-missing",
+        "agr-mixed-irrigation",
+        "agr-coffee",
+        "fit-money-held",
+        "fit-partial",
+        "fit-no-surplus-proof",
+        "met-haul-missing",
+        "met-just-acquired",
+        "met-low-mass-short-circuit",
+        "met-daily-jewelry",
+        "mon-extrema-not-simultaneous",
+        "mon-incomplete",
+        "mon-price-missing",
+        "mon-price-conflict",
+        "liv-39-goat",
+        "liv-cattle-120",
+        "fsh-cost-conflict",
+        "min-rights-disputed",
+        "inc-jan-unavailable",
+        "inc-digital",
+        "rik-heritage",
+        "rik-no-proof",
+        "fit-policy-pma",
+        "fit-policy-mui",
+        "mon-share-covered",
+        "mon-share-coverage-mismatch",
+        "split-harvest",
+        "deduplicate",
+        "scenario-before",
+        "scenario-below",
+        "scenario-above"
+      ]
+    }
+  },
+  "policy_trace": {
+    "BP-AGRICULTURE": [
+      "acceptance\\T2.json",
+      "acceptance\\T3.json",
+      "acceptance\\T4.json",
+      "acceptance\\incomplete.json",
+      "acceptance\\three-harvests.json",
+      "acceptance\\unknown-age.json",
+      "extended\\AT48.json",
+      "extended\\AT55.json",
+      "extended\\AT66.json",
+      "runs\\agr-at-threshold.json",
+      "runs\\agr-below.json",
+      "runs\\agr-coffee.json",
+      "runs\\agr-missing.json",
+      "runs\\agr-mixed-irrigation.json",
+      "runs\\agr-paid.json",
+      "runs\\deduplicate.json",
+      "runs\\scenario-above.json",
+      "runs\\scenario-before.json",
+      "runs\\scenario-below.json",
+      "runs\\split-harvest.json",
+      "runs\\subject-unknown.json"
+    ],
+    "BP-ASSESS-BRIDGE": [
+      "acceptance\\incomplete.json",
+      "acceptance\\purpose.json",
+      "acceptance\\unknown-age.json",
+      "extended\\AT03.json",
+      "extended\\AT04.json",
+      "extended\\AT13.json",
+      "extended\\AT14.json",
+      "extended\\AT15.json",
+      "extended\\AT17.json",
+      "extended\\AT19.json",
+      "extended\\AT21.json",
+      "extended\\AT26.json",
+      "extended\\AT27.json",
+      "extended\\AT32.json",
+      "extended\\AT35.json",
+      "extended\\AT40.json",
+      "extended\\AT41.json",
+      "extended\\AT42.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "extended\\AT55.json",
+      "extended\\AT61.json",
+      "extended\\AT62.json",
+      "extended\\AT63.json",
+      "extended\\AT64.json",
+      "extended\\AT66.json",
+      "runs\\agr-coffee.json",
+      "runs\\agr-missing.json",
+      "runs\\fit-birth-after.json",
+      "runs\\fit-no-surplus-proof.json",
+      "runs\\fit-partial.json",
+      "runs\\fsh-cost-conflict.json",
+      "runs\\inc-digital.json",
+      "runs\\inc-jan-unavailable.json",
+      "runs\\met-daily-jewelry.json",
+      "runs\\met-haul-missing.json",
+      "runs\\met-low-mass-short-circuit.json",
+      "runs\\min-rights-disputed.json",
+      "runs\\mon-economic-overlap.json",
+      "runs\\mon-extrema-not-simultaneous.json",
+      "runs\\mon-incomplete.json",
+      "runs\\mon-mixed-policy-guard.json",
+      "runs\\mon-price-conflict.json",
+      "runs\\mon-price-missing.json",
+      "runs\\rik-heritage.json",
+      "runs\\rik-no-proof.json",
+      "runs\\subject-unknown.json",
+      "runs\\trd-cycle-missing.json"
+    ],
+    "BP-BALANCE-SHEET": [
+      "extended\\AT18.json",
+      "extended\\AT32.json",
+      "extended\\AT39.json",
+      "runs\\ind-below.json",
+      "runs\\ind-goods.json",
+      "runs\\ind-services.json",
+      "runs\\trd-cycle-missing.json",
+      "runs\\trd-negative-basis.json",
+      "runs\\trd-net.json"
+    ],
+    "BP-CRITERIA-FACTS": [
+      "acceptance\\T2.json",
+      "acceptance\\T3.json",
+      "acceptance\\T4.json",
+      "acceptance\\from-income.json",
+      "acceptance\\incomplete.json",
+      "acceptance\\owner.json",
+      "acceptance\\purpose.json",
+      "acceptance\\three-harvests.json",
+      "acceptance\\unknown-age.json",
+      "extended\\AT04.json",
+      "extended\\AT12.json",
+      "extended\\AT13.json",
+      "extended\\AT17.json",
+      "extended\\AT18.json",
+      "extended\\AT19.json",
+      "extended\\AT24.json",
+      "extended\\AT26.json",
+      "extended\\AT27.json",
+      "extended\\AT32.json",
+      "extended\\AT36.json",
+      "extended\\AT40.json",
+      "extended\\AT41.json",
+      "extended\\AT42.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "extended\\AT48.json",
+      "extended\\AT55.json",
+      "extended\\AT61.json",
+      "extended\\AT62.json",
+      "extended\\AT63.json",
+      "extended\\AT64.json",
+      "extended\\AT66.json",
+      "runs\\agr-at-threshold.json",
+      "runs\\agr-below.json",
+      "runs\\agr-coffee.json",
+      "runs\\agr-missing.json",
+      "runs\\agr-mixed-irrigation.json",
+      "runs\\agr-paid.json",
+      "runs\\deduplicate.json",
+      "runs\\fsh-cost-conflict.json",
+      "runs\\fsh-event.json",
+      "runs\\inc-2026-month.json",
+      "runs\\inc-digital.json",
+      "runs\\inc-jan-unavailable.json",
+      "runs\\ind-below.json",
+      "runs\\ind-goods.json",
+      "runs\\ind-services.json",
+      "runs\\liv-39-goat.json",
+      "runs\\liv-cattle-120.json",
+      "runs\\liv-goat-301.json",
+      "runs\\liv-goat-399.json",
+      "runs\\liv-goat-400.json",
+      "runs\\liv-goat.json",
+      "runs\\met-daily-jewelry.json",
+      "runs\\met-gold.json",
+      "runs\\met-haul-missing.json",
+      "runs\\met-just-acquired.json",
+      "runs\\met-low-mass-short-circuit.json",
+      "runs\\met-silver.json",
+      "runs\\min-rights-disputed.json",
+      "runs\\min-rights.json",
+      "runs\\mon-economic-overlap.json",
+      "runs\\mon-extrema-not-simultaneous.json",
+      "runs\\mon-group.json",
+      "runs\\mon-incomplete.json",
+      "runs\\mon-mixed-policy-guard.json",
+      "runs\\mon-price-conflict.json",
+      "runs\\mon-price-missing.json",
+      "runs\\mon-share-coverage-mismatch.json",
+      "runs\\mon-share-covered.json",
+      "runs\\mon-share-trading.json",
+      "runs\\rik-heritage.json",
+      "runs\\rik-no-nisab.json",
+      "runs\\rik-no-proof.json",
+      "runs\\scenario-above.json",
+      "runs\\scenario-before.json",
+      "runs\\scenario-below.json",
+      "runs\\split-harvest.json",
+      "runs\\subject-unknown.json",
+      "runs\\trd-cycle-missing.json",
+      "runs\\trd-negative-basis.json",
+      "runs\\trd-net.json"
+    ],
+    "BP-DECIMAL": [
+      "acceptance\\T3.json",
+      "acceptance\\T4.json",
+      "acceptance\\from-income.json",
+      "acceptance\\owner.json",
+      "acceptance\\purpose.json",
+      "acceptance\\three-harvests.json",
+      "extended\\AT12.json",
+      "extended\\AT13.json",
+      "extended\\AT18.json",
+      "extended\\AT23.json",
+      "extended\\AT24.json",
+      "extended\\AT26.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "extended\\AT48.json",
+      "extended\\AT55.json",
+      "extended\\AT64.json",
+      "runs\\agr-at-threshold.json",
+      "runs\\agr-below.json",
+      "runs\\agr-paid.json",
+      "runs\\deduplicate.json",
+      "runs\\fit-birth-after.json",
+      "runs\\fit-mass.json",
+      "runs\\fit-policy-mui.json",
+      "runs\\fit-policy-pma.json",
+      "runs\\fit-volume.json",
+      "runs\\fsh-event.json",
+      "runs\\inc-2026-month.json",
+      "runs\\ind-below.json",
+      "runs\\ind-goods.json",
+      "runs\\ind-services.json",
+      "runs\\liv-39-goat.json",
+      "runs\\liv-goat-301.json",
+      "runs\\liv-goat-399.json",
+      "runs\\liv-goat-400.json",
+      "runs\\liv-goat.json",
+      "runs\\met-gold.json",
+      "runs\\met-just-acquired.json",
+      "runs\\met-low-mass-short-circuit.json",
+      "runs\\met-silver.json",
+      "runs\\min-rights.json",
+      "runs\\mon-group.json",
+      "runs\\mon-share-trading.json",
+      "runs\\rik-no-nisab.json",
+      "runs\\scenario-above.json",
+      "runs\\scenario-before.json",
+      "runs\\scenario-below.json",
+      "runs\\split-harvest.json",
+      "runs\\trd-negative-basis.json",
+      "runs\\trd-net.json"
+    ],
+    "BP-EVENT-OUTPUT": [
+      "runs\\fsh-cost-conflict.json",
+      "runs\\fsh-event.json",
+      "runs\\min-rights-disputed.json",
+      "runs\\min-rights.json"
+    ],
+    "BP-FITRAH": [
+      "extended\\AT14.json",
+      "extended\\AT15.json",
+      "extended\\AT21.json",
+      "extended\\AT23.json",
+      "runs\\fit-birth-after.json",
+      "runs\\fit-mass.json",
+      "runs\\fit-money-held.json",
+      "runs\\fit-no-surplus-proof.json",
+      "runs\\fit-partial.json",
+      "runs\\fit-policy-mui.json",
+      "runs\\fit-policy-pma.json",
+      "runs\\fit-volume.json"
+    ],
+    "BP-FOUND": [
+      "extended\\AT42.json",
+      "runs\\rik-heritage.json",
+      "runs\\rik-no-nisab.json",
+      "runs\\rik-no-proof.json"
+    ],
+    "BP-GROUPING": [
+      "acceptance\\T2.json",
+      "acceptance\\T3.json",
+      "acceptance\\T4.json",
+      "acceptance\\from-income.json",
+      "acceptance\\incomplete.json",
+      "acceptance\\owner.json",
+      "acceptance\\purpose.json",
+      "acceptance\\three-harvests.json",
+      "acceptance\\unknown-age.json",
+      "extended\\AT03.json",
+      "extended\\AT04.json",
+      "extended\\AT12.json",
+      "extended\\AT13.json",
+      "extended\\AT14.json",
+      "extended\\AT15.json",
+      "extended\\AT17.json",
+      "extended\\AT18.json",
+      "extended\\AT19.json",
+      "extended\\AT21.json",
+      "extended\\AT23.json",
+      "extended\\AT24.json",
+      "extended\\AT26.json",
+      "extended\\AT27.json",
+      "extended\\AT32.json",
+      "extended\\AT35.json",
+      "extended\\AT36.json",
+      "extended\\AT39.json",
+      "extended\\AT40.json",
+      "extended\\AT41.json",
+      "extended\\AT42.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "extended\\AT48.json",
+      "extended\\AT55.json",
+      "extended\\AT61.json",
+      "extended\\AT62.json",
+      "extended\\AT63.json",
+      "extended\\AT64.json",
+      "extended\\AT66.json",
+      "runs\\agr-at-threshold.json",
+      "runs\\agr-below.json",
+      "runs\\agr-coffee.json",
+      "runs\\agr-missing.json",
+      "runs\\agr-mixed-irrigation.json",
+      "runs\\agr-paid.json",
+      "runs\\deduplicate.json",
+      "runs\\fit-birth-after.json",
+      "runs\\fit-mass.json",
+      "runs\\fit-money-held.json",
+      "runs\\fit-no-surplus-proof.json",
+      "runs\\fit-partial.json",
+      "runs\\fit-policy-mui.json",
+      "runs\\fit-policy-pma.json",
+      "runs\\fit-volume.json",
+      "runs\\fsh-cost-conflict.json",
+      "runs\\fsh-event.json",
+      "runs\\inc-2026-month.json",
+      "runs\\inc-digital.json",
+      "runs\\inc-jan-unavailable.json",
+      "runs\\ind-below.json",
+      "runs\\ind-goods.json",
+      "runs\\ind-services.json",
+      "runs\\liv-39-goat.json",
+      "runs\\liv-cattle-120.json",
+      "runs\\liv-goat-301.json",
+      "runs\\liv-goat-399.json",
+      "runs\\liv-goat-400.json",
+      "runs\\liv-goat.json",
+      "runs\\met-daily-jewelry.json",
+      "runs\\met-gold.json",
+      "runs\\met-haul-missing.json",
+      "runs\\met-just-acquired.json",
+      "runs\\met-low-mass-short-circuit.json",
+      "runs\\met-silver.json",
+      "runs\\min-rights-disputed.json",
+      "runs\\min-rights.json",
+      "runs\\mon-economic-overlap.json",
+      "runs\\mon-extrema-not-simultaneous.json",
+      "runs\\mon-group.json",
+      "runs\\mon-incomplete.json",
+      "runs\\mon-mixed-policy-guard.json",
+      "runs\\mon-price-conflict.json",
+      "runs\\mon-price-missing.json",
+      "runs\\mon-share-coverage-mismatch.json",
+      "runs\\mon-share-covered.json",
+      "runs\\mon-share-trading.json",
+      "runs\\rik-heritage.json",
+      "runs\\rik-no-nisab.json",
+      "runs\\rik-no-proof.json",
+      "runs\\scenario-above.json",
+      "runs\\scenario-before.json",
+      "runs\\scenario-below.json",
+      "runs\\split-harvest.json",
+      "runs\\subject-unknown.json",
+      "runs\\trd-cycle-missing.json",
+      "runs\\trd-negative-basis.json",
+      "runs\\trd-net.json"
+    ],
+    "BP-HAUL": [
+      "acceptance\\T4.json",
+      "acceptance\\from-income.json",
+      "acceptance\\owner.json",
+      "acceptance\\purpose.json",
+      "extended\\AT12.json",
+      "extended\\AT13.json",
+      "extended\\AT18.json",
+      "extended\\AT19.json",
+      "extended\\AT24.json",
+      "extended\\AT26.json",
+      "extended\\AT27.json",
+      "extended\\AT36.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "extended\\AT61.json",
+      "runs\\ind-below.json",
+      "runs\\ind-goods.json",
+      "runs\\ind-services.json",
+      "runs\\liv-39-goat.json",
+      "runs\\liv-cattle-120.json",
+      "runs\\liv-goat-301.json",
+      "runs\\liv-goat-399.json",
+      "runs\\liv-goat-400.json",
+      "runs\\liv-goat.json",
+      "runs\\met-gold.json",
+      "runs\\met-just-acquired.json",
+      "runs\\met-silver.json",
+      "runs\\min-rights.json",
+      "runs\\mon-economic-overlap.json",
+      "runs\\mon-extrema-not-simultaneous.json",
+      "runs\\mon-group.json",
+      "runs\\mon-price-conflict.json",
+      "runs\\mon-price-missing.json",
+      "runs\\mon-share-coverage-mismatch.json",
+      "runs\\mon-share-covered.json",
+      "runs\\mon-share-trading.json",
+      "runs\\trd-negative-basis.json",
+      "runs\\trd-net.json"
+    ],
+    "BP-IDENTITY": [
+      "acceptance\\T1.json",
+      "acceptance\\T2.json",
+      "acceptance\\T3.json",
+      "acceptance\\T4.json",
+      "acceptance\\conflict.json",
+      "acceptance\\from-income.json",
+      "acceptance\\incomplete.json",
+      "acceptance\\owner.json",
+      "acceptance\\purpose.json",
+      "acceptance\\three-harvests.json",
+      "acceptance\\unknown-age.json",
+      "extended\\AT03.json",
+      "extended\\AT04.json",
+      "extended\\AT11.json",
+      "extended\\AT12.json",
+      "extended\\AT13.json",
+      "extended\\AT14.json",
+      "extended\\AT15.json",
+      "extended\\AT17.json",
+      "extended\\AT18.json",
+      "extended\\AT19.json",
+      "extended\\AT21.json",
+      "extended\\AT23.json",
+      "extended\\AT24.json",
+      "extended\\AT26.json",
+      "extended\\AT27.json",
+      "extended\\AT32.json",
+      "extended\\AT35.json",
+      "extended\\AT36.json",
+      "extended\\AT39.json",
+      "extended\\AT40.json",
+      "extended\\AT41.json",
+      "extended\\AT42.json",
+      "extended\\AT43.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "extended\\AT48.json",
+      "extended\\AT55.json",
+      "extended\\AT61.json",
+      "extended\\AT62.json",
+      "extended\\AT63.json",
+      "extended\\AT64.json",
+      "extended\\AT66.json",
+      "runs\\agr-at-threshold.json",
+      "runs\\agr-below.json",
+      "runs\\agr-coffee.json",
+      "runs\\agr-missing.json",
+      "runs\\agr-mixed-irrigation.json",
+      "runs\\agr-paid.json",
+      "runs\\deduplicate.json",
+      "runs\\duplicate-conflict.json",
+      "runs\\fit-birth-after.json",
+      "runs\\fit-mass.json",
+      "runs\\fit-money-held.json",
+      "runs\\fit-no-surplus-proof.json",
+      "runs\\fit-partial.json",
+      "runs\\fit-policy-mui.json",
+      "runs\\fit-policy-pma.json",
+      "runs\\fit-volume.json",
+      "runs\\fsh-cost-conflict.json",
+      "runs\\fsh-event.json",
+      "runs\\inc-2026-month.json",
+      "runs\\inc-digital.json",
+      "runs\\inc-jan-unavailable.json",
+      "runs\\ind-below.json",
+      "runs\\ind-goods.json",
+      "runs\\ind-services.json",
+      "runs\\liv-39-goat.json",
+      "runs\\liv-cattle-120.json",
+      "runs\\liv-goat-301.json",
+      "runs\\liv-goat-399.json",
+      "runs\\liv-goat-400.json",
+      "runs\\liv-goat.json",
+      "runs\\met-daily-jewelry.json",
+      "runs\\met-gold.json",
+      "runs\\met-haul-missing.json",
+      "runs\\met-just-acquired.json",
+      "runs\\met-low-mass-short-circuit.json",
+      "runs\\met-silver.json",
+      "runs\\min-rights-disputed.json",
+      "runs\\min-rights.json",
+      "runs\\mon-economic-overlap.json",
+      "runs\\mon-extrema-not-simultaneous.json",
+      "runs\\mon-group.json",
+      "runs\\mon-incomplete.json",
+      "runs\\mon-mixed-policy-guard.json",
+      "runs\\mon-price-conflict.json",
+      "runs\\mon-price-missing.json",
+      "runs\\mon-share-coverage-mismatch.json",
+      "runs\\mon-share-covered.json",
+      "runs\\mon-share-trading.json",
+      "runs\\rik-heritage.json",
+      "runs\\rik-no-nisab.json",
+      "runs\\rik-no-proof.json",
+      "runs\\scenario-above.json",
+      "runs\\scenario-before.json",
+      "runs\\scenario-below.json",
+      "runs\\split-harvest.json",
+      "runs\\subject-unknown.json",
+      "runs\\trd-cycle-missing.json",
+      "runs\\trd-negative-basis.json",
+      "runs\\trd-net.json"
+    ],
+    "BP-INCOME": [
+      "acceptance\\from-income.json",
+      "extended\\AT26.json",
+      "extended\\AT40.json",
+      "extended\\AT41.json",
+      "extended\\AT44.json",
+      "extended\\AT62.json",
+      "extended\\AT63.json",
+      "runs\\inc-2026-month.json",
+      "runs\\inc-digital.json",
+      "runs\\inc-jan-unavailable.json"
+    ],
+    "BP-LIVESTOCK": [
+      "extended\\AT17.json",
+      "extended\\AT36.json",
+      "runs\\liv-39-goat.json",
+      "runs\\liv-cattle-120.json",
+      "runs\\liv-goat-301.json",
+      "runs\\liv-goat-399.json",
+      "runs\\liv-goat-400.json",
+      "runs\\liv-goat.json"
+    ],
+    "BP-MARKET": [
+      "acceptance\\from-income.json",
+      "extended\\AT12.json",
+      "extended\\AT13.json",
+      "extended\\AT18.json",
+      "extended\\AT19.json",
+      "extended\\AT26.json",
+      "extended\\AT27.json",
+      "extended\\AT44.json",
+      "extended\\AT61.json",
+      "runs\\fsh-event.json",
+      "runs\\ind-below.json",
+      "runs\\ind-goods.json",
+      "runs\\ind-services.json",
+      "runs\\min-rights.json",
+      "runs\\mon-economic-overlap.json",
+      "runs\\mon-extrema-not-simultaneous.json",
+      "runs\\mon-group.json",
+      "runs\\mon-price-conflict.json",
+      "runs\\mon-price-missing.json",
+      "runs\\mon-share-coverage-mismatch.json",
+      "runs\\mon-share-covered.json",
+      "runs\\mon-share-trading.json",
+      "runs\\trd-negative-basis.json",
+      "runs\\trd-net.json"
+    ],
+    "BP-METAL": [
+      "acceptance\\T4.json",
+      "acceptance\\owner.json",
+      "acceptance\\purpose.json",
+      "extended\\AT04.json",
+      "extended\\AT24.json",
+      "extended\\AT26.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "extended\\AT64.json",
+      "runs\\met-daily-jewelry.json",
+      "runs\\met-gold.json",
+      "runs\\met-haul-missing.json",
+      "runs\\met-just-acquired.json",
+      "runs\\met-low-mass-short-circuit.json",
+      "runs\\met-silver.json"
+    ],
+    "BP-MONEY": [
+      "acceptance\\from-income.json",
+      "extended\\AT12.json",
+      "extended\\AT13.json",
+      "extended\\AT19.json",
+      "extended\\AT26.json",
+      "extended\\AT27.json",
+      "extended\\AT44.json",
+      "extended\\AT61.json",
+      "runs\\mon-economic-overlap.json",
+      "runs\\mon-extrema-not-simultaneous.json",
+      "runs\\mon-group.json",
+      "runs\\mon-incomplete.json",
+      "runs\\mon-mixed-policy-guard.json",
+      "runs\\mon-price-conflict.json",
+      "runs\\mon-price-missing.json"
+    ],
+    "BP-PARAMETER": [
+      "acceptance\\T2.json",
+      "acceptance\\T3.json",
+      "acceptance\\T4.json",
+      "acceptance\\from-income.json",
+      "acceptance\\incomplete.json",
+      "acceptance\\owner.json",
+      "acceptance\\purpose.json",
+      "acceptance\\three-harvests.json",
+      "acceptance\\unknown-age.json",
+      "extended\\AT04.json",
+      "extended\\AT12.json",
+      "extended\\AT13.json",
+      "extended\\AT14.json",
+      "extended\\AT15.json",
+      "extended\\AT17.json",
+      "extended\\AT18.json",
+      "extended\\AT19.json",
+      "extended\\AT21.json",
+      "extended\\AT23.json",
+      "extended\\AT24.json",
+      "extended\\AT26.json",
+      "extended\\AT27.json",
+      "extended\\AT32.json",
+      "extended\\AT36.json",
+      "extended\\AT40.json",
+      "extended\\AT41.json",
+      "extended\\AT42.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "extended\\AT48.json",
+      "extended\\AT55.json",
+      "extended\\AT61.json",
+      "extended\\AT62.json",
+      "extended\\AT63.json",
+      "extended\\AT64.json",
+      "extended\\AT66.json",
+      "runs\\agr-at-threshold.json",
+      "runs\\agr-below.json",
+      "runs\\agr-coffee.json",
+      "runs\\agr-missing.json",
+      "runs\\agr-mixed-irrigation.json",
+      "runs\\agr-paid.json",
+      "runs\\deduplicate.json",
+      "runs\\fit-birth-after.json",
+      "runs\\fit-mass.json",
+      "runs\\fit-money-held.json",
+      "runs\\fit-no-surplus-proof.json",
+      "runs\\fit-partial.json",
+      "runs\\fit-policy-mui.json",
+      "runs\\fit-policy-pma.json",
+      "runs\\fit-volume.json",
+      "runs\\fsh-cost-conflict.json",
+      "runs\\fsh-event.json",
+      "runs\\inc-2026-month.json",
+      "runs\\inc-digital.json",
+      "runs\\inc-jan-unavailable.json",
+      "runs\\ind-below.json",
+      "runs\\ind-goods.json",
+      "runs\\ind-services.json",
+      "runs\\liv-39-goat.json",
+      "runs\\liv-cattle-120.json",
+      "runs\\liv-goat-301.json",
+      "runs\\liv-goat-399.json",
+      "runs\\liv-goat-400.json",
+      "runs\\liv-goat.json",
+      "runs\\met-daily-jewelry.json",
+      "runs\\met-gold.json",
+      "runs\\met-haul-missing.json",
+      "runs\\met-just-acquired.json",
+      "runs\\met-low-mass-short-circuit.json",
+      "runs\\met-silver.json",
+      "runs\\min-rights-disputed.json",
+      "runs\\min-rights.json",
+      "runs\\mon-economic-overlap.json",
+      "runs\\mon-extrema-not-simultaneous.json",
+      "runs\\mon-group.json",
+      "runs\\mon-incomplete.json",
+      "runs\\mon-mixed-policy-guard.json",
+      "runs\\mon-price-conflict.json",
+      "runs\\mon-price-missing.json",
+      "runs\\mon-share-coverage-mismatch.json",
+      "runs\\mon-share-covered.json",
+      "runs\\mon-share-trading.json",
+      "runs\\rik-heritage.json",
+      "runs\\rik-no-nisab.json",
+      "runs\\rik-no-proof.json",
+      "runs\\scenario-above.json",
+      "runs\\scenario-before.json",
+      "runs\\scenario-below.json",
+      "runs\\split-harvest.json",
+      "runs\\subject-unknown.json",
+      "runs\\trd-cycle-missing.json",
+      "runs\\trd-negative-basis.json",
+      "runs\\trd-net.json"
+    ],
+    "BP-SCENARIO": [
+      "acceptance\\T4.json",
+      "acceptance\\from-income.json",
+      "acceptance\\owner.json",
+      "acceptance\\purpose.json",
+      "extended\\AT12.json",
+      "extended\\AT23.json",
+      "extended\\AT26.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "runs\\mon-economic-overlap.json"
+    ],
+    "BP-SECURITIES": [
+      "extended\\AT26.json",
+      "extended\\AT44.json",
+      "runs\\mon-mixed-policy-guard.json",
+      "runs\\mon-share-coverage-mismatch.json",
+      "runs\\mon-share-covered.json",
+      "runs\\mon-share-trading.json"
+    ],
+    "BP-T1-FACTS": [
+      "acceptance\\T1.json",
+      "acceptance\\T2.json",
+      "acceptance\\T3.json",
+      "acceptance\\T4.json",
+      "acceptance\\conflict.json",
+      "acceptance\\from-income.json",
+      "acceptance\\incomplete.json",
+      "acceptance\\owner.json",
+      "acceptance\\purpose.json",
+      "acceptance\\three-harvests.json",
+      "acceptance\\unknown-age.json",
+      "extended\\AT03.json",
+      "extended\\AT04.json",
+      "extended\\AT11.json",
+      "extended\\AT12.json",
+      "extended\\AT13.json",
+      "extended\\AT14.json",
+      "extended\\AT15.json",
+      "extended\\AT17.json",
+      "extended\\AT18.json",
+      "extended\\AT19.json",
+      "extended\\AT21.json",
+      "extended\\AT23.json",
+      "extended\\AT24.json",
+      "extended\\AT26.json",
+      "extended\\AT27.json",
+      "extended\\AT32.json",
+      "extended\\AT35.json",
+      "extended\\AT36.json",
+      "extended\\AT39.json",
+      "extended\\AT40.json",
+      "extended\\AT41.json",
+      "extended\\AT42.json",
+      "extended\\AT43.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "extended\\AT48.json",
+      "extended\\AT55.json",
+      "extended\\AT61.json",
+      "extended\\AT62.json",
+      "extended\\AT63.json",
+      "extended\\AT64.json",
+      "extended\\AT66.json",
+      "runs\\agr-at-threshold.json",
+      "runs\\agr-below.json",
+      "runs\\agr-coffee.json",
+      "runs\\agr-missing.json",
+      "runs\\agr-mixed-irrigation.json",
+      "runs\\agr-paid.json",
+      "runs\\deduplicate.json",
+      "runs\\duplicate-conflict.json",
+      "runs\\fit-birth-after.json",
+      "runs\\fit-mass.json",
+      "runs\\fit-money-held.json",
+      "runs\\fit-no-surplus-proof.json",
+      "runs\\fit-partial.json",
+      "runs\\fit-policy-mui.json",
+      "runs\\fit-policy-pma.json",
+      "runs\\fit-volume.json",
+      "runs\\fsh-cost-conflict.json",
+      "runs\\fsh-event.json",
+      "runs\\inc-2026-month.json",
+      "runs\\inc-digital.json",
+      "runs\\inc-jan-unavailable.json",
+      "runs\\ind-below.json",
+      "runs\\ind-goods.json",
+      "runs\\ind-services.json",
+      "runs\\liv-39-goat.json",
+      "runs\\liv-cattle-120.json",
+      "runs\\liv-goat-301.json",
+      "runs\\liv-goat-399.json",
+      "runs\\liv-goat-400.json",
+      "runs\\liv-goat.json",
+      "runs\\met-daily-jewelry.json",
+      "runs\\met-gold.json",
+      "runs\\met-haul-missing.json",
+      "runs\\met-just-acquired.json",
+      "runs\\met-low-mass-short-circuit.json",
+      "runs\\met-silver.json",
+      "runs\\min-rights-disputed.json",
+      "runs\\min-rights.json",
+      "runs\\mon-economic-overlap.json",
+      "runs\\mon-extrema-not-simultaneous.json",
+      "runs\\mon-group.json",
+      "runs\\mon-incomplete.json",
+      "runs\\mon-mixed-policy-guard.json",
+      "runs\\mon-price-conflict.json",
+      "runs\\mon-price-missing.json",
+      "runs\\mon-share-coverage-mismatch.json",
+      "runs\\mon-share-covered.json",
+      "runs\\mon-share-trading.json",
+      "runs\\rik-heritage.json",
+      "runs\\rik-no-nisab.json",
+      "runs\\rik-no-proof.json",
+      "runs\\scenario-above.json",
+      "runs\\scenario-before.json",
+      "runs\\scenario-below.json",
+      "runs\\split-harvest.json",
+      "runs\\subject-unknown.json",
+      "runs\\trd-cycle-missing.json",
+      "runs\\trd-negative-basis.json",
+      "runs\\trd-net.json"
+    ],
+    "BP-T1-SELECT": [
+      "acceptance\\conflict.json",
+      "extended\\AT11.json",
+      "extended\\AT39.json",
+      "extended\\AT43.json",
+      "extended\\AT55.json",
+      "runs\\duplicate-conflict.json"
+    ],
+    "BP-VALIDATION": [
+      "acceptance\\T1.json",
+      "acceptance\\T2.json",
+      "acceptance\\T3.json",
+      "acceptance\\T4.json",
+      "acceptance\\conflict.json",
+      "acceptance\\from-income.json",
+      "acceptance\\incomplete.json",
+      "acceptance\\owner.json",
+      "acceptance\\purpose.json",
+      "acceptance\\three-harvests.json",
+      "acceptance\\unknown-age.json",
+      "extended\\AT03.json",
+      "extended\\AT04.json",
+      "extended\\AT11.json",
+      "extended\\AT12.json",
+      "extended\\AT13.json",
+      "extended\\AT14.json",
+      "extended\\AT15.json",
+      "extended\\AT17.json",
+      "extended\\AT18.json",
+      "extended\\AT19.json",
+      "extended\\AT21.json",
+      "extended\\AT23.json",
+      "extended\\AT24.json",
+      "extended\\AT26.json",
+      "extended\\AT27.json",
+      "extended\\AT32.json",
+      "extended\\AT35.json",
+      "extended\\AT36.json",
+      "extended\\AT39.json",
+      "extended\\AT40.json",
+      "extended\\AT41.json",
+      "extended\\AT42.json",
+      "extended\\AT43.json",
+      "extended\\AT44.json",
+      "extended\\AT46.json",
+      "extended\\AT48.json",
+      "extended\\AT55.json",
+      "extended\\AT61.json",
+      "extended\\AT62.json",
+      "extended\\AT63.json",
+      "extended\\AT64.json",
+      "extended\\AT66.json",
+      "runs\\agr-at-threshold.json",
+      "runs\\agr-below.json",
+      "runs\\agr-coffee.json",
+      "runs\\agr-missing.json",
+      "runs\\agr-mixed-irrigation.json",
+      "runs\\agr-paid.json",
+      "runs\\deduplicate.json",
+      "runs\\duplicate-conflict.json",
+      "runs\\fit-birth-after.json",
+      "runs\\fit-mass.json",
+      "runs\\fit-money-held.json",
+      "runs\\fit-no-surplus-proof.json",
+      "runs\\fit-partial.json",
+      "runs\\fit-policy-mui.json",
+      "runs\\fit-policy-pma.json",
+      "runs\\fit-volume.json",
+      "runs\\fsh-cost-conflict.json",
+      "runs\\fsh-event.json",
+      "runs\\inc-2026-month.json",
+      "runs\\inc-digital.json",
+      "runs\\inc-jan-unavailable.json",
+      "runs\\ind-below.json",
+      "runs\\ind-goods.json",
+      "runs\\ind-services.json",
+      "runs\\liv-39-goat.json",
+      "runs\\liv-cattle-120.json",
+      "runs\\liv-goat-301.json",
+      "runs\\liv-goat-399.json",
+      "runs\\liv-goat-400.json",
+      "runs\\liv-goat.json",
+      "runs\\met-daily-jewelry.json",
+      "runs\\met-gold.json",
+      "runs\\met-haul-missing.json",
+      "runs\\met-just-acquired.json",
+      "runs\\met-low-mass-short-circuit.json",
+      "runs\\met-silver.json",
+      "runs\\min-rights-disputed.json",
+      "runs\\min-rights.json",
+      "runs\\mon-economic-overlap.json",
+      "runs\\mon-extrema-not-simultaneous.json",
+      "runs\\mon-group.json",
+      "runs\\mon-incomplete.json",
+      "runs\\mon-mixed-policy-guard.json",
+      "runs\\mon-price-conflict.json",
+      "runs\\mon-price-missing.json",
+      "runs\\mon-share-coverage-mismatch.json",
+      "runs\\mon-share-covered.json",
+      "runs\\mon-share-trading.json",
+      "runs\\rik-heritage.json",
+      "runs\\rik-no-nisab.json",
+      "runs\\rik-no-proof.json",
+      "runs\\scenario-above.json",
+      "runs\\scenario-before.json",
+      "runs\\scenario-below.json",
+      "runs\\split-harvest.json",
+      "runs\\subject-unknown.json",
+      "runs\\trd-cycle-missing.json",
+      "runs\\trd-negative-basis.json",
+      "runs\\trd-net.json"
+    ]
+  }
+}

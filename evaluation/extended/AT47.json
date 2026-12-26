@@ -1,0 +1,258 @@
+{
+  "input": {
+    "schema_version": "1.0",
+    "case_id": "case-example",
+    "case_revision": 1,
+    "context": {
+      "assessment_at": "2026-12-13T12:00:00+07:00",
+      "timezone": "Asia/Jakarta",
+      "jurisdiction_id": "ID",
+      "institution_scope_id": null,
+      "requested_profile_id": "profile_ID_MAIN_v1",
+      "parameter_dataset_id": "ID-ACADEMIC-2026-v1",
+      "period": {
+        "start": "2026-12-13T00:00:00+07:00",
+        "end": "2026-12-14T00:00:00+07:00",
+        "calendar": "HIJRI",
+        "calendar_dataset_id": "UMM_AL_QURA_HIJRIDATE_2_5_0",
+        "coverage_declared": "COMPLETE"
+      },
+      "mode": "SIMULATION",
+      "synthetic": true
+    },
+    "subjects": [
+      {
+        "subject_id": "subject-example",
+        "subject_type": "PERSON",
+        "muslim_status": "TRUE",
+        "business_muslim_ownership_fraction": null,
+        "age_role": "ADULT",
+        "guardian_subject_id": null,
+        "evidence_ids": [
+          "ev-example"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev-example",
+        "kind": "TEST_FIXTURE",
+        "description": "Fakta hipotetis untuk uji.",
+        "source_id": null,
+        "passage_id": null,
+        "document_date": null,
+        "issuer": null
+      }
+    ],
+    "assets": [
+      {
+        "asset_id": "account-a",
+        "snapshot_id": "snapshot-account-a",
+        "snapshot_at": "2026-12-13T12:00:00+07:00",
+        "kind": "BANK_BALANCE",
+        "purpose": "SAVING",
+        "owner": {
+          "subject_id": "subject-example",
+          "relationship": "OWN",
+          "share_fraction": "1",
+          "disputed": "FALSE",
+          "control_restricted": "FALSE"
+        },
+        "source_facts": {
+          "activity_description": "Kegiatan hipotetis yang halal.",
+          "declared_lawfulness": "LAWFUL",
+          "evidence_ids": [
+            "ev-example"
+          ]
+        },
+        "quantity": {
+          "value": "50000000",
+          "unit": "IDR"
+        },
+        "valuation": null,
+        "history": {
+          "start": "2024-01-01T00:00:00+07:00",
+          "end": "2026-12-13T12:00:00+07:00",
+          "granularity": "EVERY_CHANGE",
+          "coverage_declared": "COMPLETE",
+          "observations": [],
+          "ownership_events": [
+            {
+              "event_id": "acquired-example",
+              "at": "2024-01-01T00:00:00+07:00",
+              "event_kind": "ACQUIRED",
+              "quantity": null,
+              "counterparty_id": null,
+              "evidence_ids": [
+                "ev-example"
+              ]
+            }
+          ],
+          "evidence_ids": [
+            "ev-example"
+          ],
+          "interval_minima": [
+            {
+              "interval_id": "balance-interval",
+              "from": "2024-01-01T00:00:00+07:00",
+              "to": "2026-12-13T12:00:00+07:00",
+              "scope_id": "scope-MON-0",
+              "member_asset_ids": [
+                "account-a",
+                "account-b"
+              ],
+              "minimum_balance": {
+                "value": "90000000",
+                "unit": "IDR"
+              },
+              "balance_coverage": "COMPLETE_INTERVAL",
+              "maximum_threshold_record_id": "gold-history",
+              "boundary_convention": "CLOSED_OPEN",
+              "evidence_ids": [
+                "ev-example"
+              ],
+              "description": "Minimum hipotetis interval."
+            }
+          ]
+        },
+        "pledge": {
+          "state": "NONE",
+          "sharia_contract_declared": "UNKNOWN",
+          "holder_subject_id": null,
+          "ownership_retained": "UNKNOWN",
+          "evidence_ids": []
+        },
+        "metal": null,
+        "security": null,
+        "evidence_ids": [
+          "ev-example"
+        ]
+      },
+      {
+        "asset_id": "account-b",
+        "snapshot_id": "snapshot-account-b",
+        "snapshot_at": "2026-12-13T12:00:00+07:00",
+        "kind": "CASH",
+        "purpose": "SAVING",
+        "owner": {
+          "subject_id": "subject-example",
+          "relationship": "OWN",
+          "share_fraction": "1",
+          "disputed": "FALSE",
+          "control_restricted": "FALSE"
+        },
+        "source_facts": {
+          "activity_description": "Kegiatan hipotetis yang halal.",
+          "declared_lawfulness": "LAWFUL",
+          "evidence_ids": [
+            "ev-example"
+          ]
+        },
+        "quantity": {
+          "value": "50000000",
+          "unit": "IDR"
+        },
+        "valuation": null,
+        "history": {
+          "start": "2024-01-01T00:00:00+07:00",
+          "end": "2026-12-13T12:00:00+07:00",
+          "granularity": "EVERY_CHANGE",
+          "coverage_declared": "COMPLETE",
+          "observations": [],
+          "ownership_events": [
+            {
+              "event_id": "acquired-example",
+              "at": "2024-01-01T00:00:00+07:00",
+              "event_kind": "ACQUIRED",
+              "quantity": null,
+              "counterparty_id": null,
+              "evidence_ids": [
+                "ev-example"
+              ]
+            }
+          ],
+          "evidence_ids": [
+            "ev-example"
+          ]
+        },
+        "pledge": {
+          "state": "NONE",
+          "sharia_contract_declared": "UNKNOWN",
+          "holder_subject_id": null,
+          "ownership_retained": "UNKNOWN",
+          "evidence_ids": []
+        },
+        "metal": null,
+        "security": null,
+        "evidence_ids": [
+          "ev-example"
+        ]
+      }
+    ],
+    "completeness_declarations": [
+      {
+        "scope_id": "scope-MON-0",
+        "subject_id": "subject-example",
+        "domain_hint": "MON",
+        "period": {
+          "start": "2026-12-13T00:00:00+07:00",
+          "end": "2026-12-14T00:00:00+07:00",
+          "calendar": "HIJRI",
+          "calendar_dataset_id": "UMM_AL_QURA_HIJRIDATE_2_5_0",
+          "coverage_declared": "COMPLETE"
+        },
+        "all_relevant_items_declared": "TRUE",
+        "basis": "TEST_FIXTURE",
+        "evidence_ids": [
+          "ev-example"
+        ],
+        "member_entity_ids": [
+          "account-a",
+          "account-b"
+        ]
+      }
+    ],
+    "market_observations": [
+      {
+        "observation_id": "price-gold",
+        "commodity": "GOLD_MAAL",
+        "at": "2026-12-13T12:00:00+07:00",
+        "value": "1000000",
+        "unit": "IDR_PER_G_GOLD",
+        "jurisdiction_id": "ID",
+        "evidence_id": "ev-example"
+      }
+    ],
+    "market_interval_observations": [
+      {
+        "observation_id": "gold-history",
+        "from": "2024-01-01T00:00:00+07:00",
+        "to": "2026-12-13T12:00:00+07:00",
+        "maximum_gold_price": "1000000",
+        "unit": "IDR_PER_G_GOLD",
+        "jurisdiction_id": "ID",
+        "evidence_id": "ev-example"
+      }
+    ]
+  },
+  "result": {
+    "comparisons": [
+      {
+        "comparison_id": "comparison-1",
+        "baseline_assessment_id": "assessment-1",
+        "alternative_assessment_id": "assessment-1",
+        "comparable": true,
+        "comparison_kind": "PARAMETER_SENSITIVITY",
+        "delta": {
+          "value": "-2500000.000",
+          "unit": "IDR"
+        },
+        "change_summary": "money → money (status berubah: ESTABLISHED → NOT_ESTABLISHED) (selisih -2500000.000 IDR) (sensitivitas parameter akhir; histori dasar tetap tidak berubah)",
+        "baseline_statement": "Kewajiban terbukti dalam lingkup penilaian.",
+        "alternative_statement": "Syarat yang diperlukan tidak terpenuhi dalam lingkup penilaian.",
+        "reason_codes": [],
+        "reasoning_step_ids": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "pdf_pages": 57,
+  "pdf_text_characters": 160236,
+  "pdf_out_of_bounds_lines": [],
+  "required_findings_present": {
+    "44 PASS": true,
+    "40 PASS": true,
+    "45 PASS": true,
+    "71 spesifikasi": true,
+    "REVIEW_REQUIRED": true,
+    "blocks_tasks": true
+  },
+  "toc_has_entries": true,
+  "visual_sample_pages_inspected": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    21,
+    36,
+    57
+  ],
+  "xlsx_sheet_count": 19,
+  "xlsx_sheets": [
+    "00_Overview",
+    "01_Classes",
+    "02_Object_Properties",
+    "03_Data_Properties",
+    "04_Vocabulary",
+    "05_Migration",
+    "06_Logical_Rules",
+    "07_Concrete_SWRL",
+    "08_Policies",
+    "09_Parameters",
+    "10_Livestock",
+    "11_Input_Fields",
+    "12_Competency_Questions",
+    "13_Acceptance_Specs",
+    "14_Legacy_Cases",
+    "15_Gap_Behavior",
+    "16_Source_Registry",
+    "17_Rule_Traceability",
+    "18_Invariants"
+  ],
+  "xlsx_class_rows": 146,
+  "xlsx_acceptance_rows": 71,
+  "status": "PASS"
+}

@@ -1,0 +1,45 @@
+Requirement already satisfied: fastapi==0.141.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 2)) (0.141.1)
+Requirement already satisfied: uvicorn==0.52.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 3)) (0.52.1)
+Requirement already satisfied: jsonschema==4.26.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 4)) (4.26.0)
+Requirement already satisfied: hijridate==2.5.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 5)) (2.5.0)
+Requirement already satisfied: rdflib==7.6.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 6)) (7.6.0)
+Requirement already satisfied: owlrl==7.1.4 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 7)) (7.1.4)
+Requirement already satisfied: pyshacl==0.30.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 8)) (0.30.1)
+Requirement already satisfied: tzdata==2026.6 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 9)) (2026.6)
+Requirement already satisfied: starlette>=0.46.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (1.10.0)
+Requirement already satisfied: pydantic>=2.9.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (2.14.4)
+Requirement already satisfied: typing-extensions>=4.8.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (4.16.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (0.4.5)
+Requirement already satisfied: annotated-doc>=0.0.2 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (0.0.7)
+Requirement already satisfied: click>=7.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from uvicorn==0.52.1->-r requirements.txt (line 3)) (8.5.1)
+Requirement already satisfied: h11>=0.8 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from uvicorn==0.52.1->-r requirements.txt (line 3)) (0.16.0)
+Requirement already satisfied: attrs>=22.2.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (26.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (2026.9.1)
+Requirement already satisfied: pyparsing<4,>=2.1.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from rdflib==7.6.0->-r requirements.txt (line 6)) (3.3.3)
+Requirement already satisfied: packaging>=21.3 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pyshacl==0.30.1->-r requirements.txt (line 8)) (26.4)
+Requirement already satisfied: prettytable>=3.7.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pyshacl==0.30.1->-r requirements.txt (line 8)) (3.19.0)
+Requirement already satisfied: wcwidth>=0.3.5 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from prettytable>=3.7.0->pyshacl==0.30.1->-r requirements.txt (line 8)) (0.9.6)
+Requirement already satisfied: annotated-types>=0.6.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pydantic>=2.9.0->fastapi==0.141.1->-r requirements.txt (line 2)) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pydantic>=2.9.0->fastapi==0.141.1->-r requirements.txt (line 2)) (2.50.5)
+Requirement already satisfied: html5rdf<2,>=1.2 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from rdflib[html]!=7.1.2,<8.0,>=7.1.1->pyshacl==0.30.1->-r requirements.txt (line 8)) (1.2.1)
+Requirement already satisfied: anyio<5,>=4.0.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from starlette>=0.46.0->fastapi==0.141.1->-r requirements.txt (line 2)) (4.16.0)
+Requirement already satisfied: idna>=2.8 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from anyio<5,>=4.0.0->starlette>=0.46.0->fastapi==0.141.1->-r requirements.txt (line 2)) (3.22)
+INFO:     Started server process [18332]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54620 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54621 - "GET /v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54622 - "GET /knowledge.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54623 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60386 - "GET /v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57916 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57916 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51544 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57916 - "GET /examples.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51544 - "GET /v1/knowledge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56642 - "GET /assets/plus-jakarta-sans-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56642 - "GET /assets/source-serif-4-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57916 - "GET /assets/source-serif-4-italic.woff2 HTTP/1.1" 200 OK

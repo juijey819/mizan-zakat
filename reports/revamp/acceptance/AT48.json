@@ -1,0 +1,329 @@
+{
+  "status": "PASS",
+  "checked": {
+    "baseline": {
+      "run": "run-8022060ded5049fe8544",
+      "steps": 17,
+      "conclusions": 12,
+      "witnesses": [
+        "SW_FIT_CLASS",
+        "SW_SUBJECT_PERSON",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R064_NISAB",
+        "SW_R008",
+        "SW_CRITERION_MET",
+        "SW_CRITERION_MET",
+        "SW_CRITERION_MET",
+        "SW_R009_SET_4"
+      ]
+    },
+    "alternative": {
+      "run": "run-73ee8277f32241178f71",
+      "steps": 16,
+      "conclusions": 11,
+      "witnesses": [
+        "SW_FIT_CLASS",
+        "SW_SUBJECT_PERSON",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R064_NISAB",
+        "SW_R008",
+        "SW_CRITERION_MET",
+        "SW_CRITERION_MET",
+        "SW_CRITERION_MET",
+        "SW_R009_SET_4"
+      ]
+    },
+    "AT55": {
+      "run": "run-8fe9e15b58d54348b3a7",
+      "steps": 37,
+      "conclusions": 22,
+      "witnesses": [
+        "SW_R025",
+        "SW_SHARE_TRADING_METHOD",
+        "SW_R033",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_R008",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R009_SET_3",
+        "SW_R036"
+      ]
+    },
+    "T1": {
+      "run": "run-73bd9d36d512443892be",
+      "steps": 5,
+      "conclusions": 1,
+      "witnesses": [
+        "SW_R033"
+      ]
+    },
+    "T2": {
+      "run": "run-32781f120217458b8445",
+      "steps": 17,
+      "conclusions": 10,
+      "witnesses": [
+        "SW_R033",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_R008",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R009_SET_3"
+      ]
+    },
+    "benchmark": {
+      "run": "run-634141c070134fd487a0",
+      "steps": 41,
+      "conclusions": 25,
+      "witnesses": [
+        "SW_R024",
+        "SW_R024",
+        "SW_R055",
+        "SW_R055",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_R008",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R009_SET_3"
+      ]
+    },
+    "harvest-ton": {
+      "run": "run-c00a4a5432584baf9a55",
+      "steps": 20,
+      "conclusions": 12,
+      "witnesses": [
+        "SW_R033",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_R008",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R009_SET_3",
+        "SW_R035"
+      ]
+    },
+    "industrial-components": {
+      "run": "run-c4556207a5d14818bddc",
+      "steps": 19,
+      "conclusions": 12,
+      "witnesses": [
+        "SW_R050",
+        "SW_SUBJECT_ENTITY",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_R006",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R009_SET_2"
+      ]
+    },
+    "missing-date": {
+      "run": "run-a65d64d7f358491996b5",
+      "steps": 15,
+      "conclusions": 10,
+      "witnesses": [
+        "SW_R055",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R008",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA"
+      ]
+    },
+    "missing-purpose": {
+      "run": "run-d734ba52711545fc8253",
+      "steps": 25,
+      "conclusions": 14,
+      "witnesses": [
+        "SW_R055",
+        "SW_R055",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_R008",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R009_SET_3"
+      ]
+    },
+    "no-document": {
+      "run": "run-57bc2c24c05942049c21",
+      "steps": 21,
+      "conclusions": 12,
+      "witnesses": [
+        "SW_R024",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_R006",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R009_SET_2"
+      ]
+    },
+    "one-history-two-accounts": {
+      "run": "run-1bac84eba453474e87f7",
+      "steps": 23,
+      "conclusions": 12,
+      "witnesses": [
+        "SW_R024",
+        "SW_R024",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA"
+      ]
+    },
+    "recovery-recent": {
+      "run": "run-da94c283f3f74966bcde",
+      "steps": 20,
+      "conclusions": 11,
+      "witnesses": [
+        "SW_R024",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_R007",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R010_REQUIRED_FAILURE"
+      ]
+    },
+    "recovery-unknown": {
+      "run": "run-30af9e3b54ca4535aac1",
+      "steps": 19,
+      "conclusions": 10,
+      "witnesses": [
+        "SW_R024",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA"
+      ]
+    },
+    "three-payments": {
+      "run": "run-441db32e8fe9431dbb38",
+      "steps": 27,
+      "conclusions": 16,
+      "witnesses": [
+        "SW_R055",
+        "SW_R055",
+        "SW_R055",
+        "SW_R055",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_R008",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R009_SET_3"
+      ]
+    },
+    "master": {
+      "run": "run-d897650782f8471dabe0",
+      "steps": 107,
+      "conclusions": 70,
+      "witnesses": [
+        "SW_INTERNAL_TRANSFER_EXCLUDED",
+        "SW_R024",
+        "SW_R024",
+        "SW_R017",
+        "SW_MET_RESALE_TO_TRADE",
+        "SW_R025",
+        "SW_SHARE_LONGTERM_METHOD",
+        "SW_R055",
+        "SW_R055",
+        "SW_INTERNAL_TRANSFER_EXCLUDED",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_SUBJECT_PERSON",
+        "SW_CUSTODY_OWNERSHIP_FAIL",
+        "SW_R005",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R010_REQUIRED_FAILURE",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R005",
+        "SW_R006",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R010_REQUIRED_FAILURE",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R006",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_SUBJECT_PERSON",
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL",
+        "SW_R004",
+        "SW_R008",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_CRITERION_NA",
+        "SW_R009_SET_3"
+      ]
+    }
+  },
+  "negative_controls": 3
+}

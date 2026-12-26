@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+app="$PWD"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+cp -r evaluation/supplied/tools "$work/"
+cd "$work"
+mkdir evaluation
+src="$app/evaluation/input-v1.3.2.owl"
+python tools/prepare.py "$src"
+for artifact in zakat-integrated.owl zakat-integrated-test.owl; do
+ cmp "ontology/$artifact" "$app/ontology/$artifact"
+done
+python tools/audit.py fixtures
+cp_jars=".:$app/engine/build/*"
+javac -cp "$cp_jars" tools/Verify.java -d .
+verify(){
+ java -Dlogback.configurationFile="$app/engine/logback.xml" -Xmx1600m -cp "$cp_jars" Verify "$src" "$@" | grep -E '^AUDIT|^ISOLATION|^RESULT'
+}
+verify
+verify fixtures/probes.owl fixtures/queries.txt

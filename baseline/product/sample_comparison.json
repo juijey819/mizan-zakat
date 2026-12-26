@@ -1,0 +1,45 @@
+{
+  "artifact_kind": "EXPECTED_COMPARISON_FIXTURE",
+  "execution_status": "NOT_RUN",
+  "comparison": {
+    "comparison_id": "comparison-demo",
+    "baseline_assessment_id": "assessment-demo",
+    "alternative_assessment_id": "assessment-demo-alt",
+    "comparable": true,
+    "comparison_kind": "FACT_CHANGE",
+    "change_summary": "Satu fakta jumlah panen653→652kg; pemilik, periode, unit, profil dan parameter tetap.",
+    "baseline_statement": "65.3kg gabah; ESTABLISHED",
+    "alternative_statement": "0kg gabah; NOT_ESTABLISHED",
+    "delta": {
+      "value": "-65.3",
+      "unit": "KG_PADDY"
+    },
+    "reason_codes": [
+      "SAME_SCOPE_AND_UNIT",
+      "NISAB_BOUNDARY_CROSSED"
+    ],
+    "reasoning_step_ids": [
+      "step-scenario-expected"
+    ]
+  },
+  "expected_step": {
+    "step_id": "step-scenario-expected",
+    "kind": "SCENARIO_COMPARISON",
+    "execution_state": "EXPECTED_NOT_RUN",
+    "rule_ids": [
+      "R069",
+      "R070"
+    ],
+    "axiom_ids": [],
+    "input_fact_pointers": [
+      "/harvests/0/quantity"
+    ],
+    "input_step_ids": [],
+    "output_statement": "0-65.3=-65.3 kg pada dua hasil yang kompatibel.",
+    "parameter_ids": [],
+    "source_passage_ids": [],
+    "evidence_basis": "EXPECTED_FIXTURE",
+    "engine_evidence_ref": null,
+    "witness": null
+  }
+}

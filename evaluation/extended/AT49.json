@@ -1,0 +1,1 @@
+{"injected": "EngineError worker timeout", "http": 503, "response": {"execution_status": "FAILED", "code": "TRACE_INCOMPLETE", "message": "Pellet tidak dapat memberikan bukti lengkap. Hasil ditahan."}}

@@ -1,0 +1,6335 @@
+{
+  "spec_version": "1.0-design-baseline",
+  "namespace": "https://example.org/ahaf/zakat#",
+  "ontology_iri": "https://example.org/ahaf/zakat/core",
+  "namespace_note": "Reserved example.org namespace is deliberate; local IRI mapper must load files offline; change before public deployment only by versioned migration. No website ownership claim.",
+  "status": "DESIGN_CATALOG_NOT_FULLY_REASONER_VALIDATED",
+  "classes": [
+    {
+      "id": "ZakatCategory",
+      "parent": "owl:Thing",
+      "definition_id": "Taksonomi kategori zakat",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN02"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "FitrahCategory",
+      "parent": "ZakatCategory",
+      "definition_id": "Kategori zakat jiwa",
+      "module": "FIT",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT01"
+      ],
+      "source_ids": [
+        "S02",
+        "S21"
+      ]
+    },
+    {
+      "id": "MaalCategory",
+      "parent": "ZakatCategory",
+      "definition_id": "Kategori zakat harta",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN02"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "MetalCategory",
+      "parent": "MaalCategory",
+      "definition_id": "Kelompok logam mulia",
+      "module": "MET",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET01"
+      ],
+      "source_ids": [
+        "S02",
+        "S08"
+      ]
+    },
+    {
+      "id": "GoldCategory",
+      "parent": "MetalCategory",
+      "definition_id": "Emas",
+      "module": "MET",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET02"
+      ],
+      "source_ids": [
+        "S02",
+        "S22"
+      ]
+    },
+    {
+      "id": "SilverCategory",
+      "parent": "MetalCategory",
+      "definition_id": "Perak",
+      "module": "MET",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET03"
+      ],
+      "source_ids": [
+        "S02",
+        "S22"
+      ]
+    },
+    {
+      "id": "OtherMetalCategory",
+      "parent": "MetalCategory",
+      "definition_id": "Logam mulia lain",
+      "module": "MET",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET04"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "MoneySecuritiesCategory",
+      "parent": "MaalCategory",
+      "definition_id": "Kelompok uang dan efek",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON04"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "MoneyCategory",
+      "parent": "MoneySecuritiesCategory",
+      "definition_id": "Uang/simpanan",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON02"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "SecuritiesCategory",
+      "parent": "MoneySecuritiesCategory",
+      "definition_id": "Surat berharga",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON03"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "TradeCategory",
+      "parent": "MaalCategory",
+      "definition_id": "Perniagaan",
+      "module": "TRD",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "TRD01"
+      ],
+      "source_ids": [
+        "S09"
+      ]
+    },
+    {
+      "id": "AgricultureCategory",
+      "parent": "MaalCategory",
+      "definition_id": "Pertanian/perkebunan/kehutanan",
+      "module": "AGR",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "LivestockFisheryCategory",
+      "parent": "MaalCategory",
+      "definition_id": "Kelompok peternakan/perikanan",
+      "module": "LIV",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV02",
+        "FSH01"
+      ],
+      "source_ids": [
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "id": "LivestockCategory",
+      "parent": "LivestockFisheryCategory",
+      "definition_id": "Peternakan",
+      "module": "LIV",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "FisheryCategory",
+      "parent": "LivestockFisheryCategory",
+      "definition_id": "Perikanan",
+      "module": "FSH",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FSH01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "MiningCategory",
+      "parent": "MaalCategory",
+      "definition_id": "Pertambangan",
+      "module": "MIN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MIN01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "IndustrialCategory",
+      "parent": "MaalCategory",
+      "definition_id": "Perindustrian",
+      "module": "IND",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "IND01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "IndustrialGoodsCategory",
+      "parent": "IndustrialCategory",
+      "definition_id": "Produksi barang",
+      "module": "IND",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "IND02"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "IndustrialServiceCategory",
+      "parent": "IndustrialCategory",
+      "definition_id": "Produksi jasa",
+      "module": "IND",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "IND03"
+      ],
+      "source_ids": [
+        "S02",
+        "S04"
+      ]
+    },
+    {
+      "id": "IncomeCategory",
+      "parent": "MaalCategory",
+      "definition_id": "Pendapatan/jasa",
+      "module": "INC",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC01"
+      ],
+      "source_ids": [
+        "S05",
+        "S35",
+        "S36"
+      ]
+    },
+    {
+      "id": "RikazCategory",
+      "parent": "MaalCategory",
+      "definition_id": "Rikaz",
+      "module": "RIK",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "RIK01"
+      ],
+      "source_ids": [
+        "S02",
+        "S14"
+      ]
+    },
+    {
+      "id": "Subject",
+      "parent": "owl:Thing",
+      "definition_id": "Subjek asesmen",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN01"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "Person",
+      "parent": "Subject",
+      "definition_id": "Orang; tidak otomatis muzaki wajib",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN01"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "BusinessEntity",
+      "parent": "Subject",
+      "definition_id": "Badan usaha",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN01"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "Household",
+      "parent": "owl:Thing",
+      "definition_id": "Kelompok jiwa untuk asesmen fitrah",
+      "module": "FIT",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT06"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "Asset",
+      "parent": "owl:Thing",
+      "definition_id": "Harta yang dapat dinilai",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ]
+    },
+    {
+      "id": "MetalAsset",
+      "parent": "Asset",
+      "definition_id": "Logam mulia",
+      "module": "MET",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET01"
+      ],
+      "source_ids": [
+        "S02",
+        "S08"
+      ]
+    },
+    {
+      "id": "GoldAsset",
+      "parent": "MetalAsset",
+      "definition_id": "Emas",
+      "module": "MET",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET02"
+      ],
+      "source_ids": [
+        "S02",
+        "S22"
+      ]
+    },
+    {
+      "id": "SilverAsset",
+      "parent": "MetalAsset",
+      "definition_id": "Perak",
+      "module": "MET",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET03"
+      ],
+      "source_ids": [
+        "S02",
+        "S22"
+      ]
+    },
+    {
+      "id": "OtherMetalAsset",
+      "parent": "MetalAsset",
+      "definition_id": "Logam mulia lain",
+      "module": "MET",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET04"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "MoneyAsset",
+      "parent": "Asset",
+      "definition_id": "Uang atau simpanan",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON01"
+      ],
+      "source_ids": [
+        "S02",
+        "S17"
+      ]
+    },
+    {
+      "id": "CashAsset",
+      "parent": "MoneyAsset",
+      "definition_id": "Uang tunai",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON01"
+      ],
+      "source_ids": [
+        "S02",
+        "S17"
+      ]
+    },
+    {
+      "id": "SavingsAsset",
+      "parent": "MoneyAsset",
+      "definition_id": "Tabungan",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON01"
+      ],
+      "source_ids": [
+        "S02",
+        "S17"
+      ]
+    },
+    {
+      "id": "DepositAsset",
+      "parent": "MoneyAsset",
+      "definition_id": "Deposito",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON01"
+      ],
+      "source_ids": [
+        "S02",
+        "S17"
+      ]
+    },
+    {
+      "id": "DigitalBalance",
+      "parent": "MoneyAsset",
+      "definition_id": "Saldo dompet digital",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON01"
+      ],
+      "source_ids": [
+        "S02",
+        "S17"
+      ]
+    },
+    {
+      "id": "SecurityAsset",
+      "parent": "Asset",
+      "definition_id": "Surat berharga",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON03"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "ShareAsset",
+      "parent": "SecurityAsset",
+      "definition_id": "Saham",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON07"
+      ],
+      "source_ids": [
+        "S02",
+        "S12",
+        "S42",
+        "S65"
+      ]
+    },
+    {
+      "id": "FundAsset",
+      "parent": "SecurityAsset",
+      "definition_id": "Reksadana",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON08"
+      ],
+      "source_ids": [
+        "S13"
+      ]
+    },
+    {
+      "id": "InventorySnapshot",
+      "parent": "AssetSnapshot",
+      "definition_id": "Peran stok untuk dijual pada snapshot tertentu; bahan fisik aset tetap dimodelkan pada Asset.",
+      "module": "TRD",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "TRD04"
+      ],
+      "source_ids": [
+        "S02",
+        "S17"
+      ]
+    },
+    {
+      "id": "ReceivableAsset",
+      "parent": "Asset",
+      "definition_id": "Piutang",
+      "module": "TRD",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "TRD04"
+      ],
+      "source_ids": [
+        "S02",
+        "S17"
+      ]
+    },
+    {
+      "id": "FixedUseSnapshot",
+      "parent": "AssetSnapshot",
+      "definition_id": "Peran penggunaan tetap pada snapshot; perubahan tujuan tidak mengubah jenis fisik aset secara global.",
+      "module": "TRD",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "TRD02"
+      ],
+      "source_ids": [
+        "S02",
+        "S09"
+      ]
+    },
+    {
+      "id": "AgriculturalOutput",
+      "parent": "Asset",
+      "definition_id": "Hasil pertanian",
+      "module": "AGR",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "PlantationOutput",
+      "parent": "AgriculturalOutput",
+      "definition_id": "Hasil perkebunan",
+      "module": "AGR",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "ForestryOutput",
+      "parent": "AgriculturalOutput",
+      "definition_id": "Hasil kehutanan",
+      "module": "AGR",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "LivestockAsset",
+      "parent": "Asset",
+      "definition_id": "Kelompok ternak",
+      "module": "LIV",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "CamelHerd",
+      "parent": "LivestockAsset",
+      "definition_id": "Kelompok unta",
+      "module": "LIV",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV04"
+      ],
+      "source_ids": [
+        "S03",
+        "S24"
+      ]
+    },
+    {
+      "id": "CattleHerd",
+      "parent": "LivestockAsset",
+      "definition_id": "Kelompok sapi/kerbau",
+      "module": "LIV",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV02"
+      ],
+      "source_ids": [
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "id": "HorseHerd",
+      "parent": "LivestockAsset",
+      "definition_id": "Kelompok kuda",
+      "module": "LIV",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV02"
+      ],
+      "source_ids": [
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "id": "GoatHerd",
+      "parent": "LivestockAsset",
+      "definition_id": "Kelompok kambing",
+      "module": "LIV",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV05"
+      ],
+      "source_ids": [
+        "S03"
+      ]
+    },
+    {
+      "id": "FisheryOutput",
+      "parent": "Asset",
+      "definition_id": "Hasil perikanan",
+      "module": "FSH",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FSH01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "CulturedFishOutput",
+      "parent": "FisheryOutput",
+      "definition_id": "Budidaya",
+      "module": "FSH",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FSH01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "CaughtFishOutput",
+      "parent": "FisheryOutput",
+      "definition_id": "Tangkapan",
+      "module": "FSH",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FSH01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "MiningOutput",
+      "parent": "Asset",
+      "definition_id": "Hasil tambang",
+      "module": "MIN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MIN01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "FoundObject",
+      "parent": "Asset",
+      "definition_id": "Temuan yang belum diklasifikasikan",
+      "module": "RIK",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "RIK01"
+      ],
+      "source_ids": [
+        "S02",
+        "S14"
+      ]
+    },
+    {
+      "id": "RikazAsset",
+      "parent": "FoundObject",
+      "definition_id": "Temuan dengan kriteria rikaz",
+      "module": "RIK",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "RIK01"
+      ],
+      "source_ids": [
+        "S02",
+        "S14"
+      ]
+    },
+    {
+      "id": "IncomeEvent",
+      "parent": "owl:Thing",
+      "definition_id": "Penerimaan penghasilan sebagai arus, bukan saldo",
+      "module": "INC",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC01",
+        "XAS03"
+      ],
+      "source_ids": [
+        "S05",
+        "S35",
+        "S36",
+        "S02"
+      ]
+    },
+    {
+      "id": "SalaryEvent",
+      "parent": "IncomeEvent",
+      "definition_id": "Penerimaan gaji",
+      "module": "INC",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC01"
+      ],
+      "source_ids": [
+        "S05",
+        "S35",
+        "S36"
+      ]
+    },
+    {
+      "id": "ProfessionalIncomeEvent",
+      "parent": "IncomeEvent",
+      "definition_id": "Honor/jasa",
+      "module": "INC",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC01"
+      ],
+      "source_ids": [
+        "S05",
+        "S35",
+        "S36"
+      ]
+    },
+    {
+      "id": "DigitalIncomeEvent",
+      "parent": "IncomeEvent",
+      "definition_id": "Ekonomi kreatif digital",
+      "module": "INC",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC08"
+      ],
+      "source_ids": [
+        "S19",
+        "S44"
+      ]
+    },
+    {
+      "id": "OwnershipRecord",
+      "parent": "owl:Thing",
+      "definition_id": "Pernyataan hak pada pemilik, aset, bagian dan interval tertentu; kepastian dan bukti eksplisit terpisah.",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S37",
+        "S32"
+      ]
+    },
+    {
+      "id": "AssetSnapshot",
+      "parent": "owl:Thing",
+      "definition_id": "Keadaan aset pada tanggal tertentu",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS02",
+        "XAS04"
+      ],
+      "source_ids": [
+        "S02",
+        "S32",
+        "S28"
+      ]
+    },
+    {
+      "id": "Liability",
+      "parent": "owl:Thing",
+      "definition_id": "Kewajiban keuangan",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN09"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "CurrentLiability",
+      "parent": "Liability",
+      "definition_id": "Kewajiban jangka pendek",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN09"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "FinancialStatement",
+      "parent": "owl:Thing",
+      "definition_id": "Neraca pada tanggal haul",
+      "module": "TRD",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "TRD02"
+      ],
+      "source_ids": [
+        "S02",
+        "S09"
+      ]
+    },
+    {
+      "id": "HarvestEvent",
+      "parent": "owl:Thing",
+      "definition_id": "Kejadian panen",
+      "module": "AGR",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR01",
+        "FSH03"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "DiscoveryEvent",
+      "parent": "owl:Thing",
+      "definition_id": "Peristiwa temuan",
+      "module": "RIK",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "RIK03"
+      ],
+      "source_ids": [
+        "S02",
+        "S25"
+      ]
+    },
+    {
+      "id": "ZakatAssessment",
+      "parent": "owl:Thing",
+      "definition_id": "Unit evaluasi pada satu AssessmentContext; kategori terpilih wajib hanya untuk penilaian kewajiban/perhitungan.",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "ClassificationAssessment",
+      "parent": "ZakatAssessment",
+      "definition_id": "Aktivitas T1 yang menghasilkan ClassificationResult; dapat berakhir ambigu atau belum terklasifikasi.",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN02"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "ObligationAssessment",
+      "parent": "ZakatAssessment",
+      "definition_id": "Aktivitas T2 terhadap satu kategori dan CategoryPolicy dalam konteks yang tetap.",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ]
+    },
+    {
+      "id": "CalculationAssessment",
+      "parent": "ZakatAssessment",
+      "definition_id": "Aktivitas T3 menggunakan hasil T2 dan parameter terpilih yang cocok.",
+      "module": "TRD",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "TRD02"
+      ],
+      "source_ids": [
+        "S02",
+        "S09"
+      ]
+    },
+    {
+      "id": "ScenarioAssessment",
+      "parent": "ZakatAssessment",
+      "definition_id": "Aktivitas T4 pada konteks skenario yang terpisah dari konteks baseline.",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ]
+    },
+    {
+      "id": "AssessmentGroup",
+      "parent": "owl:Thing",
+      "definition_id": "Basis kelompok aset per subjek dan scope",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS01",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S32"
+      ]
+    },
+    {
+      "id": "CriterionEvaluation",
+      "parent": "owl:Thing",
+      "definition_id": "Evaluasi satu Criterion pada satu assessment dan run; menyimpan met/notMet/notRequired/unknown.",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03",
+        "GEN04",
+        "GEN05"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ]
+    },
+    {
+      "id": "Criterion",
+      "parent": "owl:Thing",
+      "definition_id": "Syarat zakat",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ]
+    },
+    {
+      "id": "NisabCriterion",
+      "parent": "Criterion",
+      "definition_id": "Ambang kategori",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN04"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "HaulCriterion",
+      "parent": "Criterion",
+      "definition_id": "Periode kepemilikan",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN05"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "OwnershipCriterion",
+      "parent": "Criterion",
+      "definition_id": "Milik penuh",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ]
+    },
+    {
+      "id": "LawfulnessCriterion",
+      "parent": "Criterion",
+      "definition_id": "Asal halal",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ]
+    },
+    {
+      "id": "FitrahSurplusCriterion",
+      "parent": "Criterion",
+      "definition_id": "Kelebihan kebutuhan pokok",
+      "module": "FIT",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT02"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "ZakatParameter",
+      "parent": "owl:Thing",
+      "definition_id": "Nilai acuan berunit dan berversi",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN10",
+        "GEN11"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "NisabParameter",
+      "parent": "ZakatParameter",
+      "definition_id": "Batas nisab",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN04"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "RateParameter",
+      "parent": "ZakatParameter",
+      "definition_id": "Kadar atau tarif",
+      "module": "MET",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET02"
+      ],
+      "source_ids": [
+        "S02",
+        "S22"
+      ]
+    },
+    {
+      "id": "FitrahParameter",
+      "parent": "ZakatParameter",
+      "definition_id": "Besaran per jiwa",
+      "module": "FIT",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT03"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40"
+      ]
+    },
+    {
+      "id": "PriceParameter",
+      "parent": "ZakatParameter",
+      "definition_id": "Harga untuk kesetaraan nilai",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON09"
+      ],
+      "source_ids": [
+        "S18",
+        "S06"
+      ]
+    },
+    {
+      "id": "LivestockBand",
+      "parent": "ZakatParameter",
+      "definition_id": "Rentang ternak dan paket keluaran",
+      "module": "LIV",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV04",
+        "LIV05"
+      ],
+      "source_ids": [
+        "S03",
+        "S24"
+      ]
+    },
+    {
+      "id": "CalculationResult",
+      "parent": "owl:Thing",
+      "definition_id": "Basis, nilai hasil, satuan",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "ReasoningStep",
+      "parent": "owl:Thing",
+      "definition_id": "Fakta dan aturan yang digunakan",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "KnowledgeRule",
+      "parent": "owl:Thing",
+      "definition_id": "Versi immutable definisi aturan domain atau kontrol teknis beserta jenis, status dan passage/sumber desain.",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "KnowledgeSource",
+      "parent": "owl:Thing",
+      "definition_id": "Versi immutable dokumen sumber dengan penerbit, judul, URL, tanggal, cakupan, dan digest bila byte tersedia.",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN07",
+        "XAS06"
+      ],
+      "source_ids": [
+        "S20",
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "SourcePassage",
+      "parent": "owl:Thing",
+      "definition_id": "Lokasi dalil, pasal, halaman",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "FiqhOpinion",
+      "parent": "owl:Thing",
+      "definition_id": "Pendapat dan ruang lingkup",
+      "module": "MET",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET08"
+      ],
+      "source_ids": [
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "ConflictRecord",
+      "parent": "owl:Thing",
+      "definition_id": "Ketidaksesuaian sumber",
+      "module": "LIV",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV06",
+        "MON07"
+      ],
+      "source_ids": [
+        "S03",
+        "S10",
+        "S02",
+        "S12",
+        "S42",
+        "S65"
+      ]
+    },
+    {
+      "id": "StandardProfile",
+      "parent": "owl:Thing",
+      "definition_id": "Versi, metode, yurisdiksi",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN10",
+        "GEN11"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "Scenario",
+      "parent": "owl:Thing",
+      "definition_id": "Perubahan hipotesis",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ]
+    },
+    {
+      "id": "ScenarioComparison",
+      "parent": "owl:Thing",
+      "definition_id": "Pembandingan hasil terpisah",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ]
+    },
+    {
+      "id": "AssessmentStatus",
+      "parent": "owl:Thing",
+      "definition_id": "Superclass abstrak vocabulary status multidimensi; tidak dipakai sebagai satu status campuran.",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS05"
+      ],
+      "source_ids": [
+        "S28",
+        "S31"
+      ]
+    },
+    {
+      "id": "CriterionStatus",
+      "parent": "owl:Thing",
+      "definition_id": "Vocabulary status syarat",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS05"
+      ],
+      "source_ids": [
+        "S28",
+        "S31"
+      ]
+    },
+    {
+      "id": "AssetPurpose",
+      "parent": "owl:Thing",
+      "definition_id": "Tujuan penggunaan aset",
+      "module": "TRD",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "TRD01",
+        "MET08"
+      ],
+      "source_ids": [
+        "S09",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "IrrigationMethod",
+      "parent": "owl:Thing",
+      "definition_id": "Cara pengairan",
+      "module": "AGR",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR03"
+      ],
+      "source_ids": [
+        "S02",
+        "S23"
+      ]
+    },
+    {
+      "id": "HusbandryMethod",
+      "parent": "owl:Thing",
+      "definition_id": "Cara pemeliharaan ternak",
+      "module": "LIV",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "Unit",
+      "parent": "owl:Thing",
+      "definition_id": "Satuan terkontrol",
+      "module": "FIT",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT03",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40",
+        "S32"
+      ]
+    },
+    {
+      "id": "PledgeRecord",
+      "parent": "owl:Thing",
+      "definition_id": "Catatan akad gadai dengan pemberi gadai, pemegang, aset dan interval; bukan jenis catatan kepemilikan.",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN12",
+        "GEN13"
+      ],
+      "source_ids": [
+        "S41"
+      ]
+    },
+    {
+      "id": "OwnershipClaim",
+      "parent": "OwnershipRecord",
+      "definition_id": "Hak yang belum terbukti; tidak langsung menjadi milik penuh",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN14"
+      ],
+      "source_ids": [
+        "S02",
+        "S41",
+        "S08"
+      ]
+    },
+    {
+      "id": "BalanceObservation",
+      "parent": "owl:Thing",
+      "definition_id": "Observasi nilai kelompok aset pada suatu waktu; tidak diwajibkan menunjuk tepat satu Asset.",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN15",
+        "GEN16"
+      ],
+      "source_ids": [
+        "S47",
+        "S48",
+        "S62",
+        "S02"
+      ]
+    },
+    {
+      "id": "TransferEvent",
+      "parent": "owl:Thing",
+      "definition_id": "Arus internal aset; sumber/tujuan dan identitas event",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS09"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S32"
+      ]
+    },
+    {
+      "id": "ShareHolding",
+      "parent": "AssetSnapshot",
+      "definition_id": "Snapshot kepemilikan saham dengan tujuan dan sektor",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON11",
+        "MON12",
+        "MON13"
+      ],
+      "source_ids": [
+        "S42",
+        "S02"
+      ]
+    },
+    {
+      "id": "Issuer",
+      "parent": "BusinessEntity",
+      "definition_id": "Emiten saham, sektor dan cakupan zakat perusahaan",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON14",
+        "MON16"
+      ],
+      "source_ids": [
+        "S42"
+      ]
+    },
+    {
+      "id": "ShareZakatCoverage",
+      "parent": "owl:Thing",
+      "definition_id": "Bukti cakupan kewajiban saham tertentu oleh emiten pada periode tertentu; bukan validasi pembayaran umum.",
+      "module": "MON",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON14",
+        "XAS11"
+      ],
+      "source_ids": [
+        "S42"
+      ]
+    },
+    {
+      "id": "IncomeLedger",
+      "parent": "owl:Thing",
+      "definition_id": "Kumpulan penerimaan unik selama periode penilaian",
+      "module": "INC",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC17"
+      ],
+      "source_ids": [
+        "S05",
+        "S39",
+        "S45"
+      ]
+    },
+    {
+      "id": "EssentialNeedsRecord",
+      "parent": "owl:Thing",
+      "definition_id": "Kebutuhan pokok penanggung, periode dan sumber nilai",
+      "module": "FIT",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT14",
+        "INC11"
+      ],
+      "source_ids": [
+        "S40",
+        "S02",
+        "S39"
+      ]
+    },
+    {
+      "id": "LegalReferral",
+      "parent": "owl:Thing",
+      "definition_id": "Kebutuhan rujukan otoritas untuk temuan/cagar budaya",
+      "module": "RIK",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "RIK06"
+      ],
+      "source_ids": [
+        "S55"
+      ]
+    },
+    {
+      "id": "PolicyDecision",
+      "parent": "owl:Thing",
+      "definition_id": "Pemilihan default akademik, alternatif, status konflik",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN18",
+        "XAS15"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04",
+        "S40",
+        "S42",
+        "S45",
+        "S32",
+        "S39"
+      ]
+    },
+    {
+      "id": "ValuationObservation",
+      "parent": "owl:Thing",
+      "definition_id": "Nilai, unit, kualitas, tanggal dan sumber harga",
+      "module": "GEN",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN17"
+      ],
+      "source_ids": [
+        "S45",
+        "S46",
+        "S62",
+        "S18"
+      ]
+    },
+    {
+      "id": "InputIssue",
+      "parent": "owl:Thing",
+      "definition_id": "Temuan kelengkapan, konflik, tipe data atau referensi",
+      "module": "XAS",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS16"
+      ],
+      "source_ids": [
+        "S28",
+        "S31",
+        "S32"
+      ]
+    },
+    {
+      "id": "LuqatahCandidate",
+      "parent": "FoundObject",
+      "definition_id": "Temuan dengan pemilik potensial; bukan rikaz otomatis",
+      "module": "RIK",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "RIK05"
+      ],
+      "source_ids": [
+        "S56",
+        "S14"
+      ]
+    },
+    {
+      "id": "CulturalHeritageSuspect",
+      "parent": "FoundObject",
+      "definition_id": "Dugaan cagar budaya; belum ditetapkan",
+      "module": "RIK",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "RIK06"
+      ],
+      "source_ids": [
+        "S55"
+      ]
+    },
+    {
+      "id": "IndustrySegment",
+      "parent": "owl:Thing",
+      "definition_id": "Segmen barang/jasa dan komponen laporan yang terpisah",
+      "module": "IND",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "IND06"
+      ],
+      "source_ids": [
+        "S02",
+        "S04"
+      ]
+    },
+    {
+      "id": "AssessmentContext",
+      "parent": "owl:Thing",
+      "definition_id": "Subjek, periode, profil, snapshot dan versi input yang dipakai bersama dalam satu evaluasi.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "AssessmentPeriod",
+      "parent": "owl:Thing",
+      "definition_id": "Batas awal/akhir, jenis kalender, zona waktu dan basis kejadian/periode penilaian.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ReasoningRun",
+      "parent": "owl:Thing",
+      "definition_id": "Satu eksekusi terhadap context, ontology, aturan, parameter dan engine yang dipin versinya.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "CategoryPolicy",
+      "parent": "owl:Thing",
+      "definition_id": "Aturan kategori yang dimiliki tepat satu StandardProfile; berisi kriteria, basis, metode dan dukungan.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ClassificationResult",
+      "parent": "owl:Thing",
+      "definition_id": "Hasil T1 berkonteks: kandidat, kategori terpilih, ambiguitas dan sumber alasan.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "SubjectSnapshot",
+      "parent": "owl:Thing",
+      "definition_id": "Fakta subjek yang berlaku pada konteks/tanggal penilaian; status agama dan kemandirian bukan fakta global sepanjang masa.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ResponsibilityRecord",
+      "parent": "owl:Thing",
+      "definition_id": "Pernyataan hubungan nafkah untuk penanggung, jiwa, periode dan bukti tertentu.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "FitrahPersonAssessment",
+      "parent": "ObligationAssessment",
+      "definition_id": "Penilaian T2 satu jiwa pada cutoff dan hubungan nafkah eksplisit.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "FactAssertion",
+      "parent": "owl:Thing",
+      "definition_id": "Pernyataan fakta dengan identitas, payload atau triple, asal dan scope; bukan klaim benar karena hanya dicatat.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "InputFact",
+      "parent": "FactAssertion",
+      "definition_id": "Fakta yang dilaporkan atau diperoleh dari sumber data sebelum reasoning.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "DerivedFact",
+      "parent": "FactAssertion",
+      "definition_id": "Fakta yang dihasilkan oleh entailment, rule, validasi atau perhitungan yang tercatat.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "EvidenceBundle",
+      "parent": "owl:Thing",
+      "definition_id": "Paket alasan hasil dengan fakta, parameter, aturan/aksioma dan passage yang benar-benar mendukung.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "InferenceJustification",
+      "parent": "owl:Thing",
+      "definition_id": "Dukungan logis yang diverifikasi bagi suatu entailment; dibedakan dari event rule firing.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ValidationReport",
+      "parent": "owl:Thing",
+      "definition_id": "Hasil pemeriksaan input atau output terhadap shape/kontrak yang dipin.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "AnimalDueItem",
+      "parent": "owl:Thing",
+      "definition_id": "Satu komponen keluaran ternak: spesies, jumlah, umur/kualitas; tidak dijumlah sebagai uang tanpa valuasi.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "BasisComponent",
+      "parent": "owl:Thing",
+      "definition_id": "Keikutsertaan satu snapshot/event/liability dalam basis kategori dengan tanda include/exclude dan alasan.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "DecisionStatus",
+      "parent": "AssessmentStatus",
+      "definition_id": "Dimensi keputusan kewajiban: established/notEstablished/undetermined.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "InputStatus",
+      "parent": "AssessmentStatus",
+      "definition_id": "Dimensi mutu input: valid/incomplete/invalid.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ReadinessStatus",
+      "parent": "AssessmentStatus",
+      "definition_id": "Dimensi dukungan automation: executable/reviewRequired/unsupported.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ExecutionStatus",
+      "parent": "AssessmentStatus",
+      "definition_id": "Dimensi eksekusi: success/failed/notRun.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "CompletenessStatus",
+      "parent": "AssessmentStatus",
+      "definition_id": "Dimensi cakupan laporan: complete/partial.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "CoverageStatus",
+      "parent": "AssessmentStatus",
+      "definition_id": "Dimensi bukti cakupan kewajiban yang sama oleh perusahaan.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ClassificationStatus",
+      "parent": "AssessmentStatus",
+      "definition_id": "Dimensi hasil klasifikasi: unique/ambiguous/unclassified.",
+      "module": "TECH",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "AcceptableCriterionEvaluation",
+      "parent": "CriterionEvaluation",
+      "definition_id": "Defined class: criterionStatus value met OR notRequired; bukan hasil closure data kurang.",
+      "module": "TECH",
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "FailedCriterionEvaluation",
+      "parent": "CriterionEvaluation",
+      "definition_id": "Defined class: criterionStatus value notMet; kegagalan harus positif eksplisit.",
+      "module": "TECH",
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "SubjectEligibilityCriterion",
+      "parent": "Criterion",
+      "definition_id": "Kelayakan subjek untuk kategori dan periode tersebut.",
+      "module": "TECH",
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "FitrahTimeCriterion",
+      "parent": "Criterion",
+      "definition_id": "Kehidupan pada batas Ramadan/Syawal sesuai profil.",
+      "module": "TECH",
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ResponsibilityCriterion",
+      "parent": "Criterion",
+      "definition_id": "Hubungan penanggung dan jiwa pada konteks fitrah.",
+      "module": "TECH",
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "CalculationPermittedAssessment",
+      "parent": "CalculationAssessment",
+      "definition_id": "Defined class: berbasis ObligationAssessment established dan readiness executable pada konteks sama; gate teknis juga harus lolos.",
+      "module": "TECH",
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    }
+  ],
+  "object_properties": [
+    {
+      "id": "hasOwnershipRecord",
+      "domain": "Asset",
+      "range": "OwnershipRecord",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "many; temporal",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S37",
+        "S32"
+      ]
+    },
+    {
+      "id": "recordOwner",
+      "domain": "OwnershipRecord",
+      "range": "Subject",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "one recorded owner per record",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S37",
+        "S32"
+      ]
+    },
+    {
+      "id": "recordAsset",
+      "domain": "OwnershipRecord",
+      "range": "Asset",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "one asset per record",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S32"
+      ]
+    },
+    {
+      "id": "hasMember",
+      "domain": "Household",
+      "range": "Person",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "membership, not automatically obligation",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT06"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "hasResponsibilityRecord",
+      "domain": "SubjectSnapshot",
+      "range": "ResponsibilityRecord",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Hubungan nafkah mempunyai periode, pihak dan bukti; bukan Person→Person global.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT06"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "hasSnapshot",
+      "domain": "Asset",
+      "range": "AssetSnapshot",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "one or more snapshots",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ],
+      "inverse": "snapshotOf"
+    },
+    {
+      "id": "snapshotOf",
+      "domain": "AssetSnapshot",
+      "range": "Asset",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "inverse hasSnapshot",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ],
+      "inverse": "hasSnapshot"
+    },
+    {
+      "id": "snapshotOwner",
+      "domain": "AssetSnapshot",
+      "range": "Subject",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "owner-specific normalized snapshot",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S32"
+      ]
+    },
+    {
+      "id": "hasIncomeEvent",
+      "domain": "Subject",
+      "range": "IncomeEvent",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "per receipt",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC07"
+      ],
+      "source_ids": [
+        "S05",
+        "S36"
+      ]
+    },
+    {
+      "id": "originatesFromIncome",
+      "domain": "AssetSnapshot",
+      "range": "IncomeEvent",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "potential overlap, not exemption",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS03"
+      ],
+      "source_ids": [
+        "S02",
+        "S05"
+      ]
+    },
+    {
+      "id": "hasPurpose",
+      "domain": "AssetSnapshot",
+      "range": "AssetPurpose",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "can have multiple historical purposes, snapshot scoped",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET08",
+        "TRD01"
+      ],
+      "source_ids": [
+        "S15",
+        "S16",
+        "S09"
+      ]
+    },
+    {
+      "id": "hasIrrigationMethod",
+      "domain": "HarvestEvent",
+      "range": "IrrigationMethod",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Metode pengairan terkait panen yang sedang dinilai, bukan tipe fisik hasil sepanjang masa.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR03"
+      ],
+      "source_ids": [
+        "S02",
+        "S23"
+      ]
+    },
+    {
+      "id": "hasHusbandryMethod",
+      "domain": "AssetSnapshot",
+      "range": "HusbandryMethod",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Karakteristik pada snapshot; cek snapshotOf LivestockAsset pada rule. Bukan atribut permanen.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "hasHarvestOutput",
+      "domain": "HarvestEvent",
+      "range": "Asset",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "output link",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR01",
+        "FSH03"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "hasFoundObject",
+      "domain": "DiscoveryEvent",
+      "range": "FoundObject",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "classification candidate",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "RIK01"
+      ],
+      "source_ids": [
+        "S02",
+        "S14"
+      ]
+    },
+    {
+      "id": "hasFinancialStatement",
+      "domain": "BusinessEntity",
+      "range": "FinancialStatement",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "date-scoped",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "TRD02"
+      ],
+      "source_ids": [
+        "S02",
+        "S09"
+      ]
+    },
+    {
+      "id": "hasCurrentAsset",
+      "domain": "FinancialStatement",
+      "range": "AssetSnapshot",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "current asset components",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN08",
+        "TRD02"
+      ],
+      "source_ids": [
+        "S02",
+        "S09"
+      ]
+    },
+    {
+      "id": "hasCurrentLiability",
+      "domain": "FinancialStatement",
+      "range": "CurrentLiability",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "current liabilities only",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN09",
+        "TRD02"
+      ],
+      "source_ids": [
+        "S02",
+        "S09"
+      ]
+    },
+    {
+      "id": "proposedCategory",
+      "domain": "ClassificationResult",
+      "range": "ZakatCategory",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Kandidat tersimpan pada hasil klasifikasi berkonteks/profile; bukan AssetSnapshot global.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN02",
+        "MET10",
+        "TRD05"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S16"
+      ]
+    },
+    {
+      "id": "contextSubject",
+      "domain": "AssessmentContext",
+      "range": "Subject",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Subjek disimpan sekali pada konteks; pemeriksaan output menelusuri assessmentContext.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN01",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S32"
+      ]
+    },
+    {
+      "id": "contextHousehold",
+      "domain": "AssessmentContext",
+      "range": "Household",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Household adalah konteks kumpulan jiwa, bukan muzaki wajib secara otomatis.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT06"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "contextIncludesSnapshot",
+      "domain": "AssessmentContext",
+      "range": "AssetSnapshot",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Input snapshot diisolasi per context.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ]
+    },
+    {
+      "id": "contextIncludesIncome",
+      "domain": "AssessmentContext",
+      "range": "IncomeEvent",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Input penerimaan diisolasi per context.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC07"
+      ],
+      "source_ids": [
+        "S05",
+        "S36"
+      ]
+    },
+    {
+      "id": "assessesCategory",
+      "domain": "ZakatAssessment",
+      "range": "ZakatCategory",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "one category per atomic assessment",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN02",
+        "XAS01"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "hasGroup",
+      "domain": "ZakatAssessment",
+      "range": "AssessmentGroup",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "group basis",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS01"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "includesSnapshot",
+      "domain": "AssessmentGroup",
+      "range": "AssetSnapshot",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "unique per scope, checked externally",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S32"
+      ]
+    },
+    {
+      "id": "requiresCriterion",
+      "domain": "CategoryPolicy",
+      "range": "Criterion",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Kriteria berada pada kebijakan kategori berprofil, bukan kategori universal.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03",
+        "GEN06"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ]
+    },
+    {
+      "id": "evaluatesCriterion",
+      "domain": "CriterionEvaluation",
+      "range": "Criterion",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "one criterion",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03",
+        "GEN04"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ]
+    },
+    {
+      "id": "hasEvaluation",
+      "domain": "ZakatAssessment",
+      "range": "CriterionEvaluation",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "multiple",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03",
+        "XAS05"
+      ],
+      "source_ids": [
+        "S02",
+        "S37",
+        "S28",
+        "S31"
+      ]
+    },
+    {
+      "id": "criterionStatus",
+      "domain": "CriterionEvaluation",
+      "range": "CriterionStatus",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "functional on finalized evaluation",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS05"
+      ],
+      "source_ids": [
+        "S28",
+        "S31"
+      ]
+    },
+    {
+      "id": "decisionStatus",
+      "domain": "ObligationAssessment",
+      "range": "DecisionStatus",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Status campuran dipecah; input, eksekusi, readiness, cakupan dan referral memakai properti terpisah.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS05"
+      ],
+      "source_ids": [
+        "S28",
+        "S31"
+      ]
+    },
+    {
+      "id": "contextStandard",
+      "domain": "AssessmentContext",
+      "range": "StandardProfile",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Satu profil immutable per context; alternatif profil dibuat pada context lain.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN10",
+        "GEN11"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "usesParameter",
+      "domain": "ZakatAssessment",
+      "range": "ZakatParameter",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "multiple, type/time scoped",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON09"
+      ],
+      "source_ids": [
+        "S18",
+        "S06"
+      ]
+    },
+    {
+      "id": "applicableRate",
+      "domain": "ZakatAssessment",
+      "range": "RateParameter",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "one only if resolved",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR03"
+      ],
+      "source_ids": [
+        "S02",
+        "S23"
+      ]
+    },
+    {
+      "id": "selectedBand",
+      "domain": "ZakatAssessment",
+      "range": "LivestockBand",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "one only if unambiguous",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV04",
+        "LIV05"
+      ],
+      "source_ids": [
+        "S03",
+        "S24"
+      ]
+    },
+    {
+      "id": "hasCalculationResult",
+      "domain": "CalculationAssessment",
+      "range": "CalculationResult",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "per calculation",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "hasReasoningStep",
+      "domain": "ZakatAssessment",
+      "range": "ReasoningStep",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "actual execution, ordered by step index",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "usesRule",
+      "domain": "ReasoningStep",
+      "range": "KnowledgeRule",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "link to immutable version",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "citesPassage",
+      "domain": "KnowledgeRule",
+      "range": "SourcePassage",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "multiple",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "passageOf",
+      "domain": "SourcePassage",
+      "range": "KnowledgeSource",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "one source version",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "hasEvidenceSource",
+      "domain": "ReasoningStep",
+      "range": "KnowledgeSource",
+      "characteristics": [],
+      "simple": false,
+      "constraint_id": "property chain usesRule o citesPassage o passageOf; non-simple",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ],
+      "property_chain": [
+        "usesRule",
+        "citesPassage",
+        "passageOf"
+      ]
+    },
+    {
+      "id": "parameterEvidence",
+      "domain": "ZakatParameter",
+      "range": "SourcePassage",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "parameter provenance",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN10",
+        "GEN11"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "hasOpinion",
+      "domain": "ConflictRecord",
+      "range": "FiqhOpinion",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "multiple, do not merge",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET08",
+        "MON07"
+      ],
+      "source_ids": [
+        "S15",
+        "S16",
+        "S02",
+        "S12",
+        "S42",
+        "S65"
+      ]
+    },
+    {
+      "id": "opinionEvidence",
+      "domain": "FiqhOpinion",
+      "range": "SourcePassage",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "multiple",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET08"
+      ],
+      "source_ids": [
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "hasConflict",
+      "domain": "ZakatAssessment",
+      "range": "ConflictRecord",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "review gate",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV06",
+        "MON07"
+      ],
+      "source_ids": [
+        "S03",
+        "S10",
+        "S02",
+        "S12",
+        "S42",
+        "S65"
+      ]
+    },
+    {
+      "id": "baseline",
+      "domain": "ScenarioComparison",
+      "range": "ZakatAssessment",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "one baseline",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ]
+    },
+    {
+      "id": "alternative",
+      "domain": "ScenarioComparison",
+      "range": "ZakatAssessment",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "one alternative",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ]
+    },
+    {
+      "id": "scenarioAssessment",
+      "domain": "Scenario",
+      "range": "ScenarioAssessment",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "separate graph",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ]
+    },
+    {
+      "id": "broaderCategory",
+      "domain": "ZakatCategory",
+      "range": "ZakatCategory",
+      "characteristics": [
+        "Transitive"
+      ],
+      "simple": false,
+      "constraint_id": "transitive on category individuals; no cardinality",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN02"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "parameterUnit",
+      "domain": "ZakatParameter",
+      "range": "Unit",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Mencegah domain parameter mengklasifikasikan semua objek bersatuan menjadi parameter.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT03",
+        "MON09"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40",
+        "S18",
+        "S06"
+      ]
+    },
+    {
+      "id": "resultUnit",
+      "domain": "CalculationResult",
+      "range": "Unit",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "one unit",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT03",
+        "XAS06"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40",
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "hasPledgeRecord",
+      "domain": "Asset",
+      "range": "PledgeRecord",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "PledgeRecord bukan OwnershipRecord; pemegang barang tidak menjadi pemilik.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN12"
+      ],
+      "source_ids": [
+        "S41"
+      ]
+    },
+    {
+      "id": "pledgee",
+      "domain": "PledgeRecord",
+      "range": "Subject",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Pemegang jaminan, bukan pemilik secara otomatis",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN12"
+      ],
+      "source_ids": [
+        "S41"
+      ]
+    },
+    {
+      "id": "hasBalanceObservation",
+      "domain": "AssessmentGroup",
+      "range": "BalanceObservation",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Histori pada grup, bukan satu saldo akhir",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN16",
+        "MON10"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S48"
+      ]
+    },
+    {
+      "id": "transferFrom",
+      "domain": "TransferEvent",
+      "range": "Asset",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Sumber transfer",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS09"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S32"
+      ]
+    },
+    {
+      "id": "transferTo",
+      "domain": "TransferEvent",
+      "range": "Asset",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Tujuan transfer",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS09"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S32"
+      ]
+    },
+    {
+      "id": "issuedBy",
+      "domain": "ShareHolding",
+      "range": "Issuer",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Issuer yang memiliki sektor",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON11",
+        "MON12"
+      ],
+      "source_ids": [
+        "S42",
+        "S02"
+      ]
+    },
+    {
+      "id": "hasCoverage",
+      "domain": "ShareHolding",
+      "range": "ShareZakatCoverage",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Bukti cakupan periode dan saham",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON14",
+        "XAS11"
+      ],
+      "source_ids": [
+        "S42"
+      ]
+    },
+    {
+      "id": "hasIncomeLedger",
+      "domain": "Subject",
+      "range": "IncomeLedger",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Daftar penerimaan per periode",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC17"
+      ],
+      "source_ids": [
+        "S05",
+        "S39",
+        "S45"
+      ]
+    },
+    {
+      "id": "ledgerIncludesIncome",
+      "domain": "IncomeLedger",
+      "range": "IncomeEvent",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Set event unik",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC17"
+      ],
+      "source_ids": [
+        "S05",
+        "S39",
+        "S45"
+      ]
+    },
+    {
+      "id": "hasNeedsRecord",
+      "domain": "Subject",
+      "range": "EssentialNeedsRecord",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Beban kebutuhan aktual, bukan putusan hukum",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT14",
+        "INC11"
+      ],
+      "source_ids": [
+        "S40",
+        "S02",
+        "S39"
+      ]
+    },
+    {
+      "id": "hasValuation",
+      "domain": "AssetSnapshot",
+      "range": "ValuationObservation",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Nilai dengan provenance",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN17"
+      ],
+      "source_ids": [
+        "S45",
+        "S46",
+        "S62",
+        "S18"
+      ]
+    },
+    {
+      "id": "hasPolicyDecision",
+      "domain": "StandardProfile",
+      "range": "PolicyDecision",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Kebijakan pemilihan dan alternatif",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN18"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04",
+        "S40",
+        "S42",
+        "S45"
+      ]
+    },
+    {
+      "id": "hasInputIssue",
+      "domain": "ZakatAssessment",
+      "range": "InputIssue",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Status data/konflik",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS16"
+      ],
+      "source_ids": [
+        "S28",
+        "S31",
+        "S32"
+      ]
+    },
+    {
+      "id": "hasLegalReferral",
+      "domain": "ZakatAssessment",
+      "range": "LegalReferral",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Rujukan, bukan penetapan hak",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "RIK06"
+      ],
+      "source_ids": [
+        "S55"
+      ]
+    },
+    {
+      "id": "hasIndustrySegment",
+      "domain": "BusinessEntity",
+      "range": "IndustrySegment",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Pemisahan sektor dan basis",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "IND06"
+      ],
+      "source_ids": [
+        "S02",
+        "S04"
+      ]
+    },
+    {
+      "id": "assessmentContext",
+      "domain": "ZakatAssessment",
+      "range": "AssessmentContext",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1 pada setiap assessment.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "assessmentRun",
+      "domain": "ZakatAssessment",
+      "range": "ReasoningRun",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1 pada assessment yang dikeluarkan dari run.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "contextPeriod",
+      "domain": "AssessmentContext",
+      "range": "AssessmentPeriod",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1; batas dan kalender tidak di-hard-code.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "contextSubjectSnapshot",
+      "domain": "AssessmentContext",
+      "range": "SubjectSnapshot",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Snapshot fakta subjek untuk context.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "contextIncludesHarvest",
+      "domain": "AssessmentContext",
+      "range": "HarvestEvent",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Input panen yang masuk scope.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "contextIncludesDiscovery",
+      "domain": "AssessmentContext",
+      "range": "DiscoveryEvent",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Input peristiwa temuan.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "contextIncludesStatement",
+      "domain": "AssessmentContext",
+      "range": "FinancialStatement",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Neraca/statement yang digunakan.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "contextIncludesOwnership",
+      "domain": "AssessmentContext",
+      "range": "OwnershipRecord",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Record hak yang relevan pada interval.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "subjectSnapshotOf",
+      "domain": "SubjectSnapshot",
+      "range": "Subject",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "subjectSnapshotContext",
+      "domain": "SubjectSnapshot",
+      "range": "AssessmentContext",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "responsiblePerson",
+      "domain": "ResponsibilityRecord",
+      "range": "Person",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Penanggung sesuai bukti dalam record.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "dependentPerson",
+      "domain": "ResponsibilityRecord",
+      "range": "Person",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Jiwa yang dinilai.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "responsibilityPeriod",
+      "domain": "ResponsibilityRecord",
+      "range": "AssessmentPeriod",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Interval nafkah eksplisit.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "hasClassificationResult",
+      "domain": "ClassificationAssessment",
+      "range": "ClassificationResult",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Hasil T1 terpisah dari asset type.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "resultContext",
+      "domain": "ClassificationResult",
+      "range": "AssessmentContext",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1; sama dengan konteks aktivitas pembuat.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "classifiedSnapshot",
+      "domain": "ClassificationResult",
+      "range": "AssetSnapshot",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Snapshot yang diklasifikasikan.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "classifiedIncome",
+      "domain": "ClassificationResult",
+      "range": "IncomeEvent",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "IncomeEvent yang diklasifikasikan.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "selectedCategory",
+      "domain": "ClassificationResult",
+      "range": "ZakatCategory",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Maksimum1; diperlukan hanya UNIQUE.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "classificationStatus",
+      "domain": "ClassificationResult",
+      "range": "ClassificationStatus",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1 pada hasil selesai.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "selectedCategoryPolicy",
+      "domain": "ZakatAssessment",
+      "range": "CategoryPolicy",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Satu untuk T2/T3; terikat profil context dan kategori assessment.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "policyOfProfile",
+      "domain": "CategoryPolicy",
+      "range": "StandardProfile",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "policyCategory",
+      "domain": "CategoryPolicy",
+      "range": "ZakatCategory",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "policyUsesParameter",
+      "domain": "CategoryPolicy",
+      "range": "ZakatParameter",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Parameter yang diizinkan; parameter terpilih tetap dicatat pada assessment.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "policyAllowsRule",
+      "domain": "CategoryPolicy",
+      "range": "KnowledgeRule",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Aturan yang diizinkan dalam versi policy.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "runContext",
+      "domain": "ReasoningRun",
+      "range": "AssessmentContext",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1; run tidak memutasi context.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "runProducesAssessment",
+      "domain": "ReasoningRun",
+      "range": "ZakatAssessment",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Aktivitas/hasil yang diproduksi.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "inputStatus",
+      "domain": "AssessmentContext",
+      "range": "InputStatus",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1 pada snapshot input tervalidasi.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "readinessStatus",
+      "domain": "ZakatAssessment",
+      "range": "ReadinessStatus",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1 pada output.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "executionStatus",
+      "domain": "ReasoningRun",
+      "range": "ExecutionStatus",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1 pada run selesai; NOT_RUN untuk rencana.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "completenessStatus",
+      "domain": "ReasoningRun",
+      "range": "CompletenessStatus",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "COMPLETE/PARTIAL terhadap scope permintaan, bukan mutu fiqh.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "coverageStatus",
+      "domain": "ObligationAssessment",
+      "range": "CoverageStatus",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Terpisah dari decisionStatus; khusus bukti cakupan yang sama.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "basisUnit",
+      "domain": "ZakatAssessment",
+      "range": "Unit",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Satuan basis; harus cocok dengan thresholdUnit untuk perbandingan.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "thresholdUnit",
+      "domain": "ZakatAssessment",
+      "range": "Unit",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Satuan threshold; tidak menggabungkan emas/gabah/IDR otomatis.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "hasBasisComponent",
+      "domain": "ZakatAssessment",
+      "range": "BasisComponent",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Jejak setiap komponen yang disertakan/dikecualikan.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "componentSnapshot",
+      "domain": "BasisComponent",
+      "range": "AssetSnapshot",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Snapshot pembentuk basis.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "componentIncome",
+      "domain": "BasisComponent",
+      "range": "IncomeEvent",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Penerimaan pembentuk basis.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "componentLiability",
+      "domain": "BasisComponent",
+      "range": "Liability",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Utang pengurang yang diperbolehkan policy.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "evaluationOfAssessment",
+      "domain": "CriterionEvaluation",
+      "range": "ZakatAssessment",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1; mencegah reuse evaluasi lintas profil.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "criterionEvaluationOfRun",
+      "domain": "CriterionEvaluation",
+      "range": "ReasoningRun",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1; jejak evaluasi immutable.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "resultOfAssessment",
+      "domain": "CalculationResult",
+      "range": "CalculationAssessment",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "hasAnimalDueItem",
+      "domain": "CalculationResult",
+      "range": "AnimalDueItem",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Keluaran paket ternak; bukan amountDue scalar tunggal.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "hasEvidenceBundle",
+      "domain": "ZakatAssessment",
+      "range": "EvidenceBundle",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Paket bukti hasil.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "bundleIncludesStep",
+      "domain": "EvidenceBundle",
+      "range": "ReasoningStep",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Langkah yang benar-benar mendukung.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "stepUsesFact",
+      "domain": "ReasoningStep",
+      "range": "FactAssertion",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Fakta masukan/derived spesifik yang digunakan.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "stepProducesFact",
+      "domain": "ReasoningStep",
+      "range": "DerivedFact",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Fakta keluaran spesifik.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "stepUsesParameter",
+      "domain": "ReasoningStep",
+      "range": "ZakatParameter",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Versi parameter aktual, bukan seluruh registry.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "factContext",
+      "domain": "FactAssertion",
+      "range": "AssessmentContext",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Exactly1 untuk fakta kasus; fakta referensi ontology di graph standar.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "hasJustification",
+      "domain": "ReasoningStep",
+      "range": "InferenceJustification",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Dukungan logis terverifikasi; bukan klaim event engine.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "needsUnit",
+      "domain": "EssentialNeedsRecord",
+      "range": "Unit",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Unit untuk needsAmount.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "valuationUnit",
+      "domain": "ValuationObservation",
+      "range": "Unit",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Unit dan denominator kualitas di metadata.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "needsPeriod",
+      "domain": "EssentialNeedsRecord",
+      "range": "AssessmentPeriod",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Periode kebutuhan.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "coverageSubject",
+      "domain": "ShareZakatCoverage",
+      "range": "Subject",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Pemegang/beneficiary tepat.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "coverageAsset",
+      "domain": "ShareZakatCoverage",
+      "range": "ShareAsset",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Saham yang tercakup.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "coverageIssuer",
+      "domain": "ShareZakatCoverage",
+      "range": "Issuer",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Penerbit yang menyatakan cakupan.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "pledgor",
+      "domain": "PledgeRecord",
+      "range": "Subject",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "constraint_id": "Pemberi gadai; perlu bukti hak yang terpisah.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "pledgedAsset",
+      "domain": "PledgeRecord",
+      "range": "Asset",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Aset jaminan.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "pledgeOwnershipRecord",
+      "domain": "PledgeRecord",
+      "range": "OwnershipRecord",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Record hak yang dipakai, tidak mengubah kepemilikan otomatis.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "hasValidationReport",
+      "domain": "AssessmentContext",
+      "range": "ValidationReport",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Laporan pemeriksaan terkait versi input.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "basedOnObligation",
+      "domain": "CalculationAssessment",
+      "range": "ObligationAssessment",
+      "constraint_id": "Exactly1; context,category,policy,group harus sama.",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "assessmentSubjectSnapshot",
+      "domain": "ZakatAssessment",
+      "range": "SubjectSnapshot",
+      "constraint_id": "Fakta subjek yang dinilai; konteks harus sama.",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "assessmentHarvest",
+      "domain": "ZakatAssessment",
+      "range": "HarvestEvent",
+      "constraint_id": "Panen tunggal yang sedang dinilai.",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "allowsNotRequiredCriterion",
+      "domain": "CategoryPolicy",
+      "range": "Criterion",
+      "constraint_id": "Pengecualian eksplisit kriteria pada profil; tidak memakai threshold0.",
+      "characteristics": [],
+      "simple": true,
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "bandDueItem",
+      "domain": "LivestockBand",
+      "range": "AnimalDueItem",
+      "constraint_id": "Paket keluaran parameter band, instantiated/copy by backend for result.",
+      "characteristics": [],
+      "simple": true,
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "classificationSubjectSnapshot",
+      "domain": "ClassificationResult",
+      "range": "SubjectSnapshot",
+      "constraint_id": "Fakta subjek/aktivitas untuk klasifikasi income/business.",
+      "characteristics": [
+        "Functional"
+      ],
+      "simple": true,
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "policyEvidence",
+      "domain": "CategoryPolicy",
+      "range": "SourcePassage",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Source passage that supports criterion applicability for this policy.",
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "stepUsesPolicy",
+      "domain": "ReasoningStep",
+      "range": "CategoryPolicy",
+      "characteristics": [],
+      "simple": true,
+      "constraint_id": "Actual selected category policy, not all alternatives.",
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    }
+  ],
+  "data_properties": [
+    {
+      "id": "subjectID",
+      "domain": "Subject",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Pseudonymous; no real ID in prototype",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN01",
+        "XAS07"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S34"
+      ]
+    },
+    {
+      "id": "assetID",
+      "domain": "Asset",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Stable unique within case",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S32"
+      ]
+    },
+    {
+      "id": "snapshotDate",
+      "domain": "AssetSnapshot",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Date/time with timezone",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ]
+    },
+    {
+      "id": "ownershipShare",
+      "domain": "OwnershipRecord",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "0..1; missing distinct from zero",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S37",
+        "S32"
+      ]
+    },
+    {
+      "id": "ownershipStart",
+      "domain": "OwnershipRecord",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Start known if relevant",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN05"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "ownershipEnd",
+      "domain": "OwnershipRecord",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Optional; cannot infer continued ownership from absence alone",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN05"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "fullOwnershipConfirmed",
+      "domain": "OwnershipRecord",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Explicit confirmed fact, not from missing",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ]
+    },
+    {
+      "id": "lawfulOriginConfirmed",
+      "domain": "AssetSnapshot",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Explicit; unknown omitted/marked",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN03"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ]
+    },
+    {
+      "id": "muslimSubject",
+      "domain": "SubjectSnapshot",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Fakta untuk context/tanggal tertentu; UNKNOWN tidak ditulis sebagai false.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT02",
+        "GEN01"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S01"
+      ]
+    },
+    {
+      "id": "muslimOwnedEntityConfirmed",
+      "domain": "SubjectSnapshot",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Fakta pada context tertentu; badan campuran tetap memerlukan policy.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN01"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "surplusConfirmed",
+      "domain": "FitrahPersonAssessment",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Hasil turunan khusus konteks fitrah; tidak diisi oleh user sebagai keputusan hukum.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT02"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "availableResources",
+      "domain": "EssentialNeedsRecord",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Nilai sumber pada record periode yang sama dengan needsAmount dan needsUnit.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT02"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "needsAmount",
+      "domain": "EssentialNeedsRecord",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Gabung dengan needsAmount; satu nilai kebutuhan, unit dan periode eksplisit.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT02"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "eligiblePersonCount",
+      "domain": "CalculationAssessment",
+      "range": "xsd:integer",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Unique confirmed count >=0",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT06"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "assetValueIDR",
+      "domain": "AssetSnapshot",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": ">=0, valuation date required",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON04",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S32"
+      ]
+    },
+    {
+      "id": "metalMassGram",
+      "domain": "AssetSnapshot",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": ">=0; physical weight",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET02",
+        "MET03"
+      ],
+      "source_ids": [
+        "S02",
+        "S22"
+      ]
+    },
+    {
+      "id": "purityFraction",
+      "domain": "AssetSnapshot",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "0..1; technical conversion requires policy",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MET09"
+      ],
+      "source_ids": [
+        "S16",
+        "S18"
+      ]
+    },
+    {
+      "id": "animalCount",
+      "domain": "AssetSnapshot",
+      "range": "xsd:integer",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": ">=0; one species/group",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV04",
+        "LIV05"
+      ],
+      "source_ids": [
+        "S03",
+        "S24"
+      ]
+    },
+    {
+      "id": "harvestQuantityKg",
+      "domain": "HarvestEvent",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": ">=0; commodity and condition required",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR02"
+      ],
+      "source_ids": [
+        "S02",
+        "S11"
+      ]
+    },
+    {
+      "id": "commodityName",
+      "domain": "HarvestEvent",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Product and form documented",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR02"
+      ],
+      "source_ids": [
+        "S02",
+        "S11"
+      ]
+    },
+    {
+      "id": "harvestDate",
+      "domain": "HarvestEvent",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Event date",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "AGR04"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "incomeAmountIDR",
+      "domain": "IncomeEvent",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Gross receipt known; net policy separate",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC05",
+        "INC07"
+      ],
+      "source_ids": [
+        "S05",
+        "S36"
+      ]
+    },
+    {
+      "id": "incomeReceivedAt",
+      "domain": "IncomeEvent",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Receipt date",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC07"
+      ],
+      "source_ids": [
+        "S05",
+        "S36"
+      ]
+    },
+    {
+      "id": "incomeEventID",
+      "domain": "IncomeEvent",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Deduplication",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "INC07"
+      ],
+      "source_ids": [
+        "S05",
+        "S36"
+      ]
+    },
+    {
+      "id": "liabilityAmountIDR",
+      "domain": "CurrentLiability",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": ">=0; same statement date",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "TRD02"
+      ],
+      "source_ids": [
+        "S02",
+        "S09"
+      ]
+    },
+    {
+      "id": "statementDate",
+      "domain": "FinancialStatement",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "As of haul",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "TRD02"
+      ],
+      "source_ids": [
+        "S02",
+        "S09"
+      ]
+    },
+    {
+      "id": "parameterValue",
+      "domain": "ZakatParameter",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Value + unit + scope; percent as decimal",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN10",
+        "GEN11"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "parameterValidFrom",
+      "domain": "ZakatParameter",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Version date; not guessed",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN10"
+      ],
+      "source_ids": [
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "id": "parameterValidUntil",
+      "domain": "ZakatParameter",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Exclusive end when specified",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN11"
+      ],
+      "source_ids": [
+        "S02",
+        "S04"
+      ]
+    },
+    {
+      "id": "parameterVersion",
+      "domain": "ZakatParameter",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Immutable version",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN10",
+        "GEN11"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "bandLower",
+      "domain": "LivestockBand",
+      "range": "xsd:integer",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Inclusive; explicit rows only",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV04",
+        "LIV05"
+      ],
+      "source_ids": [
+        "S03",
+        "S24"
+      ]
+    },
+    {
+      "id": "bandUpper",
+      "domain": "LivestockBand",
+      "range": "xsd:integer",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Inclusive if present",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "LIV07"
+      ],
+      "source_ids": [
+        "S03",
+        "S10"
+      ]
+    },
+    {
+      "id": "assessmentDate",
+      "domain": "ZakatAssessment",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Case date",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ]
+    },
+    {
+      "id": "basisValue",
+      "domain": "ZakatAssessment",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Normalized basis in explicit unit",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN04",
+        "TRD02"
+      ],
+      "source_ids": [
+        "S02",
+        "S09"
+      ]
+    },
+    {
+      "id": "thresholdValue",
+      "domain": "ZakatAssessment",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Same unit as basis; resolved parameter",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN04"
+      ],
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "comparableBasisConfirmed",
+      "domain": "ZakatAssessment",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Set only after unit/scope validation",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN04",
+        "XAS05"
+      ],
+      "source_ids": [
+        "S02",
+        "S28",
+        "S31"
+      ]
+    },
+    {
+      "id": "completeFactsConfirmed",
+      "domain": "ZakatAssessment",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "External validation positive gate",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS05"
+      ],
+      "source_ids": [
+        "S28",
+        "S31"
+      ]
+    },
+    {
+      "id": "amountDue",
+      "domain": "CalculationResult",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "No zero substitution for unknown",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS05"
+      ],
+      "source_ids": [
+        "S28",
+        "S31"
+      ]
+    },
+    {
+      "id": "sourceTitle",
+      "domain": "KnowledgeSource",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Document title",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "sourceURL",
+      "domain": "KnowledgeSource",
+      "range": "xsd:anyURI",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Stable citation link",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "sourceLocator",
+      "domain": "SourcePassage",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Pasal, ayat, hadis, page",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "ruleID",
+      "domain": "KnowledgeRule",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Immutable identifier",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "ruleVersion",
+      "domain": "KnowledgeRule",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Version",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "ruleReviewStatus",
+      "domain": "KnowledgeRule",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Literature draft vs expert-approved",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "stepIndex",
+      "domain": "ReasoningStep",
+      "range": "xsd:integer",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Ordered trace",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ]
+    },
+    {
+      "id": "standardVersion",
+      "domain": "StandardProfile",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Pinned standard",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN10",
+        "GEN11"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "jurisdictionCode",
+      "domain": "StandardProfile",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Scope, e.g. ID or local institution",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT05"
+      ],
+      "source_ids": [
+        "S07"
+      ]
+    },
+    {
+      "id": "observationAt",
+      "domain": "BalanceObservation",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Tanggal waktu observasi",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN16"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S48"
+      ]
+    },
+    {
+      "id": "observedValueIDR",
+      "domain": "BalanceObservation",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Nilai grup saat observasi",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN15"
+      ],
+      "source_ids": [
+        "S47",
+        "S48",
+        "S62"
+      ]
+    },
+    {
+      "id": "observedThresholdIDR",
+      "domain": "BalanceObservation",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Ambang historis dengan sumber harga",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN17"
+      ],
+      "source_ids": [
+        "S45",
+        "S46",
+        "S62",
+        "S18"
+      ]
+    },
+    {
+      "id": "transferID",
+      "domain": "TransferEvent",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "ID transaksi internal",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS09"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S32"
+      ]
+    },
+    {
+      "id": "transferValueIDR",
+      "domain": "TransferEvent",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Nominal yang berpindah",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS09"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S32"
+      ]
+    },
+    {
+      "id": "issuerSector",
+      "domain": "Issuer",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Sektor terverifikasi dan versi klasifikasi",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON12",
+        "MON13"
+      ],
+      "source_ids": [
+        "S42"
+      ]
+    },
+    {
+      "id": "coverageStart",
+      "domain": "ShareZakatCoverage",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Awal periode bukti cakupan",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON14"
+      ],
+      "source_ids": [
+        "S42"
+      ]
+    },
+    {
+      "id": "coverageEnd",
+      "domain": "ShareZakatCoverage",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Akhir periode bukti cakupan",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "MON14"
+      ],
+      "source_ids": [
+        "S42"
+      ]
+    },
+    {
+      "id": "coverageEvidenceRef",
+      "domain": "ShareZakatCoverage",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "ID dokumen pendukung, bukan data publik sensitif",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS11"
+      ],
+      "source_ids": [
+        "S42"
+      ]
+    },
+    {
+      "id": "valuationAt",
+      "domain": "ValuationObservation",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Waktu valuasi",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN17"
+      ],
+      "source_ids": [
+        "S45",
+        "S46",
+        "S62",
+        "S18"
+      ]
+    },
+    {
+      "id": "valuationValue",
+      "domain": "ValuationObservation",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Nilai observasi dalam unit terkait",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN17"
+      ],
+      "source_ids": [
+        "S45",
+        "S46",
+        "S62",
+        "S18"
+      ]
+    },
+    {
+      "id": "policyStatus",
+      "domain": "PolicyDecision",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Default akademik / alternatif / review",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "GEN18"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04",
+        "S40",
+        "S42",
+        "S45"
+      ]
+    },
+    {
+      "id": "issueCode",
+      "domain": "InputIssue",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Kode data kurang/konflik/invalid",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "XAS16"
+      ],
+      "source_ids": [
+        "S28",
+        "S31",
+        "S32"
+      ]
+    },
+    {
+      "id": "birthAt",
+      "domain": "Person",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Waktu lahir jika relevan, data minimal/sintetis",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT11"
+      ],
+      "source_ids": [
+        "S49",
+        "S50",
+        "S40"
+      ]
+    },
+    {
+      "id": "deathAt",
+      "domain": "Person",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Waktu meninggal jika relevan",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT11"
+      ],
+      "source_ids": [
+        "S49",
+        "S50",
+        "S40"
+      ]
+    },
+    {
+      "id": "isEconomicallyIndependent",
+      "domain": "SubjectSnapshot",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Fakta kemandirian pada context, bukan karakter permanen Person.",
+      "origin": "v0.2",
+      "knowledge_ids": [
+        "FIT10"
+      ],
+      "source_ids": [
+        "S49"
+      ]
+    },
+    {
+      "id": "contextID",
+      "domain": "AssessmentContext",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Opaque ID; unique by application, not OWL unique-name assumption.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "contextInputVersion",
+      "domain": "AssessmentContext",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Immutable input revision.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "contextJurisdiction",
+      "domain": "AssessmentContext",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Region/institution code relevant to parameter scope.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "runID",
+      "domain": "ReasoningRun",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Unique execution ID.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "runStartedAt",
+      "domain": "ReasoningRun",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Timezone required.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "runEndedAt",
+      "domain": "ReasoningRun",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Timezone required; >= startedAt.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "runSoftwareManifest",
+      "domain": "ReasoningRun",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Digest/reference to actual locked runtime manifest.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "runInputDigest",
+      "domain": "ReasoningRun",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Hash of canonical input.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "runOntologyDigest",
+      "domain": "ReasoningRun",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Hash ontology bundle.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "runRuleDigest",
+      "domain": "ReasoningRun",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Hash active rule set.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "runParameterDigest",
+      "domain": "ReasoningRun",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Hash selected reference values.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "periodStart",
+      "domain": "AssessmentPeriod",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Inclusive lower bound except event profile explicitly declares otherwise.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "periodEnd",
+      "domain": "AssessmentPeriod",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Exclusive upper bound for ledger; haul boundary relation separately specified.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "periodCalendarCode",
+      "domain": "AssessmentPeriod",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "gregorian/hijri_official with source and algorithm version.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "periodTimeZone",
+      "domain": "AssessmentPeriod",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "IANA zone, e.g. Asia/Jakarta.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "periodKind",
+      "domain": "AssessmentPeriod",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "snapshot/event/month/year/haul/fitrah-cutoff.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "periodCalendarEvidence",
+      "domain": "AssessmentPeriod",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Document/version or official dates used.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "policyID",
+      "domain": "CategoryPolicy",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Immutable semantic policy identifier.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "policyVersion",
+      "domain": "CategoryPolicy",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Pinned category policy version.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ruleKind",
+      "domain": "KnowledgeRule",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "OWL_AXIOM/SWRL/BACKEND/VALIDATION/CONTROL.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ruleActivationMode",
+      "domain": "KnowledgeRule",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "EXECUTE/IMPLEMENT_CONTROL/HOLD_FORMULA/ALTERNATIVE_ONLY/RETIRED.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "sourceVersion",
+      "domain": "KnowledgeSource",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Version/date of exact document.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "sourceDigest",
+      "domain": "KnowledgeSource",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "SHA256 only when source bytes obtained; missing is explicit.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "sourceRetrievedAt",
+      "domain": "KnowledgeSource",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Retrieval timestamp.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "sourceEvidenceStatus",
+      "domain": "KnowledgeSource",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "FULLTEXT_VERIFIED/PARTIAL/SECONDARY/UNRESOLVED; no expert approval inference.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "passageText",
+      "domain": "SourcePassage",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Short permitted excerpt or faithful paraphrase with quote/paraphrase flag.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "passageRepresentation",
+      "domain": "SourcePassage",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "QUOTE/PARAPHRASE.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "parameterJurisdiction",
+      "domain": "ZakatParameter",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Exact institution/region applicable.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "parameterRole",
+      "domain": "ZakatParameter",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "nisab/rate/price/fitrah_quantity; no parameter cross-role reuse.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "parameterQuality",
+      "domain": "ZakatParameter",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Purity/commodity form/price type where applicable.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "factID",
+      "domain": "FactAssertion",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Unique within run and provenance graph.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "factPayload",
+      "domain": "FactAssertion",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Canonical JSON or N-Triples statement; hashes checked.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "factOrigin",
+      "domain": "FactAssertion",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "USER/REFERENCE/DERIVED/SYNTHETIC_TEST.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "factObservedAt",
+      "domain": "FactAssertion",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Observation time if applicable.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "stepKind",
+      "domain": "ReasoningStep",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "OWL_ENTAILMENT/SWRL_SUPPORT_WITNESS/RULE_FIRING/CALCULATION/VALIDATION.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "stepEngine",
+      "domain": "ReasoningStep",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Actual engine/version or deterministic operation name.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "stepOutcome",
+      "domain": "ReasoningStep",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "SUPPORTED/PASS/FAIL/BLOCKED.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "stepBindings",
+      "domain": "ReasoningStep",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Canonical bindings JSON; literals retain datatype/unit.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "stepConclusion",
+      "domain": "ReasoningStep",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Exact output triples or result JSON fragment.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "stepEvidenceDigest",
+      "domain": "ReasoningStep",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Digest of rule version, bindings and evidence.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "justificationMethod",
+      "domain": "InferenceJustification",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Engine justification or verified ground-rule witness; must be labelled honestly.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "justificationVerified",
+      "domain": "InferenceJustification",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "True only after checking all premises and conclusion.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "animalDueSpecies",
+      "domain": "AnimalDueItem",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Controlled code; include source species and output species separately.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "animalDueCount",
+      "domain": "AnimalDueItem",
+      "range": "xsd:integer",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Nonnegative count; exact according to band/policy.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "animalDueAgeRequirement",
+      "domain": "AnimalDueItem",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Exact source-backed age requirement, not inferred from count.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "animalDueQualityRequirement",
+      "domain": "AnimalDueItem",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Other source-backed quality constraints.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "componentDisposition",
+      "domain": "BasisComponent",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "INCLUDE/EXCLUDE/UNRESOLVED.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "componentValue",
+      "domain": "BasisComponent",
+      "range": "xsd:decimal",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Signed only where policy permits liability subtraction; raw inputs nonnegative.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "componentReasonCode",
+      "domain": "BasisComponent",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Stable explainable inclusion/exclusion reason.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "classificationID",
+      "domain": "ClassificationResult",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Stable result identifier within run.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "coverageVerificationStatus",
+      "domain": "ShareZakatCoverage",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "CONFIRMED/UNVERIFIED/REJECTED by evidence check, not merely user claimed.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "responsibilityConfirmed",
+      "domain": "ResponsibilityRecord",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Explicit relation evidence; absence is unknown.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "responsibilityEvidenceRef",
+      "domain": "ResponsibilityRecord",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Pseudonymous reference to supporting record.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "pledgeStart",
+      "domain": "PledgeRecord",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Effective start.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "pledgeEnd",
+      "domain": "PledgeRecord",
+      "range": "xsd:dateTime",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Optional end; absence alone does not establish continuing legal state.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "validationConforms",
+      "domain": "ValidationReport",
+      "range": "xsd:boolean",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Actual validation result for specified graph and shape bundle.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "validationShapeDigest",
+      "domain": "ValidationReport",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Hash of shapes.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "validationResults",
+      "domain": "ValidationReport",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "Canonical JSON of path, severity, code and requested correction.",
+      "origin": "spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "ruleEnabled",
+      "domain": "KnowledgeRule",
+      "range": "xsd:boolean",
+      "constraint_id": "Aktif pada registry immutable; guard yang mengeluarkan review tetap true.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "basisComplete",
+      "domain": "ZakatAssessment",
+      "range": "xsd:boolean",
+      "constraint_id": "Closure teknis menyatakan semua komponen scope hadir; tidak menyatakan nisab terpenuhi.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "temporalEvaluationCode",
+      "domain": "ZakatAssessment",
+      "range": "xsd:string",
+      "constraint_id": "MET/NOT_MET/UNKNOWN/NOT_REQUIRED dari kalender dan observasi; metode/log harus disimpan.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "requiredCriteriaClosed",
+      "domain": "ZakatAssessment",
+      "range": "xsd:boolean",
+      "constraint_id": "Semua evaluasi yang diwajibkan policy tersedia persis satu; tidak menyatakan semuanya lolos.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "blockingIssueCount",
+      "domain": "ZakatAssessment",
+      "range": "xsd:integer",
+      "constraint_id": "Jumlah blocker relevan dari validation/control, bukan keputusan fiqh baru.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "includedComponentCount",
+      "domain": "ZakatAssessment",
+      "range": "xsd:integer",
+      "constraint_id": "Jumlah komponen basis yang berbeda setelah scope/dedup.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "fullOwnedComponentCount",
+      "domain": "ZakatAssessment",
+      "range": "xsd:integer",
+      "constraint_id": "Jumlah komponen dengan evidence kepemilikan penuh eksplisit; belum kesimpulan keseluruhan.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "knownLawfulComponentCount",
+      "domain": "ZakatAssessment",
+      "range": "xsd:integer",
+      "constraint_id": "Jumlah komponen dengan asal halal eksplisit; komponen haram/unknown diperlakukan sesuai policy.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "businessActivityCode",
+      "domain": "SubjectSnapshot",
+      "range": "xsd:string",
+      "constraint_id": "Raw code GOODS_PRODUCTION/SERVICE_PRODUCTION/TRADE/PERSONAL_PROFESSIONAL/UNKNOWN.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "incomeKindCode",
+      "domain": "IncomeEvent",
+      "range": "xsd:string",
+      "constraint_id": "SALARY/HONOR/PROFESSIONAL/DIGITAL_CREATIVE; fakta klasifikasi.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "extractionRightsConfirmed",
+      "domain": "AssetSnapshot",
+      "range": "xsd:boolean",
+      "constraint_id": "Fakta bukti hak ekstraksi; bukan otomatis status izin dari lokasi.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "foundObjectKindCode",
+      "domain": "AssetSnapshot",
+      "range": "xsd:string",
+      "constraint_id": "MODERN_LOST/RIKAZ_DOCUMENTED/HERITAGE_SUSPECT/UNKNOWN; documented code harus punya bukti.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "issuerSectorCode",
+      "domain": "ShareHolding",
+      "range": "xsd:string",
+      "constraint_id": "Sektor pada snapshot periode, bukan issuerSector global historis.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "coverageMatched",
+      "domain": "ObligationAssessment",
+      "range": "xsd:boolean",
+      "constraint_id": "Semua asset,subject,period,issuer,jenis kewajiban match evidence; bukan sekadar klaim sudah bayar.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "allDataValid",
+      "domain": "ZakatAssessment",
+      "range": "xsd:boolean",
+      "constraint_id": "Gate validasi structural/unit/scope; false/unknown tidak menetapkan NOT_ESTABLISHED.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "classificationClosureComplete",
+      "domain": "ClassificationResult",
+      "range": "xsd:boolean",
+      "constraint_id": "Semua rule kandidat yang applicable telah dievaluasi terhadap input lengkap.",
+      "characteristics": [
+        "Functional"
+      ],
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    },
+    {
+      "id": "criterionSetKey",
+      "domain": "CategoryPolicy",
+      "range": "xsd:string",
+      "characteristics": [
+        "Functional"
+      ],
+      "constraint_id": "SHA256 of canonical sorted requires_met array; compiler verifies list/hash equality. Not a precomputed obligation decision.",
+      "origin": "rule-spec-v1",
+      "knowledge_ids": [],
+      "source_ids": []
+    }
+  ],
+  "individuals": [
+    {
+      "id": "fitrah",
+      "class": "FitrahCategory",
+      "label_id": "Kategori operasional",
+      "origin": "v0.2"
+    },
+    {
+      "id": "maal",
+      "class": "MaalCategory",
+      "label_id": "Kelompok umum",
+      "origin": "v0.2"
+    },
+    {
+      "id": "gold",
+      "class": "GoldCategory",
+      "label_id": "Kategori emas",
+      "origin": "v0.2"
+    },
+    {
+      "id": "silver",
+      "class": "SilverCategory",
+      "label_id": "Kategori perak",
+      "origin": "v0.2"
+    },
+    {
+      "id": "otherMetal",
+      "class": "OtherMetalCategory",
+      "label_id": "Kategori logam lain",
+      "origin": "v0.2"
+    },
+    {
+      "id": "metalGroup",
+      "class": "MetalCategory",
+      "label_id": "Kelompok agregasi logam",
+      "origin": "v0.2"
+    },
+    {
+      "id": "money",
+      "class": "MoneyCategory",
+      "label_id": "Kategori uang",
+      "origin": "v0.2"
+    },
+    {
+      "id": "securities",
+      "class": "SecuritiesCategory",
+      "label_id": "Kategori surat berharga",
+      "origin": "v0.2"
+    },
+    {
+      "id": "moneyGroup",
+      "class": "MoneySecuritiesCategory",
+      "label_id": "Kelompok agregasi uang/efek",
+      "origin": "v0.2"
+    },
+    {
+      "id": "trade",
+      "class": "TradeCategory",
+      "label_id": "Perniagaan",
+      "origin": "v0.2"
+    },
+    {
+      "id": "agriculture",
+      "class": "AgricultureCategory",
+      "label_id": "Pertanian dan sejenis",
+      "origin": "v0.2"
+    },
+    {
+      "id": "livestock",
+      "class": "LivestockCategory",
+      "label_id": "Peternakan",
+      "origin": "v0.2"
+    },
+    {
+      "id": "fishery",
+      "class": "FisheryCategory",
+      "label_id": "Perikanan",
+      "origin": "v0.2"
+    },
+    {
+      "id": "mining",
+      "class": "MiningCategory",
+      "label_id": "Pertambangan",
+      "origin": "v0.2"
+    },
+    {
+      "id": "industrialGoods",
+      "class": "IndustrialGoodsCategory",
+      "label_id": "Industri barang",
+      "origin": "v0.2"
+    },
+    {
+      "id": "industrialService",
+      "class": "IndustrialServiceCategory",
+      "label_id": "Industri jasa",
+      "origin": "v0.2"
+    },
+    {
+      "id": "income",
+      "class": "IncomeCategory",
+      "label_id": "Pendapatan/jasa",
+      "origin": "v0.2"
+    },
+    {
+      "id": "rikaz",
+      "class": "RikazCategory",
+      "label_id": "Rikaz",
+      "origin": "v0.2"
+    },
+    {
+      "id": "decisionEstablished",
+      "class": "DecisionStatus",
+      "label_id": "Wajib menurut profil, fakta dan aturan lengkap",
+      "api_value": "ESTABLISHED",
+      "origin": "v0.2-migrated"
+    },
+    {
+      "id": "decisionNotEstablished",
+      "class": "DecisionStatus",
+      "label_id": "Syarat eksplisit gagal; bukan unknown",
+      "api_value": "NOT_ESTABLISHED",
+      "origin": "v0.2-migrated"
+    },
+    {
+      "id": "inputIncomplete",
+      "class": "InputStatus",
+      "label_id": "Fakta kurang",
+      "api_value": "INCOMPLETE",
+      "origin": "v0.2-migrated"
+    },
+    {
+      "id": "readinessReviewRequired",
+      "class": "ReadinessStatus",
+      "label_id": "Konflik/kasus luar cakupan",
+      "api_value": "REVIEW_REQUIRED",
+      "origin": "v0.2-migrated"
+    },
+    {
+      "id": "met",
+      "class": "CriterionStatus",
+      "label_id": "Terpenuhi",
+      "origin": "v0.2"
+    },
+    {
+      "id": "notMet",
+      "class": "CriterionStatus",
+      "label_id": "Tidak terpenuhi",
+      "origin": "v0.2"
+    },
+    {
+      "id": "notRequired",
+      "class": "CriterionStatus",
+      "label_id": "Tidak disyaratkan",
+      "origin": "v0.2"
+    },
+    {
+      "id": "unknown",
+      "class": "CriterionStatus",
+      "label_id": "Belum diketahui",
+      "origin": "v0.2"
+    },
+    {
+      "id": "investment",
+      "class": "AssetPurpose",
+      "label_id": "Investasi/simpanan",
+      "origin": "v0.2"
+    },
+    {
+      "id": "personalUse",
+      "class": "AssetPurpose",
+      "label_id": "Pemakaian pribadi",
+      "origin": "v0.2"
+    },
+    {
+      "id": "tradePurpose",
+      "class": "AssetPurpose",
+      "label_id": "Jual kembali/laba",
+      "origin": "v0.2"
+    },
+    {
+      "id": "rainFed",
+      "class": "IrrigationMethod",
+      "label_id": "Tadah hujan",
+      "origin": "v0.2"
+    },
+    {
+      "id": "costIrrigation",
+      "class": "IrrigationMethod",
+      "label_id": "Irigasi/perawatan berbiaya (profil kandidat)",
+      "origin": "v0.2"
+    },
+    {
+      "id": "mixedIrrigation",
+      "class": "IrrigationMethod",
+      "label_id": "Campuran, perlu review",
+      "origin": "v0.2"
+    },
+    {
+      "id": "publicGrazing",
+      "class": "HusbandryMethod",
+      "label_id": "Penggembalaan umum",
+      "origin": "v0.2"
+    },
+    {
+      "id": "stallFed",
+      "class": "HusbandryMethod",
+      "label_id": "Kandang",
+      "origin": "v0.2"
+    },
+    {
+      "id": "mixedHusbandry",
+      "class": "HusbandryMethod",
+      "label_id": "Campuran, perlu review",
+      "origin": "v0.2"
+    },
+    {
+      "id": "IDR",
+      "class": "Unit",
+      "label_id": "Rupiah",
+      "origin": "v0.2"
+    },
+    {
+      "id": "gram",
+      "class": "Unit",
+      "label_id": "Gram",
+      "origin": "v0.2"
+    },
+    {
+      "id": "kg",
+      "class": "Unit",
+      "label_id": "Kilogram",
+      "origin": "v0.2"
+    },
+    {
+      "id": "liter",
+      "class": "Unit",
+      "label_id": "Liter",
+      "origin": "v0.2"
+    },
+    {
+      "id": "head",
+      "class": "Unit",
+      "label_id": "Ekor",
+      "origin": "v0.2"
+    },
+    {
+      "id": "ratio",
+      "class": "Unit",
+      "label_id": "Rasio desimal",
+      "origin": "v0.2"
+    },
+    {
+      "id": "personCount",
+      "class": "Unit",
+      "label_id": "Jiwa",
+      "origin": "v0.2"
+    },
+    {
+      "id": "lunarMonth",
+      "class": "Unit",
+      "label_id": "Bulan qamariyah",
+      "origin": "v0.2"
+    },
+    {
+      "id": "inputInvalid",
+      "class": "InputStatus",
+      "label_id": "Data tidak valid",
+      "api_value": "INVALID",
+      "origin": "v0.2-migrated"
+    },
+    {
+      "id": "coverageConfirmedSameObligation",
+      "class": "CoverageStatus",
+      "label_id": "Kewajiban saham telah dicakup perusahaan",
+      "api_value": "CONFIRMED_SAME_OBLIGATION",
+      "origin": "v0.2-migrated"
+    },
+    {
+      "id": "decisionUndetermined",
+      "class": "DecisionStatus",
+      "api_value": "UNDETERMINED",
+      "label_id": "UNDETERMINED",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "inputValid",
+      "class": "InputStatus",
+      "api_value": "VALID",
+      "label_id": "VALID",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "readinessExecutable",
+      "class": "ReadinessStatus",
+      "api_value": "EXECUTABLE",
+      "label_id": "EXECUTABLE",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "readinessUnsupported",
+      "class": "ReadinessStatus",
+      "api_value": "UNSUPPORTED",
+      "label_id": "UNSUPPORTED",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "executionSuccess",
+      "class": "ExecutionStatus",
+      "api_value": "SUCCESS",
+      "label_id": "SUCCESS",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "executionFailed",
+      "class": "ExecutionStatus",
+      "api_value": "FAILED",
+      "label_id": "FAILED",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "executionNotRun",
+      "class": "ExecutionStatus",
+      "api_value": "NOT_RUN",
+      "label_id": "NOT_RUN",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "completenessComplete",
+      "class": "CompletenessStatus",
+      "api_value": "COMPLETE",
+      "label_id": "COMPLETE",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "completenessPartial",
+      "class": "CompletenessStatus",
+      "api_value": "PARTIAL",
+      "label_id": "PARTIAL",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "coverageNone",
+      "class": "CoverageStatus",
+      "api_value": "NONE",
+      "label_id": "NONE",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "coverageUnverified",
+      "class": "CoverageStatus",
+      "api_value": "UNVERIFIED",
+      "label_id": "UNVERIFIED",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "coverageNotApplicable",
+      "class": "CoverageStatus",
+      "api_value": "NOT_APPLICABLE",
+      "label_id": "NOT_APPLICABLE",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "classificationUnique",
+      "class": "ClassificationStatus",
+      "api_value": "UNIQUE",
+      "label_id": "UNIQUE",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "classificationAmbiguous",
+      "class": "ClassificationStatus",
+      "api_value": "AMBIGUOUS",
+      "label_id": "AMBIGUOUS",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "classificationUnclassified",
+      "class": "ClassificationStatus",
+      "api_value": "UNCLASSIFIED",
+      "label_id": "UNCLASSIFIED",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "ownershipCriterion",
+      "class": "OwnershipCriterion",
+      "label_id": "Kepemilikan",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "lawfulnessCriterion",
+      "class": "LawfulnessCriterion",
+      "label_id": "Asal halal",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "nisabCriterion",
+      "class": "NisabCriterion",
+      "label_id": "Nisab",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "haulCriterion",
+      "class": "HaulCriterion",
+      "label_id": "Haul",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "fitrahSurplusCriterion",
+      "class": "FitrahSurplusCriterion",
+      "label_id": "Kelebihan kebutuhan fitrah",
+      "origin": "spec-v1"
+    },
+    {
+      "id": "subjectCriterion",
+      "class": "SubjectEligibilityCriterion",
+      "label_id": "subjectCriterion",
+      "origin": "rule-spec-v1"
+    },
+    {
+      "id": "fitrahTimeCriterion",
+      "class": "FitrahTimeCriterion",
+      "label_id": "fitrahTimeCriterion",
+      "origin": "rule-spec-v1"
+    },
+    {
+      "id": "responsibilityCriterion",
+      "class": "ResponsibilityCriterion",
+      "label_id": "responsibilityCriterion",
+      "origin": "rule-spec-v1"
+    },
+    {
+      "id": "criterionConflict",
+      "class": "CriterionStatus",
+      "api_value": "CONFLICT",
+      "label_id": "Bukti kriteria bertentangan; tidak otomatis false",
+      "origin": "spec-v1"
+    }
+  ],
+  "counts": {
+    "classes": 146,
+    "object_properties": 132,
+    "data_properties": 138,
+    "individuals": 69
+  },
+  "annotation_properties": [
+    "knowledgeId",
+    "sourceId",
+    "specDecision",
+    "deprecatedInVersion",
+    "replacedBy"
+  ]
+}

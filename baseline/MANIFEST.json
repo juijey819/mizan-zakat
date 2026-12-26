@@ -1,0 +1,449 @@
+{
+  "name": "Zakat Codex Handoff",
+  "version": "1.0.0",
+  "baseline_date": "2026-12-13",
+  "file_count": 88,
+  "description": "Implementation specification, reference ontology, contracts and evidence; not a deployed public application.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 3397,
+      "sha256": "0fff537118fd03c5b3a91b92548265cf094bed66e0c47928d8ee735e15bc317c"
+    },
+    {
+      "path": "CODEX_START.md",
+      "bytes": 2570,
+      "sha256": "0075dd36bad0cac6a0fd248e933bde9d1b800f4402312254f791304dcb2be4eb"
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 4625,
+      "sha256": "56f8808448627247eb25f2c287eb6025628f68e3f613a3859eb2bc17cafb9d3c"
+    },
+    {
+      "path": "Zakat_Specification_Catalog_v1.0.xlsx",
+      "bytes": 247556,
+      "sha256": "5d16b96d62d5b8b86e3a277a41b402f48d14af000d91d4fc759d8f5eb0d554af"
+    },
+    {
+      "path": "docs/00_project_baseline.md",
+      "bytes": 13621,
+      "sha256": "19479b3f1ad4dfcc45b7d53773b8b6878b68ffede2c58701bc701e4a732fe4d8"
+    },
+    {
+      "path": "docs/02_knowledge_decisions.md",
+      "bytes": 32949,
+      "sha256": "c21c2abb33c5b216551a26d497394d14d2a535e72b28f54203a1452837ec7ccf"
+    },
+    {
+      "path": "docs/04_ontology_architecture.md",
+      "bytes": 23482,
+      "sha256": "17f013bf6cb19225c34b628076a716ea6b7b31afb41ece6c671b9ed4c02efd4a"
+    },
+    {
+      "path": "docs/05_product_spec.md",
+      "bytes": 39071,
+      "sha256": "e1f02303d5b245ec21dcdae159222d787d5bb1d74d8601383e41e066d0f3d5a9"
+    },
+    {
+      "path": "docs/06_evidence_and_research.md",
+      "bytes": 9969,
+      "sha256": "402ea6a8c9ce5bb9d85cdaeef17ef42830c582ca52c57165bdfb9e0e2d8968e5"
+    },
+    {
+      "path": "docs/08_implementation_and_acceptance.md",
+      "bytes": 12420,
+      "sha256": "b728543401ae3f129d37f023f7aa1c46df17763d8af5fa7499436b4a6f3291ed"
+    },
+    {
+      "path": "docs/09_self_evaluation.md",
+      "bytes": 6010,
+      "sha256": "63a35b68f96b08e10abe58b821799b3cf496c4307b69dfe512f0584119601c42"
+    },
+    {
+      "path": "docs/Zakat_Spesifikasi_Implementasi_v1.0.md",
+      "bytes": 169240,
+      "sha256": "a50132bbf5cc85d09d39dc92f718284eae6ceddcd33f957cbeacfe4219f539bd"
+    },
+    {
+      "path": "docs/Zakat_Spesifikasi_Implementasi_v1.0.pdf",
+      "bytes": 431802,
+      "sha256": "fba29bc7c291127764ad71d6189b5323c25ad37961e958518fbc11b97c6417db"
+    },
+    {
+      "path": "docs/architecture.dot",
+      "bytes": 1280,
+      "sha256": "81f13d737c37fdf21802b826f28c68a1db8ac1c62a35e608151f1f12c9180ea6"
+    },
+    {
+      "path": "docs/architecture.png",
+      "bytes": 136591,
+      "sha256": "ea617b9e6ee6b9f34a98bfddd2f6db84af4eee0047bd316720dbf998466cfff7"
+    },
+    {
+      "path": "evidence/PMA_31_2019.pdf",
+      "bytes": 397921,
+      "sha256": "1d1c84061a4637400fc61651aebf8596888b93ea4206625d86e2341a55762cd2"
+    },
+    {
+      "path": "evidence/PMA_52_2014.pdf",
+      "bytes": 406292,
+      "sha256": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630"
+    },
+    {
+      "path": "evidence/PMA_69_2015.pdf",
+      "bytes": 149542,
+      "sha256": "b61821116eb757db66f5fa2fbb1478a0f424e525c9deb797d81880e841e1b8f7"
+    },
+    {
+      "path": "evidence/SK_BAZNAS_13_2025.pdf",
+      "bytes": 161559,
+      "sha256": "76292312faf999ed3c90f1eb392b2f6aa62155e216f4f12490ff92ba15bb214c"
+    },
+    {
+      "path": "evidence/SK_BAZNAS_15_2026.pdf",
+      "bytes": 640072,
+      "sha256": "81078bfb76aadaaf90ef2f3340bdba9004cc9c4c850ddcb17212532684d6c789"
+    },
+    {
+      "path": "evidence/primary_document_manifest.json",
+      "bytes": 3406,
+      "sha256": "f990690f67d7daafece355e088021ea6ad6cf2c9f05e51aa18c098f6fe3a03e0"
+    },
+    {
+      "path": "knowledge/category_policy_requirements.json",
+      "bytes": 11500,
+      "sha256": "6920bb72fa59d9542e6270d9a2c809fd5747c7a03cfc6ea957af91064f09d666"
+    },
+    {
+      "path": "knowledge/evidence_sources.json",
+      "bytes": 14393,
+      "sha256": "7c08713b1a23bf13d3dd89a7fd14768227efe9ea08c7d577431a0ab2e40d6578"
+    },
+    {
+      "path": "knowledge/knowledge_common_contract.json",
+      "bytes": 6089,
+      "sha256": "a7db792921b8f16f37d80be750e2e6a3fb6b9c8794c9745081ea6cdb3f41717c"
+    },
+    {
+      "path": "knowledge/knowledge_decisions.md",
+      "bytes": 32949,
+      "sha256": "c21c2abb33c5b216551a26d497394d14d2a535e72b28f54203a1452837ec7ccf"
+    },
+    {
+      "path": "knowledge/knowledge_self_evaluation.json",
+      "bytes": 1521,
+      "sha256": "c08563ff786fb46bc87567d80df2afd27fa1933652971641c3a05b40c1cfb00e"
+    },
+    {
+      "path": "knowledge/legacy_test_dispositions.json",
+      "bytes": 27225,
+      "sha256": "a390feb73f2ae1252e1c8afe8f60134c5c9cf7753f076dae76d176a4fafc3fb5"
+    },
+    {
+      "path": "knowledge/livestock_registry.json",
+      "bytes": 44865,
+      "sha256": "fb14afe3b4c362c58fa7b2e31b23f56113987aaf9b78caac6397847b013123ab"
+    },
+    {
+      "path": "knowledge/parameter_registry.json",
+      "bytes": 71441,
+      "sha256": "a4e14d0819e6eda1c16391a650bb507982e02c0212fbd6e71ad15d32760d28b1"
+    },
+    {
+      "path": "knowledge/parameter_registry_self_check.json",
+      "bytes": 666,
+      "sha256": "0dad5dc4daf0388c216af8d3a8814154f2c56ef50ef979c2808ae89833156395"
+    },
+    {
+      "path": "knowledge/policy_decisions.json",
+      "bytes": 35627,
+      "sha256": "0763ed537df3e635f828cce099a805aa96c4db2538bc2f156cad9bbe18aee7cf"
+    },
+    {
+      "path": "knowledge/profile_manifest.json",
+      "bytes": 2309,
+      "sha256": "4e947ca1d476c82871101f2984effa683c2e27607e64154e0f2c89ba766c98a7"
+    },
+    {
+      "path": "knowledge/rule_readiness.json",
+      "bytes": 220198,
+      "sha256": "078e9efc0d58586232137578fd079e59a0a829f2d1eb252ffcef6215afe6edd6"
+    },
+    {
+      "path": "knowledge/rule_traceability_matrix.json",
+      "bytes": 119276,
+      "sha256": "b4425f4462797d91fd14d03d6a3872ad727b4881652d9efdec7c8533a198c6b6"
+    },
+    {
+      "path": "knowledge/source_registry.json",
+      "bytes": 63250,
+      "sha256": "aa8461ab28252721c5406e4c8817d8c8299318d779ffa58adfa93f2619fc2575"
+    },
+    {
+      "path": "knowledge/unresolved.json",
+      "bytes": 27662,
+      "sha256": "0e9b35a3834fbc09cc681250783ca162dbb5724e0b43d0540a56f569c4cc0430"
+    },
+    {
+      "path": "knowledge/verify_knowledge_spec.py",
+      "bytes": 2842,
+      "sha256": "0b4ab0692c5c59f1c95726bf93b262d69074a61f58c2373cf2021fdfc456d149"
+    },
+    {
+      "path": "ontology/architecture.md",
+      "bytes": 23482,
+      "sha256": "17f013bf6cb19225c34b628076a716ea6b7b31afb41ece6c671b9ed4c02efd4a"
+    },
+    {
+      "path": "ontology/axiom_examples.ttl",
+      "bytes": 1732,
+      "sha256": "16ab1ecd0a52fcabf23b1324fef2695c79f74efec2d790e396a8339e5dd3ff01"
+    },
+    {
+      "path": "ontology/axiom_smoke_combined.owl",
+      "bytes": 259173,
+      "sha256": "1618bc93537afb646164f9b8058d708e029cffabc10d648fb72630071738a777"
+    },
+    {
+      "path": "ontology/migration_map.json",
+      "bytes": 75132,
+      "sha256": "01ddbf6e9610aa22868a4bbc1f60b1ef11faa63c7df37f3ded675c50f69774df"
+    },
+    {
+      "path": "ontology/ontology_schema_reference.owl",
+      "bytes": 254471,
+      "sha256": "65aab742cd07240f49e09df8b899246cb9af72d9a07697e72cb341c2bf18aa52"
+    },
+    {
+      "path": "ontology/ontology_schema_reference.ttl",
+      "bytes": 95806,
+      "sha256": "60b297d748efdad979802cd770e3fbdc20327c1cd4d500479b62301492b21140"
+    },
+    {
+      "path": "ontology/ontology_validation_report.json",
+      "bytes": 9575,
+      "sha256": "c1c19a9ae9731b9d0499600036bc3eebb53a315120268c53eb74add836a162f6"
+    },
+    {
+      "path": "ontology/policy_rule_bindings.json",
+      "bytes": 14217,
+      "sha256": "48e7984d2d4af34afaf5573f79a5c5c1983418cd8fcdee6fe1201f138fbc336e"
+    },
+    {
+      "path": "ontology/queries/Q01_classification.rq",
+      "bytes": 480,
+      "sha256": "2e48afbff58871ce0cd2ba4d9be23e4dcbc04cc09273fbda412cf80339f32fb2"
+    },
+    {
+      "path": "ontology/queries/Q02_criteria_and_decision.rq",
+      "bytes": 651,
+      "sha256": "49f714269c0471612727c13258bee31987857fb0c293a84043e0e296e719e768"
+    },
+    {
+      "path": "ontology/queries/Q03_calculation_and_parameters.rq",
+      "bytes": 772,
+      "sha256": "3559ccb4dfa7fdd5907991e4148b7fd167d4f520fa7aaa0709131bd0a7836e35"
+    },
+    {
+      "path": "ontology/queries/Q04_scenario_and_flow_links.rq",
+      "bytes": 756,
+      "sha256": "73079c05f0be7007f34450049a5e1b34cd97aab2c3462202f60aeb9e09177bbd"
+    },
+    {
+      "path": "ontology/queries/Q05_evidence.rq",
+      "bytes": 651,
+      "sha256": "a2ad0f227717860c56f8ae7f23afb8693fd9b0f00c6f6ef1a2f8ea5e7f869b9d"
+    },
+    {
+      "path": "ontology/queries/Q06_audit_missing_passage.rq",
+      "bytes": 475,
+      "sha256": "34f46d699789221c7cc8e9c403b9e69e298ccb0e8f66f27598aba38a8c441e22"
+    },
+    {
+      "path": "ontology/queries/README.md",
+      "bytes": 1754,
+      "sha256": "bc828ed5162efa52276ee54c959c553c791ad3e20425df63abb7c355286fa342"
+    },
+    {
+      "path": "ontology/requirements-validation.txt",
+      "bytes": 44,
+      "sha256": "cbc69090dec3c99bae8f4bacaf3d00e452ebadd4db650918baf5f0bb8846ebfc"
+    },
+    {
+      "path": "ontology/rule_layer_map.json",
+      "bytes": 319342,
+      "sha256": "9245f7e580465ad4f0ee8850d2fb7dbf13fac6f561d7c41b890c79f84317337d"
+    },
+    {
+      "path": "ontology/schema_catalog.json",
+      "bytes": 147010,
+      "sha256": "f5913842993c3e13e3adf8d2f99e7c77986a03c5f74ea3eb04dfd87f34a5a944"
+    },
+    {
+      "path": "ontology/shapes_core.ttl",
+      "bytes": 1614,
+      "sha256": "61c5eaa0548ef856b5b053fbf46507303d62e73ac2b59fc744e5135d98ac693c"
+    },
+    {
+      "path": "ontology/sources.json",
+      "bytes": 2817,
+      "sha256": "3037a39d7e0859c2ff3603d73759f7eea1bc1a490df46661636996ad3082abd9"
+    },
+    {
+      "path": "ontology/swrl_examples.txt",
+      "bytes": 2886,
+      "sha256": "8dfcdab0fa1c4b19cad4b1e0a14b6c983e8587277550d12c721842b067f9d944"
+    },
+    {
+      "path": "ontology/swrl_rule_spec.json",
+      "bytes": 48402,
+      "sha256": "31019a84dabf0a169015c062a13c035336cf9455fa004a51af7ebeb5ec2245d2"
+    },
+    {
+      "path": "ontology/swrl_rules_complete.txt",
+      "bytes": 14890,
+      "sha256": "f14c4c231214ec407cc55bfbe78836f51440adea80edf5061fc71fd80350c003"
+    },
+    {
+      "path": "ontology/validate_ontology.py",
+      "bytes": 10529,
+      "sha256": "08e1c9e0b918517a2172013592011975d81a9bbed3f4d89bad520dab59ac1558"
+    },
+    {
+      "path": "product/acceptance_tests.json",
+      "bytes": 42459,
+      "sha256": "5cd0bd5d66c0087bb9cfeddf119b8a2493a383a4fb9899c7fefb663fefa6be68"
+    },
+    {
+      "path": "product/competency_questions.json",
+      "bytes": 6879,
+      "sha256": "9c9a980401a39980c40de9d169aa8d0d312952d3c4fc6ecf9aeba2734c4eb411"
+    },
+    {
+      "path": "product/contract_validation_report.json",
+      "bytes": 10994,
+      "sha256": "ac5368fd785dc91bf1bb0eaca67e6b93e03f381d5414249ff80e0d4747e21db3"
+    },
+    {
+      "path": "product/field_registry.json",
+      "bytes": 97062,
+      "sha256": "ca0ddade91e3dfe62790e023f99aeb5f7578b36ec1ac0ea914961f00bf01fdc6"
+    },
+    {
+      "path": "product/input_schema.json",
+      "bytes": 61011,
+      "sha256": "05545d478cf3f9c097f68c3bf1dfab80cff79e57d21daa4f9c4063dc66517879"
+    },
+    {
+      "path": "product/legacy_test_migration.json",
+      "bytes": 128304,
+      "sha256": "673cd4c8abb07325a86e2e5ed3b7fa1c6478a20d8eaa0e54afb6b4898f53fb1f"
+    },
+    {
+      "path": "product/output_schema.json",
+      "bytes": 35787,
+      "sha256": "5cf00bb7d7db3cd05b5de925c52b5e9a9ccf1c68fce13e2b3d736f7f24c99d25"
+    },
+    {
+      "path": "product/product_spec.md",
+      "bytes": 39071,
+      "sha256": "e1f02303d5b245ec21dcdae159222d787d5bb1d74d8601383e41e066d0f3d5a9"
+    },
+    {
+      "path": "product/sample_alternative_case.json",
+      "bytes": 3439,
+      "sha256": "8492ddaf4ef22df8cac473586c991b0375afc2de3c836f416d3cc7ca943757b5"
+    },
+    {
+      "path": "product/sample_alternative_result.json",
+      "bytes": 16860,
+      "sha256": "0057e8888dabaf4a500bf18771463e104eb8f50881ba0f35d934802d6f73aa50"
+    },
+    {
+      "path": "product/sample_case.json",
+      "bytes": 3439,
+      "sha256": "231d552ba2d66b2bf1d6b67369c88ad26ef5a577ce7e2bfd123b519efde4a2a9"
+    },
+    {
+      "path": "product/sample_comparison.json",
+      "bytes": 1302,
+      "sha256": "0046ef131af6fd3aad8e3c46ca90df6c36791370f977855f58e5585b2535363a"
+    },
+    {
+      "path": "product/sample_result.json",
+      "bytes": 16755,
+      "sha256": "c07bc05f964034a6dc23d14e11da4e52574798f5d9d3bba6be624ed6a937873b"
+    },
+    {
+      "path": "product/sample_scenario.json",
+      "bytes": 520,
+      "sha256": "ec5d6920152c41f1c62c3fdab3c66a4b619cd5ea806f4499a9e96cb9a89a25d9"
+    },
+    {
+      "path": "product/scenario_schema.json",
+      "bytes": 2190,
+      "sha256": "442a2153147ef95ab807817e612251d454d32fd662ecb17f82a94d04823ee78e"
+    },
+    {
+      "path": "product/semantic_invariants.json",
+      "bytes": 9997,
+      "sha256": "82994602ea06d557731dbfd0ad227d2a46eab00c76f91b5b6f140d4786434bba"
+    },
+    {
+      "path": "product/technical_sources.json",
+      "bytes": 1526,
+      "sha256": "85a9ef3cd046f948f86046210b84f0e62753757d0999680eb9c74593ef109cc9"
+    },
+    {
+      "path": "product/transport_mapping.json",
+      "bytes": 6706,
+      "sha256": "4bc7b79c582225ffe54f9618666fd48f8b32b6d09ad6bd6e78cd419807dd38a7"
+    },
+    {
+      "path": "product/validate_contracts.py",
+      "bytes": 11688,
+      "sha256": "4ca58b092dc21b5692698627aea9f4a271644d58f390eb699064467e41cfd028"
+    },
+    {
+      "path": "reference/Zakat_Master_Knowledge_Inventory_v0.2.xlsx",
+      "bytes": 212906,
+      "sha256": "5582668bb363d537dcbfbe2a8d564dd603a2bd588dd934a1eef942fb0cd2641b"
+    },
+    {
+      "path": "reference/inventory_v0.2_normalized.json",
+      "bytes": 826700,
+      "sha256": "dcf8cb47d45a34a28c76eecccc49cd1a17136f0b4992908728ef237fc1e31fe2"
+    },
+    {
+      "path": "validation/README.md",
+      "bytes": 1202,
+      "sha256": "66bc3c385ba0df5db78e5ae65759764e073675ee5ae4638099c486cea71f0e02"
+    },
+    {
+      "path": "validation/artifact_counts.json",
+      "bytes": 602,
+      "sha256": "337f003ab434245a0282cad558bec40f1b0d915306efdd833200a3774d0212fb"
+    },
+    {
+      "path": "validation/document_quality_report.json",
+      "bytes": 966,
+      "sha256": "714f5eed223f15e7711482a9d75649be2968574296c7c2a1b7b98a3ca44f5700"
+    },
+    {
+      "path": "validation/final_self_evaluation.json",
+      "bytes": 2330,
+      "sha256": "ee72f400ea1febd0390fd63b7769f90140d76534d30c5abb93764e3bb7e4bb0a"
+    },
+    {
+      "path": "validation/handoff_validation_report.json",
+      "bytes": 6142,
+      "sha256": "1209cf0facf75b698fe3737b2a18efd5435ea2ab8cfd2a0364f9b09709908ccd"
+    },
+    {
+      "path": "validation/validate_handoff.py",
+      "bytes": 9373,
+      "sha256": "a45b38ce90fce5a4565aaa40a682c01f2b27ae37a203f7cf616324f02b2e4c6d"
+    }
+  ]
+}

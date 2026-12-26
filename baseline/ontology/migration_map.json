@@ -1,0 +1,2936 @@
+{
+  "from": "inventory-v0.2",
+  "to": "schema-spec-v1",
+  "items": [
+    {
+      "kind": "class",
+      "old": "ZakatCategory",
+      "action": "keep",
+      "new": [
+        "ZakatCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "FitrahCategory",
+      "action": "keep",
+      "new": [
+        "FitrahCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "MaalCategory",
+      "action": "keep",
+      "new": [
+        "MaalCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "MetalCategory",
+      "action": "keep",
+      "new": [
+        "MetalCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "GoldCategory",
+      "action": "keep",
+      "new": [
+        "GoldCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "SilverCategory",
+      "action": "keep",
+      "new": [
+        "SilverCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "OtherMetalCategory",
+      "action": "keep",
+      "new": [
+        "OtherMetalCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "MoneySecuritiesCategory",
+      "action": "keep",
+      "new": [
+        "MoneySecuritiesCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "MoneyCategory",
+      "action": "keep",
+      "new": [
+        "MoneyCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "SecuritiesCategory",
+      "action": "keep",
+      "new": [
+        "SecuritiesCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "TradeCategory",
+      "action": "keep",
+      "new": [
+        "TradeCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "AgricultureCategory",
+      "action": "keep",
+      "new": [
+        "AgricultureCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "LivestockFisheryCategory",
+      "action": "keep",
+      "new": [
+        "LivestockFisheryCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "LivestockCategory",
+      "action": "keep",
+      "new": [
+        "LivestockCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "FisheryCategory",
+      "action": "keep",
+      "new": [
+        "FisheryCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "MiningCategory",
+      "action": "keep",
+      "new": [
+        "MiningCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "IndustrialCategory",
+      "action": "keep",
+      "new": [
+        "IndustrialCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "IndustrialGoodsCategory",
+      "action": "keep",
+      "new": [
+        "IndustrialGoodsCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "IndustrialServiceCategory",
+      "action": "keep",
+      "new": [
+        "IndustrialServiceCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "IncomeCategory",
+      "action": "keep",
+      "new": [
+        "IncomeCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "RikazCategory",
+      "action": "keep",
+      "new": [
+        "RikazCategory"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "Subject",
+      "action": "keep",
+      "new": [
+        "Subject"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "Person",
+      "action": "keep",
+      "new": [
+        "Person"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "BusinessEntity",
+      "action": "keep",
+      "new": [
+        "BusinessEntity"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "Household",
+      "action": "keep",
+      "new": [
+        "Household"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "Asset",
+      "action": "keep",
+      "new": [
+        "Asset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "MetalAsset",
+      "action": "keep",
+      "new": [
+        "MetalAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "GoldAsset",
+      "action": "keep",
+      "new": [
+        "GoldAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "SilverAsset",
+      "action": "keep",
+      "new": [
+        "SilverAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "OtherMetalAsset",
+      "action": "keep",
+      "new": [
+        "OtherMetalAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "MoneyAsset",
+      "action": "keep",
+      "new": [
+        "MoneyAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "CashAsset",
+      "action": "keep",
+      "new": [
+        "CashAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "SavingsAsset",
+      "action": "keep",
+      "new": [
+        "SavingsAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "DepositAsset",
+      "action": "keep",
+      "new": [
+        "DepositAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "DigitalBalance",
+      "action": "keep",
+      "new": [
+        "DigitalBalance"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "SecurityAsset",
+      "action": "keep",
+      "new": [
+        "SecurityAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ShareAsset",
+      "action": "keep",
+      "new": [
+        "ShareAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "FundAsset",
+      "action": "keep",
+      "new": [
+        "FundAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "InventoryAsset",
+      "action": "rename",
+      "new": [
+        "InventorySnapshot"
+      ],
+      "reason": "Peran stok untuk dijual pada snapshot tertentu; bahan fisik aset tetap dimodelkan pada Asset.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "ReceivableAsset",
+      "action": "keep",
+      "new": [
+        "ReceivableAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "FixedAsset",
+      "action": "rename",
+      "new": [
+        "FixedUseSnapshot"
+      ],
+      "reason": "Peran penggunaan tetap pada snapshot; perubahan tujuan tidak mengubah jenis fisik aset secara global.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "AgriculturalOutput",
+      "action": "keep",
+      "new": [
+        "AgriculturalOutput"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "PlantationOutput",
+      "action": "keep",
+      "new": [
+        "PlantationOutput"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ForestryOutput",
+      "action": "keep",
+      "new": [
+        "ForestryOutput"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "LivestockAsset",
+      "action": "keep",
+      "new": [
+        "LivestockAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "CamelHerd",
+      "action": "keep",
+      "new": [
+        "CamelHerd"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "CattleHerd",
+      "action": "keep",
+      "new": [
+        "CattleHerd"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "HorseHerd",
+      "action": "keep",
+      "new": [
+        "HorseHerd"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "GoatHerd",
+      "action": "keep",
+      "new": [
+        "GoatHerd"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "FisheryOutput",
+      "action": "keep",
+      "new": [
+        "FisheryOutput"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "CulturedFishOutput",
+      "action": "keep",
+      "new": [
+        "CulturedFishOutput"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "CaughtFishOutput",
+      "action": "keep",
+      "new": [
+        "CaughtFishOutput"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "MiningOutput",
+      "action": "keep",
+      "new": [
+        "MiningOutput"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "FoundObject",
+      "action": "keep",
+      "new": [
+        "FoundObject"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "RikazAsset",
+      "action": "keep",
+      "new": [
+        "RikazAsset"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "IncomeEvent",
+      "action": "keep",
+      "new": [
+        "IncomeEvent"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "SalaryEvent",
+      "action": "keep",
+      "new": [
+        "SalaryEvent"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ProfessionalIncomeEvent",
+      "action": "keep",
+      "new": [
+        "ProfessionalIncomeEvent"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "DigitalIncomeEvent",
+      "action": "keep",
+      "new": [
+        "DigitalIncomeEvent"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "OwnershipRecord",
+      "action": "keep",
+      "new": [
+        "OwnershipRecord"
+      ],
+      "reason": "Pernyataan hak pada pemilik, aset, bagian dan interval tertentu; kepastian dan bukti eksplisit terpisah.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "AssetSnapshot",
+      "action": "keep",
+      "new": [
+        "AssetSnapshot"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "Liability",
+      "action": "keep",
+      "new": [
+        "Liability"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "CurrentLiability",
+      "action": "keep",
+      "new": [
+        "CurrentLiability"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "FinancialStatement",
+      "action": "keep",
+      "new": [
+        "FinancialStatement"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "HarvestEvent",
+      "action": "keep",
+      "new": [
+        "HarvestEvent"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "DiscoveryEvent",
+      "action": "keep",
+      "new": [
+        "DiscoveryEvent"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ZakatAssessment",
+      "action": "keep",
+      "new": [
+        "ZakatAssessment"
+      ],
+      "reason": "Unit evaluasi pada satu AssessmentContext; kategori terpilih wajib hanya untuk penilaian kewajiban/perhitungan.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "ClassificationAssessment",
+      "action": "keep",
+      "new": [
+        "ClassificationAssessment"
+      ],
+      "reason": "Aktivitas T1 yang menghasilkan ClassificationResult; dapat berakhir ambigu atau belum terklasifikasi.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "ObligationAssessment",
+      "action": "keep",
+      "new": [
+        "ObligationAssessment"
+      ],
+      "reason": "Aktivitas T2 terhadap satu kategori dan CategoryPolicy dalam konteks yang tetap.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "CalculationAssessment",
+      "action": "keep",
+      "new": [
+        "CalculationAssessment"
+      ],
+      "reason": "Aktivitas T3 menggunakan hasil T2 dan parameter terpilih yang cocok.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "ScenarioAssessment",
+      "action": "keep",
+      "new": [
+        "ScenarioAssessment"
+      ],
+      "reason": "Aktivitas T4 pada konteks skenario yang terpisah dari konteks baseline.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "AssessmentGroup",
+      "action": "keep",
+      "new": [
+        "AssessmentGroup"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "CriterionEvaluation",
+      "action": "keep",
+      "new": [
+        "CriterionEvaluation"
+      ],
+      "reason": "Evaluasi satu Criterion pada satu assessment dan run; menyimpan met/notMet/notRequired/unknown.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "Criterion",
+      "action": "keep",
+      "new": [
+        "Criterion"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "NisabCriterion",
+      "action": "keep",
+      "new": [
+        "NisabCriterion"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "HaulCriterion",
+      "action": "keep",
+      "new": [
+        "HaulCriterion"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "OwnershipCriterion",
+      "action": "keep",
+      "new": [
+        "OwnershipCriterion"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "LawfulnessCriterion",
+      "action": "keep",
+      "new": [
+        "LawfulnessCriterion"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "FitrahSurplusCriterion",
+      "action": "keep",
+      "new": [
+        "FitrahSurplusCriterion"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ZakatParameter",
+      "action": "keep",
+      "new": [
+        "ZakatParameter"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "NisabParameter",
+      "action": "keep",
+      "new": [
+        "NisabParameter"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "RateParameter",
+      "action": "keep",
+      "new": [
+        "RateParameter"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "FitrahParameter",
+      "action": "keep",
+      "new": [
+        "FitrahParameter"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "PriceParameter",
+      "action": "keep",
+      "new": [
+        "PriceParameter"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "LivestockBand",
+      "action": "keep",
+      "new": [
+        "LivestockBand"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "CalculationResult",
+      "action": "keep",
+      "new": [
+        "CalculationResult"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ReasoningStep",
+      "action": "keep",
+      "new": [
+        "ReasoningStep"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "KnowledgeRule",
+      "action": "keep",
+      "new": [
+        "KnowledgeRule"
+      ],
+      "reason": "Versi immutable definisi aturan domain atau kontrol teknis beserta jenis, status dan passage/sumber desain.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "KnowledgeSource",
+      "action": "keep",
+      "new": [
+        "KnowledgeSource"
+      ],
+      "reason": "Versi immutable dokumen sumber dengan penerbit, judul, URL, tanggal, cakupan, dan digest bila byte tersedia.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "SourcePassage",
+      "action": "keep",
+      "new": [
+        "SourcePassage"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "FiqhOpinion",
+      "action": "keep",
+      "new": [
+        "FiqhOpinion"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ConflictRecord",
+      "action": "keep",
+      "new": [
+        "ConflictRecord"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "StandardProfile",
+      "action": "keep",
+      "new": [
+        "StandardProfile"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "Scenario",
+      "action": "keep",
+      "new": [
+        "Scenario"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ScenarioComparison",
+      "action": "keep",
+      "new": [
+        "ScenarioComparison"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "AssessmentStatus",
+      "action": "keep",
+      "new": [
+        "AssessmentStatus"
+      ],
+      "reason": "Superclass abstrak vocabulary status multidimensi; tidak dipakai sebagai satu status campuran.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "CriterionStatus",
+      "action": "keep",
+      "new": [
+        "CriterionStatus"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "AssetPurpose",
+      "action": "keep",
+      "new": [
+        "AssetPurpose"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "IrrigationMethod",
+      "action": "keep",
+      "new": [
+        "IrrigationMethod"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "HusbandryMethod",
+      "action": "keep",
+      "new": [
+        "HusbandryMethod"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "Unit",
+      "action": "keep",
+      "new": [
+        "Unit"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "PledgeRecord",
+      "action": "keep",
+      "new": [
+        "PledgeRecord"
+      ],
+      "reason": "Catatan akad gadai dengan pemberi gadai, pemegang, aset dan interval; bukan jenis catatan kepemilikan.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "OwnershipClaim",
+      "action": "keep",
+      "new": [
+        "OwnershipClaim"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "BalanceObservation",
+      "action": "keep",
+      "new": [
+        "BalanceObservation"
+      ],
+      "reason": "Observasi nilai kelompok aset pada suatu waktu; tidak diwajibkan menunjuk tepat satu Asset.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "TransferEvent",
+      "action": "keep",
+      "new": [
+        "TransferEvent"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ShareHolding",
+      "action": "keep",
+      "new": [
+        "ShareHolding"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "Issuer",
+      "action": "keep",
+      "new": [
+        "Issuer"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ShareZakatCoverage",
+      "action": "keep",
+      "new": [
+        "ShareZakatCoverage"
+      ],
+      "reason": "Bukti cakupan kewajiban saham tertentu oleh emiten pada periode tertentu; bukan validasi pembayaran umum.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "class",
+      "old": "IncomeLedger",
+      "action": "keep",
+      "new": [
+        "IncomeLedger"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "EssentialNeedsRecord",
+      "action": "keep",
+      "new": [
+        "EssentialNeedsRecord"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "LegalReferral",
+      "action": "keep",
+      "new": [
+        "LegalReferral"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "PolicyDecision",
+      "action": "keep",
+      "new": [
+        "PolicyDecision"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "ValuationObservation",
+      "action": "keep",
+      "new": [
+        "ValuationObservation"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "InputIssue",
+      "action": "keep",
+      "new": [
+        "InputIssue"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "LuqatahCandidate",
+      "action": "keep",
+      "new": [
+        "LuqatahCandidate"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "CulturalHeritageSuspect",
+      "action": "keep",
+      "new": [
+        "CulturalHeritageSuspect"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "class",
+      "old": "IndustrySegment",
+      "action": "keep",
+      "new": [
+        "IndustrySegment"
+      ],
+      "reason": "Dipertahankan; tidak menyimpulkan status kewajiban global dari tipe ini.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasAsset",
+      "action": "drop",
+      "new": [],
+      "reason": "Shortcut global diganti penelusuran OwnershipRecord dan snapshot yang cocok periode.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "ownedBy",
+      "action": "drop",
+      "new": [],
+      "reason": "Pemilik ditetapkan pada record/snapshot; tidak boleh tertarik dari semua record historis.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "hasOwnershipRecord",
+      "action": "keep",
+      "new": [
+        "hasOwnershipRecord"
+      ],
+      "reason": "many; temporal",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "recordOwner",
+      "action": "keep",
+      "new": [
+        "recordOwner"
+      ],
+      "reason": "one recorded owner per record",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "recordAsset",
+      "action": "keep",
+      "new": [
+        "recordAsset"
+      ],
+      "reason": "one asset per record",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasMember",
+      "action": "keep",
+      "new": [
+        "hasMember"
+      ],
+      "reason": "membership, not automatically obligation",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasDependent",
+      "action": "rename",
+      "new": [
+        "hasResponsibilityRecord"
+      ],
+      "reason": "Hubungan nafkah mempunyai periode, pihak dan bukti; bukan Person→Person global.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "hasSnapshot",
+      "action": "keep",
+      "new": [
+        "hasSnapshot"
+      ],
+      "reason": "one or more snapshots",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "snapshotOf",
+      "action": "keep",
+      "new": [
+        "snapshotOf"
+      ],
+      "reason": "inverse hasSnapshot",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "snapshotOwner",
+      "action": "keep",
+      "new": [
+        "snapshotOwner"
+      ],
+      "reason": "owner-specific normalized snapshot",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasIncomeEvent",
+      "action": "keep",
+      "new": [
+        "hasIncomeEvent"
+      ],
+      "reason": "per receipt",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "originatesFromIncome",
+      "action": "keep",
+      "new": [
+        "originatesFromIncome"
+      ],
+      "reason": "potential overlap, not exemption",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasPurpose",
+      "action": "keep",
+      "new": [
+        "hasPurpose"
+      ],
+      "reason": "can have multiple historical purposes, snapshot scoped",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasIrrigationMethod",
+      "action": "keep",
+      "new": [
+        "hasIrrigationMethod"
+      ],
+      "reason": "Metode pengairan terkait panen yang sedang dinilai, bukan tipe fisik hasil sepanjang masa.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "hasHusbandryMethod",
+      "action": "keep",
+      "new": [
+        "hasHusbandryMethod"
+      ],
+      "reason": "Karakteristik pada snapshot; cek snapshotOf LivestockAsset pada rule. Bukan atribut permanen.",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasHarvestOutput",
+      "action": "keep",
+      "new": [
+        "hasHarvestOutput"
+      ],
+      "reason": "output link",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasFoundObject",
+      "action": "keep",
+      "new": [
+        "hasFoundObject"
+      ],
+      "reason": "classification candidate",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasFinancialStatement",
+      "action": "keep",
+      "new": [
+        "hasFinancialStatement"
+      ],
+      "reason": "date-scoped",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasCurrentAsset",
+      "action": "keep",
+      "new": [
+        "hasCurrentAsset"
+      ],
+      "reason": "current asset components",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasCurrentLiability",
+      "action": "keep",
+      "new": [
+        "hasCurrentLiability"
+      ],
+      "reason": "current liabilities only",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "candidateCategory",
+      "action": "rename",
+      "new": [
+        "proposedCategory"
+      ],
+      "reason": "Kandidat tersimpan pada hasil klasifikasi berkonteks/profile; bukan AssetSnapshot global.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "assessesSubject",
+      "action": "rename",
+      "new": [
+        "contextSubject"
+      ],
+      "reason": "Subjek disimpan sekali pada konteks; pemeriksaan output menelusuri assessmentContext.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "assessesHousehold",
+      "action": "rename",
+      "new": [
+        "contextHousehold"
+      ],
+      "reason": "Household adalah konteks kumpulan jiwa, bukan muzaki wajib secara otomatis.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "assessesSnapshot",
+      "action": "rename",
+      "new": [
+        "contextIncludesSnapshot"
+      ],
+      "reason": "Input snapshot diisolasi per context.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "assessesIncome",
+      "action": "rename",
+      "new": [
+        "contextIncludesIncome"
+      ],
+      "reason": "Input penerimaan diisolasi per context.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "assessesCategory",
+      "action": "keep",
+      "new": [
+        "assessesCategory"
+      ],
+      "reason": "one category per atomic assessment",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasGroup",
+      "action": "keep",
+      "new": [
+        "hasGroup"
+      ],
+      "reason": "group basis",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "includesSnapshot",
+      "action": "keep",
+      "new": [
+        "includesSnapshot"
+      ],
+      "reason": "unique per scope, checked externally",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "requiresCriterion",
+      "action": "keep",
+      "new": [
+        "requiresCriterion"
+      ],
+      "reason": "Kriteria berada pada kebijakan kategori berprofil, bukan kategori universal.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "evaluatesCriterion",
+      "action": "keep",
+      "new": [
+        "evaluatesCriterion"
+      ],
+      "reason": "one criterion",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasEvaluation",
+      "action": "keep",
+      "new": [
+        "hasEvaluation"
+      ],
+      "reason": "multiple",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "criterionStatus",
+      "action": "keep",
+      "new": [
+        "criterionStatus"
+      ],
+      "reason": "functional on finalized evaluation",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "assessmentStatus",
+      "action": "rename",
+      "new": [
+        "decisionStatus"
+      ],
+      "reason": "Status campuran dipecah; input, eksekusi, readiness, cakupan dan referral memakai properti terpisah.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "usesStandard",
+      "action": "rename",
+      "new": [
+        "contextStandard"
+      ],
+      "reason": "Satu profil immutable per context; alternatif profil dibuat pada context lain.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "usesParameter",
+      "action": "keep",
+      "new": [
+        "usesParameter"
+      ],
+      "reason": "multiple, type/time scoped",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "applicableRate",
+      "action": "keep",
+      "new": [
+        "applicableRate"
+      ],
+      "reason": "one only if resolved",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "selectedBand",
+      "action": "keep",
+      "new": [
+        "selectedBand"
+      ],
+      "reason": "one only if unambiguous",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasCalculationResult",
+      "action": "keep",
+      "new": [
+        "hasCalculationResult"
+      ],
+      "reason": "per calculation",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasReasoningStep",
+      "action": "keep",
+      "new": [
+        "hasReasoningStep"
+      ],
+      "reason": "actual execution, ordered by step index",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "usesRule",
+      "action": "keep",
+      "new": [
+        "usesRule"
+      ],
+      "reason": "link to immutable version",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "citesPassage",
+      "action": "keep",
+      "new": [
+        "citesPassage"
+      ],
+      "reason": "multiple",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "passageOf",
+      "action": "keep",
+      "new": [
+        "passageOf"
+      ],
+      "reason": "one source version",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasEvidenceSource",
+      "action": "keep",
+      "new": [
+        "hasEvidenceSource"
+      ],
+      "reason": "property chain usesRule o citesPassage o passageOf; non-simple",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "parameterEvidence",
+      "action": "keep",
+      "new": [
+        "parameterEvidence"
+      ],
+      "reason": "parameter provenance",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasOpinion",
+      "action": "keep",
+      "new": [
+        "hasOpinion"
+      ],
+      "reason": "multiple, do not merge",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "opinionEvidence",
+      "action": "keep",
+      "new": [
+        "opinionEvidence"
+      ],
+      "reason": "multiple",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasConflict",
+      "action": "keep",
+      "new": [
+        "hasConflict"
+      ],
+      "reason": "review gate",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "baseline",
+      "action": "keep",
+      "new": [
+        "baseline"
+      ],
+      "reason": "one baseline",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "alternative",
+      "action": "keep",
+      "new": [
+        "alternative"
+      ],
+      "reason": "one alternative",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "scenarioAssessment",
+      "action": "keep",
+      "new": [
+        "scenarioAssessment"
+      ],
+      "reason": "separate graph",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "broaderCategory",
+      "action": "keep",
+      "new": [
+        "broaderCategory"
+      ],
+      "reason": "transitive on category individuals; no cardinality",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasUnit",
+      "action": "rename",
+      "new": [
+        "parameterUnit"
+      ],
+      "reason": "Mencegah domain parameter mengklasifikasikan semua objek bersatuan menjadi parameter.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "resultUnit",
+      "action": "keep",
+      "new": [
+        "resultUnit"
+      ],
+      "reason": "one unit",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasPledgeRecord",
+      "action": "keep",
+      "new": [
+        "hasPledgeRecord"
+      ],
+      "reason": "PledgeRecord bukan OwnershipRecord; pemegang barang tidak menjadi pemilik.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "object_property",
+      "old": "pledgee",
+      "action": "keep",
+      "new": [
+        "pledgee"
+      ],
+      "reason": "Pemegang jaminan, bukan pemilik secara otomatis",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasBalanceObservation",
+      "action": "keep",
+      "new": [
+        "hasBalanceObservation"
+      ],
+      "reason": "Histori pada grup, bukan satu saldo akhir",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "transferFrom",
+      "action": "keep",
+      "new": [
+        "transferFrom"
+      ],
+      "reason": "Sumber transfer",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "transferTo",
+      "action": "keep",
+      "new": [
+        "transferTo"
+      ],
+      "reason": "Tujuan transfer",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "issuedBy",
+      "action": "keep",
+      "new": [
+        "issuedBy"
+      ],
+      "reason": "Issuer yang memiliki sektor",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasCoverage",
+      "action": "keep",
+      "new": [
+        "hasCoverage"
+      ],
+      "reason": "Bukti cakupan periode dan saham",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasIncomeLedger",
+      "action": "keep",
+      "new": [
+        "hasIncomeLedger"
+      ],
+      "reason": "Daftar penerimaan per periode",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "ledgerIncludesIncome",
+      "action": "keep",
+      "new": [
+        "ledgerIncludesIncome"
+      ],
+      "reason": "Set event unik",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasNeedsRecord",
+      "action": "keep",
+      "new": [
+        "hasNeedsRecord"
+      ],
+      "reason": "Beban kebutuhan aktual, bukan putusan hukum",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasValuation",
+      "action": "keep",
+      "new": [
+        "hasValuation"
+      ],
+      "reason": "Nilai dengan provenance",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasPolicyDecision",
+      "action": "keep",
+      "new": [
+        "hasPolicyDecision"
+      ],
+      "reason": "Kebijakan pemilihan dan alternatif",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasInputIssue",
+      "action": "keep",
+      "new": [
+        "hasInputIssue"
+      ],
+      "reason": "Status data/konflik",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasLegalReferral",
+      "action": "keep",
+      "new": [
+        "hasLegalReferral"
+      ],
+      "reason": "Rujukan, bukan penetapan hak",
+      "changed_semantics": false
+    },
+    {
+      "kind": "object_property",
+      "old": "hasIndustrySegment",
+      "action": "keep",
+      "new": [
+        "hasIndustrySegment"
+      ],
+      "reason": "Pemisahan sektor dan basis",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "subjectID",
+      "action": "keep",
+      "new": [
+        "subjectID"
+      ],
+      "reason": "Pseudonymous; no real ID in prototype",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "assetID",
+      "action": "keep",
+      "new": [
+        "assetID"
+      ],
+      "reason": "Stable unique within case",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "snapshotDate",
+      "action": "keep",
+      "new": [
+        "snapshotDate"
+      ],
+      "reason": "Date/time with timezone",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "ownershipShare",
+      "action": "keep",
+      "new": [
+        "ownershipShare"
+      ],
+      "reason": "0..1; missing distinct from zero",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "ownershipStart",
+      "action": "keep",
+      "new": [
+        "ownershipStart"
+      ],
+      "reason": "Start known if relevant",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "ownershipEnd",
+      "action": "keep",
+      "new": [
+        "ownershipEnd"
+      ],
+      "reason": "Optional; cannot infer continued ownership from absence alone",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "fullOwnershipConfirmed",
+      "action": "keep",
+      "new": [
+        "fullOwnershipConfirmed"
+      ],
+      "reason": "Explicit confirmed fact, not from missing",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "lawfulOriginConfirmed",
+      "action": "keep",
+      "new": [
+        "lawfulOriginConfirmed"
+      ],
+      "reason": "Explicit; unknown omitted/marked",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "muslimSubject",
+      "action": "keep",
+      "new": [
+        "muslimSubject"
+      ],
+      "reason": "Fakta untuk context/tanggal tertentu; UNKNOWN tidak ditulis sebagai false.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "data_property",
+      "old": "muslimOwnedEntityConfirmed",
+      "action": "keep",
+      "new": [
+        "muslimOwnedEntityConfirmed"
+      ],
+      "reason": "Fakta pada context tertentu; badan campuran tetap memerlukan policy.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "data_property",
+      "old": "aliveDuringRamadan",
+      "action": "drop",
+      "new": [],
+      "reason": "Ditentukan dari cutoff dan data lahir/wafat; dilarang boolean global pada Person.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "data_property",
+      "old": "surplusConfirmed",
+      "action": "keep",
+      "new": [
+        "surplusConfirmed"
+      ],
+      "reason": "Hasil turunan khusus konteks fitrah; tidak diisi oleh user sebagai keputusan hukum.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "data_property",
+      "old": "availableResources",
+      "action": "keep",
+      "new": [
+        "availableResources"
+      ],
+      "reason": "Nilai sumber pada record periode yang sama dengan needsAmount dan needsUnit.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "data_property",
+      "old": "essentialNeedsValue",
+      "action": "merge",
+      "new": [
+        "needsAmount"
+      ],
+      "reason": "Gabung dengan needsAmount; satu nilai kebutuhan, unit dan periode eksplisit.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "data_property",
+      "old": "eligiblePersonCount",
+      "action": "keep",
+      "new": [
+        "eligiblePersonCount"
+      ],
+      "reason": "Unique confirmed count >=0",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "assetValueIDR",
+      "action": "keep",
+      "new": [
+        "assetValueIDR"
+      ],
+      "reason": ">=0, valuation date required",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "metalMassGram",
+      "action": "keep",
+      "new": [
+        "metalMassGram"
+      ],
+      "reason": ">=0; physical weight",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "purityFraction",
+      "action": "keep",
+      "new": [
+        "purityFraction"
+      ],
+      "reason": "0..1; technical conversion requires policy",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "animalCount",
+      "action": "keep",
+      "new": [
+        "animalCount"
+      ],
+      "reason": ">=0; one species/group",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "harvestQuantityKg",
+      "action": "keep",
+      "new": [
+        "harvestQuantityKg"
+      ],
+      "reason": ">=0; commodity and condition required",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "commodityName",
+      "action": "keep",
+      "new": [
+        "commodityName"
+      ],
+      "reason": "Product and form documented",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "harvestDate",
+      "action": "keep",
+      "new": [
+        "harvestDate"
+      ],
+      "reason": "Event date",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "incomeAmountIDR",
+      "action": "keep",
+      "new": [
+        "incomeAmountIDR"
+      ],
+      "reason": "Gross receipt known; net policy separate",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "incomeReceivedAt",
+      "action": "keep",
+      "new": [
+        "incomeReceivedAt"
+      ],
+      "reason": "Receipt date",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "incomeEventID",
+      "action": "keep",
+      "new": [
+        "incomeEventID"
+      ],
+      "reason": "Deduplication",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "liabilityAmountIDR",
+      "action": "keep",
+      "new": [
+        "liabilityAmountIDR"
+      ],
+      "reason": ">=0; same statement date",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "statementDate",
+      "action": "keep",
+      "new": [
+        "statementDate"
+      ],
+      "reason": "As of haul",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "parameterValue",
+      "action": "keep",
+      "new": [
+        "parameterValue"
+      ],
+      "reason": "Value + unit + scope; percent as decimal",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "parameterValidFrom",
+      "action": "keep",
+      "new": [
+        "parameterValidFrom"
+      ],
+      "reason": "Version date; not guessed",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "parameterValidUntil",
+      "action": "keep",
+      "new": [
+        "parameterValidUntil"
+      ],
+      "reason": "Exclusive end when specified",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "parameterScope",
+      "action": "drop",
+      "new": [],
+      "reason": "Scope kritis dipisah menjadi kategori, yurisdiksi, interval, purpose dan policy; string bebas tidak boleh menentukan kecocokan.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "data_property",
+      "old": "parameterVersion",
+      "action": "keep",
+      "new": [
+        "parameterVersion"
+      ],
+      "reason": "Immutable version",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "bandLower",
+      "action": "keep",
+      "new": [
+        "bandLower"
+      ],
+      "reason": "Inclusive; explicit rows only",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "bandUpper",
+      "action": "keep",
+      "new": [
+        "bandUpper"
+      ],
+      "reason": "Inclusive if present",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "bandOutput",
+      "action": "drop",
+      "new": [],
+      "reason": "Paket ternak direifikasi sebagai AnimalDueItem berjumlah dan berkriteria umur/spesies.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "data_property",
+      "old": "assessmentDate",
+      "action": "keep",
+      "new": [
+        "assessmentDate"
+      ],
+      "reason": "Case date",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "basisValue",
+      "action": "keep",
+      "new": [
+        "basisValue"
+      ],
+      "reason": "Normalized basis in explicit unit",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "thresholdValue",
+      "action": "keep",
+      "new": [
+        "thresholdValue"
+      ],
+      "reason": "Same unit as basis; resolved parameter",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "comparableBasisConfirmed",
+      "action": "keep",
+      "new": [
+        "comparableBasisConfirmed"
+      ],
+      "reason": "Set only after unit/scope validation",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "completeFactsConfirmed",
+      "action": "keep",
+      "new": [
+        "completeFactsConfirmed"
+      ],
+      "reason": "External validation positive gate",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "haulMonthsConfirmed",
+      "action": "drop",
+      "new": [],
+      "reason": "Haul dievaluasi memakai kalender, tanggal awal/akhir dan kontinuitas; integer bulan tidak cukup sebagai bukti.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "data_property",
+      "old": "amountDue",
+      "action": "keep",
+      "new": [
+        "amountDue"
+      ],
+      "reason": "No zero substitution for unknown",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "sourceTitle",
+      "action": "keep",
+      "new": [
+        "sourceTitle"
+      ],
+      "reason": "Document title",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "sourceURL",
+      "action": "keep",
+      "new": [
+        "sourceURL"
+      ],
+      "reason": "Stable citation link",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "sourceLocator",
+      "action": "keep",
+      "new": [
+        "sourceLocator"
+      ],
+      "reason": "Pasal, ayat, hadis, page",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "ruleID",
+      "action": "keep",
+      "new": [
+        "ruleID"
+      ],
+      "reason": "Immutable identifier",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "ruleVersion",
+      "action": "keep",
+      "new": [
+        "ruleVersion"
+      ],
+      "reason": "Version",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "ruleReviewStatus",
+      "action": "keep",
+      "new": [
+        "ruleReviewStatus"
+      ],
+      "reason": "Literature draft vs expert-approved",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "stepIndex",
+      "action": "keep",
+      "new": [
+        "stepIndex"
+      ],
+      "reason": "Ordered trace",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "standardVersion",
+      "action": "keep",
+      "new": [
+        "standardVersion"
+      ],
+      "reason": "Pinned standard",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "jurisdictionCode",
+      "action": "keep",
+      "new": [
+        "jurisdictionCode"
+      ],
+      "reason": "Scope, e.g. ID or local institution",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "observationAt",
+      "action": "keep",
+      "new": [
+        "observationAt"
+      ],
+      "reason": "Tanggal waktu observasi",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "observedValueIDR",
+      "action": "keep",
+      "new": [
+        "observedValueIDR"
+      ],
+      "reason": "Nilai grup saat observasi",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "observedThresholdIDR",
+      "action": "keep",
+      "new": [
+        "observedThresholdIDR"
+      ],
+      "reason": "Ambang historis dengan sumber harga",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "transferID",
+      "action": "keep",
+      "new": [
+        "transferID"
+      ],
+      "reason": "ID transaksi internal",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "transferValueIDR",
+      "action": "keep",
+      "new": [
+        "transferValueIDR"
+      ],
+      "reason": "Nominal yang berpindah",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "issuerSector",
+      "action": "keep",
+      "new": [
+        "issuerSector"
+      ],
+      "reason": "Sektor terverifikasi dan versi klasifikasi",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "coverageStart",
+      "action": "keep",
+      "new": [
+        "coverageStart"
+      ],
+      "reason": "Awal periode bukti cakupan",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "coverageEnd",
+      "action": "keep",
+      "new": [
+        "coverageEnd"
+      ],
+      "reason": "Akhir periode bukti cakupan",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "coverageEvidenceRef",
+      "action": "keep",
+      "new": [
+        "coverageEvidenceRef"
+      ],
+      "reason": "ID dokumen pendukung, bukan data publik sensitif",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "needsAmount",
+      "action": "keep",
+      "new": [
+        "needsAmount"
+      ],
+      "reason": "Kebutuhan; unit dan periode disimpan",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "valuationAt",
+      "action": "keep",
+      "new": [
+        "valuationAt"
+      ],
+      "reason": "Waktu valuasi",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "valuationValue",
+      "action": "keep",
+      "new": [
+        "valuationValue"
+      ],
+      "reason": "Nilai observasi dalam unit terkait",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "policyStatus",
+      "action": "keep",
+      "new": [
+        "policyStatus"
+      ],
+      "reason": "Default akademik / alternatif / review",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "issueCode",
+      "action": "keep",
+      "new": [
+        "issueCode"
+      ],
+      "reason": "Kode data kurang/konflik/invalid",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "birthAt",
+      "action": "keep",
+      "new": [
+        "birthAt"
+      ],
+      "reason": "Waktu lahir jika relevan, data minimal/sintetis",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "deathAt",
+      "action": "keep",
+      "new": [
+        "deathAt"
+      ],
+      "reason": "Waktu meninggal jika relevan",
+      "changed_semantics": false
+    },
+    {
+      "kind": "data_property",
+      "old": "isEconomicallyIndependent",
+      "action": "keep",
+      "new": [
+        "isEconomicallyIndependent"
+      ],
+      "reason": "Fakta kemandirian pada context, bukan karakter permanen Person.",
+      "changed_semantics": true
+    },
+    {
+      "kind": "individual",
+      "old": "fitrah",
+      "action": "keep",
+      "new": [
+        "fitrah"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "maal",
+      "action": "keep",
+      "new": [
+        "maal"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "gold",
+      "action": "keep",
+      "new": [
+        "gold"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "silver",
+      "action": "keep",
+      "new": [
+        "silver"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "otherMetal",
+      "action": "keep",
+      "new": [
+        "otherMetal"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "metalGroup",
+      "action": "keep",
+      "new": [
+        "metalGroup"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "money",
+      "action": "keep",
+      "new": [
+        "money"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "securities",
+      "action": "keep",
+      "new": [
+        "securities"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "moneyGroup",
+      "action": "keep",
+      "new": [
+        "moneyGroup"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "trade",
+      "action": "keep",
+      "new": [
+        "trade"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "agriculture",
+      "action": "keep",
+      "new": [
+        "agriculture"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "livestock",
+      "action": "keep",
+      "new": [
+        "livestock"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "fishery",
+      "action": "keep",
+      "new": [
+        "fishery"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "mining",
+      "action": "keep",
+      "new": [
+        "mining"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "industrialGoods",
+      "action": "keep",
+      "new": [
+        "industrialGoods"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "industrialService",
+      "action": "keep",
+      "new": [
+        "industrialService"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "income",
+      "action": "keep",
+      "new": [
+        "income"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "rikaz",
+      "action": "keep",
+      "new": [
+        "rikaz"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "established",
+      "action": "rename",
+      "new": [
+        "decisionEstablished"
+      ],
+      "reason": "Dimensi status dipisah; legal referral menjadi objek LegalReferral dan reason code, bukan status kewajiban."
+    },
+    {
+      "kind": "individual",
+      "old": "notEstablished",
+      "action": "rename",
+      "new": [
+        "decisionNotEstablished"
+      ],
+      "reason": "Dimensi status dipisah; legal referral menjadi objek LegalReferral dan reason code, bukan status kewajiban."
+    },
+    {
+      "kind": "individual",
+      "old": "insufficientInformation",
+      "action": "rename",
+      "new": [
+        "inputIncomplete"
+      ],
+      "reason": "Dimensi status dipisah; legal referral menjadi objek LegalReferral dan reason code, bukan status kewajiban."
+    },
+    {
+      "kind": "individual",
+      "old": "needsReview",
+      "action": "rename",
+      "new": [
+        "readinessReviewRequired"
+      ],
+      "reason": "Dimensi status dipisah; legal referral menjadi objek LegalReferral dan reason code, bukan status kewajiban."
+    },
+    {
+      "kind": "individual",
+      "old": "met",
+      "action": "keep",
+      "new": [
+        "met"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "notMet",
+      "action": "keep",
+      "new": [
+        "notMet"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "notRequired",
+      "action": "keep",
+      "new": [
+        "notRequired"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "unknown",
+      "action": "keep",
+      "new": [
+        "unknown"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "investment",
+      "action": "keep",
+      "new": [
+        "investment"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "personalUse",
+      "action": "keep",
+      "new": [
+        "personalUse"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "tradePurpose",
+      "action": "keep",
+      "new": [
+        "tradePurpose"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "rainFed",
+      "action": "keep",
+      "new": [
+        "rainFed"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "costIrrigation",
+      "action": "keep",
+      "new": [
+        "costIrrigation"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "mixedIrrigation",
+      "action": "keep",
+      "new": [
+        "mixedIrrigation"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "publicGrazing",
+      "action": "keep",
+      "new": [
+        "publicGrazing"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "stallFed",
+      "action": "keep",
+      "new": [
+        "stallFed"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "mixedHusbandry",
+      "action": "keep",
+      "new": [
+        "mixedHusbandry"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "IDR",
+      "action": "keep",
+      "new": [
+        "IDR"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "gram",
+      "action": "keep",
+      "new": [
+        "gram"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "kg",
+      "action": "keep",
+      "new": [
+        "kg"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "liter",
+      "action": "keep",
+      "new": [
+        "liter"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "head",
+      "action": "keep",
+      "new": [
+        "head"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "ratio",
+      "action": "keep",
+      "new": [
+        "ratio"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "personCount",
+      "action": "keep",
+      "new": [
+        "personCount"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "lunarMonth",
+      "action": "keep",
+      "new": [
+        "lunarMonth"
+      ],
+      "reason": "Vocabulary domain dipertahankan; AllDifferent hanya untuk kumpulan kode yang memang berbeda."
+    },
+    {
+      "kind": "individual",
+      "old": "invalidInput",
+      "action": "rename",
+      "new": [
+        "inputInvalid"
+      ],
+      "reason": "Dimensi status dipisah; legal referral menjadi objek LegalReferral dan reason code, bukan status kewajiban."
+    },
+    {
+      "kind": "individual",
+      "old": "coveredObligation",
+      "action": "rename",
+      "new": [
+        "coverageConfirmedSameObligation"
+      ],
+      "reason": "Dimensi status dipisah; legal referral menjadi objek LegalReferral dan reason code, bukan status kewajiban."
+    },
+    {
+      "kind": "individual",
+      "old": "needsLegalReferral",
+      "action": "drop",
+      "new": [],
+      "reason": "Dimensi status dipisah; legal referral menjadi objek LegalReferral dan reason code, bukan status kewajiban."
+    }
+  ]
+}

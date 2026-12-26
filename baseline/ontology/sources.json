@@ -1,0 +1,74 @@
+[
+  {
+    "id": "T01",
+    "title": "OWL2StructuralSyntax",
+    "url": "https://www.w3.org/TR/owl2-syntax/",
+    "locator": "§8–11; datatype maps; global restrictions",
+    "retrieval_ref": "turn803649822view0",
+    "verification": "Primary source opened or retrieved via web; no claim software releases pinned by document alone."
+  },
+  {
+    "id": "T02",
+    "title": "OWL2DirectSemantics",
+    "url": "https://www.w3.org/TR/owl2-direct-semantics/",
+    "locator": "§1; §2.3–2.5",
+    "retrieval_ref": "turn577797789view0",
+    "verification": "Primary source opened or retrieved via web; no claim software releases pinned by document alone."
+  },
+  {
+    "id": "T03",
+    "title": "SWRLMemberSubmission",
+    "url": "https://www.w3.org/submissions/SWRL/",
+    "locator": "Status; §2; §7–8",
+    "retrieval_ref": "turn803649822view1",
+    "verification": "Primary source opened or retrieved via web; no claim software releases pinned by document alone."
+  },
+  {
+    "id": "T04",
+    "title": "SHACL",
+    "url": "https://www.w3.org/TR/shacl/",
+    "locator": "§3–4",
+    "retrieval_ref": "turn577797789view1",
+    "verification": "Primary source opened or retrieved via web; no claim software releases pinned by document alone."
+  },
+  {
+    "id": "T05",
+    "title": "SWRLAPI",
+    "url": "https://github.com/protegeproject/swrlapi",
+    "locator": "README Getting Started",
+    "retrieval_ref": "turn803649822view2",
+    "verification": "Primary source opened or retrieved via web; no claim software releases pinned by document alone."
+  },
+  {
+    "id": "T06",
+    "title": "SWRLAPIDrools",
+    "url": "https://github.com/protegeproject/swrlapi-drools-engine",
+    "locator": "README: OWL2RL and SWRL",
+    "retrieval_ref": "turn803649822view3",
+    "verification": "Primary source opened or retrieved via web; no claim software releases pinned by document alone."
+  },
+  {
+    "id": "T07",
+    "title": "HermiTResearchPaper",
+    "url": "https://www.cs.ox.ac.uk/boris.motik/pubs/ghmsw14HermiT.pdf",
+    "locator": "Abstract; §5.1",
+    "retrieval_ref": "turn944857100search16",
+    "verification": "Primary source opened or retrieved via web; no claim software releases pinned by document alone."
+  },
+  {
+    "id": "T08",
+    "title": "PROVO",
+    "url": "https://www.w3.org/TR/prov-o/",
+    "locator": "§3–4",
+    "retrieval_ref": "turn577797789view2",
+    "verification": "Primary source opened or retrieved via web; no claim software releases pinned by document alone."
+  },
+  {
+    "id": "T09",
+    "title": "SPARQL11",
+    "url": "https://www.w3.org/TR/sparql11-query/",
+    "locator": "Dataset, query forms, filters",
+    "retrieval_ref": "turn172945330view2",
+    "verification": "Primary source opened or retrieved via web; no claim software releases pinned by document alone."
+  }
+]

@@ -1,0 +1,10 @@
+PASS benchmark
+PASS recovery-unknown
+PASS recovery-recent
+PASS no-document
+PASS one-history-two-accounts
+PASS missing-date
+PASS missing-purpose
+PASS three-payments
+PASS harvest-ton
+PASS industrial-components

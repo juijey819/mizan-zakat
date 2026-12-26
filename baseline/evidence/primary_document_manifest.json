@@ -1,0 +1,78 @@
+[
+  {
+    "id": "PMA_52_2014",
+    "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+    "status": "RETRIEVED_PRIMARY_BYTES",
+    "pages": 11,
+    "sha256": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+    "bytes": 406292,
+    "accessed": "2026-12-13",
+    "local_file": "PMA_52_2014.pdf",
+    "source_id": "S02",
+    "effective_from": "2014-11-28",
+    "effective_locator_note": "Pasal37; ketentuan tanggal diundangkan",
+    "signature_verification": "NO_CRYPTOGRAPHIC_SIGNATURE_VERIFICATION_CLAIM"
+  },
+  {
+    "id": "PMA_69_2015",
+    "url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+    "status": "RETRIEVED_PRIMARY_BYTES",
+    "pages": 6,
+    "sha256": "b61821116eb757db66f5fa2fbb1478a0f424e525c9deb797d81880e841e1b8f7",
+    "bytes": 149542,
+    "accessed": "2026-12-13",
+    "local_file": "PMA_69_2015.pdf",
+    "source_id": "S03",
+    "effective_from": "2015-11-18",
+    "effective_locator_note": "PasalII; tanggal diundangkan",
+    "signature_verification": "NO_CRYPTOGRAPHIC_SIGNATURE_VERIFICATION_CLAIM"
+  },
+  {
+    "id": "PMA_31_2019",
+    "url": "https://jdih.kemenag.go.id/yzxkthpo/regulation/8_2019-12-12_2608_pma_no._31_tahun_2019_perubahan_kedua_pma_hitung_zakat__2019.pdf",
+    "status": "RETRIEVED_PRIMARY_BYTES",
+    "pages": 4,
+    "sha256": "1d1c84061a4637400fc61651aebf8596888b93ea4206625d86e2341a55762cd2",
+    "bytes": 397921,
+    "accessed": "2026-12-13",
+    "local_file": "PMA_31_2019.pdf",
+    "source_id": "S04",
+    "effective_from": "2019-11-25",
+    "effective_locator_note": "PasalII; halaman4 diperiksa visual",
+    "signature_verification": "NO_CRYPTOGRAPHIC_SIGNATURE_VERIFICATION_CLAIM"
+  },
+  {
+    "id": "SK_BAZNAS_13_2025",
+    "url": "https://baznas.go.id/assets/pdf/ppid/tentang%20zakat/SK_13_2025.pdf",
+    "status": "RETRIEVED_PRIMARY_BYTES",
+    "pages": 4,
+    "sha256": "76292312faf999ed3c90f1eb392b2f6aa62155e216f4f12490ff92ba15bb214c",
+    "bytes": 161559,
+    "accessed": "2026-12-13",
+    "local_file": "SK_BAZNAS_13_2025.pdf",
+    "source_id": "ROOT_SK13_2025",
+    "effective_from": "2025-01-01",
+    "effective_locator_note": "DiktumKeenam; berlaku surut; ditetapkan15Januari2025",
+    "signature_verification": "NO_CRYPTOGRAPHIC_SIGNATURE_VERIFICATION_CLAIM"
+  },
+  {
+    "id": "SK_BAZNAS_15_2026",
+    "url": "https://bucket-api.baznas.go.id/bucket-api/file?bucket=bzn-fdr-smb-p5739641&file=attachments/pemberitahuan/1772167046400425849_743-015---2026---SK-Ketua---Nilai-Zakat-Pendapatan-dan-Jasa-Tahun-2026.pdf",
+    "status": "RETRIEVED_PRIMARY_BYTES_TEXT_VISUAL_CHECK",
+    "pages": 5,
+    "sha256": "81078bfb76aadaaf90ef2f3340bdba9004cc9c4c850ddcb17212532684d6c789",
+    "bytes": 640072,
+    "accessed": "2026-12-13",
+    "local_file": "SK_BAZNAS_15_2026.pdf",
+    "visual_checked_pages": [
+      4,
+      5
+    ],
+    "effective_date": "2026-02-21",
+    "limits": "Publisher-hosted document observed; no cryptographic signature authentication claimed.",
+    "source_id": "KA_SK15_2026",
+    "effective_from": "2026-02-21",
+    "effective_locator_note": "DiktumKedelapan; tanggal ditetapkan; halaman4–5 diperiksa visual",
+    "signature_verification": "NO_CRYPTOGRAPHIC_SIGNATURE_VERIFICATION_CLAIM"
+  }
+]

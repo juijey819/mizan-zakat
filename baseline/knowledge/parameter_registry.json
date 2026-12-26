@@ -1,0 +1,1782 @@
+{
+  "version": "1.0.0",
+  "interval_semantics": "valid_from inclusive, valid_to exclusive; reporting period does not prove retroactive effect.",
+  "items": [
+    {
+      "parameter_id": "P01",
+      "version": "1.0.0",
+      "name_id": "Nisab emas tunggal",
+      "value_decimal": "85",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "GRAM",
+      "per_unit": null,
+      "source_original_unit_label": "g emas",
+      "commodity": "GOLD",
+      "quality_scope": "SELECTED_GOLD_STANDARD_REQUIRED",
+      "allowed_domains": [
+        "MET"
+      ],
+      "allowed_policy_branches": [
+        "MET_PMA_PLAIN"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 4(1)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Kemurnian perlu dipastikan."
+    },
+    {
+      "parameter_id": "P02",
+      "version": "1.0.0",
+      "name_id": "Nisab perak tunggal",
+      "value_decimal": "595",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "GRAM",
+      "per_unit": null,
+      "source_original_unit_label": "g perak",
+      "commodity": "SILVER",
+      "quality_scope": "SELECTED_SILVER_STANDARD_REQUIRED",
+      "allowed_domains": [
+        "MET"
+      ],
+      "allowed_policy_branches": [
+        "MET_PMA_PLAIN"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 5(1)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Gunakan g perak, bukan g emas."
+    },
+    {
+      "parameter_id": "P03",
+      "version": "1.0.0",
+      "name_id": "Kadar logam",
+      "value_decimal": "0.025",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "MET"
+      ],
+      "allowed_policy_branches": [
+        "MET_PMA_PLAIN"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 4-6",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Untuk basis layak."
+    },
+    {
+      "parameter_id": "P04",
+      "version": "1.0.0",
+      "name_id": "Nisab logam lain/campuran",
+      "value_decimal": "85",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "GRAM",
+      "per_unit": null,
+      "source_original_unit_label": "g emas ekuivalen",
+      "commodity": "GOLD",
+      "quality_scope": "SELECTED_GOLD_STANDARD_REQUIRED",
+      "allowed_domains": [
+        "MET"
+      ],
+      "allowed_policy_branches": [
+        "MET_PMA_PLAIN"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 6(1),7(2)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Butuh harga sesuai konteks."
+    },
+    {
+      "parameter_id": "P05",
+      "version": "1.0.0",
+      "name_id": "Nisab uang dan surat berharga",
+      "value_decimal": "85",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "GRAM",
+      "per_unit": null,
+      "source_original_unit_label": "g emas ekuivalen",
+      "commodity": "GOLD",
+      "quality_scope": "SELECTED_GOLD_STANDARD_REQUIRED",
+      "allowed_domains": [
+        "MON"
+      ],
+      "allowed_policy_branches": [
+        "MON_PMA_COMPATIBLE_CAPITAL",
+        "SHARE_MUI_TRADING_PLAIN"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 8-10",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Agregat yang layak."
+    },
+    {
+      "parameter_id": "P06",
+      "version": "1.0.0",
+      "name_id": "Kadar uang/efek",
+      "value_decimal": "0.025",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "MON"
+      ],
+      "allowed_policy_branches": [
+        "MON_PMA_COMPATIBLE_CAPITAL",
+        "SHARE_MUI_TRADING_PLAIN"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 8-9",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Basis efek spesifik belum final."
+    },
+    {
+      "parameter_id": "P07",
+      "version": "1.0.0",
+      "name_id": "Nisab niaga",
+      "value_decimal": "85",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "GRAM",
+      "per_unit": null,
+      "source_original_unit_label": "g emas ekuivalen",
+      "commodity": "GOLD",
+      "quality_scope": "SELECTED_GOLD_STANDARD_REQUIRED",
+      "allowed_domains": [
+        "TRD"
+      ],
+      "allowed_policy_branches": [
+        "TRD_PMA_NET_CURRENT"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 11(1)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Basis neto."
+    },
+    {
+      "parameter_id": "P08",
+      "version": "1.0.0",
+      "name_id": "Kadar niaga",
+      "value_decimal": "0.025",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "TRD"
+      ],
+      "allowed_policy_branches": [
+        "TRD_PMA_NET_CURRENT"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 11(2)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Basis neto."
+    },
+    {
+      "parameter_id": "P09",
+      "version": "1.0.0",
+      "name_id": "Nisab hasil",
+      "value_decimal": "653",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "KILOGRAM",
+      "per_unit": null,
+      "source_original_unit_label": "kg gabah ekuivalen",
+      "commodity": "PADDY",
+      "quality_scope": "FORM_MOISTURE_GRADE_MUST_MATCH",
+      "allowed_domains": [
+        "AGR"
+      ],
+      "allowed_policy_branches": [
+        "AGR_PMA_PADDY_EXPLICIT_IRRIGATION"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 14(1)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Konversi perlu aturan.",
+      "threshold_operator": ">=",
+      "equality_interpretation": "PMA1(6)+14(1) minimum reading;14(3) wordingmelebihi preserved for expertboundaryreview."
+    },
+    {
+      "parameter_id": "P10",
+      "version": "1.0.0",
+      "name_id": "Kadar tadah hujan",
+      "value_decimal": "0.1",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "AGR"
+      ],
+      "allowed_policy_branches": [
+        "AGR_PMA_PADDY_EXPLICIT_IRRIGATION"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02",
+        "S23"
+      ],
+      "source_locator": "Pasal 14(2); hadis 1483",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1483"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Tidak otomatis irigasi campuran."
+    },
+    {
+      "parameter_id": "P11",
+      "version": "1.0.0",
+      "name_id": "Kadar irigasi/perawatan",
+      "value_decimal": "0.05",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "AGR"
+      ],
+      "allowed_policy_branches": [
+        "AGR_PMA_PADDY_EXPLICIT_IRRIGATION"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02",
+        "S23"
+      ],
+      "source_locator": "Pasal 14(2); hadis 1483",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1483"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Pengairan tidak berbayar perlu telaah."
+    },
+    {
+      "parameter_id": "P12",
+      "version": "1.0.0",
+      "name_id": "Ambang unta",
+      "value_decimal": "5",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_COUNT",
+      "unit": "HEAD",
+      "per_unit": null,
+      "source_original_unit_label": "ekor",
+      "commodity": "CAMEL",
+      "quality_scope": null,
+      "allowed_domains": [
+        "LIV"
+      ],
+      "allowed_policy_branches": [
+        "LIV_PMA_SUPPORTED_BAND"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Tabel bertingkat."
+    },
+    {
+      "parameter_id": "P13",
+      "version": "1.0.0",
+      "name_id": "Ambang sapi/kerbau",
+      "value_decimal": "30",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_COUNT",
+      "unit": "HEAD",
+      "per_unit": null,
+      "source_original_unit_label": "ekor",
+      "commodity": "CATTLE_OR_BUFFALO",
+      "quality_scope": null,
+      "allowed_domains": [
+        "LIV"
+      ],
+      "allowed_policy_branches": [
+        "LIV_PMA_SUPPORTED_BAND"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "source_locator": "Pasal 17; lampiran hlm 5",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Rincian output ditahan jika konflik.",
+      "special_guard": "Can explain cattle threshold30, but final due-animal package remainsREVIEW_REQUIRED where tableconflicts. Threshold is not completepolicy."
+    },
+    {
+      "parameter_id": "P14",
+      "version": "1.0.0",
+      "name_id": "Ambang kuda",
+      "value_decimal": "30",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_COUNT",
+      "unit": "HEAD",
+      "per_unit": null,
+      "source_original_unit_label": "ekor",
+      "commodity": "HORSE",
+      "quality_scope": null,
+      "allowed_domains": [
+        "LIV"
+      ],
+      "allowed_policy_branches": [
+        "LIV_PMA_SUPPORTED_BAND"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "CONDITIONAL_REVIEW",
+      "activation_reason": "Tabel kuda mempunyai persoalan metode; angka30 disimpan untuk penjelasan, bukan aktivasi kewajiban otomatis.",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Perbedaan fikih, jangan final."
+    },
+    {
+      "parameter_id": "P15",
+      "version": "1.0.0",
+      "name_id": "Ambang kambing",
+      "value_decimal": "40",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_COUNT",
+      "unit": "HEAD",
+      "per_unit": null,
+      "source_original_unit_label": "ekor",
+      "commodity": "GOAT",
+      "quality_scope": null,
+      "allowed_domains": [
+        "LIV"
+      ],
+      "allowed_policy_branches": [
+        "LIV_PMA_SUPPORTED_BAND"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 6",
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Tabel bertingkat."
+    },
+    {
+      "parameter_id": "P16",
+      "version": "1.0.0",
+      "name_id": "Nisab perikanan",
+      "value_decimal": "85",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "GRAM",
+      "per_unit": null,
+      "source_original_unit_label": "g emas ekuivalen",
+      "commodity": "GOLD",
+      "quality_scope": "SELECTED_GOLD_STANDARD_REQUIRED",
+      "allowed_domains": [
+        "FSH"
+      ],
+      "allowed_policy_branches": [
+        "FSH_PMA_UNAMBIGUOUS_EVENT_BASE"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 19(2)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Nilai hasil."
+    },
+    {
+      "parameter_id": "P17",
+      "version": "1.0.0",
+      "name_id": "Kadar perikanan",
+      "value_decimal": "0.025",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "FSH"
+      ],
+      "allowed_policy_branches": [
+        "FSH_PMA_UNAMBIGUOUS_EVENT_BASE"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 19(3)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Basis perlu konfirmasi."
+    },
+    {
+      "parameter_id": "P18",
+      "version": "1.0.0",
+      "name_id": "Nisab tambang",
+      "value_decimal": "85",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "GRAM",
+      "per_unit": null,
+      "source_original_unit_label": "g emas ekuivalen",
+      "commodity": "GOLD",
+      "quality_scope": "SELECTED_GOLD_STANDARD_REQUIRED",
+      "allowed_domains": [
+        "MIN"
+      ],
+      "allowed_policy_branches": [
+        "MIN_PMA_UNAMBIGUOUS_OUTPUT_BASE"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 21(1)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Nilai hasil."
+    },
+    {
+      "parameter_id": "P19",
+      "version": "1.0.0",
+      "name_id": "Kadar tambang",
+      "value_decimal": "0.025",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "MIN"
+      ],
+      "allowed_policy_branches": [
+        "MIN_PMA_UNAMBIGUOUS_OUTPUT_BASE"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 21(2)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Basis perlu konfirmasi."
+    },
+    {
+      "parameter_id": "P20",
+      "version": "1.0.0",
+      "name_id": "Nisab produksi barang",
+      "value_decimal": "85",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "GRAM",
+      "per_unit": null,
+      "source_original_unit_label": "g emas ekuivalen",
+      "commodity": "GOLD",
+      "quality_scope": "SELECTED_GOLD_STANDARD_REQUIRED",
+      "allowed_domains": [
+        "IND"
+      ],
+      "allowed_policy_branches": [
+        "IND_GOODS_PMA"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 23(1)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Untuk industri barang."
+    },
+    {
+      "parameter_id": "P21",
+      "version": "1.0.0",
+      "name_id": "Nisab usaha jasa",
+      "value_decimal": "653",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "KILOGRAM",
+      "per_unit": null,
+      "source_original_unit_label": "kg gabah ekuivalen",
+      "commodity": "PADDY",
+      "quality_scope": "FORM_MOISTURE_GRADE_MUST_MATCH",
+      "allowed_domains": [
+        "IND"
+      ],
+      "allowed_policy_branches": [
+        "IND_SERVICES_PMA"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 23(2)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "PMA 31/2019 tidak mengubah pasal ini."
+    },
+    {
+      "parameter_id": "P22",
+      "version": "1.0.0",
+      "name_id": "Kadar industri",
+      "value_decimal": "0.025",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "IND"
+      ],
+      "allowed_policy_branches": [
+        "IND_GOODS_PMA",
+        "IND_SERVICES_PMA"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 23(3)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Basis Pasal 12."
+    },
+    {
+      "parameter_id": "P23",
+      "version": "1.0.0",
+      "name_id": "Nisab penghasilan (asal)",
+      "value_decimal": "85",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "GRAM",
+      "per_unit": null,
+      "source_original_unit_label": "g emas ekuivalen",
+      "commodity": "GOLD",
+      "quality_scope": "SELECTED_GOLD_STANDARD_REQUIRED",
+      "allowed_domains": [
+        "INC"
+      ],
+      "allowed_policy_branches": [
+        "INC_BAZNAS_2026_GROSS"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2019-11-25",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_locator": "Pasal 26(1)",
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Periode sesuai metode."
+    },
+    {
+      "parameter_id": "P24",
+      "version": "1.0.0",
+      "name_id": "Kadar penghasilan",
+      "value_decimal": "0.025",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "INC"
+      ],
+      "allowed_policy_branches": [
+        "INC_BAZNAS_2026_GROSS"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02",
+        "S04",
+        "S05"
+      ],
+      "source_locator": "Pasal 26(2); Fatwa Keempat;PMA52/2014 Pasal26(2) already2.5%; SK15/2026 DiktumKeempat confirms",
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Basis terpilih.",
+      "migration_note": "v0.2 began the rate record at2019. This corrects provenance to the already-stated2.5% inPMA52/2014; the2019 amendment changednisab, not a new2.5% rate."
+    },
+    {
+      "parameter_id": "P25",
+      "version": "1.0.0",
+      "name_id": "Nisab penghasilan tahunan 2026",
+      "value_decimal": "91681728",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "PERIOD_THRESHOLD",
+      "unit": "IDR",
+      "per_unit": null,
+      "source_original_unit_label": "IDR/tahun",
+      "commodity": "GOLD_REFERENCE_INCOME_ONLY",
+      "quality_scope": "14_KARAT_58.33_TO_62.49_PERCENT",
+      "allowed_domains": [
+        "INC"
+      ],
+      "allowed_policy_branches": [
+        "INC_BAZNAS_2026_GROSS"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2026-02-21",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": {
+        "year": 2026,
+        "calendar": "GREGORIAN_REPORTING_LABEL",
+        "aggregation": "YEAR",
+        "date_start": "2026-01-01",
+        "date_end_exclusive": "2027-01-01",
+        "retroactive_application_asserted": false
+      },
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "KA_SK15_2026",
+        "S06",
+        "S18"
+      ],
+      "source_locator": "SK15/2026 DiktumKesatu–Kedelapan; PDFhlm4–5",
+      "source_urls": [
+        "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+        "https://bucket-api.baznas.go.id/bucket-api/file?bucket=bzn-fdr-smb-p5739641&file=attachments/pemberitahuan/1772167046400425849_743-015---2026---SK-Ketua---Nilai-Zakat-Pendapatan-dan-Jasa-Tahun-2026.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "BAZNAS RI",
+      "legacy_note": "Bukan nisab semua maal.",
+      "hard_guards": [
+        "assessment applicability cannot be backdated to before21Feb2026 without explicit policy",
+        "reporting period must match2026",
+        "purpose must be income, not othermaal",
+        "no reuse as2027default",
+        "14karat context does not alter puregold mass threshold85g"
+      ]
+    },
+    {
+      "parameter_id": "P26",
+      "version": "1.0.0",
+      "name_id": "Nisab penghasilan bulanan 2026",
+      "value_decimal": "7640144",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "PERIOD_THRESHOLD",
+      "unit": "IDR",
+      "per_unit": null,
+      "source_original_unit_label": "IDR/bulan",
+      "commodity": "GOLD_REFERENCE_INCOME_ONLY",
+      "quality_scope": "14_KARAT_58.33_TO_62.49_PERCENT",
+      "allowed_domains": [
+        "INC"
+      ],
+      "allowed_policy_branches": [
+        "INC_BAZNAS_2026_GROSS"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2026-02-21",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": {
+        "year": 2026,
+        "calendar": "GREGORIAN_REPORTING_LABEL",
+        "aggregation": "MONTH",
+        "date_start": "2026-01-01",
+        "date_end_exclusive": "2027-01-01",
+        "retroactive_application_asserted": false
+      },
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "KA_SK15_2026",
+        "S06",
+        "S18"
+      ],
+      "source_locator": "SK15/2026 DiktumKesatu–Kedelapan; PDFhlm4–5",
+      "source_urls": [
+        "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+        "https://bucket-api.baznas.go.id/bucket-api/file?bucket=bzn-fdr-smb-p5739641&file=attachments/pemberitahuan/1772167046400425849_743-015---2026---SK-Ketua---Nilai-Zakat-Pendapatan-dan-Jasa-Tahun-2026.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "BAZNAS RI",
+      "legacy_note": "Butuh profil metode pembayaran.",
+      "hard_guards": [
+        "assessment applicability cannot be backdated to before21Feb2026 without explicit policy",
+        "reporting period must match2026",
+        "purpose must be income, not othermaal",
+        "no reuse as2027default",
+        "14karat context does not alter puregold mass threshold85g"
+      ]
+    },
+    {
+      "parameter_id": "P27",
+      "version": "1.0.0",
+      "name_id": "Kadar rikaz",
+      "value_decimal": "0.2",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "RIK"
+      ],
+      "allowed_policy_branches": [
+        "RIK_PMA_LAWFUL_SHARE"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02",
+        "S25"
+      ],
+      "source_locator": "Pasal 28(2); hadis 1499",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1499"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Tidak ada nisab atau haul."
+    },
+    {
+      "parameter_id": "P28",
+      "version": "1.0.0",
+      "name_id": "Fitrah berat",
+      "value_decimal": "2.5",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "FITRAH_QUANTITY",
+      "unit": "KILOGRAM",
+      "per_unit": "PERSON",
+      "source_original_unit_label": "kg/jiwa",
+      "commodity": "STAPLE_FOOD",
+      "quality_scope": "MATCH_DAILY_CONSUMED_QUALITY",
+      "allowed_domains": [
+        "FIT"
+      ],
+      "allowed_policy_branches": [
+        "FIT_PMA_MAIN"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 30(1)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Alternatif liter, bukan konversi universal."
+    },
+    {
+      "parameter_id": "P29",
+      "version": "1.0.0",
+      "name_id": "Fitrah volume",
+      "value_decimal": "3.5",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "FITRAH_QUANTITY",
+      "unit": "LITRE",
+      "per_unit": "PERSON",
+      "source_original_unit_label": "liter/jiwa",
+      "commodity": "STAPLE_FOOD",
+      "quality_scope": "MATCH_DAILY_CONSUMED_QUALITY",
+      "allowed_domains": [
+        "FIT"
+      ],
+      "allowed_policy_branches": [
+        "FIT_PMA_MAIN"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 30(1)",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Alternatif kg."
+    },
+    {
+      "parameter_id": "P30",
+      "version": "1.0.0",
+      "name_id": "Fitrah uang BAZNAS RI 2026",
+      "value_decimal": "50000",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "FITRAH_TARIFF",
+      "unit": "IDR",
+      "per_unit": "PERSON",
+      "source_original_unit_label": "IDR/jiwa",
+      "commodity": "STAPLE_FOOD_EQUIVALENT",
+      "quality_scope": "BAZNAS_RI_2026_1447H_SCOPE_ONLY",
+      "allowed_domains": [
+        "FIT"
+      ],
+      "allowed_policy_branches": [
+        "FIT_PMA_MAIN"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": null,
+      "valid_to_exclusive": null,
+      "date_precision": "YEAR_ONLY_ORIGINAL_EFFECTIVE_DATE_NOT_VERIFIED",
+      "source_reporting_period": {
+        "gregorian_year": 2026,
+        "hijri_year": 1447,
+        "season": "RAMADAN_SYAWWAL",
+        "retroactive_application_asserted": false
+      },
+      "activation_state": "CONDITIONAL_REVIEW",
+      "activation_reason": "Nilai50.000 dipublikasikan BAZNAS untuk lingkup tertentu; SK14/2026 asli dan tanggal efektifnya belum diklaim diverifikasi, serta bukan tarif universal.",
+      "source_ids": [
+        "S07"
+      ],
+      "source_locator": "SK 14/2026 menurut halaman",
+      "source_urls": [
+        "https://baznas.go.id/zakatfitrah"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "BAZNAS RI",
+      "legacy_note": "Bukan nilai seluruh daerah/tahun."
+    },
+    {
+      "parameter_id": "P31",
+      "version": "1.0.0",
+      "name_id": "Haul",
+      "value_decimal": "12",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "CALENDAR_DURATION",
+      "unit": "HIJRI_CALENDAR_MONTH",
+      "per_unit": null,
+      "source_original_unit_label": "bulan qamariyah",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "MET",
+        "MON",
+        "TRD",
+        "LIV",
+        "MIN",
+        "IND"
+      ],
+      "allowed_policy_branches": [
+        "MET_PMA_PLAIN",
+        "MON_PMA_COMPATIBLE_CAPITAL",
+        "SHARE_MUI_TRADING_PLAIN",
+        "TRD_PMA_NET_CURRENT",
+        "LIV_PMA_SUPPORTED_BAND",
+        "MIN_PMA_UNAMBIGUOUS_OUTPUT_BASE",
+        "IND_GOODS_PMA",
+        "IND_SERVICES_PMA"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "STATIC",
+      "activation_reason": "Nilai kategori tersedia dalam sumber; penggunaan tetap memerlukan kecocokan assessment dan profil.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 1 angka 7",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Bukan 12 bulan Gregorian."
+    },
+    {
+      "parameter_id": "P32",
+      "version": "1.0.0",
+      "name_id": "Nisab lama gabah",
+      "value_decimal": "653",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "KILOGRAM",
+      "per_unit": null,
+      "source_original_unit_label": "kg gabah",
+      "commodity": "PADDY",
+      "quality_scope": "FORM_MOISTURE_GRADE_MUST_MATCH",
+      "allowed_domains": [
+        "INC"
+      ],
+      "allowed_policy_branches": [
+        "INC_PMA_2014_HISTORICAL"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": "2019-11-25",
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "HISTORICAL_ONLY",
+      "activation_reason": "Pasal26(1) lama diganti25Nov2019; dilarang untuk keputusan penghasilan2026.",
+      "source_ids": [
+        "S02",
+        "S04"
+      ],
+      "source_locator": "Pasal 26(1) lama dan perubahan",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Jangan digunakan untuk 2026."
+    },
+    {
+      "parameter_id": "P33",
+      "version": "1.0.0",
+      "name_id": "Nisab lama beras",
+      "value_decimal": "524",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "THRESHOLD_QUANTITY",
+      "unit": "KILOGRAM",
+      "per_unit": null,
+      "source_original_unit_label": "kg beras",
+      "commodity": "RICE",
+      "quality_scope": "FORM_GRADE_MUST_MATCH",
+      "allowed_domains": [
+        "INC"
+      ],
+      "allowed_policy_branches": [
+        "INC_PMA_2014_HISTORICAL"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2014-11-28",
+      "valid_to_exclusive": "2019-11-25",
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "HISTORICAL_ONLY",
+      "activation_reason": "Pasal26(1) lama diganti25Nov2019; dilarang untuk keputusan penghasilan2026.",
+      "source_ids": [
+        "S02",
+        "S04"
+      ],
+      "source_locator": "Pasal 26(1) lama dan perubahan",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Nasional",
+      "legacy_note": "Jangan digunakan untuk 2026."
+    },
+    {
+      "parameter_id": "P34",
+      "version": "1.0.0",
+      "name_id": "Harga emas acuan",
+      "value_decimal": null,
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "PRICE_POINT",
+      "unit": "IDR",
+      "per_unit": "GRAM",
+      "source_original_unit_label": "IDR/g",
+      "commodity": "GOLD",
+      "quality_scope": "GOLD_TYPE_FINENESS_PRICE_KIND_REQUIRED",
+      "allowed_domains": [
+        "MET",
+        "MON",
+        "TRD",
+        "FSH",
+        "MIN",
+        "IND"
+      ],
+      "allowed_policy_branches": [
+        "MET_PMA_PLAIN",
+        "MON_PMA_COMPATIBLE_CAPITAL",
+        "SHARE_MUI_TRADING_PLAIN",
+        "TRD_PMA_NET_CURRENT",
+        "FSH_PMA_UNAMBIGUOUS_EVENT_BASE",
+        "MIN_PMA_UNAMBIGUOUS_OUTPUT_BASE",
+        "IND_GOODS_PMA",
+        "IND_SERVICES_PMA"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": null,
+      "valid_to_exclusive": null,
+      "date_precision": "REQUIRED_PER_VALUE_RECORD",
+      "source_reporting_period": null,
+      "activation_state": "LIVE_REQUIRED",
+      "activation_reason": "Parameter per tanggal/periode/wilayah diperlukan. LIVE_REQUIRED berarti data kontekstual bersumber harus tersedia, bukan harus realtime atau harus ada akses jaringan saat menghitung.",
+      "source_ids": [
+        "S02",
+        "S18"
+      ],
+      "source_locator": "Pasal terkait; pedoman BAZNAS",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Standar dipilih",
+      "legacy_note": "Sumber harga dan jenis harga wajib diisi.",
+      "required_value_metadata": [
+        "observed_at_or_interval",
+        "currency",
+        "unit",
+        "commodity",
+        "grade_or_fineness",
+        "price_kind",
+        "source_document_or_feed",
+        "source_locator",
+        "version_or_digest",
+        "is_synthetic"
+      ]
+    },
+    {
+      "parameter_id": "P35",
+      "version": "1.0.0",
+      "name_id": "Harga gabah acuan",
+      "value_decimal": null,
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "PRICE_POINT",
+      "unit": "IDR",
+      "per_unit": "KILOGRAM",
+      "source_original_unit_label": "IDR/kg",
+      "commodity": "PADDY",
+      "quality_scope": "PADDY_GRADE_FORM_MOISTURE_REQUIRED",
+      "allowed_domains": [
+        "AGR",
+        "IND"
+      ],
+      "allowed_policy_branches": [
+        "AGR_PMA_PADDY_EXPLICIT_IRRIGATION",
+        "IND_SERVICES_PMA"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": null,
+      "valid_to_exclusive": null,
+      "date_precision": "REQUIRED_PER_VALUE_RECORD",
+      "source_reporting_period": null,
+      "activation_state": "LIVE_REQUIRED",
+      "activation_reason": "Parameter per tanggal/periode/wilayah diperlukan. LIVE_REQUIRED berarti data kontekstual bersumber harus tersedia, bukan harus realtime atau harus ada akses jaringan saat menghitung.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "Pasal 14,23",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Wilayah dipilih",
+      "legacy_note": "Mutu/jenis/tanggal wajib diisi.",
+      "required_value_metadata": [
+        "observed_at_or_interval",
+        "currency",
+        "unit",
+        "commodity",
+        "grade_or_fineness",
+        "price_kind",
+        "source_document_or_feed",
+        "source_locator",
+        "version_or_digest",
+        "is_synthetic"
+      ]
+    },
+    {
+      "parameter_id": "P36",
+      "version": "1.0.0",
+      "name_id": "Kadar khusus digital tahun buku syamsiyah",
+      "value_decimal": "0.0257",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "RATIO",
+      "unit": "ONE",
+      "per_unit": null,
+      "source_original_unit_label": "rasio",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "INC"
+      ],
+      "allowed_policy_branches": [
+        "DIGITAL_MUI_2024_FULL"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": "2024-05-31",
+      "valid_to_exclusive": null,
+      "date_precision": "DAY",
+      "source_reporting_period": null,
+      "activation_state": "CONDITIONAL_REVIEW",
+      "activation_reason": "Hanya ekstensiMUI2024 ekonomi digital tahun buku syamsiyah dengan kondisi kesulitan qamariyah; bukan tarif umummaal.",
+      "source_ids": [
+        "S44"
+      ],
+      "source_locator": "C 1e",
+      "source_urls": [
+        "https://fatwamui.com/storage/644/ZAKAT-YOUTUBER%2C-SELEBGRAM-DAN-PELAKU-EKONOMI-KREATIF-DIGITAL-LAINNYA.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Alternatif Ijtima 2024",
+      "legacy_note": "Hanya jika kesulitan qamariyah tahun buku bisnis; bukan semua maal."
+    },
+    {
+      "parameter_id": "P37",
+      "version": "1.0.0",
+      "name_id": "Fitrah berat menurut MUI 65",
+      "value_decimal": "2.7",
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "FITRAH_ALTERNATIVE_QUANTITY",
+      "unit": "KILOGRAM",
+      "per_unit": "PERSON",
+      "source_original_unit_label": "kg beras/jiwa",
+      "commodity": "RICE",
+      "quality_scope": "RICE_ONLY_AS_STATED_IN_MUI65",
+      "allowed_domains": [
+        "FIT"
+      ],
+      "allowed_policy_branches": [
+        "FIT_MUI_65_ALTERNATIVE"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": null,
+      "valid_to_exclusive": null,
+      "date_precision": "YEAR_2022_EXACT_DATE_NOT_RECHECKED",
+      "source_reporting_period": null,
+      "activation_state": "CONDITIONAL_REVIEW",
+      "activation_reason": "AlternatifMUI65 untuk beras; defaultPMA tetapP28. Tidak dicampurkan dengan hasilutama.",
+      "source_ids": [
+        "S40"
+      ],
+      "source_locator": "Kedua 3",
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Alternatif MUI",
+      "legacy_note": "Default PMA/BAZNAS tetap P28. Tampilkan konflik."
+    },
+    {
+      "parameter_id": "P38",
+      "version": "1.0.0",
+      "name_id": "KHM/PTKZ yang ditetapkan pemerintah",
+      "value_decimal": null,
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "BASIC_NEEDS_DEDUCTION_PARAMETER",
+      "unit": "IDR",
+      "per_unit": null,
+      "source_original_unit_label": "IDR/periode",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "INC"
+      ],
+      "allowed_policy_branches": [
+        "INC_MUI_2018_NET_ALTERNATIVE"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": null,
+      "valid_to_exclusive": null,
+      "date_precision": "REQUIRED_PER_VALUE_RECORD",
+      "source_reporting_period": null,
+      "activation_state": "CONDITIONAL_REVIEW",
+      "activation_reason": "NilaiKHM/PTKZ pemerintah yang sesuai belum tersedia; jangan mengganti denganPTKP/UMR tanpa sumbermetode.",
+      "source_ids": [
+        "S39"
+      ],
+      "source_locator": "C 6-8",
+      "source_urls": [
+        "https://fatwamui.com/storage/459/Ijtima%27-Ulama-Tahun-2018-tentang-OBYEK-ZAKAT-PENGHASILAN.pdf"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "MUI 2018",
+      "legacy_note": "Jangan menebak nilai atau memakai seluruh pengeluaran."
+    },
+    {
+      "parameter_id": "P39",
+      "version": "1.0.0",
+      "name_id": "Harga historis emas per interval",
+      "value_decimal": null,
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "PRICE_SERIES",
+      "unit": "IDR",
+      "per_unit": "GRAM",
+      "source_original_unit_label": "IDR/g",
+      "commodity": "GOLD",
+      "quality_scope": "GOLD_TYPE_FINENESS_PRICE_KIND_REQUIRED",
+      "allowed_domains": [
+        "MET",
+        "MON",
+        "TRD",
+        "FSH",
+        "MIN",
+        "IND"
+      ],
+      "allowed_policy_branches": [
+        "MET_PMA_PLAIN",
+        "MON_PMA_COMPATIBLE_CAPITAL",
+        "SHARE_MUI_TRADING_PLAIN",
+        "TRD_PMA_NET_CURRENT",
+        "FSH_PMA_UNAMBIGUOUS_EVENT_BASE",
+        "MIN_PMA_UNAMBIGUOUS_OUTPUT_BASE",
+        "IND_GOODS_PMA",
+        "IND_SERVICES_PMA"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": null,
+      "valid_to_exclusive": null,
+      "date_precision": "REQUIRED_PER_VALUE_RECORD",
+      "source_reporting_period": null,
+      "activation_state": "LIVE_REQUIRED",
+      "activation_reason": "Parameter per tanggal/periode/wilayah diperlukan. LIVE_REQUIRED berarti data kontekstual bersumber harus tersedia, bukan harus realtime atau harus ada akses jaringan saat menghitung.",
+      "source_ids": [
+        "S18",
+        "S47",
+        "S48"
+      ],
+      "source_locator": "Panduan fluktuasi; harga buyback",
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-dengan-Benar/2498",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Maal - jenis emas acuan",
+      "legacy_note": "Harga simulasi harus ditandai. Scope jenis emas dan waktu wajib cocok.",
+      "required_value_metadata": [
+        "observed_at_or_interval",
+        "currency",
+        "unit",
+        "commodity",
+        "grade_or_fineness",
+        "price_kind",
+        "source_document_or_feed",
+        "source_locator",
+        "version_or_digest",
+        "is_synthetic"
+      ]
+    },
+    {
+      "parameter_id": "P40",
+      "version": "1.0.0",
+      "name_id": "Batas akhir Ramadan/awal Syawal setempat",
+      "value_decimal": null,
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "LOCAL_CALENDAR_CUTOFF",
+      "unit": "ISO8601_DATETIME",
+      "per_unit": null,
+      "source_original_unit_label": "tanggal-waktu",
+      "commodity": null,
+      "quality_scope": null,
+      "allowed_domains": [
+        "FIT"
+      ],
+      "allowed_policy_branches": [
+        "FIT_PMA_MAIN"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": null,
+      "valid_to_exclusive": null,
+      "date_precision": "REQUIRED_PER_VALUE_RECORD",
+      "source_reporting_period": null,
+      "activation_state": "LIVE_REQUIRED",
+      "activation_reason": "Parameter per tanggal/periode/wilayah diperlukan. LIVE_REQUIRED berarti data kontekstual bersumber harus tersedia, bukan harus realtime atau harus ada akses jaringan saat menghitung.",
+      "source_ids": [
+        "S40",
+        "S50"
+      ],
+      "source_locator": "Kedua 1; waktu wajib",
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://nu.or.id/syariah/tuntunan-praktis-zakat-fitrah-jWpVw"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Lokal",
+      "legacy_note": "Ambil keputusan kalender resmi, jangan mengasumsikan konversi otomatis.",
+      "required_value_metadata": [
+        "locality",
+        "timezone",
+        "hijri_year",
+        "ramadan_end_authority",
+        "local_sunset_timestamp",
+        "source_document",
+        "version"
+      ]
+    },
+    {
+      "parameter_id": "P41",
+      "version": "1.0.0",
+      "name_id": "Acuan kesetaraan komoditas non-gabah",
+      "value_decimal": null,
+      "value_datetime": null,
+      "value_series": null,
+      "kind": "COMMODITY_EQUIVALENCE_RECORD",
+      "unit": null,
+      "per_unit": null,
+      "source_original_unit_label": "kg gabah atau IDR",
+      "commodity": null,
+      "quality_scope": "SOURCE_AND_TARGET_COMMODITY_FORMS_REQUIRED",
+      "allowed_domains": [
+        "AGR"
+      ],
+      "allowed_policy_branches": [
+        "AGR_PMA_PADDY_EXPLICIT_IRRIGATION"
+      ],
+      "main_profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+      "valid_from_inclusive": null,
+      "valid_to_exclusive": null,
+      "date_precision": "REQUIRED_PER_VALUE_RECORD",
+      "source_reporting_period": null,
+      "activation_state": "CONDITIONAL_REVIEW",
+      "activation_reason": "Metode konversi jenis/grade/komoditas harus dipilih dan didukung; bukan faktor universal653kg.",
+      "source_ids": [
+        "S02",
+        "S61"
+      ],
+      "source_locator": "Pasal 14; contoh konversi",
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Punya-Lahan-Pertanian-Ternyata-Wajib-Dizakatkan%2C-Begini-Caranya/1850"
+      ],
+      "verification_as_of": "2026-12-13",
+      "unbounded_valid_to_means": "No later repeal/end date established in this record; not a guarantee of perpetual validity.",
+      "fallback_policy": "NO_CROSS_PURPOSE_OR_CROSS_PERIOD_FALLBACK",
+      "region_institution_scope": "Lokal/komoditas",
+      "legacy_note": "Jenis, kadar air dan unit harus diketahui.",
+      "required_value_metadata": [
+        "source_commodity",
+        "source_unit",
+        "source_form_grade",
+        "target_unit_exactly_one",
+        "conversion_method",
+        "factor_or_prices",
+        "validity_interval",
+        "location",
+        "source_document",
+        "source_locator"
+      ],
+      "supported_target_units": [
+        "PADDY_KILOGRAM_EQUIVALENT",
+        "IDR"
+      ]
+    }
+  ],
+  "non_executable_reference_policy_branches": [
+    "FIT_MUI_65_ALTERNATIVE",
+    "INC_MUI_2018_NET_ALTERNATIVE",
+    "INC_PMA_2014_HISTORICAL"
+  ]
+}

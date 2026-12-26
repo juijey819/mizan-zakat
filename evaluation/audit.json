@@ -1,0 +1,542 @@
+{
+  "main": {
+    "file": "zakat-integrated.owl",
+    "sha256": "7d03be856d0257b85da2c2ac2a3641709ac5327df6a4d94a0f95d7a9d53019c7",
+    "triples": 27360,
+    "individuals": 1303,
+    "classes": 174,
+    "imports": 0,
+    "logicalRules": 144,
+    "sources": 98,
+    "passages": 442,
+    "tasks": [
+      "Task1_AssetIncomeClassification",
+      "Task2_ObligationAssessment",
+      "Task3_CalculationAssessment",
+      "Task4_MultiAssetScenarioReasoning"
+    ],
+    "parameters": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P43",
+      "P44",
+      "P45",
+      "P46",
+      "P47"
+    ]
+  },
+  "test": {
+    "file": "zakat-integrated-test.owl",
+    "sha256": "c43936e36de59f663b23310def11b9762a627bdab0df5aa5fba6ba605c341252",
+    "triples": 27771,
+    "individuals": 1350,
+    "classes": 174,
+    "imports": 0,
+    "logicalRules": 144,
+    "sources": 98,
+    "passages": 442,
+    "tasks": [
+      "Task1_AssetIncomeClassification",
+      "Task2_ObligationAssessment",
+      "Task3_CalculationAssessment",
+      "Task4_MultiAssetScenarioReasoning"
+    ],
+    "parameters": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41",
+      "P42",
+      "P43",
+      "P44",
+      "P45",
+      "P46",
+      "P47"
+    ]
+  },
+  "rules": {
+    "SW_CORP_ANTI_DOUBLE_ZAKAT": {
+      "passages": [
+        "PSG_CORP_NET_ASSETS_VS_PROFIT"
+      ],
+      "builtins": []
+    },
+    "SW_CORP_CLASS": {
+      "passages": [
+        "PSG_CORP_NET_ASSETS_VS_PROFIT"
+      ],
+      "builtins": []
+    },
+    "SW_CORP_MIXED_OWNERSHIP_SUBJECT": {
+      "passages": [
+        "PSG_CORP_MIXED_OWNERSHIP"
+      ],
+      "builtins": [
+        "greaterThan",
+        "lessThan"
+      ]
+    },
+    "SW_CORP_POLICY_NET_ASSETS": {
+      "passages": [
+        "PSG_CORP_NET_ASSETS_VS_PROFIT"
+      ],
+      "builtins": []
+    },
+    "SW_CORP_POLICY_NET_PROFIT": {
+      "passages": [
+        "PSG_CORP_NET_ASSETS_VS_PROFIT"
+      ],
+      "builtins": []
+    },
+    "SW_CRITERION_FAIL": {
+      "passages": [
+        "S02-8bf36bddbb",
+        "S37-8bf36bddbb"
+      ],
+      "builtins": []
+    },
+    "SW_CRITERION_MET": {
+      "passages": [
+        "S01-bd3f1b23f8",
+        "S02-21d393d887",
+        "S02-bd3f1b23f8",
+        "S37-21d393d887"
+      ],
+      "builtins": []
+    },
+    "SW_CRITERION_NA": {
+      "passages": [
+        "S02-d1599ee738",
+        "S37-d1599ee738"
+      ],
+      "builtins": []
+    },
+    "SW_CUSTODY_OWNERSHIP_FAIL": {
+      "passages": [
+        "S02-f5aaf4c159"
+      ],
+      "builtins": []
+    },
+    "SW_FITRAH_NATIONAL_FALLBACK": {
+      "passages": [
+        "SRC_SK14_2026_VALUE"
+      ],
+      "builtins": []
+    },
+    "SW_FITRAH_REGIONAL_MATCH": {
+      "passages": [
+        "PSG_JABAR_SE085_2026_FITRAH"
+      ],
+      "builtins": [
+        "greaterThan"
+      ]
+    },
+    "SW_FIT_CLASS": {
+      "passages": [
+        "S02-2e15ff30cb",
+        "S21-2e15ff30cb"
+      ],
+      "builtins": []
+    },
+    "SW_INTERNAL_TRANSFER_EXCLUDED": {
+      "passages": [
+        "S02-a0bee40bfa"
+      ],
+      "builtins": []
+    },
+    "SW_LIV_INDONESIA_BAND_MATCH": {
+      "passages": [
+        "PSG_BAZNAS_LIV_CATTLE_30_40"
+      ],
+      "builtins": [
+        "greaterThanOrEqual",
+        "lessThan"
+      ]
+    },
+    "SW_MET_JEWELRY": {
+      "passages": [
+        "S02-f5aaf4c159",
+        "S08-f5aaf4c159",
+        "S16-f5aaf4c159"
+      ],
+      "builtins": []
+    },
+    "SW_MET_RESALE_TO_TRADE": {
+      "passages": [
+        "S02-a0bee40bfa"
+      ],
+      "builtins": []
+    },
+    "SW_MIN_CANDIDATE": {
+      "passages": [
+        "S02-451ff15c6e"
+      ],
+      "builtins": []
+    },
+    "SW_PRICE_ADMIN_EXPIRED": {
+      "passages": [
+        "PSG_BAPANAS_RICE_PADDY"
+      ],
+      "builtins": [
+        "greaterThanOrEqual"
+      ]
+    },
+    "SW_PRICE_ADMIN_VALID": {
+      "passages": [
+        "PSG_BAPANAS_RICE_PADDY"
+      ],
+      "builtins": [
+        "greaterThan",
+        "greaterThanOrEqual",
+        "lessThan"
+      ]
+    },
+    "SW_R002_LAWFUL": {
+      "passages": [
+        "S02-21d393d887",
+        "S37-21d393d887"
+      ],
+      "builtins": [
+        "greaterThan"
+      ]
+    },
+    "SW_R002_OWNERSHIP": {
+      "passages": [
+        "S02-21d393d887",
+        "S37-21d393d887"
+      ],
+      "builtins": [
+        "greaterThan"
+      ]
+    },
+    "SW_R004": {
+      "passages": [
+        "S02-859f14a32a"
+      ],
+      "builtins": [
+        "greaterThanOrEqual"
+      ]
+    },
+    "SW_R005": {
+      "passages": [
+        "S02-859f14a32a"
+      ],
+      "builtins": [
+        "lessThan"
+      ]
+    },
+    "SW_R006": {
+      "passages": [
+        "S02-8e5cfb5be6",
+        "S47-8e5cfb5be6",
+        "S48-8e5cfb5be6",
+        "S62-8e5cfb5be6"
+      ],
+      "builtins": []
+    },
+    "SW_R007": {
+      "passages": [
+        "S02-91f1b31903"
+      ],
+      "builtins": []
+    },
+    "SW_R008": {
+      "passages": [
+        "S02-d1599ee738",
+        "S37-d1599ee738"
+      ],
+      "builtins": []
+    },
+    "SW_R009_SET_1": {
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df"
+      ],
+      "builtins": []
+    },
+    "SW_R009_SET_2": {
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df"
+      ],
+      "builtins": []
+    },
+    "SW_R009_SET_3": {
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df"
+      ],
+      "builtins": []
+    },
+    "SW_R009_SET_4": {
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S02-ddecbddff0",
+        "S07-ddecbddff0",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df",
+        "S40-ddecbddff0",
+        "S49-ddecbddff0",
+        "S50-ddecbddff0"
+      ],
+      "builtins": []
+    },
+    "SW_R010_REQUIRED_FAILURE": {
+      "passages": [
+        "S02-8bf36bddbb",
+        "S37-8bf36bddbb"
+      ],
+      "builtins": []
+    },
+    "SW_R017": {
+      "passages": [
+        "S02-f5aaf4c159",
+        "S08-f5aaf4c159",
+        "S16-f5aaf4c159"
+      ],
+      "builtins": []
+    },
+    "SW_R018_OTHER": {
+      "passages": [
+        "S02-5c2a330f9c",
+        "S08-5c2a330f9c"
+      ],
+      "builtins": []
+    },
+    "SW_R018_SILVER": {
+      "passages": [
+        "S02-5c2a330f9c",
+        "S08-5c2a330f9c"
+      ],
+      "builtins": []
+    },
+    "SW_R024": {
+      "passages": [
+        "S02-5eed6a8a72",
+        "S17-5eed6a8a72"
+      ],
+      "builtins": []
+    },
+    "SW_R025": {
+      "passages": [
+        "S02-776747afa4"
+      ],
+      "builtins": []
+    },
+    "SW_R029": {
+      "passages": [
+        "S09-3c97ebb345"
+      ],
+      "builtins": []
+    },
+    "SW_R033": {
+      "passages": [
+        "S02-9787a8f581"
+      ],
+      "builtins": []
+    },
+    "SW_R035": {
+      "passages": [
+        "S02-a71cdc69c4",
+        "S23-a71cdc69c4"
+      ],
+      "builtins": []
+    },
+    "SW_R036": {
+      "passages": [
+        "S02-a71cdc69c4",
+        "S23-a71cdc69c4"
+      ],
+      "builtins": []
+    },
+    "SW_R039": {
+      "passages": [
+        "S02-fb66fedfe6",
+        "S03-fb66fedfe6"
+      ],
+      "builtins": []
+    },
+    "SW_R040": {
+      "passages": [
+        "S02-74f1e54c3a"
+      ],
+      "builtins": []
+    },
+    "SW_R044": {
+      "passages": [
+        "S02-8421e99656"
+      ],
+      "builtins": []
+    },
+    "SW_R047": {
+      "passages": [
+        "S02-451ff15c6e"
+      ],
+      "builtins": []
+    },
+    "SW_R050": {
+      "passages": [
+        "S02-a91bf724ed"
+      ],
+      "builtins": []
+    },
+    "SW_R051": {
+      "passages": [
+        "S02-a91bf724ed"
+      ],
+      "builtins": []
+    },
+    "SW_R055": {
+      "passages": [
+        "S05-ac0656bc48",
+        "S35-ac0656bc48",
+        "S36-ac0656bc48"
+      ],
+      "builtins": []
+    },
+    "SW_R062": {
+      "passages": [
+        "S02-cf5deb2a31",
+        "S14-cf5deb2a31"
+      ],
+      "builtins": []
+    },
+    "SW_R064_NISAB": {
+      "passages": [
+        "S02-b2a95eabcc"
+      ],
+      "builtins": []
+    },
+    "SW_R100": {
+      "passages": [
+        "S42-62cfe667f5"
+      ],
+      "builtins": []
+    },
+    "SW_RIK_CANDIDATE": {
+      "passages": [
+        "S02-cf5deb2a31",
+        "S14-cf5deb2a31"
+      ],
+      "builtins": []
+    },
+    "SW_SHARE_LONGTERM_METHOD": {
+      "passages": [
+        "S42-acb54c2cd2"
+      ],
+      "builtins": []
+    },
+    "SW_SHARE_TRADING_METHOD": {
+      "passages": [
+        "S42-acb54c2cd2"
+      ],
+      "builtins": []
+    },
+    "SW_SUBJECT_ENTITY": {
+      "passages": [
+        "S01-bd3f1b23f8",
+        "S02-bd3f1b23f8"
+      ],
+      "builtins": []
+    },
+    "SW_SUBJECT_PERSON": {
+      "passages": [
+        "S01-bd3f1b23f8",
+        "S02-bd3f1b23f8"
+      ],
+      "builtins": []
+    }
+  }
+}

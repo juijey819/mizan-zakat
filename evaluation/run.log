@@ -1,0 +1,182 @@
+profile: true 0 0
+PASS M0 {'coreAxioms': 21943, 'coreDL': True, 'violations': [], 'java': '1.8.0_514', 'engine': 'Pellet', 'consistent': True, 'rules': 40, 'unsatisfiable': '[]', 'CashAsset_subclass_MoneyAsset': True, 'imports': 0}
+explicit KnowledgeRule 27
+Test assertions 68
+PASS 40 rules 494 fixture triples
+AUDIT axioms=21956 -> 21983 added=27 SWRL_logical_equal=true
+AUDIT axioms=21983 -> 22051 added=68 SWRL_logical_equal=true
+AUDIT consistent=true pelletRules=40 normalized=40
+ISOLATION CASE_AGR_RAINFED_001 singletonIdentities=true uniqueContextSubjectPeriodHarvest=true methodsExact=true
+RESULT SW_R035 CASE_AGR_RAINFED_001 applicableRate P10 P10 PASS
+ISOLATION CASE_AGR_COSTIRRIGATION_001 singletonIdentities=true uniqueContextSubjectPeriodHarvest=true methodsExact=true
+RESULT SW_R036 CASE_AGR_COSTIRRIGATION_001 applicableRate P11 P11 PASS
+ISOLATION CASE_AGR_UNKNOWN_001 singletonIdentities=true uniqueContextSubjectPeriodHarvest=true methodsExact=true
+RESULT NEG CASE_AGR_UNKNOWN_001 applicableRate - - PASS
+AUDIT axioms=21956 -> 21983 added=27 SWRL_logical_equal=true
+AUDIT axioms=21983 -> 22051 added=68 SWRL_logical_equal=true
+AUDIT consistent=true pelletRules=40 normalized=40
+RESULT SW_CRITERION_FAIL PROBE_SW_CRITERION_FAIL_var_e criterionStatus notMet notMet PASS
+RESULT SW_CRITERION_MET PROBE_SW_CRITERION_MET_var_e criterionStatus met met PASS
+RESULT SW_CRITERION_NA PROBE_SW_CRITERION_NA_var_e criterionStatus notRequired notRequired PASS
+RESULT SW_FIT_CLASS PROBE_SW_FIT_CLASS_var_r proposedCategory fitrah fitrah PASS
+RESULT SW_MET_JEWELRY PROBE_SW_MET_JEWELRY_var_r proposedCategory gold gold PASS
+RESULT SW_MIN_CANDIDATE PROBE_SW_MIN_CANDIDATE_var_r proposedCategory mining mining PASS
+RESULT SW_R002_LAWFUL PROBE_SW_R002_LAWFUL_var_e criterionStatus met met PASS
+RESULT SW_R002_OWNERSHIP PROBE_SW_R002_OWNERSHIP_var_e criterionStatus met met PASS
+RESULT SW_R004 PROBE_SW_R004_var_e criterionStatus met met PASS
+RESULT SW_R005 PROBE_SW_R005_var_e criterionStatus notMet notMet PASS
+RESULT SW_R006 PROBE_SW_R006_var_e criterionStatus met met PASS
+RESULT SW_R007 PROBE_SW_R007_var_e criterionStatus notMet notMet PASS
+RESULT SW_R008 PROBE_SW_R008_var_e criterionStatus notRequired notRequired PASS
+RESULT SW_R009_SET_1 PROBE_SW_R009_SET_1_var_a decisionStatus decisionEstablished decisionEstablished PASS
+RESULT SW_R009_SET_2 PROBE_SW_R009_SET_2_var_a decisionStatus decisionEstablished decisionEstablished PASS
+RESULT SW_R009_SET_3 PROBE_SW_R009_SET_3_var_a decisionStatus decisionEstablished decisionEstablished PASS
+RESULT SW_R009_SET_4 PROBE_SW_R009_SET_4_var_a decisionStatus decisionEstablished decisionEstablished PASS
+RESULT SW_R010_REQUIRED_FAILURE PROBE_SW_R010_REQUIRED_FAILURE_var_a decisionStatus decisionNotEstablished decisionNotEstablished PASS
+RESULT SW_R017 PROBE_SW_R017_var_r proposedCategory gold gold PASS
+RESULT SW_R018_OTHER PROBE_SW_R018_OTHER_var_r proposedCategory otherMetal otherMetal PASS
+RESULT SW_R018_SILVER PROBE_SW_R018_SILVER_var_r proposedCategory silver silver PASS
+RESULT SW_R024 PROBE_SW_R024_var_r proposedCategory money money PASS
+RESULT SW_R025 PROBE_SW_R025_var_r proposedCategory securities securities PASS
+RESULT SW_R029 PROBE_SW_R029_var_r proposedCategory trade trade PASS
+RESULT SW_R033 PROBE_SW_R033_var_r proposedCategory agriculture agriculture PASS
+RESULT SW_R035 PROBE_SW_R035_var_a applicableRate P10 P10 PASS
+RESULT SW_R036 PROBE_SW_R036_var_a applicableRate P11 P11 PASS
+RESULT SW_R039 PROBE_SW_R039_var_r proposedCategory livestock livestock PASS
+RESULT SW_R040 PROBE_SW_R040_var_r proposedCategory trade trade PASS
+RESULT SW_R044 PROBE_SW_R044_var_r proposedCategory fishery fishery PASS
+RESULT SW_R047 PROBE_SW_R047_var_r proposedCategory mining mining PASS
+RESULT SW_R050 PROBE_SW_R050_var_r proposedCategory industrialGoods industrialGoods PASS
+RESULT SW_R051 PROBE_SW_R051_var_r proposedCategory industrialService industrialService PASS
+RESULT SW_R055 PROBE_SW_R055_var_r proposedCategory income income PASS
+RESULT SW_R062 PROBE_SW_R062_var_r proposedCategory rikaz rikaz PASS
+RESULT SW_R064_NISAB PROBE_SW_R064_NISAB_var_e criterionStatus notRequired notRequired PASS
+RESULT SW_R100 PROBE_SW_R100_var_a coverageStatus coverageConfirmedSameObligation coverageConfirmedSameObligation PASS
+RESULT SW_RIK_CANDIDATE PROBE_SW_RIK_CANDIDATE_var_r proposedCategory rikaz rikaz PASS
+RESULT SW_SUBJECT_ENTITY PROBE_SW_SUBJECT_ENTITY_var_e criterionStatus met met PASS
+RESULT SW_SUBJECT_PERSON PROBE_SW_SUBJECT_PERSON_var_e criterionStatus met met PASS
+RESULT CONTROL_INVALID_RAIN CONTROL_INVALID_RAIN applicableRate - - PASS
+RESULT CONTROL_INVALID_COST CONTROL_INVALID_COST applicableRate - - PASS
+RESULT CONTROL_OTHER_POLICY CONTROL_OTHER_POLICY applicableRate - - PASS
+RESULT CONTROL_MIXED CONTROL_MIXED applicableRate - - PASS
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS agr-at-threshold
+PASS fit-mass
+PASS fit-volume
+PASS met-gold
+PASS met-silver
+PASS mon-group
+PASS mon-share-trading
+PASS trd-net
+PASS liv-goat
+PASS fsh-event
+PASS min-rights
+PASS ind-goods
+PASS ind-services
+PASS inc-2026-month
+PASS rik-no-nisab
+PASS liv-goat-301
+PASS liv-goat-399
+PASS liv-goat-400
+PASS agr-paid
+PASS agr-below
+PASS agr-missing
+PASS agr-mixed-irrigation
+PASS agr-coffee
+PASS fit-money-held
+PASS fit-partial
+PASS fit-birth-after
+PASS fit-no-surplus-proof
+PASS met-haul-missing
+PASS met-just-acquired
+PASS met-low-mass-short-circuit
+PASS met-daily-jewelry
+PASS mon-extrema-not-simultaneous
+PASS mon-incomplete
+PASS mon-price-missing
+PASS mon-price-conflict
+PASS trd-negative-basis
+PASS trd-cycle-missing
+PASS liv-39-goat
+PASS liv-cattle-120
+PASS fsh-cost-conflict
+PASS min-rights-disputed
+PASS ind-below
+PASS inc-jan-unavailable
+PASS inc-digital
+PASS rik-heritage
+PASS rik-no-proof
+PASS subject-unknown
+PASS negative-value
+PASS json-number
+PASS derived-field
+PASS unknown-owner
+PASS fixture-public
+PASS ownership-fraction
+PASS unknown-group-member
+PASS dataset-injection
+PASS policy-comparison
+PASS issuer-coverage
+PASS split-harvest
+PASS duplicates
+PASS scenarios
+PASS local-api
+PASS mon-mixed-policy-guard
+PASS mon-economic-overlap
+AGR ESTABLISHED [] [{'value': '65.3', 'unit': 'KG_PADDY', 'species': None, 'qualifier': None}]
+FIT ESTABLISHED [] [{'value': '2.5', 'unit': 'KG_FOOD', 'species': None, 'qualifier': None}]
+INC ESTABLISHED [] [{'value': '250000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+MET ESTABLISHED [] [{'value': '2.125', 'unit': 'G_GOLD', 'species': None, 'qualifier': None}]
+MON ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+TRD ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+IND ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+LIV ESTABLISHED [] [{'value': '1', 'unit': 'HEAD', 'species': 'GOAT', 'qualifier': 'LB30/1.0.0; umur tidak disebutkan pada baris; jenis kelamin tidak disebutkan pada baris'}]
+FSH ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+MIN ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+RIK ESTABLISHED [] [{'value': '20000000.0', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+SHARE ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+T1 executed
+T2 executed
+T3 executed
+T4 executed
+incomplete executed
+conflict executed
+PASS ['T1', 'T2', 'T3', 'T4', 'incomplete', 'conflict'] operator SPARQL history scope
+PASS independent Pellet rates {('assessment-2', 'P11'), ('assessment-1', 'P10')}
+PASS purpose
+PASS owner
+PASS income link
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS AT12
+PASS AT13
+PASS AT23
+PASS AT35
+PASS AT46
+PASS AT49
+PASS AT66
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 15 packages in 3s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.25.5 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mizan@1.0.0 test
+> tsc
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mizan@1.0.0 build
+> tsc && node build.mjs
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS web assets, evidence parity, catalog, CORS
+Coverage 40 41 []
+DONE

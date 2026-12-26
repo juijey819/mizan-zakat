@@ -1,0 +1,3598 @@
+{
+  "version": "1.0",
+  "count": 114,
+  "cases": [
+    {
+      "case_id": "TC01",
+      "domain": "FIT",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "given_text": "4 jiwa telah ditetapkan wajib; bentuk berat; semua fakta sah",
+      "expected_text": "10 kg",
+      "rule_ids": [
+        "R011",
+        "R012",
+        "R014"
+      ],
+      "knowledge_ids": [
+        "FIT02",
+        "FIT03",
+        "FIT06"
+      ],
+      "test_type": "Positif",
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatfitrah",
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN; conditional oracle, superseded raw facts by TC59",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC02",
+      "domain": "FIT",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "4 jiwa wajib; volume",
+      "expected_text": "14 liter",
+      "rule_ids": [
+        "R015"
+      ],
+      "knowledge_ids": [
+        "FIT03",
+        "FIT06"
+      ],
+      "test_type": "Satuan",
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatfitrah",
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC03",
+      "domain": "FIT",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "4 jiwa wajib; uang; BAZNAS RI 1447H/2026 berlaku",
+      "expected_text": "200000 IDR",
+      "rule_ids": [
+        "R016"
+      ],
+      "knowledge_ids": [
+        "FIT05",
+        "FIT06"
+      ],
+      "test_type": "Positif",
+      "source_ids": [
+        "S07",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/zakatfitrah",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SUPERSEDED_FINALITY_P30_CONDITIONAL_REVIEW",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth.",
+      "superseding_behavior": "Original numeric200000 is preserved only as illustrative arithmetic if4persons andtariff50000 are assumed. P30 registry requiresCONDITIONAL_REVIEW until effective date/locality known, so no finalIDRdue from this original testcase; primarymassoutput may remain available."
+    },
+    {
+      "case_id": "TC04",
+      "domain": "FIT",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "4 jiwa; uang; tahun 2027; hanya parameter 2026",
+      "expected_text": "BlockCalculation",
+      "rule_ids": [
+        "R016",
+        "R072"
+      ],
+      "knowledge_ids": [
+        "FIT05"
+      ],
+      "test_type": "Versi",
+      "source_ids": [
+        "S07"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/zakatfitrah"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC05",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Surplus kebutuhan diketahui tidak ada; fakta lain lengkap",
+      "expected_text": "Tidak wajib menurut syarat surplus",
+      "rule_ids": [
+        "R013"
+      ],
+      "knowledge_ids": [
+        "FIT02"
+      ],
+      "test_type": "Negatif",
+      "source_ids": [
+        "S02",
+        "S07"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatfitrah"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC06",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Status hidup Ramadan tidak diisi",
+      "expected_text": "InsufficientInformation",
+      "rule_ids": [
+        "R071"
+      ],
+      "knowledge_ids": [
+        "FIT02",
+        "XAS05"
+      ],
+      "test_type": "Missing",
+      "source_ids": [
+        "S02",
+        "S07",
+        "S28",
+        "S31"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatfitrah",
+        "https://www.w3.org/TR/owl2-direct-semantics/",
+        "https://www.w3.org/TR/shacl/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC07",
+      "domain": "MET",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "given_text": "Emas murni simpanan 100 g; tunggal; subjek, halal, milik penuh, haul sah",
+      "expected_text": "Wajib; 2,5 g",
+      "rule_ids": [
+        "R017",
+        "R019",
+        "R004",
+        "R009",
+        "R022"
+      ],
+      "knowledge_ids": [
+        "MET02",
+        "MET06",
+        "MET07",
+        "GEN03"
+      ],
+      "test_type": "Positif",
+      "source_ids": [
+        "S02",
+        "S22",
+        "S08",
+        "S37"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/abudawud:1573",
+        "https://baznas.go.id/zakatemas",
+        "https://baznas.go.id/zakat"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC08",
+      "domain": "MET",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Emas murni tunggal 85 g; semua syarat lainnya sah",
+      "expected_text": "Wajib; 2,125 g",
+      "rule_ids": [
+        "R019",
+        "R004",
+        "R009",
+        "R022"
+      ],
+      "knowledge_ids": [
+        "MET02",
+        "MET07"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S02",
+        "S22",
+        "S08"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/abudawud:1573",
+        "https://baznas.go.id/zakatemas"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC09",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Emas murni tunggal 84,99 g; kelompok lengkap; haul sah",
+      "expected_text": "NisabNotMet",
+      "rule_ids": [
+        "R019",
+        "R005",
+        "R010"
+      ],
+      "knowledge_ids": [
+        "MET02"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S02",
+        "S22"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/abudawud:1573"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC10",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Emas 100 g; haul terbukti belum memenuhi",
+      "expected_text": "HaulNotMet; belum wajib dalam konteks ini",
+      "rule_ids": [
+        "R007",
+        "R010"
+      ],
+      "knowledge_ids": [
+        "GEN05",
+        "MET06"
+      ],
+      "test_type": "Negatif",
+      "source_ids": [
+        "S02",
+        "S08"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatemas"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC11",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Emas 100 g; haul tidak diketahui",
+      "expected_text": "InsufficientInformation; bukan tidak wajib",
+      "rule_ids": [
+        "R071"
+      ],
+      "knowledge_ids": [
+        "GEN05",
+        "XAS05"
+      ],
+      "test_type": "Missing",
+      "source_ids": [
+        "S02",
+        "S28",
+        "S31"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.w3.org/TR/owl2-direct-semantics/",
+        "https://www.w3.org/TR/shacl/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC12",
+      "domain": "MET",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "Perak tunggal 595 g; semua syarat sah",
+      "expected_text": "14,875 g",
+      "rule_ids": [
+        "R020",
+        "R004",
+        "R009",
+        "R022"
+      ],
+      "knowledge_ids": [
+        "MET03"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S02",
+        "S22"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/abudawud:1573"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC13",
+      "domain": "MET",
+      "tasks": [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "given_text": "Emas dan perak layak bernilai 60 jt dan 30 jt; harga emas simulasi 1 jt/g; haul sah",
+      "expected_text": "Agregat 90 jt; nisab 85 jt; 2250000 IDR",
+      "rule_ids": [
+        "R021",
+        "R004",
+        "R009",
+        "R022"
+      ],
+      "knowledge_ids": [
+        "MET05",
+        "MET07"
+      ],
+      "test_type": "Agregasi",
+      "source_ids": [
+        "S02",
+        "S08"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatemas"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC14",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Emas perhiasan penggunaan harian; metode belum disetujui",
+      "expected_text": "NeedsReview",
+      "rule_ids": [
+        "R023"
+      ],
+      "knowledge_ids": [
+        "MET08"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S15",
+        "S16"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Menghitung-Zakat-Emas-dan-Perak-dengan-Mudah/2242",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Emas-yang-Disimpan-atau-Dipakai/2499"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN; held by perhiasan profile",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC15",
+      "domain": "MON",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Kas 45 jt + tabungan 45 jt; harga emas simulasi 1 jt/g; syarat lainnya sah",
+      "expected_text": "Basis 90 jt; wajib 2250000 IDR",
+      "rule_ids": [
+        "R024",
+        "R026",
+        "R004",
+        "R009",
+        "R027"
+      ],
+      "knowledge_ids": [
+        "MON02",
+        "MON04",
+        "MON06"
+      ],
+      "test_type": "Agregasi",
+      "source_ids": [
+        "S02",
+        "S18"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC16",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Uang 85 jt; harga emas simulasi 1 jt/g; haul sah",
+      "expected_text": "NisabMet tepat ambang",
+      "rule_ids": [
+        "R026",
+        "R004"
+      ],
+      "knowledge_ids": [
+        "MON02"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC17",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Saham dengan nilai pasar/dividen diketahui; basis kebijakan belum diputus",
+      "expected_text": "NeedsReview bila tujuan/sektor/coverage/basis tidak diketahui; TC73 menguji trading jelas",
+      "rule_ids": [
+        "R028"
+      ],
+      "knowledge_ids": [
+        "MON07"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S02",
+        "S12",
+        "S42",
+        "S65"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatsaham",
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN; revised scope v0.2",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC18",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Uang memakai P25 nisab penghasilan 2026 sebagai ambang",
+      "expected_text": "BlockCalculation",
+      "rule_ids": [
+        "R072"
+      ],
+      "knowledge_ids": [
+        "MON09"
+      ],
+      "test_type": "Versi/scope",
+      "source_ids": [
+        "S18",
+        "S06"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+        "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC19",
+      "domain": "TRD",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Aktiva lancar 200 jt, utang pendek 50 jt, harga emas simulasi 1 jt/g, syarat sah",
+      "expected_text": "Basis 150 jt; 3750000 IDR",
+      "rule_ids": [
+        "R030",
+        "R031",
+        "R004",
+        "R009",
+        "R032"
+      ],
+      "knowledge_ids": [
+        "TRD02",
+        "TRD03"
+      ],
+      "test_type": "Positif",
+      "source_ids": [
+        "S02",
+        "S09"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.baznas.go.id/zakatperdagangan"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC20",
+      "domain": "TRD",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Aktiva lancar 100 jt, kewajiban pendek 15 jt, nisab 85 jt, syarat sah",
+      "expected_text": "NisabMet",
+      "rule_ids": [
+        "R030",
+        "R031",
+        "R004"
+      ],
+      "knowledge_ids": [
+        "TRD02",
+        "TRD03"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S02",
+        "S09"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.baznas.go.id/zakatperdagangan"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC21",
+      "domain": "TRD",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Aktiva lancar 100 jt; kewajiban jangka pendek belum diketahui",
+      "expected_text": "InsufficientInformation",
+      "rule_ids": [
+        "R071"
+      ],
+      "knowledge_ids": [
+        "TRD02"
+      ],
+      "test_type": "Missing",
+      "source_ids": [
+        "S02",
+        "S09"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.baznas.go.id/zakatperdagangan"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC22",
+      "domain": "AGR",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Gabah ekuivalen 1000 kg; tadah hujan; syarat lain sah",
+      "expected_text": "Wajib; 100 kg; tanpa haul",
+      "rule_ids": [
+        "R034",
+        "R004",
+        "R008",
+        "R009",
+        "R035",
+        "R037"
+      ],
+      "knowledge_ids": [
+        "AGR02",
+        "AGR03",
+        "AGR04",
+        "AGR05"
+      ],
+      "test_type": "Positif",
+      "source_ids": [
+        "S02",
+        "S11",
+        "S23"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Pengertian-Wasaq-dalam-Zakat-Pertanian/242",
+        "https://sunnah.com/bukhari:1483"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC23",
+      "domain": "AGR",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Gabah ekuivalen 1000 kg; irigasi berbiaya; syarat sah",
+      "expected_text": "50 kg",
+      "rule_ids": [
+        "R036",
+        "R037"
+      ],
+      "knowledge_ids": [
+        "AGR03",
+        "AGR05"
+      ],
+      "test_type": "Positif",
+      "source_ids": [
+        "S02",
+        "S23"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1483"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC24",
+      "domain": "AGR",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Gabah ekuivalen 652 kg; kelompok panen lengkap",
+      "expected_text": "NisabNotMet",
+      "rule_ids": [
+        "R034",
+        "R005"
+      ],
+      "knowledge_ids": [
+        "AGR02"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S02",
+        "S11"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Pengertian-Wasaq-dalam-Zakat-Pertanian/242"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC25",
+      "domain": "AGR",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Gabah ekuivalen 653 kg; tadah hujan; syarat sah",
+      "expected_text": "65,3 kg (ambang inklusif)",
+      "rule_ids": [
+        "R034",
+        "R004",
+        "R035",
+        "R037"
+      ],
+      "knowledge_ids": [
+        "AGR02",
+        "AGR03"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S02",
+        "S11",
+        "S23"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Pengertian-Wasaq-dalam-Zakat-Pertanian/242",
+        "https://sunnah.com/bukhari:1483"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC26",
+      "domain": "AGR",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "Pengairan campuran; kebijakan belum tersedia",
+      "expected_text": "NeedsReview",
+      "rule_ids": [
+        "R038"
+      ],
+      "knowledge_ids": [
+        "AGR06"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S11",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Pengertian-Wasaq-dalam-Zakat-Pertanian/242",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC27",
+      "domain": "LIV",
+      "tasks": [
+        "T1"
+      ],
+      "given_text": "40 kambing dipelihara dalam kandang",
+      "expected_text": "TradeCategoryCandidate; belum wajib",
+      "rule_ids": [
+        "R040"
+      ],
+      "knowledge_ids": [
+        "LIV01",
+        "TRD05"
+      ],
+      "test_type": "Klasifikasi",
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC28",
+      "domain": "LIV",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "39 kambing digembalakan; syarat lain sah; kelompok lengkap",
+      "expected_text": "NisabNotMet",
+      "rule_ids": [
+        "R039",
+        "R041",
+        "R005"
+      ],
+      "knowledge_ids": [
+        "LIV03",
+        "LIV05"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC29",
+      "domain": "LIV",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "40 kambing digembalakan; syarat lain sah",
+      "expected_text": "1 kambing, umur perlu rincian",
+      "rule_ids": [
+        "R039",
+        "R041",
+        "R042"
+      ],
+      "knowledge_ids": [
+        "LIV05"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S03"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC30",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "121 kambing; syarat sah",
+      "expected_text": "2 kambing",
+      "rule_ids": [
+        "R042"
+      ],
+      "knowledge_ids": [
+        "LIV05"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S03"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC31",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "201 kambing; syarat sah",
+      "expected_text": "3 kambing",
+      "rule_ids": [
+        "R042"
+      ],
+      "knowledge_ids": [
+        "LIV05"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S03"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC32",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "5 unta gembala; syarat sah",
+      "expected_text": "1 kambing umur >1 tahun",
+      "rule_ids": [
+        "R041",
+        "R042"
+      ],
+      "knowledge_ids": [
+        "LIV04"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S03",
+        "S24"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://sunnah.com/bukhari:1454"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC33",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "36 unta gembala; syarat sah",
+      "expected_text": "1 anak unta betina umur >2 tahun",
+      "rule_ids": [
+        "R042"
+      ],
+      "knowledge_ids": [
+        "LIV04"
+      ],
+      "test_type": "Perubahan 2015",
+      "source_ids": [
+        "S03",
+        "S24"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://sunnah.com/bukhari:1454"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC34",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "120 sapi; syarat lain lengkap",
+      "expected_text": "NeedsReview, gap lampiran",
+      "rule_ids": [
+        "R043"
+      ],
+      "knowledge_ids": [
+        "LIV07"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S03",
+        "S10"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://baznas.go.id/artikel-show/Nisab-dan-Kadar-Zakat-Ternak-Kambing-dan-Sapi/240"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC35",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "45 sapi; profil belum menyelesaikan beda PMA dan BAZNAS",
+      "expected_text": "NeedsReview",
+      "rule_ids": [
+        "R043"
+      ],
+      "knowledge_ids": [
+        "LIV06"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S03",
+        "S10"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://baznas.go.id/artikel-show/Nisab-dan-Kadar-Zakat-Ternak-Kambing-dan-Sapi/240"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC36",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "35 kuda; syarat lain sah",
+      "expected_text": "NeedsReview",
+      "rule_ids": [
+        "R043"
+      ],
+      "knowledge_ids": [
+        "LIV08"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC37",
+      "domain": "FSH",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "given_text": "Budidaya panen; basis nilai hipotetis yang telah disahkan 100 jt; harga emas 1 jt/g; syarat sah",
+      "expected_text": "2500000 IDR; tanpa haul, bersyarat pada basis",
+      "rule_ids": [
+        "R044",
+        "R045",
+        "R008",
+        "R046"
+      ],
+      "knowledge_ids": [
+        "FSH01",
+        "FSH02",
+        "FSH03",
+        "FSH04"
+      ],
+      "test_type": "Kondisional",
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC38",
+      "domain": "MIN",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Hasil tambang basis hipotetis disahkan 100 jt; harga emas 1 jt/g; haul sah",
+      "expected_text": "2500000 IDR, bersyarat pada basis",
+      "rule_ids": [
+        "R047",
+        "R048",
+        "R049"
+      ],
+      "knowledge_ids": [
+        "MIN02",
+        "MIN03",
+        "MIN04"
+      ],
+      "test_type": "Kondisional",
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC39",
+      "domain": "MIN",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Hasil tambang cukup nisab; haul belum terpenuhi",
+      "expected_text": "HaulNotMet",
+      "rule_ids": [
+        "R007",
+        "R010"
+      ],
+      "knowledge_ids": [
+        "MIN03"
+      ],
+      "test_type": "Negatif",
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC40",
+      "domain": "IND",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Produksi barang; neto 100 jt; harga emas 1 jt/g; syarat lain sah",
+      "expected_text": "2500000 IDR",
+      "rule_ids": [
+        "R050",
+        "R030",
+        "R052",
+        "R054"
+      ],
+      "knowledge_ids": [
+        "IND02",
+        "IND04"
+      ],
+      "test_type": "Positif",
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC41",
+      "domain": "IND",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Usaha jasa; neto 10 jt; harga gabah simulasi 5000/kg; syarat sah",
+      "expected_text": "Nisab 3265000 IDR; zakat 250000 IDR",
+      "rule_ids": [
+        "R051",
+        "R030",
+        "R053",
+        "R054"
+      ],
+      "knowledge_ids": [
+        "IND03",
+        "IND04"
+      ],
+      "test_type": "Perbedaan kategori",
+      "source_ids": [
+        "S02",
+        "S04"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC42",
+      "domain": "INC",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "2026; tahunan; penerimaan bruto halal unik 100 jt; periode lengkap",
+      "expected_text": "Estimasi 2.500.000 IDR profil bruto BAZNAS 2026; alternatif neto belum ditentukan",
+      "rule_ids": [
+        "R057",
+        "R004",
+        "R059"
+      ],
+      "knowledge_ids": [
+        "INC06",
+        "INC12",
+        "INC17"
+      ],
+      "test_type": "Kondisional",
+      "source_ids": [
+        "S06",
+        "S18",
+        "S45",
+        "S46",
+        "S05",
+        "S39"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265",
+        "https://baznas.go.id/artikel-show/Berapa-Zakat-Penghasilan-2%2C5-Persen-Simulasi-Perhitungan-dan-Gaji-Tahun-2026/2745",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+        "https://fatwamui.com/storage/459/Ijtima%27-Ulama-Tahun-2018-tentang-OBYEK-ZAKAT-PENGHASILAN.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC43",
+      "domain": "INC",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "2026; profil bulanan, basis sah 7640144 IDR",
+      "expected_text": "NisabMet; 191003,6 IDR sebelum pembulatan",
+      "rule_ids": [
+        "R058",
+        "R004",
+        "R059"
+      ],
+      "knowledge_ids": [
+        "INC02",
+        "INC06",
+        "INC09"
+      ],
+      "test_type": "Batas/kondisional",
+      "source_ids": [
+        "S04",
+        "S05",
+        "S06",
+        "S18",
+        "S39",
+        "S45",
+        "S46"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+        "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+        "https://fatwamui.com/storage/459/Ijtima%27-Ulama-Tahun-2018-tentang-OBYEK-ZAKAT-PENGHASILAN.pdf",
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265",
+        "https://baznas.go.id/artikel-show/Berapa-Zakat-Penghasilan-2%2C5-Persen-Simulasi-Perhitungan-dan-Gaji-Tahun-2026/2745"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC44",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Satu bulan 5 jt, tahun belum lengkap, profil tahunan",
+      "expected_text": "CollectMoreIncomeData; bukan keputusan tahunan",
+      "rule_ids": [
+        "R060"
+      ],
+      "knowledge_ids": [
+        "INC05"
+      ],
+      "test_type": "Missing",
+      "source_ids": [
+        "S05"
+      ],
+      "source_urls": [
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC45",
+      "domain": "INC",
+      "tasks": [
+        "T1"
+      ],
+      "given_text": "Honor kreator digital halal; detail metode khusus belum ada",
+      "expected_text": "IncomeCandidate; perlu telaah",
+      "rule_ids": [
+        "R056"
+      ],
+      "knowledge_ids": [
+        "INC08"
+      ],
+      "test_type": "Klasifikasi",
+      "source_ids": [
+        "S19",
+        "S44"
+      ],
+      "source_urls": [
+        "https://mui.or.id/public/index.php/baca/berita/hasil-ijtima-ulama-komisi-fatwa-ke-viii-di-bangka-belitung-youtuber-dan-selebgram-wajib-mengeluarkan-zakat",
+        "https://fatwamui.com/storage/644/ZAKAT-YOUTUBER%2C-SELEBGRAM-DAN-PELAKU-EKONOMI-KREATIF-DIGITAL-LAINNYA.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC46",
+      "domain": "RIK",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "given_text": "Rikaz sudah dikonfirmasi hak sah; nilai 10 jt; subjek dan syarat sah",
+      "expected_text": "2000000 IDR; tanpa nisab/haul",
+      "rule_ids": [
+        "R062",
+        "R064",
+        "R009",
+        "R065"
+      ],
+      "knowledge_ids": [
+        "RIK01",
+        "RIK02",
+        "RIK03"
+      ],
+      "test_type": "Positif",
+      "source_ids": [
+        "S02",
+        "S14",
+        "S25"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Harta-Rikaz%3A-Pengertian%2C-Hukum%2C-dan-Ketentuan-Zakatnya/2104",
+        "https://sunnah.com/bukhari:1499"
+      ],
+      "migration_status": "REQUIRES_RAW_FACT_EXPANSION",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC47",
+      "domain": "RIK",
+      "tasks": [
+        "T1"
+      ],
+      "given_text": "Dompet ditemukan di jalan; pemilik mungkin diketahui",
+      "expected_text": "Bukan otomatis rikaz; NeedsReview",
+      "rule_ids": [
+        "R063"
+      ],
+      "knowledge_ids": [
+        "RIK01"
+      ],
+      "test_type": "Negatif",
+      "source_ids": [
+        "S02",
+        "S14"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Harta-Rikaz%3A-Pengertian%2C-Hukum%2C-dan-Ketentuan-Zakatnya/2104"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC48",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "AssetID sama terinput dua kali dalam kelompok/snapshot",
+      "expected_text": "DuplicateBasisFlag; jangan jumlahkan dua kali",
+      "rule_ids": [
+        "R066"
+      ],
+      "knowledge_ids": [
+        "XAS02"
+      ],
+      "test_type": "Integritas",
+      "source_ids": [
+        "S02",
+        "S32"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC49",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Gaji tercatat sebagai IncomeEvent dan sebagian masuk tabungan",
+      "expected_text": "OverlapReviewFlag; tidak otomatis bebas zakat",
+      "rule_ids": [
+        "R067"
+      ],
+      "knowledge_ids": [
+        "XAS03"
+      ],
+      "test_type": "Agregasi",
+      "source_ids": [
+        "S02",
+        "S05"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC50",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Dua pemilik berbeda, kas masing-masing 60 jt",
+      "expected_text": "Kelompok terpisah; tidak digabung 120 jt",
+      "rule_ids": [
+        "R068"
+      ],
+      "knowledge_ids": [
+        "XAS01",
+        "XAS02"
+      ],
+      "test_type": "Negatif",
+      "source_ids": [
+        "S02",
+        "S32"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC51",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Emas murni 90 g baseline; skenario 80 g, lainnya tetap sah",
+      "expected_text": "Baseline 2,25 g, alternatif di bawah nisab; delta -2,25 g bila konteks valid",
+      "rule_ids": [
+        "R069",
+        "R070",
+        "R019",
+        "R004",
+        "R005"
+      ],
+      "knowledge_ids": [
+        "MET02",
+        "XAS04"
+      ],
+      "test_type": "Skenario",
+      "source_ids": [
+        "S02",
+        "S22",
+        "S28",
+        "S32"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/abudawud:1573",
+        "https://www.w3.org/TR/owl2-direct-semantics/",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC52",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Basis niaga 100 jt; harga emas skenario 1 jt/g menjadi 1,3 jt/g; lainnya tetap",
+      "expected_text": "Baseline wajib 2,5 jt; skenario ambang 110,5 jt tidak tercapai",
+      "rule_ids": [
+        "R069",
+        "R070",
+        "R031",
+        "R004",
+        "R005"
+      ],
+      "knowledge_ids": [
+        "TRD03",
+        "XAS04"
+      ],
+      "test_type": "Skenario",
+      "source_ids": [
+        "S02",
+        "S28",
+        "S32"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.w3.org/TR/owl2-direct-semantics/",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC53",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Sumber dan aturan dipakai pada hasil TC07",
+      "expected_text": "Trace berisi rule ID, pasal, nilai ambang dan versi",
+      "rule_ids": [
+        "R074"
+      ],
+      "knowledge_ids": [
+        "XAS06",
+        "MET02"
+      ],
+      "test_type": "Provenance",
+      "source_ids": [
+        "S32",
+        "S33",
+        "S02",
+        "S22"
+      ],
+      "source_urls": [
+        "https://www.w3.org/TR/prov-o/",
+        "https://www.w3.org/TR/sparql11-query/",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/abudawud:1573"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC54",
+      "domain": "XAS",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Satuan basis gram dibanding langsung dengan nisab rupiah",
+      "expected_text": "BlockCalculation",
+      "rule_ids": [
+        "R072"
+      ],
+      "knowledge_ids": [
+        "XAS05",
+        "MON09"
+      ],
+      "test_type": "Validasi",
+      "source_ids": [
+        "S28",
+        "S31",
+        "S18",
+        "S06"
+      ],
+      "source_urls": [
+        "https://www.w3.org/TR/owl2-direct-semantics/",
+        "https://www.w3.org/TR/shacl/",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+        "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC55",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Skenario baseline memiliki hasil kg, alternatif hasil IDR tanpa harga konversi",
+      "expected_text": "Tidak ada delta nominal lintas unit",
+      "rule_ids": [
+        "R070"
+      ],
+      "knowledge_ids": [
+        "XAS04",
+        "XAS02"
+      ],
+      "test_type": "Validasi",
+      "source_ids": [
+        "S28",
+        "S32",
+        "S02"
+      ],
+      "source_urls": [
+        "https://www.w3.org/TR/owl2-direct-semantics/",
+        "https://www.w3.org/TR/prov-o/",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC56",
+      "domain": "XAS",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Tidak ada nilai harta; jangan isi nol secara otomatis",
+      "expected_text": "InsufficientInformation",
+      "rule_ids": [
+        "R071"
+      ],
+      "knowledge_ids": [
+        "XAS05"
+      ],
+      "test_type": "Missing",
+      "source_ids": [
+        "S28",
+        "S31"
+      ],
+      "source_urls": [
+        "https://www.w3.org/TR/owl2-direct-semantics/",
+        "https://www.w3.org/TR/shacl/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC57",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "40 kambing tahun 2026 dengan tabel 2014 lama",
+      "expected_text": "BlockCalculation; tabel 2015 yang berlaku",
+      "rule_ids": [
+        "R072"
+      ],
+      "knowledge_ids": [
+        "GEN10",
+        "LIV05"
+      ],
+      "test_type": "Versi",
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC58",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Asesmen tahun 2026 memakai nisab gabah PMA 2014 lama",
+      "expected_text": "BlockCalculation",
+      "rule_ids": [
+        "R072"
+      ],
+      "knowledge_ids": [
+        "GEN11",
+        "INC02"
+      ],
+      "test_type": "Versi",
+      "source_ids": [
+        "S02",
+        "S04",
+        "S05"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC59",
+      "domain": "FIT",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "given_text": "Simulasi 4 jiwa Muslim hidup selama Ramadan dan malam Syawal, satu penanggung nafkah, sumber Rp500.000, kebutuhan pokok Rp200.000, tarif BAZNAS RI 1447H Rp50.000; pilih uang",
+      "expected_text": "Surplus Rp300.000; n=4; estimasi Rp200.000 pada scope BAZNAS RI 2026.",
+      "rule_ids": [
+        "R085",
+        "R089",
+        "R092"
+      ],
+      "knowledge_ids": [
+        "FIT08",
+        "FIT09",
+        "FIT14",
+        "FIT05"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S40",
+        "S02",
+        "S49",
+        "S07"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Yang-Wajib-Membayar-Zakat-Fitrah%3A-Jangan-Sampai-Salah-Paham/2148",
+        "https://baznas.go.id/zakatfitrah"
+      ],
+      "migration_status": "SUPERSEDED_FINALITY_P30_CONDITIONAL_REVIEW",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth.",
+      "superseding_behavior": "Original numeric200000 is preserved only as illustrative arithmetic if4persons andtariff50000 are assumed. P30 registry requiresCONDITIONAL_REVIEW until effective date/locality known, so no finalIDRdue from this original testcase; primarymassoutput may remain available."
+    },
+    {
+      "case_id": "TC60",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Sumber tersedia Rp100.000; kebutuhan pokok Rp100.000; fakta jiwa lengkap",
+      "expected_text": "Surplus 0; syarat surplus tidak terpenuhi.",
+      "rule_ids": [
+        "R088"
+      ],
+      "knowledge_ids": [
+        "FIT14",
+        "FIT02"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S40",
+        "S02",
+        "S07"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatfitrah"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC61",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Sumber Rp150.000; kebutuhan Rp100.000; 3 jiwa kandidat; tarif 50.000",
+      "expected_text": "Surplus 50.000; kurang untuk semua; NeedsReview, bukan 3 wajib otomatis.",
+      "rule_ids": [
+        "R090"
+      ],
+      "knowledge_ids": [
+        "FIT14",
+        "FIT09"
+      ],
+      "test_type": "Pengecualian",
+      "source_ids": [
+        "S40",
+        "S02",
+        "S49"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Yang-Wajib-Membayar-Zakat-Fitrah%3A-Jangan-Sampai-Salah-Paham/2148"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC62",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Bayi lahir sesudah batas awal Syawal setempat yang diketahui",
+      "expected_text": "TemporalCriterion gagal menurut profil Syafi’i/MUI yang dipilih.",
+      "rule_ids": [
+        "R086"
+      ],
+      "knowledge_ids": [
+        "FIT11",
+        "FIT08"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S49",
+        "S50",
+        "S40",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Yang-Wajib-Membayar-Zakat-Fitrah%3A-Jangan-Sampai-Salah-Paham/2148",
+        "https://nu.or.id/syariah/tuntunan-praktis-zakat-fitrah-jWpVw",
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC63",
+      "domain": "FIT",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "given_text": "Anak dewasa telah mandiri, tinggal bersama orang tua",
+      "expected_text": "Pisah kandidat; tidak dihitung otomatis dalam tanggungan.",
+      "rule_ids": [
+        "R087"
+      ],
+      "knowledge_ids": [
+        "FIT10",
+        "FIT09"
+      ],
+      "test_type": "Klasifikasi",
+      "source_ids": [
+        "S49",
+        "S40"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Yang-Wajib-Membayar-Zakat-Fitrah%3A-Jangan-Sampai-Salah-Paham/2148",
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN (OWL/SWRL)",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC64",
+      "domain": "FIT",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "4 jiwa layak, pilih berat",
+      "expected_text": "PMA 10 kg; alternatif MUI 10,8 kg; tidak dijumlahkan.",
+      "rule_ids": [
+        "R091"
+      ],
+      "knowledge_ids": [
+        "FIT12",
+        "FIT03"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S40",
+        "S02",
+        "S07"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatfitrah"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC65",
+      "domain": "MET",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "given_text": "Emas murni simpanan 50g bebas + 40g gadai syariah, pemilik sama, kepemilikan tidak putus, harga dan histori lengkap setahun Hijriah",
+      "expected_text": "Kelompok 90g; nisab 85g; estimasi 2,25g.",
+      "rule_ids": [
+        "R075",
+        "R076",
+        "R093",
+        "R019",
+        "R004",
+        "R009",
+        "R022"
+      ],
+      "knowledge_ids": [
+        "GEN12",
+        "GEN13",
+        "MET11",
+        "MET02"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S41",
+        "S02",
+        "S22"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/322/Fatwa-MUI-Nomor-67-Tahun-2022-tentang-Hukum-Zakat-Atas-Barang-yang-DIgadaikan.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/abudawud:1573"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC66",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "50g milik sendiri + 50g hanya titipan milik orang lain, data lengkap",
+      "expected_text": "Basis milik sendiri 50g; di bawah nisab (jika grup lengkap).",
+      "rule_ids": [
+        "R077",
+        "R019",
+        "R005"
+      ],
+      "knowledge_ids": [
+        "GEN14",
+        "MET02"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S02",
+        "S41",
+        "S08",
+        "S22"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://fatwamui.com/storage/322/Fatwa-MUI-Nomor-67-Tahun-2022-tentang-Hukum-Zakat-Atas-Barang-yang-DIgadaikan.pdf",
+        "https://baznas.go.id/zakatemas",
+        "https://sunnah.com/abudawud:1573"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC67",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "90g perhiasan dengan kadar 75%, pemakaian rutin",
+      "expected_text": "NeedsReview; tidak membandingkan berat kotor langsung ke 85g.",
+      "rule_ids": [
+        "R094",
+        "R023"
+      ],
+      "knowledge_ids": [
+        "MET12",
+        "MET13"
+      ],
+      "test_type": "Pengecualian",
+      "source_ids": [
+        "S62",
+        "S16",
+        "S64",
+        "S15"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Emas-yang-Disimpan-atau-Dipakai/2499",
+        "https://baznas.go.id/artikel-show/Nisab-Zakat-Penghasilan%2C-Emas%2C-dan-Tabungan%3A-Panduan-Lengkap/2508",
+        "https://baznas.go.id/artikel-show/Menghitung-Zakat-Emas-dan-Perak-dengan-Mudah/2242"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC68",
+      "domain": "MON",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Grup saldo kas 90jt, ambang historis 85jt; 12 bulan Hijriah penuh tanpa penurunan; tidak ada utang; harga simulasi 1jt/g",
+      "expected_text": "HaulMet; 2,25jt pada profil kontinuitas.",
+      "rule_ids": [
+        "R080",
+        "R026",
+        "R004",
+        "R027"
+      ],
+      "knowledge_ids": [
+        "GEN15",
+        "GEN16",
+        "MON10",
+        "MON02"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S47",
+        "S48",
+        "S62",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-dengan-Benar/2498",
+        "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC69",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Saldo grup 90jt -> 80jt -> 90jt; ambang 85jt; pulih 2 bulan Hijriah lalu",
+      "expected_text": "RestartHaulAt tanggal pulih; belum memenuhi haul.",
+      "rule_ids": [
+        "R079",
+        "R007"
+      ],
+      "knowledge_ids": [
+        "GEN15",
+        "GEN16"
+      ],
+      "test_type": "Temporal",
+      "source_ids": [
+        "S47",
+        "S48",
+        "S62",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-dengan-Benar/2498",
+        "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC70",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Saldo saat ini 100jt, tanggal buka rekening ada, histori tidak ada",
+      "expected_text": "InsufficientInformation (histori); tidak wajib/tidak wajib final.",
+      "rule_ids": [
+        "R081"
+      ],
+      "knowledge_ids": [
+        "GEN16",
+        "XAS16"
+      ],
+      "test_type": "Missing",
+      "source_ids": [
+        "S02",
+        "S47",
+        "S48",
+        "S28",
+        "S31",
+        "S32"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-dengan-Benar/2498",
+        "https://www.w3.org/TR/owl2-direct-semantics/",
+        "https://www.w3.org/TR/shacl/",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC71",
+      "domain": "MON",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Transfer 30jt dari rekening A ke B, saldo awal A 90jt/B 0; akhir A 60jt/B 30jt; pemilik sama",
+      "expected_text": "Total akhir 90jt, tidak 120jt; tidak ada penerimaan baru.",
+      "rule_ids": [
+        "R095",
+        "R135"
+      ],
+      "knowledge_ids": [
+        "MON10",
+        "XAS09"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S47",
+        "S02",
+        "S32"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC72",
+      "domain": "MON",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Saldo 100jt, utang pribadi 30jt jatuh tempo, nisab 85jt; profil belum menyelesaikan utang",
+      "expected_text": "NeedsReview; potensi basis 100jt vs 70jt, bukan otomatis 70jt.",
+      "rule_ids": [
+        "R083"
+      ],
+      "knowledge_ids": [
+        "GEN19"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S47",
+        "S52"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://simbi.kemenag.go.id/tools/kalkulator-zakat"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC73",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "given_text": "Trading saham syariah sektor perdagangan, 100.000 lembar x Rp1.000 saat haul; issuer tidak mencakup zakat; pemilik Muslim, hak penuh, histori stabil satu tahun Hijriah, harga emas uji 1jt/g",
+      "expected_text": "Basis pasar 100jt; estimasi 2,5jt menurut MUI trading.",
+      "rule_ids": [
+        "R096",
+        "R004",
+        "R009",
+        "R027"
+      ],
+      "knowledge_ids": [
+        "MON11",
+        "MON15",
+        "MON18",
+        "MON16"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S42",
+        "S02",
+        "S65"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatsaham"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC74",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T3"
+      ],
+      "given_text": "Saham investasi jangka panjang sektor industri; nilai pasar 200jt, laba bersih belum diketahui",
+      "expected_text": "MustaghallatCandidate; minta keuntungan bersih, bukan hitung nilai pasar.",
+      "rule_ids": [
+        "R097"
+      ],
+      "knowledge_ids": [
+        "MON12"
+      ],
+      "test_type": "Missing",
+      "source_ids": [
+        "S42"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC75",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T3"
+      ],
+      "given_text": "Saham investasi jangka panjang sektor pertanian",
+      "expected_text": "AgricultureLinkedShare; basis proporsional dan parameter belum jelas, review.",
+      "rule_ids": [
+        "R098"
+      ],
+      "knowledge_ids": [
+        "MON13",
+        "MON15"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S42"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN (OWL/SWRL)",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC76",
+      "domain": "MON",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Bukti perusahaan membayar zakat mencakup saham pemegang dan periode ini",
+      "expected_text": "ShareObligationDischarged sesuai MUI, bukan aset lain.",
+      "rule_ids": [
+        "R100",
+        "R136"
+      ],
+      "knowledge_ids": [
+        "MON14",
+        "XAS11"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S42"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC77",
+      "domain": "MON",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Emiten disebut telah membayar tetapi dokumen tidak mencakup periode",
+      "expected_text": "NeedsReview; tidak menyatakan kewajiban gugur.",
+      "rule_ids": [
+        "R101"
+      ],
+      "knowledge_ids": [
+        "MON14",
+        "XAS11"
+      ],
+      "test_type": "Missing",
+      "source_ids": [
+        "S42"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC78",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Reksa dana syariah dengan pokok 100jt dan hasil 5jt, metode belum diputus",
+      "expected_text": "SecurityCandidate; hold calculation; alternatif tercatat.",
+      "rule_ids": [
+        "R103"
+      ],
+      "knowledge_ids": [
+        "MON17",
+        "MON08"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S59",
+        "S13"
+      ],
+      "source_urls": [
+        "https://hpt.muhammadiyah.or.id/wiki/putusan/tanfidz-fikih-zakat-kontemporer-2025",
+        "https://www.baznas.go.id/zakatreksadana"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN (OWL/SWRL)",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC79",
+      "domain": "TRD",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Kas usaha 40jt, stok 100jt, piutang lancar 30jt, kewajiban jangka pendek 20jt, mesin operasional 80jt; harga emas uji 1jt/g; histori haul lengkap",
+      "expected_text": "Basis 150jt, mesin tidak masuk, estimasi 3,75jt.",
+      "rule_ids": [
+        "R104",
+        "R106",
+        "R031",
+        "R032"
+      ],
+      "knowledge_ids": [
+        "TRD06",
+        "TRD07",
+        "TRD08",
+        "TRD03"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S51",
+        "S58",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505",
+        "https://baznas.go.id/zakatperusahaan",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC80",
+      "domain": "TRD",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Total aktiva lancar 170jt sudah memuat stok 100jt dan piutang 30jt, input total + komponen",
+      "expected_text": "Jangan jadi 300jt; reconcile atau InvalidInput.",
+      "rule_ids": [
+        "R105"
+      ],
+      "knowledge_ids": [
+        "TRD07"
+      ],
+      "test_type": "Duplikasi",
+      "source_ids": [
+        "S02",
+        "S51"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 2 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC81",
+      "domain": "TRD",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Kas+stok 90jt, kewajiban pendek 100jt, basis lengkap; harga emas uji 1jt/g",
+      "expected_text": "Neto -10jt, nisab tidak terpenuhi; tidak ada zakat negatif.",
+      "rule_ids": [
+        "R106",
+        "R005"
+      ],
+      "knowledge_ids": [
+        "TRD02",
+        "TRD08"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S02",
+        "S09",
+        "S51"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.baznas.go.id/zakatperdagangan",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC82",
+      "domain": "TRD",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Piutang sengketa 50jt; belum ada status tertagih",
+      "expected_text": "NeedsReview, tidak otomatis mengeluarkan/menambahkan 50jt.",
+      "rule_ids": [
+        "R107"
+      ],
+      "knowledge_ids": [
+        "TRD06",
+        "TRD08"
+      ],
+      "test_type": "Pengecualian",
+      "source_ids": [
+        "S51",
+        "S58",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505",
+        "https://baznas.go.id/zakatperusahaan",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC83",
+      "domain": "TRD",
+      "tasks": [
+        "T3",
+        "T4"
+      ],
+      "given_text": "Perusahaan neto aktiva lancar 150jt, laba bersih sebelum pajak 70jt, nisab simulasi 85jt",
+      "expected_text": "PMA estimasi 3,75jt; alternatif laba di bawah nisab; konflik material review publik.",
+      "rule_ids": [
+        "R108"
+      ],
+      "knowledge_ids": [
+        "TRD09",
+        "GEN18"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S43",
+        "S02",
+        "S03",
+        "S04",
+        "S40",
+        "S42",
+        "S45"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/537/HUKUM-ZAKAT-PERUSAHAAN.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN (OWL/SWRL)",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC84",
+      "domain": "AGR",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Panen gabah 653kg, pengairan hujan, hak jelas, event tunggal",
+      "expected_text": "Nisab tepat; estimasi 65,3kg, tanpa haul.",
+      "rule_ids": [
+        "R110",
+        "R112",
+        "R037"
+      ],
+      "knowledge_ids": [
+        "AGR02",
+        "AGR07",
+        "AGR08"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S02",
+        "S11",
+        "S61",
+        "S23"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Pengertian-Wasaq-dalam-Zakat-Pertanian/242",
+        "https://baznas.go.id/artikel-show/Punya-Lahan-Pertanian-Ternyata-Wajib-Dizakatkan%2C-Begini-Caranya/1850",
+        "https://sunnah.com/bukhari:1483"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 3 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC85",
+      "domain": "AGR",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Panen kopi 1000kg tanpa nilai ekuivalensi gabah",
+      "expected_text": "InsufficientInformation/NeedsReview; tidak gunakan 653kg kopi sebagai nisab langsung.",
+      "rule_ids": [
+        "R038"
+      ],
+      "knowledge_ids": [
+        "AGR07"
+      ],
+      "test_type": "Pengecualian",
+      "source_ids": [
+        "S02",
+        "S61",
+        "S11"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Punya-Lahan-Pertanian-Ternyata-Wajib-Dizakatkan%2C-Begini-Caranya/1850",
+        "https://baznas.go.id/artikel-show/Pengertian-Wasaq-dalam-Zakat-Pertanian/242"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC86",
+      "domain": "AGR",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "Panen gabah 1000kg; setengah hujan, setengah pompa",
+      "expected_text": "NeedsReview; jangan hardcode 7,5%.",
+      "rule_ids": [
+        "R038"
+      ],
+      "knowledge_ids": [
+        "AGR08"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S02",
+        "S23",
+        "S61"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1483",
+        "https://baznas.go.id/artikel-show/Punya-Lahan-Pertanian-Ternyata-Wajib-Dizakatkan%2C-Begini-Caranya/1850"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC87",
+      "domain": "AGR",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Dua panen milik pemilik berbeda masing-masing 400kg",
+      "expected_text": "Grup terpisah; jangan jumlah 800kg.",
+      "rule_ids": [
+        "R113"
+      ],
+      "knowledge_ids": [
+        "AGR09",
+        "XAS02"
+      ],
+      "test_type": "Agregasi",
+      "source_ids": [
+        "S02",
+        "S23",
+        "S32"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1483",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN (OWL/SWRL)",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC88",
+      "domain": "LIV",
+      "tasks": [
+        "T1"
+      ],
+      "given_text": "40 kambing kandang eksklusif untuk dijual",
+      "expected_text": "TradeCandidate, bukan 1 kambing otomatis.",
+      "rule_ids": [
+        "R116"
+      ],
+      "knowledge_ids": [
+        "LIV12"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC89",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "300 kambing penggembalaan umum, data haul dan hak lengkap, profil interpretasi PMA",
+      "expected_text": "3 kambing; interpretasi interval PMA, kualitas/umur belum final.",
+      "rule_ids": [
+        "R042"
+      ],
+      "knowledge_ids": [
+        "LIV10"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S03",
+        "S24"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://sunnah.com/bukhari:1454"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 4 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC90",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "301 kambing penggembalaan umum, data haul dan hak lengkap, profil interpretasi PMA",
+      "expected_text": "3 kambing; interpretasi interval PMA, kualitas/umur belum final.",
+      "rule_ids": [
+        "R114"
+      ],
+      "knowledge_ids": [
+        "LIV10"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S03",
+        "S24"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://sunnah.com/bukhari:1454"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC91",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "399 kambing penggembalaan umum, data haul dan hak lengkap, profil interpretasi PMA",
+      "expected_text": "3 kambing; interpretasi interval PMA, kualitas/umur belum final.",
+      "rule_ids": [
+        "R114"
+      ],
+      "knowledge_ids": [
+        "LIV10"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S03",
+        "S24"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://sunnah.com/bukhari:1454"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC92",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "400 kambing penggembalaan umum, data haul dan hak lengkap, profil interpretasi PMA",
+      "expected_text": "4 kambing; interpretasi interval PMA, kualitas/umur belum final.",
+      "rule_ids": [
+        "R114"
+      ],
+      "knowledge_ids": [
+        "LIV10"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S03",
+        "S24"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://sunnah.com/bukhari:1454"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC93",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "500 kambing penggembalaan umum, data haul dan hak lengkap, profil interpretasi PMA",
+      "expected_text": "5 kambing; interpretasi interval PMA, kualitas/umur belum final.",
+      "rule_ids": [
+        "R114"
+      ],
+      "knowledge_ids": [
+        "LIV10"
+      ],
+      "test_type": "Batas",
+      "source_ids": [
+        "S03",
+        "S24"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://sunnah.com/bukhari:1454"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC94",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "130 unta gembala dengan syarat dasar lengkap",
+      "expected_text": "NeedsReview karena klausul >129 dan kombinasi belum diputus.",
+      "rule_ids": [
+        "R115"
+      ],
+      "knowledge_ids": [
+        "LIV11"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S03",
+        "S24"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://sunnah.com/bukhari:1454"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC95",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "120 sapi; data lengkap",
+      "expected_text": "NeedsReview; gap lampiran.",
+      "rule_ids": [
+        "R043"
+      ],
+      "knowledge_ids": [
+        "LIV07",
+        "LIV09"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S03",
+        "S10",
+        "S57"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://baznas.go.id/artikel-show/Nisab-dan-Kadar-Zakat-Ternak-Kambing-dan-Sapi/240",
+        "https://sunnah.com/abudawud:1576"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC96",
+      "domain": "FSH",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "given_text": "Budidaya, satu panen nilai hak sendiri 100jt, biaya relevan 0, harga emas simulasi 1jt/g, halal",
+      "expected_text": "Nisab 85jt; tanpa haul; estimasi 2,5jt.",
+      "rule_ids": [
+        "R117"
+      ],
+      "knowledge_ids": [
+        "FSH05",
+        "FSH06",
+        "FSH02"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S02",
+        "S53",
+        "S54"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Zakat-Perikanan%3A-Pengertian%2C-Nisab%2C-Haul%2C-dan-Cara-Menghitungnya/2017",
+        "https://garuda.kemdiktisaintek.go.id/documents/detail/3646131"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC97",
+      "domain": "FSH",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Tangkapan bernilai 100jt; biaya relevan 30jt; harga emas simulasi 1jt/g",
+      "expected_text": "Basis bruto 100jt vs neto 70jt; NeedsReview.",
+      "rule_ids": [
+        "R118"
+      ],
+      "knowledge_ids": [
+        "FSH05",
+        "FSH06"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S02",
+        "S53",
+        "S54"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Zakat-Perikanan%3A-Pengertian%2C-Nisab%2C-Haul%2C-dan-Cara-Menghitungnya/2017",
+        "https://garuda.kemdiktisaintek.go.id/documents/detail/3646131"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC98",
+      "domain": "MIN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "given_text": "Usaha tambang, hak sah dan izin diketahui, nilai hasil 100jt, biaya 0, histori 12 bulan Hijriah, harga uji 1jt/g",
+      "expected_text": "MiningCandidate; haul, nisab; estimasi 2,5jt.",
+      "rule_ids": [
+        "R119",
+        "R120"
+      ],
+      "knowledge_ids": [
+        "MIN05",
+        "MIN06",
+        "MIN02",
+        "MIN03"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S02",
+        "S55"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC99",
+      "domain": "MIN",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Nilai hasil 100jt, biaya 25jt dan hak konsesi tidak jelas",
+      "expected_text": "NeedsReview; jangan 2,5% bruto/neto tanpa penetapan.",
+      "rule_ids": [
+        "R121"
+      ],
+      "knowledge_ids": [
+        "MIN06"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC100",
+      "domain": "IND",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "given_text": "Badan usaha jasa; kas 5jt, piutang 7jt, kewajiban pendek 2jt, haul penuh; harga gabah uji 5000/kg",
+      "expected_text": "Basis 10jt, nisab 3.265.000, estimasi 250.000.",
+      "rule_ids": [
+        "R122",
+        "R030",
+        "R053",
+        "R054"
+      ],
+      "knowledge_ids": [
+        "IND05",
+        "IND06",
+        "IND03",
+        "TRD08"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S02",
+        "S43",
+        "S05",
+        "S04",
+        "S51"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://fatwamui.com/storage/537/HUKUM-ZAKAT-PERUSAHAAN.pdf",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC101",
+      "domain": "IND",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Usaha produksi barang dan jasa, hanya laporan gabungan",
+      "expected_text": "NeedsReview; pisahkan segmen, nisab tidak sama.",
+      "rule_ids": [
+        "R123"
+      ],
+      "knowledge_ids": [
+        "IND06"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S02",
+        "S04"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC102",
+      "domain": "INC",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "2026; 12 gaji 7jt, THR 7jt, bonus 5jt; event berbeda; sumber halal",
+      "expected_text": "Bruto 96jt, nisab tahunan 91.681.728; estimasi 2,4jt (profil bruto).",
+      "rule_ids": [
+        "R124"
+      ],
+      "knowledge_ids": [
+        "INC12",
+        "INC17",
+        "INC06"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S45",
+        "S46",
+        "S05",
+        "S39",
+        "S06",
+        "S18"
+      ],
+      "source_urls": [
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265",
+        "https://baznas.go.id/artikel-show/Berapa-Zakat-Penghasilan-2%2C5-Persen-Simulasi-Perhitungan-dan-Gaji-Tahun-2026/2745",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+        "https://fatwamui.com/storage/459/Ijtima%27-Ulama-Tahun-2018-tentang-OBYEK-ZAKAT-PENGHASILAN.pdf",
+        "https://baznas.go.id/news-show/BAZNAS_RI_Tetapkan_Nisab_Zakat_Penghasilan_dan_Jasa_2026_Rp7.640.144_per_bulan/3777",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC103",
+      "domain": "INC",
+      "tasks": [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "given_text": "Bruto 120jt setahun, pengurang ilustratif 50jt (BUKAN PTKZ resmi)",
+      "expected_text": "Bruto 3jt; jika alternatif neto simulasi 70jt di bawah nisab. Konflik material, jangan universal.",
+      "rule_ids": [
+        "R126"
+      ],
+      "knowledge_ids": [
+        "INC11",
+        "INC12",
+        "GEN18"
+      ],
+      "test_type": "Konflik",
+      "source_ids": [
+        "S39",
+        "S45",
+        "S46",
+        "S02",
+        "S03",
+        "S04",
+        "S40",
+        "S42"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/459/Ijtima%27-Ulama-Tahun-2018-tentang-OBYEK-ZAKAT-PENGHASILAN.pdf",
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265",
+        "https://baznas.go.id/artikel-show/Berapa-Zakat-Penghasilan-2%2C5-Persen-Simulasi-Perhitungan-dan-Gaji-Tahun-2026/2745",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN (OWL/SWRL)",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC104",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "1 bulan 5jt, tahun masih berjalan",
+      "expected_text": "CollectMoreIncomeData; jangan simpulkan bebas zakat tahunan.",
+      "rule_ids": [
+        "R127"
+      ],
+      "knowledge_ids": [
+        "INC13"
+      ],
+      "test_type": "Temporal",
+      "source_ids": [
+        "S60",
+        "S05"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Panduan-Zakat-Penghasilan-Lengkap-untuk-Pemula-hingga-Profesional/2620",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC105",
+      "domain": "INC",
+      "tasks": [
+        "T3"
+      ],
+      "given_text": "Ekonomi digital, tahun buku Masehi tanpa bukti kesulitan Hijriah",
+      "expected_text": "Tidak otomatis menerapkan 2,57%; perlu syarat profil khusus.",
+      "rule_ids": [
+        "R129"
+      ],
+      "knowledge_ids": [
+        "INC15"
+      ],
+      "test_type": "Pengecualian",
+      "source_ids": [
+        "S44"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/644/ZAKAT-YOUTUBER%2C-SELEBGRAM-DAN-PELAKU-EKONOMI-KREATIF-DIGITAL-LAINNYA.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN (OWL/SWRL)",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC106",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Konten sumber penerimaan terbukti bertentangan syariah; seluruh penerimaan dari sumber itu",
+      "expected_text": "Exclude component; rujuk MUI 2024, bukan zakat wajib.",
+      "rule_ids": [
+        "R130"
+      ],
+      "knowledge_ids": [
+        "INC16"
+      ],
+      "test_type": "Pengecualian",
+      "source_ids": [
+        "S44"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/644/ZAKAT-YOUTUBER%2C-SELEBGRAM-DAN-PELAKU-EKONOMI-KREATIF-DIGITAL-LAINNYA.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN (OWL/SWRL)",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC107",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "given_text": "Dua event dengan incomeEventID sama dan nominal sama",
+      "expected_text": "Deduplicate dalam periode sama; bukan dua penerimaan.",
+      "rule_ids": [
+        "R131"
+      ],
+      "knowledge_ids": [
+        "INC17"
+      ],
+      "test_type": "Duplikasi",
+      "source_ids": [
+        "S05",
+        "S39",
+        "S45"
+      ],
+      "source_urls": [
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+        "https://fatwamui.com/storage/459/Ijtima%27-Ulama-Tahun-2018-tentang-OBYEK-ZAKAT-PENGHASILAN.pdf",
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC108",
+      "domain": "RIK",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "given_text": "Temuan diduga benda cagar budaya",
+      "expected_text": "Referral; tidak ada nominal; lapor sesuai UU.",
+      "rule_ids": [
+        "R133"
+      ],
+      "knowledge_ids": [
+        "RIK06"
+      ],
+      "test_type": "Legal",
+      "source_ids": [
+        "S55"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC109",
+      "domain": "RIK",
+      "tasks": [
+        "T1"
+      ],
+      "given_text": "Dompet baru tertinggal, pemilik potensial diketahui",
+      "expected_text": "LuqatahCandidate; tidak otomatis rikaz.",
+      "rule_ids": [
+        "R132"
+      ],
+      "knowledge_ids": [
+        "RIK05"
+      ],
+      "test_type": "Klasifikasi",
+      "source_ids": [
+        "S56",
+        "S14"
+      ],
+      "source_urls": [
+        "https://sunnah.com/bukhari:2436",
+        "https://baznas.go.id/artikel-show/Harta-Rikaz%3A-Pengertian%2C-Hukum%2C-dan-Ketentuan-Zakatnya/2104"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC110",
+      "domain": "RIK",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Asal rikaz dan hak sah porsi Rp2jt sudah ditetapkan; bukan dugaan cagar budaya",
+      "expected_text": "Tanpa nisab/haul; 400.000 IDR.",
+      "rule_ids": [
+        "R134",
+        "R064"
+      ],
+      "knowledge_ids": [
+        "RIK07",
+        "RIK02",
+        "RIK03"
+      ],
+      "test_type": "Regresi",
+      "source_ids": [
+        "S02",
+        "S25",
+        "S55"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1499",
+        "https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC111",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Sumber gaji event A menjadi tabungan event B; dua periode/scope",
+      "expected_text": "SeparateScopes; potensi overlap; tidak auto-offset/total final.",
+      "rule_ids": [
+        "R137"
+      ],
+      "knowledge_ids": [
+        "XAS12"
+      ],
+      "test_type": "Overlap",
+      "source_ids": [
+        "S02",
+        "S05",
+        "S42"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC112",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Uang basis 100jt, harga emas uji 1jt/g ke 1,3jt/g, histori tetap dalam simulasi",
+      "expected_text": "Baseline nisab 85jt, estimasi 2,5jt; alternatif 110,5jt, di bawah nisab; delta -2,5jt jika konteks sebanding.",
+      "rule_ids": [
+        "R138",
+        "R070"
+      ],
+      "knowledge_ids": [
+        "XAS13",
+        "XAS14",
+        "MON02"
+      ],
+      "test_type": "Skenario",
+      "source_ids": [
+        "S02",
+        "S18",
+        "S32",
+        "S28"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+        "https://www.w3.org/TR/prov-o/",
+        "https://www.w3.org/TR/owl2-direct-semantics/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 1 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC113",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "given_text": "Emas simpanan dijadikan persediaan niaga; tujuan berubah",
+      "expected_text": "Reclassify; cek basis/haul baru; jangan salin kewajiban lama.",
+      "rule_ids": [
+        "R139"
+      ],
+      "knowledge_ids": [
+        "XAS14",
+        "TRD01",
+        "MET01"
+      ],
+      "test_type": "Skenario",
+      "source_ids": [
+        "S32",
+        "S28",
+        "S09",
+        "S02",
+        "S08"
+      ],
+      "source_urls": [
+        "https://www.w3.org/TR/prov-o/",
+        "https://www.w3.org/TR/owl2-direct-semantics/",
+        "https://www.baznas.go.id/zakatperdagangan",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatemas"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "NOT RUN (OWL/SWRL)",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    },
+    {
+      "case_id": "TC114",
+      "domain": "XAS",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "given_text": "Nominal aset negatif atau dua ID sama berbeda nilai",
+      "expected_text": "InvalidInput; tidak isi nol.",
+      "rule_ids": [
+        "R141"
+      ],
+      "knowledge_ids": [
+        "XAS16"
+      ],
+      "test_type": "Invalid",
+      "source_ids": [
+        "S28",
+        "S31",
+        "S32"
+      ],
+      "source_urls": [
+        "https://www.w3.org/TR/owl2-direct-semantics/",
+        "https://www.w3.org/TR/shacl/",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "migration_status": "SPECIFICATION_RETAINED",
+      "execution_status": "NOT_RUN",
+      "legacy_execution_note": "OWL/SWRL NOT RUN; 2 reference fixture(s) checked in 20_Reference_Tests (may be variants).",
+      "oracle_policy": "Review against final policy_decisions and source passages; old numeric output is not independent truth."
+    }
+  ]
+}

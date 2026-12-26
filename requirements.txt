@@ -1,0 +1,9 @@
+-c constraints.txt
+fastapi==0.141.1
+uvicorn==0.52.1
+jsonschema==4.26.0
+hijridate==2.5.0
+rdflib==7.6.0
+owlrl==7.1.4
+pyshacl==0.30.1
+tzdata==2026.6; sys_platform == "win32"

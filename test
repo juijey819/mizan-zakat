@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+REQUIREMENTS=requirements-test.txt
+source scripts/bootstrap
+_TMP_DB_DIR="$(mktemp -d)"
+trap 'rm -rf "$_TMP_DB_DIR"' EXIT
+export ZAKAT_DB="$_TMP_DB_DIR/suite.sqlite3"
+python -m evaluation.m0
+python -m scripts.probes_native
+ZAKAT_SKIP_M0=1 python -m evaluation.test_system
+python -m evaluation.test_v21_features
+python -m evaluation.test_overlap
+python -m evaluation.test_guided
+python -m evaluation.test_api
+python -m evaluation.test_policy
+python -m evaluation.test_extended
+python -m evaluation.test_ablation
+python -m evaluation.test_master_and_acceptance
+python -m evaluation.test_consultation
+python -m evaluation.test_trace_consultation
+python -m evaluation.test_explanations
+python -m evaluation.test_education
+(cd web && npm ci && npm test && npm run build)
+python -m scripts.export
+python -m evaluation.test_web
+python -m scripts.coverage

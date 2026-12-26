@@ -1,0 +1,8 @@
+{
+  "name": "mizan-vercel-host",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/global-config": "^1.5.1"
+  }
+}

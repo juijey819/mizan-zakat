@@ -1,0 +1,241 @@
+{
+  "runtime": [
+    {
+      "id": "liv-goat",
+      "domain": "LIV",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "liv-goat-301",
+      "domain": "LIV",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "liv-goat-399",
+      "domain": "LIV",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "liv-goat-400",
+      "domain": "LIV",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "liv-39-goat",
+      "domain": "LIV",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "liv-cattle-120",
+      "domain": "LIV",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    }
+  ],
+  "observed": {
+    "BP-VALIDATION": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "BP-T1-FACTS": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "BP-IDENTITY": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "SW_R039": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "BP-GROUPING": [
+      "liv-goat",
+      "liv-goat",
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-301",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-399",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-goat-400",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-39-goat",
+      "liv-cattle-120",
+      "liv-cattle-120"
+    ],
+    "BP-CRITERIA-FACTS": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "BP-HAUL": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "BP-LIVESTOCK": [
+      "liv-goat",
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-39-goat",
+      "liv-cattle-120",
+      "liv-cattle-120"
+    ],
+    "BP-PARAMETER": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "SW_SUBJECT_PERSON": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "SW_R002_OWNERSHIP": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "SW_R002_LAWFUL": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "SW_R004": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-cattle-120"
+    ],
+    "SW_R006": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-cattle-120"
+    ],
+    "SW_CRITERION_NA": [
+      "liv-goat",
+      "liv-goat",
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-301",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-399",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-goat-400",
+      "liv-goat-400",
+      "liv-39-goat",
+      "liv-39-goat",
+      "liv-39-goat",
+      "liv-cattle-120",
+      "liv-cattle-120",
+      "liv-cattle-120"
+    ],
+    "SW_R009_SET_2": [
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-cattle-120"
+    ],
+    "BP-DECIMAL": [
+      "liv-goat",
+      "liv-goat",
+      "liv-goat-301",
+      "liv-goat-301",
+      "liv-goat-399",
+      "liv-goat-399",
+      "liv-goat-400",
+      "liv-goat-400",
+      "liv-39-goat"
+    ],
+    "SW_R005": [
+      "liv-39-goat"
+    ],
+    "SW_R010_REQUIRED_FAILURE": [
+      "liv-39-goat"
+    ]
+  }
+}

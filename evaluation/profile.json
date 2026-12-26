@@ -1,0 +1,12 @@
+{
+  "coreAxioms" : 22327,
+  "coreDL" : true,
+  "violations" : [ ],
+  "java" : "1.8.0_514",
+  "engine" : "Pellet",
+  "consistent" : true,
+  "rules" : 55,
+  "unsatisfiable" : "[]",
+  "CashAsset_subclass_MoneyAsset" : true,
+  "imports" : 0
+}

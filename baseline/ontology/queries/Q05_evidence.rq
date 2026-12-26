@@ -1,0 +1,15 @@
+PREFIX z: <https://example.org/ahaf/zakat#>
+SELECT DISTINCT ?assessment ?step ?kind ?fact ?rule ?policy ?passage ?source ?locator ?url WHERE {
+  ?assessment z:assessmentContext ?context ; z:hasReasoningStep ?step .
+  FILTER(BOUND(?requestedContext) && ?context = ?requestedContext)
+  OPTIONAL { ?step z:stepKind ?kind }
+  OPTIONAL { ?step z:stepUsesFact ?fact }
+  {
+    ?step z:usesRule ?rule . ?rule z:citesPassage ?passage .
+  } UNION {
+    ?step z:stepUsesPolicy ?policy . ?policy z:policyEvidence ?passage .
+  }
+  ?passage z:passageOf ?source ; z:sourceLocator ?locator .
+  ?source z:sourceURL ?url .
+}
+ORDER BY ?assessment ?step ?source ?locator

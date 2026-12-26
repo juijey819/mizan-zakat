@@ -1,0 +1,466 @@
+[
+  {
+    "legacy_run_id": "RT001",
+    "legacy_case_id": "TC59",
+    "domain": "FIT",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "SUPERSEDED_ORACLE_FOR_MAIN_CASH_FITRAH",
+    "reason": "Prior final cash result 200000 used P30. P30 is CONDITIONAL_REVIEW because the original instrument effectivity/scope is unverified. Do not emit a final cash calculation until a suitable tariff is verified: calculations=[] when no other result is returned, or only a separately labeled CONDITIONAL_ESTIMATE. Preserve independently proven T2; if tariff conversion is necessary to prove surplus, T2 remains UNDETERMINED. The 200000 figure may be an estimate only, excluded from complete totals."
+  },
+  {
+    "legacy_run_id": "RT002",
+    "legacy_case_id": "TC60",
+    "domain": "FIT",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT003",
+    "legacy_case_id": "TC61",
+    "domain": "FIT",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT004",
+    "legacy_case_id": "TC64",
+    "domain": "FIT",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Physical10kg arithmetic may remain a conditionalexpected value, but zero-basedsyntheticcutoff and cashsurplus input require currentdatetime/physicalsurplus or compatiblevaluation evidence before acceptance."
+  },
+  {
+    "legacy_run_id": "RT005",
+    "legacy_case_id": "TC62",
+    "domain": "FIT",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "SUPERSEDED_ORACLE_FOR_MAIN_CASH_FITRAH",
+    "reason": "Prior final cash result 200000 used P30. P30 is CONDITIONAL_REVIEW because the original instrument effectivity/scope is unverified. Do not emit a final cash calculation until a suitable tariff is verified: calculations=[] when no other result is returned, or only a separately labeled CONDITIONAL_ESTIMATE. Preserve independently proven T2; if tariff conversion is necessary to prove surplus, T2 remains UNDETERMINED. The 200000 figure may be an estimate only, excluded from complete totals."
+  },
+  {
+    "legacy_run_id": "RT006",
+    "legacy_case_id": "TC65",
+    "domain": "MET",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT007",
+    "legacy_case_id": "TC66",
+    "domain": "MET",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT008",
+    "legacy_case_id": "TC67",
+    "domain": "MET",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT009",
+    "legacy_case_id": "TC11",
+    "domain": "MET",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT010",
+    "legacy_case_id": "TC12",
+    "domain": "MET",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT011",
+    "legacy_case_id": "TC68",
+    "domain": "MON",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT012",
+    "legacy_case_id": "TC69",
+    "domain": "MON",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT013",
+    "legacy_case_id": "TC70",
+    "domain": "MON",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT014",
+    "legacy_case_id": "TC71",
+    "domain": "MON",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT015",
+    "legacy_case_id": "TC72",
+    "domain": "MON",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT016",
+    "legacy_case_id": "TC48",
+    "domain": "MON",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT017",
+    "legacy_case_id": "TC114",
+    "domain": "MON",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT018",
+    "legacy_case_id": "TC114",
+    "domain": "MON",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT019",
+    "legacy_case_id": "TC73",
+    "domain": "SHARE",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT020",
+    "legacy_case_id": "TC74",
+    "domain": "SHARE",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT021",
+    "legacy_case_id": "TC76",
+    "domain": "SHARE",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT022",
+    "legacy_case_id": "TC77",
+    "domain": "SHARE",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT023",
+    "legacy_case_id": "TC79",
+    "domain": "TRD",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT024",
+    "legacy_case_id": "TC80",
+    "domain": "TRD",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT025",
+    "legacy_case_id": "TC81",
+    "domain": "TRD",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT026",
+    "legacy_case_id": "TC82",
+    "domain": "TRD",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT027",
+    "legacy_case_id": "TC80",
+    "domain": "TRD",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT028",
+    "legacy_case_id": "TC84",
+    "domain": "AGR",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT029",
+    "legacy_case_id": "TC85",
+    "domain": "AGR",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT030",
+    "legacy_case_id": "TC86",
+    "domain": "AGR",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT031",
+    "legacy_case_id": "TC84",
+    "domain": "AGR",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT032",
+    "legacy_case_id": "TC84",
+    "domain": "AGR",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT033",
+    "legacy_case_id": "TC88",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT034",
+    "legacy_case_id": "TC89",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT035",
+    "legacy_case_id": "TC90",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT036",
+    "legacy_case_id": "TC91",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT037",
+    "legacy_case_id": "TC92",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT038",
+    "legacy_case_id": "TC93",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT039",
+    "legacy_case_id": "TC94",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT040",
+    "legacy_case_id": "TC95",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT041",
+    "legacy_case_id": "TC89",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT042",
+    "legacy_case_id": "TC89",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT043",
+    "legacy_case_id": "TC89",
+    "domain": "LIV",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT044",
+    "legacy_case_id": "TC96",
+    "domain": "FSH",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT045",
+    "legacy_case_id": "TC97",
+    "domain": "FSH",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT046",
+    "legacy_case_id": "TC98",
+    "domain": "MIN",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT047",
+    "legacy_case_id": "TC99",
+    "domain": "MIN",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT048",
+    "legacy_case_id": "TC100",
+    "domain": "IND",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT049",
+    "legacy_case_id": "TC101",
+    "domain": "IND",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT050",
+    "legacy_case_id": "TC102",
+    "domain": "INC",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT051",
+    "legacy_case_id": "TC104",
+    "domain": "INC",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT052",
+    "legacy_case_id": "TC107",
+    "domain": "INC",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT053",
+    "legacy_case_id": "TC58",
+    "domain": "INC",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT054",
+    "legacy_case_id": "TC108",
+    "domain": "RIK",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT055",
+    "legacy_case_id": "TC109",
+    "domain": "RIK",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT056",
+    "legacy_case_id": "TC110",
+    "domain": "RIK",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT057",
+    "legacy_case_id": "TC111",
+    "domain": "XAS",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  },
+  {
+    "legacy_run_id": "RT058",
+    "legacy_case_id": "TC112",
+    "domain": "XAS",
+    "historical_recorded_result": "PASS",
+    "baseline_disposition": "REFERENCE_ONLY_REVALIDATE_BEFORE_PORTING",
+    "reason": "Historical syntheticPython reference result is retained as history. It is not an OWL/SWRL engine result, currentAPI fixture, or independentexpertoracle. Port inputs to the current schema and reevaluate under current policy/parameter guards."
+  }
+]

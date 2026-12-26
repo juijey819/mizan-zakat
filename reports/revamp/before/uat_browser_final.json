@@ -1,0 +1,73 @@
+{
+  "phase": "final",
+  "total": 13,
+  "passed": 12,
+  "failed": 1,
+  "records": [
+    {
+      "uat_id": "UAT-01",
+      "status": "PASS",
+      "detail": "Rp10 jt / Rp10.000.000 -> Rp250.000 & empty 2nd card pinpointed cleanly"
+    },
+    {
+      "uat_id": "UAT-02",
+      "status": "PASS",
+      "detail": "Single income flow supports inline bonus addition -> Rp200.000"
+    },
+    {
+      "uat_id": "UAT-03",
+      "status": "PASS",
+      "detail": "Sub-nisab freelance shows annual accumulation without fake exemption"
+    },
+    {
+      "uat_id": "UAT-05_06",
+      "status": "PASS",
+      "detail": "Gold 60g saving vs 40g resale classified into gold + trade cleanly"
+    },
+    {
+      "uat_id": "UAT-07",
+      "status": "PASS",
+      "detail": "Savings Rp150M + gold price + stable haul works directly (Rp3.750.000)"
+    },
+    {
+      "uat_id": "UAT-08_09",
+      "status": "PASS",
+      "detail": "Custody Rp20M reduces basis to Rp130M and Share Trading yields Rp5M"
+    },
+    {
+      "uat_id": "UAT-10",
+      "status": "PASS",
+      "detail": "Trade component balance sheet excludes machinery -> Rp5.000.000"
+    },
+    {
+      "uat_id": "UAT-11_12",
+      "status": "PASS",
+      "detail": "Agriculture 65.3 kg and Livestock 1 goat work cleanly with ordinary inputs"
+    },
+    {
+      "uat_id": "UAT-13",
+      "status": "PASS",
+      "detail": "Fitrah self + 2 dependents works cleanly -> 7.5 kg"
+    },
+    {
+      "uat_id": "UAT-14_15_16",
+      "status": "PASS",
+      "detail": "Fishery, Mining, Industry work cleanly with ordinary inputs"
+    },
+    {
+      "uat_id": "UAT-17",
+      "status": "PASS",
+      "detail": "Rikaz form exposes full discovery taxonomy & refuses 20% rikaz on natural minerals"
+    },
+    {
+      "uat_id": "UAT-18_19",
+      "status": "FAIL",
+      "detail": "TimeoutError: Timeout 90000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "uat_id": "UAT-20",
+      "status": "PASS",
+      "detail": "Negative amount blocked cleanly in UI with visible alert"
+    }
+  ]
+}

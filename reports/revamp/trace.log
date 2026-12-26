@@ -1,0 +1,5 @@
+C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\.venv-win\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS AT45
+PASS AT55
+PASS AT48 16 runs

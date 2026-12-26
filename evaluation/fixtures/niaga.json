@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case-example",
+  "case_revision": 1,
+  "context": {
+    "assessment_at": "2026-12-13T12:00:00+07:00",
+    "timezone": "Asia/Jakarta",
+    "jurisdiction_id": "ID",
+    "institution_scope_id": null,
+    "requested_profile_id": "profile_ID_MAIN_v1",
+    "parameter_dataset_id": "ID-ACADEMIC-2026-v1",
+    "period": {
+      "start": "2026-12-13T00:00:00+07:00",
+      "end": "2026-12-14T00:00:00+07:00",
+      "calendar": "HIJRI",
+      "calendar_dataset_id": "UMM_AL_QURA_HIJRIDATE_2_5_0",
+      "coverage_declared": "COMPLETE"
+    },
+    "mode": "SIMULATION",
+    "synthetic": true
+  },
+  "subjects": [
+    {
+      "subject_id": "subject-example",
+      "subject_type": "BUSINESS",
+      "muslim_status": "TRUE",
+      "business_muslim_ownership_fraction": "1",
+      "age_role": "NOT_APPLICABLE",
+      "guardian_subject_id": null,
+      "evidence_ids": [
+        "ev-example"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-example",
+      "kind": "TEST_FIXTURE",
+      "description": "Fakta hipotetis untuk uji.",
+      "source_id": null,
+      "passage_id": null,
+      "document_date": null,
+      "issuer": null
+    }
+  ],
+  "businesses": [
+    {
+      "business_id": "business-example",
+      "subject_id": "subject-example",
+      "activity": "TRADE",
+      "activity_description": "Aktivitas hipotetis.",
+      "segments": [],
+      "statement_id": "statement-example",
+      "source_facts": {
+        "activity_description": "Kegiatan hipotetis yang halal.",
+        "declared_lawfulness": "LAWFUL",
+        "evidence_ids": [
+          "ev-example"
+        ]
+      },
+      "evidence_ids": [
+        "ev-example"
+      ],
+      "asset_rights": {
+        "subject_id": "subject-example",
+        "relationship": "OWN",
+        "share_fraction": "1",
+        "disputed": "FALSE",
+        "control_restricted": "FALSE"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "statement_id": "statement-example",
+      "subject_id": "subject-example",
+      "at": "2026-12-13T12:00:00+07:00",
+      "mode": "TOTAL",
+      "current_asset_total": {
+        "value": "100000000",
+        "currency": "IDR"
+      },
+      "components": [],
+      "current_liabilities": {
+        "declaration": "LISTED",
+        "items": [
+          {
+            "debt_id": "debt-example",
+            "kind": "BUSINESS_CURRENT",
+            "amount": {
+              "value": "10000000",
+              "currency": "IDR"
+            },
+            "due_at": "2027-01-01T12:00:00+07:00",
+            "evidence_ids": [
+              "ev-example"
+            ]
+          }
+        ]
+      },
+      "net_profit_before_tax": null,
+      "net_profit_definition": null,
+      "normal_operating_cycle_end": "2027-12-13",
+      "history": {
+        "start": "2024-01-01T00:00:00+07:00",
+        "end": "2026-12-13T12:00:00+07:00",
+        "granularity": "EVERY_CHANGE",
+        "coverage_declared": "COMPLETE",
+        "observations": [],
+        "ownership_events": [
+          {
+            "event_id": "acquired-example",
+            "at": "2024-01-01T00:00:00+07:00",
+            "event_kind": "ACQUIRED",
+            "quantity": null,
+            "counterparty_id": null,
+            "evidence_ids": [
+              "ev-example"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "ev-example"
+        ]
+      },
+      "evidence_ids": [
+        "ev-example"
+      ]
+    }
+  ],
+  "market_observations": [
+    {
+      "observation_id": "price-gold",
+      "commodity": "GOLD_MAAL",
+      "at": "2026-12-13T12:00:00+07:00",
+      "value": "1000000",
+      "unit": "IDR_PER_G_GOLD",
+      "jurisdiction_id": "ID",
+      "evidence_id": "ev-example"
+    }
+  ]
+}

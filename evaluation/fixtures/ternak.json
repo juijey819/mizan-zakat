@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case-example",
+  "case_revision": 1,
+  "context": {
+    "assessment_at": "2026-12-13T12:00:00+07:00",
+    "timezone": "Asia/Jakarta",
+    "jurisdiction_id": "ID",
+    "institution_scope_id": null,
+    "requested_profile_id": "profile_ID_MAIN_v1",
+    "parameter_dataset_id": "ID-ACADEMIC-2026-v1",
+    "period": {
+      "start": "2026-12-13T00:00:00+07:00",
+      "end": "2026-12-14T00:00:00+07:00",
+      "calendar": "HIJRI",
+      "calendar_dataset_id": "UMM_AL_QURA_HIJRIDATE_2_5_0",
+      "coverage_declared": "COMPLETE"
+    },
+    "mode": "SIMULATION",
+    "synthetic": true
+  },
+  "subjects": [
+    {
+      "subject_id": "subject-example",
+      "subject_type": "PERSON",
+      "muslim_status": "TRUE",
+      "business_muslim_ownership_fraction": null,
+      "age_role": "ADULT",
+      "guardian_subject_id": null,
+      "evidence_ids": [
+        "ev-example"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-example",
+      "kind": "TEST_FIXTURE",
+      "description": "Fakta hipotetis untuk uji.",
+      "source_id": null,
+      "passage_id": null,
+      "document_date": null,
+      "issuer": null
+    }
+  ],
+  "herds": [
+    {
+      "herd_id": "herd-example",
+      "at": "2026-12-13T12:00:00+07:00",
+      "owner": {
+        "subject_id": "subject-example",
+        "relationship": "OWN",
+        "share_fraction": "1",
+        "disputed": "FALSE",
+        "control_restricted": "FALSE"
+      },
+      "species": "GOAT",
+      "count": 40,
+      "husbandry": "PUBLIC_GRAZING",
+      "purpose": "BREEDING",
+      "history": {
+        "start": "2024-01-01T00:00:00+07:00",
+        "end": "2026-12-13T12:00:00+07:00",
+        "granularity": "EVERY_CHANGE",
+        "coverage_declared": "COMPLETE",
+        "observations": [],
+        "ownership_events": [
+          {
+            "event_id": "acquired-example",
+            "at": "2024-01-01T00:00:00+07:00",
+            "event_kind": "ACQUIRED",
+            "quantity": null,
+            "counterparty_id": null,
+            "evidence_ids": [
+              "ev-example"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "ev-example"
+        ]
+      },
+      "source_facts": {
+        "activity_description": "Kegiatan hipotetis yang halal.",
+        "declared_lawfulness": "LAWFUL",
+        "evidence_ids": [
+          "ev-example"
+        ]
+      },
+      "evidence_ids": [
+        "ev-example"
+      ]
+    }
+  ],
+  "completeness_declarations": [
+    {
+      "scope_id": "scope-LIV-0",
+      "subject_id": "subject-example",
+      "domain_hint": "LIV",
+      "period": {
+        "start": "2026-12-13T00:00:00+07:00",
+        "end": "2026-12-14T00:00:00+07:00",
+        "calendar": "HIJRI",
+        "calendar_dataset_id": "UMM_AL_QURA_HIJRIDATE_2_5_0",
+        "coverage_declared": "COMPLETE"
+      },
+      "all_relevant_items_declared": "TRUE",
+      "basis": "TEST_FIXTURE",
+      "evidence_ids": [
+        "ev-example"
+      ],
+      "member_entity_ids": [
+        "herd-example"
+      ]
+    }
+  ]
+}

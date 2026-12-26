@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zakat-kbr:schema:scenario:1.0",
+  "title": "Isolated scenario request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "baseline_run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+    },
+    "baseline_case_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "comparison_kind": {
+      "enum": [
+        "FACT_CHANGE",
+        "PARAMETER_SENSITIVITY",
+        "POLICY_COMPARISON"
+      ]
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "target_entity_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          },
+          "field_path": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "expected_old_value": {},
+          "new_value": {},
+          "effective_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "target_entity_id",
+          "field_path",
+          "expected_old_value",
+          "new_value",
+          "effective_at"
+        ]
+      }
+    },
+    "alternative_profile_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "alternative_parameter_dataset_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "baseline_run_id",
+    "baseline_case_revision",
+    "scenario_id",
+    "label",
+    "comparison_kind",
+    "changes",
+    "alternative_profile_id",
+    "alternative_parameter_dataset_id"
+  ]
+}

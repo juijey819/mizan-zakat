@@ -1,0 +1,10 @@
+PREFIX z: <https://example.org/ahaf/zakat#>
+SELECT ?result ?snapshot ?candidate ?selected ?status WHERE {
+  ?result a z:ClassificationResult ; z:resultContext ?context .
+  FILTER(BOUND(?requestedContext) && ?context = ?requestedContext)
+  OPTIONAL { ?result z:classifiedSnapshot ?snapshot }
+  OPTIONAL { ?result z:proposedCategory ?candidate }
+  OPTIONAL { ?result z:selectedCategory ?selected }
+  OPTIONAL { ?result z:classificationStatus ?status }
+}
+ORDER BY ?result ?candidate

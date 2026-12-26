@@ -1,0 +1,84 @@
+{
+  "baseline_version": "1.0.0",
+  "as_of": "2026-12-13",
+  "ready_for": "IMPLEMENTATION_OF_DEFINED_ACADEMIC_SCOPE",
+  "public_ready": false,
+  "expert_validated": false,
+  "zero_revision_guarantee": false,
+  "actual_checks": {
+    "product_contract": {
+      "total": 44,
+      "passed": 44,
+      "failed": 0,
+      "engine_acceptance_cases_run": 0,
+      "legacy_cases_engine_run": 0
+    },
+    "ontology_reference": {
+      "pass": 40,
+      "fail": 0
+    },
+    "cross_artifact": {
+      "passed": 45,
+      "failed": 0
+    },
+    "document_quality": "PASS"
+  },
+  "planned_engine_tests": {
+    "acceptance_count": 71,
+    "execution_status": "NOT_RUN",
+    "legacy_case_count": 114
+  },
+  "artifact_counts": {
+    "classes": 146,
+    "object_properties": 132,
+    "data_properties": 138,
+    "individuals": 69,
+    "annotation_properties": 5,
+    "original_knowledge_propositions": 154,
+    "legacy_logical_rule_ids": 141,
+    "concrete_swrl_rules": 33,
+    "category_policy_branches": 14,
+    "policy_decisions": 21,
+    "parameters": 41,
+    "livestock_records": 33,
+    "legacy_input_fields": 75,
+    "supplemental_input_fields": 4,
+    "competency_questions": 21,
+    "acceptance_test_specifications": 71,
+    "legacy_test_cases": 114,
+    "gap_records": 23,
+    "source_records": 83,
+    "primary_documents_archived": 5,
+    "sparql_queries": 6
+  },
+  "rule_primary_layers": {
+    "SWRL_INFERENCE": 32,
+    "BACKEND_CONTROL": 49,
+    "OWL_CLASSIFICATION": 2,
+    "BACKEND_CALCULATION": 43,
+    "SHACL_VALIDATION": 9,
+    "SPARQL_RETRIEVAL": 2,
+    "BACKEND_TEMPORAL": 4
+  },
+  "parameter_states": {
+    "STATIC": 29,
+    "CONDITIONAL_REVIEW": 6,
+    "HISTORICAL_ONLY": 2,
+    "LIVE_REQUIRED": 4
+  },
+  "remaining_gates": [
+    "SWRLAPI/Drools parse and execution of33rules",
+    "Production worker bridge parity",
+    "SWRL rule ablation",
+    "Full domain acceptance suite",
+    "Protégé GUI open/classify parity",
+    "Independent expert/fiqh verification",
+    "SHACL semantic execution (shapes parsed only)",
+    "API/UI implementation and end-to-end execution",
+    "Performance target measurements",
+    "Public privacy/security/operations",
+    "Expert verification of active public scope"
+  ],
+  "repaired_findings": "docs/09_self_evaluation.md",
+  "unresolved_domain_behavior": "knowledge/unresolved.json"
+}

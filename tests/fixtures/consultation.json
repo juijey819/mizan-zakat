@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "items": [
+    {"module":"INC","kind":"SALARY","received":"2026-12-03","amount":"6 juta","receipt_status":"RECEIVED","complete":"TRUE","lawful":"LAWFUL"},
+    {"module":"INC","kind":"BONUS","received":"2026-12-12","amount":"2 jt","receipt_status":"RECEIVED","complete":"TRUE","lawful":"LAWFUL"},
+    {"module":"MON","kind":"BANK_BALANCE","label":"Tabungan A","amount":"100.000.000","owner":"OWN","complete":"TRUE","lawful":"LAWFUL"},
+    {"module":"MON","kind":"BANK_BALANCE","label":"Tabungan B","amount":"100.000.000","custody_amount":"20.000.000","owner":"OWN","complete":"TRUE","lawful":"LAWFUL"}
+  ],
+  "expected": {
+    "classifications": ["income","income","money","money"],
+    "income_basis": "8000000", "income_due": "200000", "money_basis": "180000000",
+    "custody": "20000000", "money_decision": "UNDETERMINED", "total_kind": "KNOWN_SUBTOTAL"
+  }
+}

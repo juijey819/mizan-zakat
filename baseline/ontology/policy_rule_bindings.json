@@ -1,0 +1,383 @@
+{
+  "profile_individual": "profile_ID_MAIN_v1",
+  "bindings": [
+    {
+      "branch_id": "FIT_PMA_MAIN",
+      "policy_individual": "policy_FIT_PMA_MAIN_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "ecb6ffc29a51f4f4b766aff64b09174a6810cb02adf63c53ab65ba46b46c7f26",
+      "requires_met": [
+        "fitrahSurplusCriterion",
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "ownershipCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "haulCriterion"
+      ],
+      "source_ids": [
+        "S02",
+        "S40"
+      ],
+      "source_locators": [
+        "PMA52 Pasal2(4),30",
+        "MUI65 Kedua1"
+      ],
+      "support_gate": "Responsibility is self or evidenced nafkah relationship. No complete-year property ownership requirement for fitrah.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "MET_PMA_PLAIN",
+      "policy_individual": "policy_MET_PMA_PLAIN_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83",
+      "requires_met": [
+        "haulCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locators": [
+        "Pasal2(2),4–7"
+      ],
+      "support_gate": "Jewellery/alloy unresolved method and minority/guardianship cases controlled outside these criterion lists.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "MON_PMA_COMPATIBLE_CAPITAL",
+      "policy_individual": "policy_MON_PMA_COMPATIBLE_CAPITAL_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83",
+      "requires_met": [
+        "haulCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02",
+        "S47"
+      ],
+      "source_locators": [
+        "Pasal2(2),8–10",
+        "BAZNAS /2628 haul discussion"
+      ],
+      "support_gate": "Selected savings continuity policy must be explicit; whole-family cash is not a single-owner group.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "SHARE_MUI_TRADING_PLAIN",
+      "policy_individual": "policy_SHARE_MUI_TRADING_PLAIN_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83",
+      "requires_met": [
+        "haulCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_locators": [
+        "C1,C3,C4(a)"
+      ],
+      "support_gate": "For supported non-exception issuer sectors; agriculture/livestock/rikaz exception interaction requires a separate reviewed branch. Issuer coverage is a separate dimension, not a religious criterion reset.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE",
+      "policy_individual": "policy_SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83",
+      "requires_met": [
+        "haulCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_locators": [
+        "C1,C3(d),C4(b)(1)"
+      ],
+      "support_gate": "Uses verified attributable net profit, not market value. Current baseline classification route can operate; final calculation requires adopted profit/allocation method.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "TRD_PMA_NET_CURRENT",
+      "policy_individual": "policy_TRD_PMA_NET_CURRENT_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83",
+      "requires_met": [
+        "haulCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locators": [
+        "Pasal2(2),11–13"
+      ],
+      "support_gate": "Debt deduction is in the category-specific base calculation, not a new generic personal debt criterion.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "AGR_PMA_PADDY_EXPLICIT_IRRIGATION",
+      "policy_individual": "policy_AGR_PMA_PADDY_EXPLICIT_IRRIGATION_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "c4a28a9681fe2a95cd40d240876743358af1b24824dc3c78c9178c6784e812ef",
+      "requires_met": [
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "haulCriterion",
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locators": [
+        "Pasal2(3),14–15"
+      ],
+      "support_gate": "Known harvest group and irrigation method are execution prerequisites; no one-year wait.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "LIV_PMA_SUPPORTED_BAND",
+      "policy_individual": "policy_LIV_PMA_SUPPORTED_BAND_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83",
+      "requires_met": [
+        "haulCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "source_locators": [
+        "Pasal2(2),16–18",
+        "Lampiran2015"
+      ],
+      "support_gate": "Supported pasture goat/camel branches; cattle/horse conflicts are run blockers. An available threshold does not authorize a fabricated animal package.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "FSH_PMA_UNAMBIGUOUS_EVENT_BASE",
+      "policy_individual": "policy_FSH_PMA_UNAMBIGUOUS_EVENT_BASE_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "c4a28a9681fe2a95cd40d240876743358af1b24824dc3c78c9178c6784e812ef",
+      "requires_met": [
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "haulCriterion",
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locators": [
+        "Pasal2(3),19–20"
+      ],
+      "support_gate": "Definition of gross/net basis must be resolved before calculating; no general company annual method inferred.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "MIN_PMA_UNAMBIGUOUS_OUTPUT_BASE",
+      "policy_individual": "policy_MIN_PMA_UNAMBIGUOUS_OUTPUT_BASE_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83",
+      "requires_met": [
+        "haulCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locators": [
+        "Pasal2(2),21–22"
+      ],
+      "support_gate": "PMA expressly requires haul for mining in this operational profile; another fiqh view cannot silently remove it.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "IND_GOODS_PMA",
+      "policy_individual": "policy_IND_GOODS_PMA_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83",
+      "requires_met": [
+        "haulCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locators": [
+        "Pasal23(1),(3),24–25"
+      ],
+      "support_gate": "Threshold gold85g; business subject, net-current-assets base.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "IND_SERVICES_PMA",
+      "policy_individual": "policy_IND_SERVICES_PMA_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83",
+      "requires_met": [
+        "haulCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02",
+        "S04"
+      ],
+      "source_locators": [
+        "Pasal23(2),(3),24–25",
+        "PMA31 changes26(1) only"
+      ],
+      "support_gate": "Threshold value653kg paddy; not the same rule as personal service income.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "INC_BAZNAS_2026_GROSS",
+      "policy_individual": "policy_INC_BAZNAS_2026_GROSS_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "c4a28a9681fe2a95cd40d240876743358af1b24824dc3c78c9178c6784e812ef",
+      "requires_met": [
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "haulCriterion",
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02",
+        "S04",
+        "KA_SK15_2026"
+      ],
+      "source_locators": [
+        "PMA52 Pasal2(3),27",
+        "PMA31 PasalI",
+        "SK15/2026 Diktum1–8"
+      ],
+      "support_gate": "Year is aggregation period, not holding each wage receipt for a year. Effective date21Feb2026, reporting-year2026, no claimed retroactivity.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    },
+    {
+      "branch_id": "RIK_PMA_LAWFUL_SHARE",
+      "policy_individual": "policy_RIK_PMA_LAWFUL_SHARE_v1",
+      "profile_individual": "profile_ID_MAIN_v1",
+      "criterion_set_key": "3f10d4d1027ed1cc8cc748712298d67ca07ebf072dbf86f858d5cedccb9e8168",
+      "requires_met": [
+        "lawfulnessCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "explicit_not_applicable": [
+        "nisabCriterion",
+        "haulCriterion",
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "fitrahSurplusCriterion"
+      ],
+      "source_ids": [
+        "S02",
+        "S55"
+      ],
+      "source_locators": [
+        "PMA52 Pasal2(3),28–29",
+        "UU11/2010 Pasal23–24 for heritage referral"
+      ],
+      "support_gate": "Origin as rikaz and legally established share are prerequisites; no automated ownership determination.",
+      "execution": "Only when domain_method_registry allows final assessment; support gate does not disappear merely because a rule can be compiled."
+    }
+  ]
+}

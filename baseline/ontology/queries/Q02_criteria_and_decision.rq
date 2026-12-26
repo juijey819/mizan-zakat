@@ -1,0 +1,14 @@
+PREFIX z: <https://example.org/ahaf/zakat#>
+SELECT ?assessment ?policy ?criterion ?evaluation ?criterionStatus ?decision ?readiness WHERE {
+  ?assessment z:assessmentContext ?context ; z:selectedCategoryPolicy ?policy .
+  FILTER(BOUND(?requestedContext) && ?context = ?requestedContext)
+  ?policy z:requiresCriterion ?criterion .
+  OPTIONAL {
+    ?assessment z:hasEvaluation ?evaluation .
+    ?evaluation z:evaluatesCriterion ?criterion .
+    OPTIONAL { ?evaluation z:criterionStatus ?criterionStatus }
+  }
+  OPTIONAL { ?assessment z:decisionStatus ?decision }
+  OPTIONAL { ?assessment z:readinessStatus ?readiness }
+}
+ORDER BY ?assessment ?criterion

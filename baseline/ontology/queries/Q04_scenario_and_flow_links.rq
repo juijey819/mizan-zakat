@@ -1,0 +1,18 @@
+PREFIX z: <https://example.org/ahaf/zakat#>
+SELECT ?rowKind ?comparison ?baseline ?alternative ?baselineContext ?alternativeContext ?snapshot ?income WHERE {
+  {
+    ?comparison a z:ScenarioComparison ; z:baseline ?baseline ; z:alternative ?alternative .
+    ?baseline z:assessmentContext ?baselineContext .
+    ?alternative z:assessmentContext ?alternativeContext .
+    FILTER(BOUND(?requestedContext) && ?baselineContext = ?requestedContext)
+    BIND("SCENARIO" AS ?rowKind)
+  }
+  UNION
+  {
+    ?baselineContext z:contextIncludesSnapshot ?snapshot .
+    ?snapshot z:originatesFromIncome ?income .
+    FILTER(BOUND(?requestedContext) && ?baselineContext = ?requestedContext)
+    BIND("FLOW_LINK" AS ?rowKind)
+  }
+}
+ORDER BY ?rowKind ?comparison ?snapshot

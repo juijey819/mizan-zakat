@@ -1,0 +1,102 @@
+# Complete concrete SWRL specification
+Status: FORMAL_SPEC_NOT_ENGINE_EXECUTED. No production Drools execution is claimed.
+All constants/policy guards require validated run data and registry versions.
+
+SW_R017 | logical IDs R017
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, gold) ^ policyAllowsRule(?cp, R017_v1) ^ ruleEnabled(R017_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ GoldAsset(?asset) ^ hasPurpose(?s, investment) -> proposedCategory(?r, gold)
+
+SW_R018_SILVER | logical IDs R018
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, silver) ^ policyAllowsRule(?cp, R018_v1) ^ ruleEnabled(R018_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ SilverAsset(?asset) -> proposedCategory(?r, silver)
+
+SW_R018_OTHER | logical IDs R018
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, otherMetal) ^ policyAllowsRule(?cp, R018_v1) ^ ruleEnabled(R018_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ OtherMetalAsset(?asset) -> proposedCategory(?r, otherMetal)
+
+SW_R024 | logical IDs R024
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, money) ^ policyAllowsRule(?cp, R024_v1) ^ ruleEnabled(R024_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ MoneyAsset(?asset) -> proposedCategory(?r, money)
+
+SW_R025 | logical IDs R025
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, securities) ^ policyAllowsRule(?cp, R025_v1) ^ ruleEnabled(R025_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ SecurityAsset(?asset) -> proposedCategory(?r, securities)
+
+SW_R029 | logical IDs R029
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, trade) ^ policyAllowsRule(?cp, R029_v1) ^ ruleEnabled(R029_v1, true) ^ classifiedSnapshot(?r, ?s) ^ hasPurpose(?s, tradePurpose) -> proposedCategory(?r, trade)
+
+SW_R033 | logical IDs R033
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, agriculture) ^ policyAllowsRule(?cp, R033_v1) ^ ruleEnabled(R033_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ AgriculturalOutput(?asset) -> proposedCategory(?r, agriculture)
+
+SW_R039 | logical IDs R039
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, livestock) ^ policyAllowsRule(?cp, R039_v1) ^ ruleEnabled(R039_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ LivestockAsset(?asset) ^ hasHusbandryMethod(?s, publicGrazing) -> proposedCategory(?r, livestock)
+
+SW_R040 | logical IDs R040
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, trade) ^ policyAllowsRule(?cp, R040_v1) ^ ruleEnabled(R040_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ LivestockAsset(?asset) ^ hasHusbandryMethod(?s, stallFed) -> proposedCategory(?r, trade)
+
+SW_R044 | logical IDs R044
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, fishery) ^ policyAllowsRule(?cp, R044_v1) ^ ruleEnabled(R044_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ FisheryOutput(?asset) -> proposedCategory(?r, fishery)
+
+SW_R047 | logical IDs R047
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, mining) ^ policyAllowsRule(?cp, R047_v1) ^ ruleEnabled(R047_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ MiningOutput(?asset) ^ extractionRightsConfirmed(?s, true) -> proposedCategory(?r, mining)
+
+SW_R050 | logical IDs R050
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, industrialGoods) ^ policyAllowsRule(?cp, R050_v1) ^ ruleEnabled(R050_v1, true) ^ classificationSubjectSnapshot(?r, ?ss) ^ businessActivityCode(?ss, "GOODS_PRODUCTION") -> proposedCategory(?r, industrialGoods)
+
+SW_R051 | logical IDs R051
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, industrialService) ^ policyAllowsRule(?cp, R051_v1) ^ ruleEnabled(R051_v1, true) ^ classificationSubjectSnapshot(?r, ?ss) ^ businessActivityCode(?ss, "SERVICE_PRODUCTION") -> proposedCategory(?r, industrialService)
+
+SW_R055 | logical IDs R055
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, income) ^ policyAllowsRule(?cp, R055_v1) ^ ruleEnabled(R055_v1, true) ^ classifiedIncome(?r, ?income) ^ IncomeEvent(?income) -> proposedCategory(?r, income)
+
+SW_R062 | logical IDs R062
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, rikaz) ^ policyAllowsRule(?cp, R062_v1) ^ ruleEnabled(R062_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ FoundObject(?asset) ^ foundObjectKindCode(?s, "RIKAZ_DOCUMENTED") -> proposedCategory(?r, rikaz)
+
+SW_R002_OWNERSHIP | logical IDs R002
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R002_v1) ^ ruleEnabled(R002_v1, true) ^ allDataValid(?a, true) ^ includedComponentCount(?a, ?n) ^ swrlb:greaterThan(?n, 0) ^ fullOwnedComponentCount(?a, ?n) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, ownershipCriterion) -> criterionStatus(?e, met)
+
+SW_R002_LAWFUL | logical IDs R002
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R002_v1) ^ ruleEnabled(R002_v1, true) ^ allDataValid(?a, true) ^ includedComponentCount(?a, ?n) ^ swrlb:greaterThan(?n, 0) ^ knownLawfulComponentCount(?a, ?n) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, lawfulnessCriterion) -> criterionStatus(?e, met)
+
+SW_R004 | logical IDs R004
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R004_v1) ^ ruleEnabled(R004_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, nisabCriterion) ^ basisComplete(?a, true) ^ comparableBasisConfirmed(?a, true) ^ basisValue(?a, ?basis) ^ thresholdValue(?a, ?limit) ^ basisUnit(?a, ?unit) ^ thresholdUnit(?a, ?unit) ^ swrlb:greaterThanOrEqual(?basis, ?limit) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, nisabCriterion) -> criterionStatus(?e, met)
+
+SW_R005 | logical IDs R005
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R005_v1) ^ ruleEnabled(R005_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, nisabCriterion) ^ basisComplete(?a, true) ^ comparableBasisConfirmed(?a, true) ^ basisValue(?a, ?basis) ^ thresholdValue(?a, ?limit) ^ basisUnit(?a, ?unit) ^ thresholdUnit(?a, ?unit) ^ swrlb:lessThan(?basis, ?limit) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, nisabCriterion) -> criterionStatus(?e, notMet)
+
+SW_R006 | logical IDs R006
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R006_v1) ^ ruleEnabled(R006_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, haulCriterion) ^ temporalEvaluationCode(?a, "MET") ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, haulCriterion) -> criterionStatus(?e, met)
+
+SW_R007 | logical IDs R007
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R007_v1) ^ ruleEnabled(R007_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, haulCriterion) ^ temporalEvaluationCode(?a, "NOT_MET") ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, haulCriterion) -> criterionStatus(?e, notMet)
+
+SW_R008 | logical IDs R008
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R008_v1) ^ ruleEnabled(R008_v1, true) ^ allDataValid(?a, true) ^ allowsNotRequiredCriterion(?cp, haulCriterion) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, haulCriterion) -> criterionStatus(?e, notRequired)
+
+SW_R064_NISAB | logical IDs R064
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R064_v1) ^ ruleEnabled(R064_v1, true) ^ allDataValid(?a, true) ^ allowsNotRequiredCriterion(?cp, nisabCriterion) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, nisabCriterion) -> criterionStatus(?e, notRequired)
+
+SW_R035 | logical IDs R035
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R035_v1) ^ ruleEnabled(R035_v1, true) ^ allDataValid(?a, true) ^ policyCategory(?cp, agriculture) ^ assessmentHarvest(?a, ?harvest) ^ hasIrrigationMethod(?harvest, rainFed) ^ policyUsesParameter(?cp, ?rate) ^ RateParameter(?rate) ^ parameterRole(?rate, "rate_rainFed") -> applicableRate(?a, ?rate)
+
+SW_R036 | logical IDs R036
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R036_v1) ^ ruleEnabled(R036_v1, true) ^ allDataValid(?a, true) ^ policyCategory(?cp, agriculture) ^ assessmentHarvest(?a, ?harvest) ^ hasIrrigationMethod(?harvest, costIrrigation) ^ policyUsesParameter(?cp, ?rate) ^ RateParameter(?rate) ^ parameterRole(?rate, "rate_costIrrigation") -> applicableRate(?a, ?rate)
+
+SW_R100 | logical IDs R100
+ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R100_v1) ^ ruleEnabled(R100_v1, true) ^ allDataValid(?a, true) ^ ObligationAssessment(?a) ^ coverageMatched(?a, true) -> coverageStatus(?a, coverageConfirmedSameObligation)
+
+SW_SUBJECT_PERSON | logical IDs R001
+ObligationAssessment(?a) ^ assessmentSubjectSnapshot(?a, ?ss) ^ subjectSnapshotOf(?ss, ?subject) ^ Person(?subject) ^ muslimSubject(?ss, true) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, subjectCriterion) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R001_v1) ^ ruleEnabled(R001_v1, true) -> criterionStatus(?e, met)
+
+SW_SUBJECT_ENTITY | logical IDs R001
+ObligationAssessment(?a) ^ assessmentSubjectSnapshot(?a, ?ss) ^ subjectSnapshotOf(?ss, ?subject) ^ BusinessEntity(?subject) ^ muslimOwnedEntityConfirmed(?ss, true) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, subjectCriterion) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R001_v1) ^ ruleEnabled(R001_v1, true) -> criterionStatus(?e, met)
+
+SW_R009_SET_1 | logical IDs R009
+ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, "3f10d4d1027ed1cc8cc748712298d67ca07ebf072dbf86f858d5cedccb9e8168") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, lawfulnessCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, ownershipCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, subjectCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) -> decisionStatus(?a, decisionEstablished)
+
+SW_R009_SET_2 | logical IDs R009
+ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, haulCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, lawfulnessCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, nisabCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) ^ hasEvaluation(?a, ?e3) ^ evaluatesCriterion(?e3, ownershipCriterion) ^ criterionStatus(?e3, met) ^ AcceptableCriterionEvaluation(?e3) ^ hasEvaluation(?a, ?e4) ^ evaluatesCriterion(?e4, subjectCriterion) ^ criterionStatus(?e4, met) ^ AcceptableCriterionEvaluation(?e4) -> decisionStatus(?a, decisionEstablished)
+
+SW_R009_SET_3 | logical IDs R009
+ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, "c4a28a9681fe2a95cd40d240876743358af1b24824dc3c78c9178c6784e812ef") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, lawfulnessCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, nisabCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, ownershipCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) ^ hasEvaluation(?a, ?e3) ^ evaluatesCriterion(?e3, subjectCriterion) ^ criterionStatus(?e3, met) ^ AcceptableCriterionEvaluation(?e3) -> decisionStatus(?a, decisionEstablished)
+
+SW_R009_SET_4 | logical IDs R009,R012
+ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, "ecb6ffc29a51f4f4b766aff64b09174a6810cb02adf63c53ab65ba46b46c7f26") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, fitrahSurplusCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, fitrahTimeCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, responsibilityCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) ^ hasEvaluation(?a, ?e3) ^ evaluatesCriterion(?e3, subjectCriterion) ^ criterionStatus(?e3, met) ^ AcceptableCriterionEvaluation(?e3) -> decisionStatus(?a, decisionEstablished)
+
+SW_R010_REQUIRED_FAILURE | logical IDs R010
+ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ requiresCriterion(?cp, ?criterion) ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R010_v1) ^ ruleEnabled(R010_v1, true) ^ hasEvaluation(?a, ?failed) ^ evaluatesCriterion(?failed, ?criterion) ^ FailedCriterionEvaluation(?failed) -> decisionStatus(?a, decisionNotEstablished)

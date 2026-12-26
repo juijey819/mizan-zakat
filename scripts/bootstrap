@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# Bash entry point uses POSIX venv layout; Windows has run.ps1/test.ps1.
+# Reject Windows Python before creating an unusable .venv/Scripts environment.
+if ! python3 -c 'import os, sys; sys.exit(0 if os.name == "posix" else 1)'; then
+  echo 'Entry point Bash memerlukan Python POSIX. Di Windows gunakan powershell -ExecutionPolicy Bypass -File run.ps1 atau test.ps1; WSL 2 tidak diperlukan.' >&2
+  exit 1
+fi
+if [[ "${ZAKAT_USE_SYSTEM_PYTHON:-0}" != 1 ]]; then
+  [[ -e .venv/bin/python ]] || python3 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install --disable-pip-version-check -r "${REQUIREMENTS:-requirements.txt}"
+fi
+python scripts/prepare.py

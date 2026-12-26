@@ -1,0 +1,394 @@
+{
+  "report_version": "1.0",
+  "checked_at_utc": "2026-12-13T02:01:39.750255+00:00",
+  "scope": "Contract structure and artifact reference checks only; no OWL/SWRL engine, no domain legal verification, no API server or UI execution.",
+  "checks": [
+    {
+      "check_id": "META1",
+      "kind": "SCHEMA_META_VALIDATION",
+      "status": "PASS",
+      "detail": "input_schema.json"
+    },
+    {
+      "check_id": "META2",
+      "kind": "SCHEMA_META_VALIDATION",
+      "status": "PASS",
+      "detail": "output_schema.json"
+    },
+    {
+      "check_id": "META3",
+      "kind": "SCHEMA_META_VALIDATION",
+      "status": "PASS",
+      "detail": "scenario_schema.json"
+    },
+    {
+      "check_id": "SAMPLE1",
+      "kind": "SAMPLE_STRUCTURE",
+      "status": "PASS",
+      "detail": "sample_case.json OK"
+    },
+    {
+      "check_id": "SAMPLE2",
+      "kind": "SAMPLE_STRUCTURE",
+      "status": "PASS",
+      "detail": "sample_alternative_case.json OK"
+    },
+    {
+      "check_id": "SAMPLE3",
+      "kind": "SAMPLE_STRUCTURE",
+      "status": "PASS",
+      "detail": "sample_result.json OK"
+    },
+    {
+      "check_id": "SAMPLE4",
+      "kind": "SAMPLE_STRUCTURE",
+      "status": "PASS",
+      "detail": "sample_alternative_result.json OK"
+    },
+    {
+      "check_id": "SAMPLE5",
+      "kind": "SAMPLE_STRUCTURE",
+      "status": "PASS",
+      "detail": "sample_scenario.json OK"
+    },
+    {
+      "check_id": "MUT1",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "negative_quantity",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "'-1' is not valid under any of the given schemas"
+      }
+    },
+    {
+      "check_id": "MUT2",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "float_quantity",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "653.1 is not valid under any of the given schemas"
+      }
+    },
+    {
+      "check_id": "MUT3",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "thousands_separator",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "'1,000' is not valid under any of the given schemas"
+      }
+    },
+    {
+      "check_id": "MUT4",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "scientific_notation",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "'6.53e2' is not valid under any of the given schemas"
+      }
+    },
+    {
+      "check_id": "MUT5",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "NaN",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "'NaN' is not valid under any of the given schemas"
+      }
+    },
+    {
+      "check_id": "MUT6",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "unknown_numeric",
+        "expected_schema_valid": true,
+        "actual_schema_valid": true,
+        "first_error": null
+      }
+    },
+    {
+      "check_id": "MUT7",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "explicit_zero",
+        "expected_schema_valid": true,
+        "actual_schema_valid": true,
+        "first_error": null
+      }
+    },
+    {
+      "check_id": "MUT8",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "unknown_truth",
+        "expected_schema_valid": true,
+        "actual_schema_valid": true,
+        "first_error": null
+      }
+    },
+    {
+      "check_id": "MUT9",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "native_boolean_not_enum",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "True is not one of ['TRUE', 'FALSE', 'UNKNOWN']"
+      }
+    },
+    {
+      "check_id": "MUT10",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "unknown_enum",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "'MAYBE' is not one of ['TRUE', 'FALSE', 'UNKNOWN']"
+      }
+    },
+    {
+      "check_id": "MUT11",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "derived_obligation_injected",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "Additional properties are not allowed ('obligation' was unexpected)"
+      }
+    },
+    {
+      "check_id": "MUT12",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "derived_haul_injected",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "Additional properties are not allowed ('haulSatisfied' was unexpected)"
+      }
+    },
+    {
+      "check_id": "MUT13",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "unregistered_quantity_unit",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "'DOLLAR' is not one of ['IDR', 'G_GOLD', 'G_SILVER', 'KG_PADDY', 'KG_FOOD', 'L_FOOD', 'HEAD', 'SHARE', 'RATIO', 'UNKNOWN']"
+      }
+    },
+    {
+      "check_id": "MUT14",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "date_without_offset",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "'2026-01-01T12:00:00' is not a 'date-time'"
+      }
+    },
+    {
+      "check_id": "MUT15",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "invalid_date",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "'2026-02-30T12:00:00+07:00' is not a 'date-time'"
+      }
+    },
+    {
+      "check_id": "MUT16",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "negative_revision",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "-1 is less than the minimum of 1"
+      }
+    },
+    {
+      "check_id": "MUT17",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "WITA_supported",
+        "expected_schema_valid": true,
+        "actual_schema_valid": true,
+        "first_error": null
+      }
+    },
+    {
+      "check_id": "MUT18",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "unexpected_timezone",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "'Europe/London' is not one of ['Asia/Jakarta', 'Asia/Makassar', 'Asia/Jayapura']"
+      }
+    },
+    {
+      "check_id": "MUT19",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": {
+        "name": "NONE_costs_with_items",
+        "expected_schema_valid": false,
+        "actual_schema_valid": false,
+        "first_error": "[{'cost_id': 'cost1', 'description': 'x', 'amount': {'value': '1', 'currency': 'IDR'}, 'incurred_at': None, 'included_in_reported_value': 'FALSE', 'evidence_ids': []}] is expected to be empty"
+      }
+    },
+    {
+      "check_id": "MODE1",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": "TOTAL plus nonempty components rejected"
+    },
+    {
+      "check_id": "FIXTURE1",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": "EXPECTED_OUTPUT_FIXTURE cannot claim SUCCESS"
+    },
+    {
+      "check_id": "SIGNED1",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": "Negative derived net basis structurally representable; decision semantic validation separate"
+    },
+    {
+      "check_id": "SIGNED2",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": "Negative amount due rejected"
+    },
+    {
+      "check_id": "TRACE1",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": "Executed support witness cannot omit witness payload"
+    },
+    {
+      "check_id": "TRACE2",
+      "kind": "SCHEMA_MUTATION",
+      "status": "PASS",
+      "detail": "Claimed firing cannot omit event evidence ref"
+    },
+    {
+      "check_id": "PARAM1",
+      "kind": "PARAMETER_METADATA_PROJECTION",
+      "status": "PASS",
+      "detail": "Held monetary parameter with unknown effective date structurally representable; no final-calculation authorization implied"
+    },
+    {
+      "check_id": "PARAM2",
+      "kind": "PARAMETER_METADATA_PROJECTION",
+      "status": "PASS",
+      "detail": "Datetime parameter and day precision retain types without fabricated decimal or midnight"
+    },
+    {
+      "check_id": "UNKNOWN1",
+      "kind": "OUTPUT_ABSENCE_REPRESENTATION",
+      "status": "PASS",
+      "detail": "UNDETERMINED with calculations=[] and nullable criterion basis is structurally valid; fixture remains NOT_RUN; semantic engine not tested"
+    },
+    {
+      "check_id": "UNKNOWN2",
+      "kind": "OUTPUT_ABSENCE_REPRESENTATION",
+      "status": "PASS",
+      "detail": "A present final calculation measure cannot encode unknown as value=null"
+    },
+    {
+      "check_id": "MAP1",
+      "kind": "FIELD_PATH_MAPPING",
+      "status": "PASS",
+      "detail": {
+        "fields": 75,
+        "supplemental_fields": 4,
+        "bad_paths": [],
+        "excluded_registry_field": [
+          "F013"
+        ]
+      }
+    },
+    {
+      "check_id": "MAP2",
+      "kind": "FIELD_ID_COVERAGE",
+      "status": "PASS",
+      "detail": "All75source field IDs mapped once"
+    },
+    {
+      "check_id": "REF_sample_result.json",
+      "kind": "SAMPLE_REFERENCE_INTEGRITY",
+      "status": "PASS",
+      "detail": "References resolve within fixture"
+    },
+    {
+      "check_id": "REF_sample_alternative_result.json",
+      "kind": "SAMPLE_REFERENCE_INTEGRITY",
+      "status": "PASS",
+      "detail": "References resolve within fixture"
+    },
+    {
+      "check_id": "COVER1",
+      "kind": "LEGACY_ID_COVERAGE",
+      "status": "PASS",
+      "detail": {
+        "count": 114
+      }
+    },
+    {
+      "check_id": "COVER2",
+      "kind": "ACCEPTANCE_ID_UNIQUENESS",
+      "status": "PASS",
+      "detail": {
+        "count": 71
+      }
+    },
+    {
+      "check_id": "LABEL1",
+      "kind": "EXECUTION_LABEL_TRUTH",
+      "status": "PASS",
+      "detail": "No acceptance/legacy case labeled engine PASS; expected sample steps NOT_RUN"
+    }
+  ],
+  "summary": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0,
+    "engine_acceptance_cases_run": 0,
+    "legacy_cases_engine_run": 0
+  },
+  "not_tested": [
+    "OWL2DL profile",
+    "Ontology consistency",
+    "SWRL execution",
+    "Semantic invariants",
+    "Domain truth",
+    "Live API",
+    "UI",
+    "Reference parameter applicability"
+  ]
+}

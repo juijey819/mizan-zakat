@@ -1,0 +1,1169 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "band_id": "LB01",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 5,
+      "maximum_inclusive": 9,
+      "source_text": "1 kambing, umur >1 tahun",
+      "derived_output_packages": [
+        {
+          "species": "GOAT",
+          "count": "1",
+          "sex": "UNSPECIFIED_BY_THIS_ROW",
+          "age_years_operator": ">",
+          "age_years_value": "1"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB02",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 10,
+      "maximum_inclusive": 14,
+      "source_text": "2 kambing, umur >1 tahun",
+      "derived_output_packages": [
+        {
+          "species": "GOAT",
+          "count": "2",
+          "sex": "UNSPECIFIED_BY_THIS_ROW",
+          "age_years_operator": ">",
+          "age_years_value": "1"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB03",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 15,
+      "maximum_inclusive": 19,
+      "source_text": "3 kambing, umur >1 tahun",
+      "derived_output_packages": [
+        {
+          "species": "GOAT",
+          "count": "3",
+          "sex": "UNSPECIFIED_BY_THIS_ROW",
+          "age_years_operator": ">",
+          "age_years_value": "1"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB04",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 20,
+      "maximum_inclusive": 24,
+      "source_text": "4 kambing, umur >1 tahun",
+      "derived_output_packages": [
+        {
+          "species": "GOAT",
+          "count": "4",
+          "sex": "UNSPECIFIED_BY_THIS_ROW",
+          "age_years_operator": ">",
+          "age_years_value": "1"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB05",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 25,
+      "maximum_inclusive": 35,
+      "source_text": "1 anak unta betina, umur >1 tahun",
+      "derived_output_packages": [
+        {
+          "species": "CAMEL",
+          "count": "1",
+          "sex": "FEMALE",
+          "age_years_operator": ">",
+          "age_years_value": "1"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB06",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 36,
+      "maximum_inclusive": 45,
+      "source_text": "1 anak unta betina, umur >2 tahun",
+      "derived_output_packages": [
+        {
+          "species": "CAMEL",
+          "count": "1",
+          "sex": "FEMALE",
+          "age_years_operator": ">",
+          "age_years_value": "2"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB07",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 46,
+      "maximum_inclusive": 60,
+      "source_text": "1 anak unta betina, umur >3 tahun",
+      "derived_output_packages": [
+        {
+          "species": "CAMEL",
+          "count": "1",
+          "sex": "FEMALE",
+          "age_years_operator": ">",
+          "age_years_value": "3"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB08",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 61,
+      "maximum_inclusive": 75,
+      "source_text": "1 anak unta betina, umur >4 tahun",
+      "derived_output_packages": [
+        {
+          "species": "CAMEL",
+          "count": "1",
+          "sex": "FEMALE",
+          "age_years_operator": ">",
+          "age_years_value": "4"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB09",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 76,
+      "maximum_inclusive": 90,
+      "source_text": "2 anak unta betina, umur >2 tahun",
+      "derived_output_packages": [
+        {
+          "species": "CAMEL",
+          "count": "2",
+          "sex": "FEMALE",
+          "age_years_operator": ">",
+          "age_years_value": "2"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB10",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 91,
+      "maximum_inclusive": 120,
+      "source_text": "2 anak unta betina, umur >3 tahun",
+      "derived_output_packages": [
+        {
+          "species": "CAMEL",
+          "count": "2",
+          "sex": "FEMALE",
+          "age_years_operator": ">",
+          "age_years_value": "3"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB11",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 121,
+      "maximum_inclusive": 129,
+      "source_text": "3 anak unta betina, umur >2 tahun",
+      "derived_output_packages": [
+        {
+          "species": "CAMEL",
+          "count": "3",
+          "sex": "FEMALE",
+          "age_years_operator": ">",
+          "age_years_value": "2"
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB12",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "ADDITIONAL_GROUPING_CLAUSE",
+      "minimum_inclusive": null,
+      "maximum_inclusive": null,
+      "source_text": "Tambahan 40 dari 120: 1 anak unta betina >2 tahun",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_INTERPRETATION",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Ambiguous40/50 grouping above129 not automatically interpreted by this baseline.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB13",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CAMEL",
+      "record_kind": "ADDITIONAL_GROUPING_CLAUSE",
+      "minimum_inclusive": null,
+      "maximum_inclusive": null,
+      "source_text": "Tambahan 50 dari 120: 1 anak unta betina >3 tahun",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_INTERPRETATION",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 4",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Ambiguous40/50 grouping above129 not automatically interpreted by this baseline.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB14",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CATTLE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 30,
+      "maximum_inclusive": 59,
+      "source_text": "1 anak sapi betina",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB15",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CATTLE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 60,
+      "maximum_inclusive": 69,
+      "source_text": "2 anak sapi jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB16",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CATTLE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 70,
+      "maximum_inclusive": 79,
+      "source_text": "1 anak sapi betina + 1 anak sapi jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB17",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CATTLE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 80,
+      "maximum_inclusive": 89,
+      "source_text": "2 anak sapi betina",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB18",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CATTLE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 90,
+      "maximum_inclusive": 99,
+      "source_text": "3 anak sapi jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB19",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CATTLE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 100,
+      "maximum_inclusive": 109,
+      "source_text": "1 anak sapi betina + 2 anak sapi jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB20",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CATTLE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 110,
+      "maximum_inclusive": 119,
+      "source_text": "2 anak sapi betina + 1 anak sapi jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB21",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "CATTLE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 121,
+      "maximum_inclusive": null,
+      "source_text": "3 anak sapi betina ATAU 3 anak sapi jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB22",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "HORSE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 30,
+      "maximum_inclusive": 59,
+      "source_text": "1 anak kuda betina",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB23",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "HORSE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 60,
+      "maximum_inclusive": 69,
+      "source_text": "2 anak kuda jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB24",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "HORSE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 70,
+      "maximum_inclusive": 79,
+      "source_text": "1 anak kuda betina + 1 anak kuda jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB25",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "HORSE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 80,
+      "maximum_inclusive": 89,
+      "source_text": "2 anak kuda betina",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB26",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "HORSE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 90,
+      "maximum_inclusive": 99,
+      "source_text": "3 anak kuda jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB27",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "HORSE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 100,
+      "maximum_inclusive": 109,
+      "source_text": "1 anak kuda betina + 2 anak kuda jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB28",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "HORSE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 110,
+      "maximum_inclusive": 119,
+      "source_text": "2 anak kuda betina + 1 anak kuda jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB29",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "HORSE",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 121,
+      "maximum_inclusive": null,
+      "source_text": "3 anak kuda betina ATAU 3 anak kuda jantan",
+      "derived_output_packages": [],
+      "formula": null,
+      "activation_state": "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 5",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Source-preserved text only. Cattle detail conflicts with30/40hadith; horsepolicy unresolved; exact120 absent. No final package emitted.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB30",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "GOAT",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 40,
+      "maximum_inclusive": 120,
+      "source_text": "1 kambing",
+      "derived_output_packages": [
+        {
+          "species": "GOAT",
+          "count": "1",
+          "sex": "UNSPECIFIED_BY_THIS_ROW",
+          "age_years_operator": null,
+          "age_years_value": null
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 6",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB31",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "GOAT",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 121,
+      "maximum_inclusive": 200,
+      "source_text": "2 kambing",
+      "derived_output_packages": [
+        {
+          "species": "GOAT",
+          "count": "2",
+          "sex": "UNSPECIFIED_BY_THIS_ROW",
+          "age_years_operator": null,
+          "age_years_value": null
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 6",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB32",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "GOAT",
+      "record_kind": "INCLUSIVE_INTEGER_BAND",
+      "minimum_inclusive": 201,
+      "maximum_inclusive": 300,
+      "source_text": "3 kambing",
+      "derived_output_packages": [
+        {
+          "species": "GOAT",
+          "count": "3",
+          "sex": "UNSPECIFIED_BY_THIS_ROW",
+          "age_years_operator": null,
+          "age_years_value": null
+        }
+      ],
+      "formula": null,
+      "activation_state": "ACTIVE_WITH_POLICY_GUARDS",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 6",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": null,
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    },
+    {
+      "band_id": "LB33",
+      "version": "1.0.0",
+      "table_version": "PMA69_2015",
+      "species": "GOAT",
+      "record_kind": "FORMULA_CLAUSE",
+      "minimum_inclusive": 301,
+      "maximum_inclusive": null,
+      "source_text": "Setiap tambahan 100 dari 300 menambah 1 kambing",
+      "derived_output_packages": [
+        {
+          "species": "GOAT",
+          "count_expression": "floor(herd_count / 100)",
+          "sex": "UNSPECIFIED_BY_THIS_ROW",
+          "age_years_operator": null,
+          "age_years_value": null
+        }
+      ],
+      "formula": "floor(herd_count / 100)",
+      "activation_state": "ACTIVE_ACADEMIC_INTERPRETATION",
+      "source_ids": [
+        "S03"
+      ],
+      "source_locator": "Lampiran hlm 6",
+      "source_url": "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "valid_from_inclusive": "2015-11-18",
+      "valid_to_exclusive": null,
+      "policy_branch": "LIV_PMA_SUPPORTED_BAND",
+      "common_guards": [
+        "public grazing scope established",
+        "subject and lawful ownership eligible",
+        "complete unique herd group",
+        "requiredhaul established",
+        "species andtableversion match",
+        "no blockingconflict"
+      ],
+      "blocked_reason": "Interpretation consistent with everyfull100 above300, not a source row for everyinteger. Must label interpretation and retain boundarytests.",
+      "do_not_infer": "Missing max is not infinity unless record_kind explicitly permits it; unknown age/sex is not unrestrictedpermission."
+    }
+  ],
+  "unrepresented_count_gaps": [
+    {
+      "species": "CATTLE",
+      "count": 120,
+      "behavior": "REVIEW_REQUIRED"
+    },
+    {
+      "species": "HORSE",
+      "count": 120,
+      "behavior": "REVIEW_REQUIRED"
+    }
+  ],
+  "out_of_supported_range": [
+    {
+      "species": "CAMEL",
+      "count_min_inclusive": 130,
+      "behavior": "REVIEW_REQUIRED"
+    }
+  ],
+  "threshold_only_cases": "Below required count can yield NOT_ESTABLISHED only with complete herd group and validated policy. Horse normative conflict is not resolved by a count threshold.",
+  "age_sex_note": "The selected source rows can omit eligibility details; this project returns an assessment package, not validation that a supplied animal is acceptable."
+}

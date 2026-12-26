@@ -1,0 +1,2391 @@
+{
+  "version": "1.0",
+  "count": 75,
+  "display_expression_language": "Declarative predicates interpreted in order, never eval as code; inferred CategoryPolicy predicates appear only after T1. Unknown trigger shows clarifying question rather than hides field.",
+  "fields": [
+    {
+      "field_id": "F001",
+      "domain": "GEN",
+      "source_name": "subject_type",
+      "question": "Kasus ini milik individu atau badan usaha?",
+      "representation": "enum",
+      "display_when": "case_open",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "individu/usaha; campuran perlu scope terpisah",
+      "knowledge_ids": [
+        "GEN01"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/details/39267/uu-no-23-tahun-2011",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/subjects/*/subject_type"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F002",
+      "domain": "GEN",
+      "source_name": "subject_id",
+      "question": "ID internal pemilik kasus (tidak perlu nama/NIK)",
+      "representation": "string",
+      "display_when": "case_open",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "unik; pseudonim",
+      "knowledge_ids": [
+        "XAS07",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S34",
+        "S02",
+        "S32"
+      ],
+      "source_urls": [
+        "https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/subjects/*/subject_id"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F003",
+      "domain": "GEN",
+      "source_name": "muslim_subject",
+      "question": "Apakah individu beragama Islam atau status usaha milik Muslim dapat dikonfirmasi?",
+      "representation": "true/false/unknown",
+      "display_when": "case_open",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "unknown bukan false; usaha campuran perlu review",
+      "knowledge_ids": [
+        "GEN01",
+        "TRD10"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S58",
+        "S43"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/details/39267/uu-no-23-tahun-2011",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatperusahaan",
+        "https://fatwamui.com/storage/537/HUKUM-ZAKAT-PERUSAHAAN.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/subjects/*/muslim_status"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F004",
+      "domain": "GEN",
+      "source_name": "assessment_date",
+      "question": "Tanggal asesmen dan periode yang ingin dinilai?",
+      "representation": "date/time",
+      "display_when": "case_open",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "konteks versi parameter",
+      "knowledge_ids": [
+        "GEN17",
+        "GEN18"
+      ],
+      "source_ids": [
+        "S45",
+        "S46",
+        "S62",
+        "S18",
+        "S02",
+        "S03",
+        "S04",
+        "S40",
+        "S42"
+      ],
+      "source_urls": [
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265",
+        "https://baznas.go.id/artikel-show/Berapa-Zakat-Penghasilan-2%2C5-Persen-Simulasi-Perhitungan-dan-Gaji-Tahun-2026/2745",
+        "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/context/assessment_at",
+        "/context/period"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F005",
+      "domain": "GEN",
+      "source_name": "jurisdiction",
+      "question": "Wilayah dan lembaga acuan?",
+      "representation": "enum/string",
+      "display_when": "case_open",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "untuk tarif lokal; jangan gunakan lokasi tepat",
+      "knowledge_ids": [
+        "GEN17",
+        "FIT05"
+      ],
+      "source_ids": [
+        "S45",
+        "S46",
+        "S62",
+        "S18",
+        "S07"
+      ],
+      "source_urls": [
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265",
+        "https://baznas.go.id/artikel-show/Berapa-Zakat-Penghasilan-2%2C5-Persen-Simulasi-Perhitungan-dan-Gaji-Tahun-2026/2745",
+        "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+        "https://baznas.go.id/zakatfitrah"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/context/jurisdiction_id",
+        "/context/institution_scope_id"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F006",
+      "domain": "GEN",
+      "source_name": "asset_id",
+      "question": "Identitas setiap aset (ID internal)",
+      "representation": "string",
+      "display_when": "case_open",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "unik per snapshot, tidak pakai nomor rekening",
+      "knowledge_ids": [
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S32"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/asset_id",
+        "/assets/*/snapshot_id"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F007",
+      "domain": "GEN",
+      "source_name": "asset_kind",
+      "question": "Bentuk aset/penerimaan?",
+      "representation": "enum",
+      "display_when": "case_open",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "bukan pilihan hukum zakat; klasifikasi sistem",
+      "knowledge_ids": [
+        "GEN02"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/details/39267/uu-no-23-tahun-2011",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/kind"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F008",
+      "domain": "GEN",
+      "source_name": "purpose",
+      "question": "Untuk simpanan, dipakai, dijual kembali, atau lainnya?",
+      "representation": "enum/unknown",
+      "display_when": "case_open",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "tujuan vs bentuk; multi/unknown review",
+      "knowledge_ids": [
+        "MET13",
+        "TRD01",
+        "MON11"
+      ],
+      "source_ids": [
+        "S64",
+        "S15",
+        "S09",
+        "S42",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Nisab-Zakat-Penghasilan%2C-Emas%2C-dan-Tabungan%3A-Panduan-Lengkap/2508",
+        "https://baznas.go.id/artikel-show/Menghitung-Zakat-Emas-dan-Perak-dengan-Mudah/2242",
+        "https://www.baznas.go.id/zakatperdagangan",
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/purpose"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F009",
+      "domain": "GEN",
+      "source_name": "owner_kind",
+      "question": "Milik sendiri, milik bersama, titipan, atau pinjaman?",
+      "representation": "enum/unknown",
+      "display_when": "case_open",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "hak aktual; tidak meminta kesimpulan milik penuh",
+      "knowledge_ids": [
+        "GEN14"
+      ],
+      "source_ids": [
+        "S02",
+        "S41",
+        "S08"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://fatwamui.com/storage/322/Fatwa-MUI-Nomor-67-Tahun-2022-tentang-Hukum-Zakat-Atas-Barang-yang-DIgadaikan.pdf",
+        "https://baznas.go.id/zakatemas"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/owner"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F010",
+      "domain": "GEN",
+      "source_name": "lawful_source",
+      "question": "Sumber perolehan/aktivitas diketahui halal, tidak halal atau tidak pasti?",
+      "representation": "enum/unknown",
+      "display_when": "case_open",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "campuran harus dipisah; user tidak menilai hukum detail",
+      "knowledge_ids": [
+        "GEN03",
+        "GEN20"
+      ],
+      "source_ids": [
+        "S02",
+        "S37",
+        "S63",
+        "S44"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakat",
+        "https://fatwamui.com/storage/75/No.-13-Hk-Zakat-atas-Harta-Haram.pdf",
+        "https://fatwamui.com/storage/644/ZAKAT-YOUTUBER%2C-SELEBGRAM-DAN-PELAKU-EKONOMI-KREATIF-DIGITAL-LAINNYA.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/source_facts"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F011",
+      "domain": "GEN",
+      "source_name": "pledge",
+      "question": "Apakah barang menjadi jaminan gadai syariah?",
+      "representation": "enum/unknown",
+      "display_when": "asset.kind in GOLD,SILVER,OTHER_PRECIOUS_METAL and pledge_question_relevant",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "pemilik tidak sama dengan pemegang",
+      "knowledge_ids": [
+        "GEN12",
+        "GEN13"
+      ],
+      "source_ids": [
+        "S41"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/322/Fatwa-MUI-Nomor-67-Tahun-2022-tentang-Hukum-Zakat-Atas-Barang-yang-DIgadaikan.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/pledge"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F012",
+      "domain": "GEN",
+      "source_name": "ownership_events",
+      "question": "Kapan diperoleh/dijual/berpindah hak?",
+      "representation": "event list",
+      "display_when": "selected_CategoryPolicy.requires_ownership_history",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "urut waktu; tanpa celah bila perlu haul",
+      "knowledge_ids": [
+        "GEN16"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S48"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-dengan-Benar/2498"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/history/ownership_events"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F013",
+      "domain": "GEN",
+      "source_name": "price_observation",
+      "question": "Harga acuan dari sumber bertanggal (sistem, bukan tebakan pengguna)",
+      "representation": "decimal + metadata",
+      "display_when": "selected_CategoryPolicy.requires_price_conversion",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "SYSTEM_REGISTRY_READONLY",
+      "validation": "unit, kemurnian, currency, date, scope, URL",
+      "knowledge_ids": [
+        "GEN17"
+      ],
+      "source_ids": [
+        "S45",
+        "S46",
+        "S62",
+        "S18"
+      ],
+      "source_urls": [
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265",
+        "https://baznas.go.id/artikel-show/Berapa-Zakat-Penghasilan-2%2C5-Persen-Simulasi-Perhitungan-dan-Gaji-Tahun-2026/2745",
+        "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "REFERENCE_REGISTRY",
+      "pointer_templates": [
+        "/price_records"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F014",
+      "domain": "GEN",
+      "source_name": "history_observation",
+      "question": "Riwayat jumlah/nilai, ambang historis, perubahan hak",
+      "representation": "event list",
+      "display_when": "selected_CategoryPolicy.requires_temporal_evaluation",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "ketercukupan histori; tidak menerima input haulSatisfied; interval minimum proof permitted only with matching complete coverage, stable identity and max-threshold source; inverse comparison not proof of breach.",
+      "knowledge_ids": [
+        "GEN15",
+        "GEN16"
+      ],
+      "source_ids": [
+        "S47",
+        "S48",
+        "S62",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-dengan-Benar/2498",
+        "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/history/observations",
+        "/assets/*/history/interval_minima",
+        "/assets/*/history/ownership_events"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F015",
+      "domain": "FIT",
+      "source_name": "person_id",
+      "question": "ID unik setiap jiwa yang dinilai",
+      "representation": "string",
+      "display_when": "fitrah_requested",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "tidak perlu nama lengkap",
+      "knowledge_ids": [
+        "FIT09",
+        "XAS07"
+      ],
+      "source_ids": [
+        "S40",
+        "S49",
+        "S34"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://baznas.go.id/artikel-show/Yang-Wajib-Membayar-Zakat-Fitrah%3A-Jangan-Sampai-Salah-Paham/2148",
+        "https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fitrah_requests/*/persons/*/person_id"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F016",
+      "domain": "FIT",
+      "source_name": "person_muslim",
+      "question": "Apakah jiwa Muslim?",
+      "representation": "true/false/unknown",
+      "display_when": "fitrah_requested",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "unknown perlu informasi",
+      "knowledge_ids": [
+        "FIT02"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatfitrah"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fitrah_requests/*/persons/*/muslim_status"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F017",
+      "domain": "FIT",
+      "source_name": "birth_death",
+      "question": "Apakah ada kelahiran/kematian di sekitar akhir Ramadan? Jika ya kapan?",
+      "representation": "date/time atau tidak ada",
+      "display_when": "fitrah_requested; exact time only if birth/death near boundary",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "banding cutoff resmi; batas tepat review",
+      "knowledge_ids": [
+        "FIT08",
+        "FIT11"
+      ],
+      "source_ids": [
+        "S40",
+        "S02",
+        "S49",
+        "S50"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Yang-Wajib-Membayar-Zakat-Fitrah%3A-Jangan-Sampai-Salah-Paham/2148",
+        "https://nu.or.id/syariah/tuntunan-praktis-zakat-fitrah-jWpVw"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fitrah_requests/*/persons/*/birth_event",
+        "/fitrah_requests/*/persons/*/birth_at",
+        "/fitrah_requests/*/persons/*/death_event",
+        "/fitrah_requests/*/persons/*/death_at"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F018",
+      "domain": "FIT",
+      "source_name": "support_relation",
+      "question": "Siapa yang menanggung nafkah jiwa ini? Apakah mandiri?",
+      "representation": "person ID + enum",
+      "display_when": "fitrah_requested",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "hubungan aktual, satu basis per jiwa",
+      "knowledge_ids": [
+        "FIT09",
+        "FIT10"
+      ],
+      "source_ids": [
+        "S40",
+        "S49"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://baznas.go.id/artikel-show/Yang-Wajib-Membayar-Zakat-Fitrah%3A-Jangan-Sampai-Salah-Paham/2148"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fitrah_requests/*/persons/*/supporter_subject_id",
+        "/fitrah_requests/*/persons/*/financial_independence",
+        "/fitrah_requests/*/persons/*/relationship_to_supporter"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F019",
+      "domain": "FIT",
+      "source_name": "available_resources",
+      "question": "Nilai sumber tersedia untuk malam dan hari Idulfitri?",
+      "representation": "decimal IDR",
+      "display_when": "fitrah_requested",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": ">=0; periode cocok",
+      "knowledge_ids": [
+        "FIT14"
+      ],
+      "source_ids": [
+        "S40",
+        "S02"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fitrah_requests/*/available_resources"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F020",
+      "domain": "FIT",
+      "source_name": "essential_needs",
+      "question": "Nilai kebutuhan pokok malam dan hari Idulfitri?",
+      "representation": "decimal IDR",
+      "display_when": "fitrah_requested",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": ">=0; tidak semua belanja",
+      "knowledge_ids": [
+        "FIT14"
+      ],
+      "source_ids": [
+        "S40",
+        "S02"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fitrah_requests/*/essential_needs"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F021",
+      "domain": "FIT",
+      "source_name": "requested_unit",
+      "question": "Ingin hasil berupa kg, liter, atau estimasi rupiah?",
+      "representation": "enum",
+      "display_when": "fitrah_requested",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "pilih satu; bukan bentuk pembayaran aktual",
+      "knowledge_ids": [
+        "FIT03",
+        "FIT12",
+        "FIT13"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatfitrah",
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fitrah_requests/*/requested_unit"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F022",
+      "domain": "FIT",
+      "source_name": "food_value",
+      "question": "Harga makanan pokok yang dikonsumsi / tarif setempat",
+      "representation": "decimal + metadata",
+      "display_when": "requested_unit == IDR or surplus_valuation_required",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_SELECTS_REFERENCE_NOT_VALUE",
+      "validation": "banding surplus dalam unit sepadan; P30 hanya scope 2026; P30 is CONDITIONAL_REVIEW in baseline: not a final universally applicable tariff. Money projection remains conditional until locality/effectivity/required source is verified; mass output may proceed independently.",
+      "knowledge_ids": [
+        "FIT05",
+        "FIT13",
+        "FIT14"
+      ],
+      "source_ids": [
+        "S07",
+        "S40",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/zakatfitrah",
+        "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fitrah_requests/*/local_food_price_record_id",
+        "/fitrah_requests/*/local_tariff_record_id"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F023",
+      "domain": "MET",
+      "source_name": "metal_kind",
+      "question": "Emas, perak, atau logam mulia lain?",
+      "representation": "enum",
+      "display_when": "asset.kind in GOLD,SILVER,OTHER_PRECIOUS_METAL",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "jenis bukan sekadar warna",
+      "knowledge_ids": [
+        "MET01"
+      ],
+      "source_ids": [
+        "S02",
+        "S08"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/zakatemas"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/kind"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F024",
+      "domain": "MET",
+      "source_name": "weight_gram",
+      "question": "Berat logam (gram)?",
+      "representation": "decimal",
+      "display_when": "asset.kind in GOLD,SILVER,OTHER_PRECIOUS_METAL",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "nonnegatif; emas tunggal murni",
+      "knowledge_ids": [
+        "MET02",
+        "MET03"
+      ],
+      "source_ids": [
+        "S02",
+        "S22"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/abudawud:1573"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/quantity"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F025",
+      "domain": "MET",
+      "source_name": "purity_fraction",
+      "question": "Kadar/kemurnian menurut sertifikat (jika diketahui)?",
+      "representation": "decimal 0..1/unknown",
+      "display_when": "asset.kind in GOLD,SILVER,OTHER_PRECIOUS_METAL",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "berat campuran tidak otomatis setara murni",
+      "knowledge_ids": [
+        "MET12"
+      ],
+      "source_ids": [
+        "S62",
+        "S16"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Emas-yang-Disimpan-atau-Dipakai/2499"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/metal/purity_fraction"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F026",
+      "domain": "MET",
+      "source_name": "daily_use",
+      "question": "Apakah perhiasan dipakai rutin, disimpan, atau barang dagangan?",
+      "representation": "enum",
+      "display_when": "asset.kind in GOLD,SILVER,OTHER_PRECIOUS_METAL",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "perhiasan wajar review; stok ke TRD",
+      "knowledge_ids": [
+        "MET13",
+        "TRD01"
+      ],
+      "source_ids": [
+        "S64",
+        "S15",
+        "S09"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Nisab-Zakat-Penghasilan%2C-Emas%2C-dan-Tabungan%3A-Panduan-Lengkap/2508",
+        "https://baznas.go.id/artikel-show/Menghitung-Zakat-Emas-dan-Perak-dengan-Mudah/2242",
+        "https://www.baznas.go.id/zakatperdagangan"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/metal/use_pattern"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F027",
+      "domain": "MET",
+      "source_name": "metal_valuation",
+      "question": "Nilai per jenis logam pada waktu yang sama",
+      "representation": "decimal + metadata",
+      "display_when": "mixed_metal_group or monetary_output_requested",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "agregasi nilai campuran; tidak jumlah gram beda logam",
+      "knowledge_ids": [
+        "MET05",
+        "GEN17"
+      ],
+      "source_ids": [
+        "S02",
+        "S45",
+        "S46",
+        "S62",
+        "S18"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265",
+        "https://baznas.go.id/artikel-show/Berapa-Zakat-Penghasilan-2%2C5-Persen-Simulasi-Perhitungan-dan-Gaji-Tahun-2026/2745",
+        "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/valuation"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F028",
+      "domain": "MON",
+      "source_name": "balance_entries",
+      "question": "Kas, saldo rekening/deposito/dompet digital per aset pada tanggal asesmen?",
+      "representation": "list ID + IDR",
+      "display_when": "asset.kind in CASH,BANK_BALANCE,DEPOSIT,EWALLET,SHARE,SUKUK,MUTUAL_FUND",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "owner/snapshot unik, internal transfer tidak rangkap",
+      "knowledge_ids": [
+        "MON01",
+        "MON10",
+        "XAS09"
+      ],
+      "source_ids": [
+        "S02",
+        "S17",
+        "S47",
+        "S32"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Apa-Saja-Harta-yang-Wajib-Dizakati-dalam-Zakat-Maal/2543",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/kind",
+        "/assets/*/quantity",
+        "/assets/*/valuation",
+        "/assets/*/snapshot_at"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F029",
+      "domain": "MON",
+      "source_name": "personal_debt",
+      "question": "Apakah ada utang pribadi relevan? Jumlah dan waktu jatuh tempo?",
+      "representation": "list/none/unknown",
+      "display_when": "asset.kind in CASH,BANK_BALANCE,DEPOSIT,EWALLET,SHARE,SUKUK,MUTUAL_FUND",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "jangan langsung mengurangi",
+      "knowledge_ids": [
+        "GEN19"
+      ],
+      "source_ids": [
+        "S47",
+        "S52"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://simbi.kemenag.go.id/tools/kalkulator-zakat"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/personal_debts/*/debts"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F030",
+      "domain": "MON",
+      "source_name": "instrument_kind",
+      "question": "Saham, sukuk, reksa dana, atau surat berharga lain?",
+      "representation": "enum",
+      "display_when": "asset.kind in SHARE,SUKUK,MUTUAL_FUND",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "jenis instrumen dan akad",
+      "knowledge_ids": [
+        "MON16",
+        "MON17"
+      ],
+      "source_ids": [
+        "S42",
+        "S59"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+        "https://hpt.muhammadiyah.or.id/wiki/putusan/tanfidz-fikih-zakat-kontemporer-2025"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/security/instrument_kind"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F031",
+      "domain": "MON",
+      "source_name": "holding_intent",
+      "question": "Trading atau investasi jangka panjang?",
+      "representation": "enum/unknown",
+      "display_when": "asset.kind == SHARE",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "tujuan menentukan metode",
+      "knowledge_ids": [
+        "MON11",
+        "MON12",
+        "MON13"
+      ],
+      "source_ids": [
+        "S42",
+        "S02"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/security/holding_intent"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F032",
+      "domain": "MON",
+      "source_name": "issuer_sector",
+      "question": "Sektor emiten?",
+      "representation": "enum/unknown",
+      "display_when": "asset.kind == SHARE",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "sumber bertanggal; sektor campuran review",
+      "knowledge_ids": [
+        "MON12",
+        "MON13",
+        "MON15"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/security/issuer_sector"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F033",
+      "domain": "MON",
+      "source_name": "sharia_evidence",
+      "question": "Bukti status syariah yang berlaku dan jenis saham?",
+      "representation": "reference/unknown",
+      "display_when": "asset.kind in SHARE,SUKUK,MUTUAL_FUND",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_SELECTS_REFERENCE_NOT_VALUE",
+      "validation": "bukan rasio OJK lama tanpa tanggal",
+      "knowledge_ids": [
+        "MON16"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/security/sharia_evidence_ids"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F034",
+      "domain": "MON",
+      "source_name": "share_quantity",
+      "question": "Jumlah lembar saham?",
+      "representation": "integer",
+      "display_when": "asset.kind == SHARE",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "nonnegatif; bukan lot tanpa konversi",
+      "knowledge_ids": [
+        "MON11"
+      ],
+      "source_ids": [
+        "S42",
+        "S02"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/security/share_quantity"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F035",
+      "domain": "MON",
+      "source_name": "market_price_share",
+      "question": "Harga pasar per lembar pada haul?",
+      "representation": "decimal + metadata",
+      "display_when": "asset.kind == SHARE and holding_intent == TRADING",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_SELECTS_REFERENCE_NOT_VALUE",
+      "validation": "jumlah lembar x harga, bukan harga beli",
+      "knowledge_ids": [
+        "MON11"
+      ],
+      "source_ids": [
+        "S42",
+        "S02"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/security/market_price_record_id"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F036",
+      "domain": "MON",
+      "source_name": "net_share_profit",
+      "question": "Keuntungan bersih yang benar-benar menjadi hak pemegang?",
+      "representation": "decimal + detail",
+      "display_when": "asset.kind == SHARE and holding_intent == LONG_TERM",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "dividen/laba/realized dipisah; definisi perlu kebijakan",
+      "knowledge_ids": [
+        "MON12"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/security/net_profit",
+        "/assets/*/security/profit_definition"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F037",
+      "domain": "MON",
+      "source_name": "issuer_coverage",
+      "question": "Apakah ada bukti zakat perusahaan mencakup saham dan periode ini?",
+      "representation": "enum + evidence",
+      "display_when": "asset.kind == SHARE",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "ya/no/unknown; cakupan tepat diperlukan",
+      "knowledge_ids": [
+        "MON14",
+        "XAS11"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/assets/*/security/issuer_coverage"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F038",
+      "domain": "TRD",
+      "source_name": "statement_mode",
+      "question": "Masukkan total aktiva lancar atau rincian komponen?",
+      "representation": "enum",
+      "display_when": "business.activity == TRADE or asset.purpose == RESALE",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "jangan menjumlah total dan komponen",
+      "knowledge_ids": [
+        "TRD07"
+      ],
+      "source_ids": [
+        "S02",
+        "S51"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/statements/*/mode"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F039",
+      "domain": "TRD",
+      "source_name": "cash_business",
+      "question": "Kas dan saldo usaha?",
+      "representation": "decimal IDR",
+      "display_when": "statement.mode == COMPONENTS",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "unik; bukan saldo pribadi",
+      "knowledge_ids": [
+        "TRD06"
+      ],
+      "source_ids": [
+        "S51",
+        "S58",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505",
+        "https://baznas.go.id/zakatperusahaan",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/statements/*/components/*/amount"
+      ],
+      "row_selector": "component.kind=CASH"
+    },
+    {
+      "field_id": "F040",
+      "domain": "TRD",
+      "source_name": "inventory",
+      "question": "Persediaan untuk diperjualbelikan (nilai dan tanggal)?",
+      "representation": "decimal + metadata",
+      "display_when": "statement.mode == COMPONENTS",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "bukan aset tetap penggunaan",
+      "knowledge_ids": [
+        "TRD06"
+      ],
+      "source_ids": [
+        "S51",
+        "S58",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505",
+        "https://baznas.go.id/zakatperusahaan",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/statements/*/components/*/amount",
+        "/statements/*/components/*/valuation_at"
+      ],
+      "row_selector": "component.kind=INVENTORY"
+    },
+    {
+      "field_id": "F041",
+      "domain": "TRD",
+      "source_name": "receivable",
+      "question": "Piutang lancar yang dapat ditagih, dan piutang diragukan?",
+      "representation": "list ID + amount + status",
+      "display_when": "statement.mode == COMPONENTS",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "status ragu-ragu review, tidak auto-nol",
+      "knowledge_ids": [
+        "TRD06"
+      ],
+      "source_ids": [
+        "S51",
+        "S58",
+        "S02"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505",
+        "https://baznas.go.id/zakatperusahaan",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/statements/*/components/*/amount",
+        "/statements/*/components/*/collectability"
+      ],
+      "row_selector": "component.kind=RECEIVABLE"
+    },
+    {
+      "field_id": "F042",
+      "domain": "TRD",
+      "source_name": "other_current_assets",
+      "question": "Aktiva lancar lain, bila ada?",
+      "representation": "list ID + value",
+      "display_when": "statement.mode == COMPONENTS",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "komponen unik",
+      "knowledge_ids": [
+        "TRD07"
+      ],
+      "source_ids": [
+        "S02",
+        "S51"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/statements/*/components/*/amount"
+      ],
+      "row_selector": "component.kind=OTHER_CURRENT"
+    },
+    {
+      "field_id": "F043",
+      "domain": "TRD",
+      "source_name": "current_liabilities",
+      "question": "Kewajiban usaha jangka pendek yang harus dibayar pada tanggal haul?",
+      "representation": "list ID + IDR + due date",
+      "display_when": "business.activity == TRADE or asset.purpose == RESALE",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "tidak mengurangi seluruh utang panjang/pribadi",
+      "knowledge_ids": [
+        "TRD08"
+      ],
+      "source_ids": [
+        "S02",
+        "S51"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/statements/*/current_liabilities"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F044",
+      "domain": "TRD",
+      "source_name": "fixed_assets",
+      "question": "Aset tetap untuk operasional atau untuk dijual?",
+      "representation": "list + purpose",
+      "display_when": "statement.mode == COMPONENTS",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "bukan persediaan jika dipakai",
+      "knowledge_ids": [
+        "TRD06",
+        "TRD01"
+      ],
+      "source_ids": [
+        "S51",
+        "S58",
+        "S02",
+        "S09"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505",
+        "https://baznas.go.id/zakatperusahaan",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://www.baznas.go.id/zakatperdagangan"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/statements/*/components/*/kind",
+        "/statements/*/components/*/amount"
+      ],
+      "row_selector": "component.kind in FIXED_OPERATIONAL,FIXED_FOR_SALE"
+    },
+    {
+      "field_id": "F045",
+      "domain": "TRD",
+      "source_name": "net_profit",
+      "question": "Laba bersih sebelum pajak/pembagian keuntungan (jika badan usaha)?",
+      "representation": "decimal + komponen",
+      "display_when": "policy_comparison_requests_company_profit_basis",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "alternatif MUI, bukan basis PMA",
+      "knowledge_ids": [
+        "TRD09"
+      ],
+      "source_ids": [
+        "S43",
+        "S02"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/537/HUKUM-ZAKAT-PERUSAHAAN.pdf",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/statements/*/net_profit_before_tax"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F046",
+      "domain": "AGR",
+      "source_name": "harvest_id_date",
+      "question": "ID, tanggal panen dan siapa pemilik hasil?",
+      "representation": "event + owner",
+      "display_when": "harvest_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "hindari gabungan panen/pemilik tanpa dasar",
+      "knowledge_ids": [
+        "AGR09"
+      ],
+      "source_ids": [
+        "S02",
+        "S23"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1483"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/harvests/*/harvest_id",
+        "/harvests/*/at",
+        "/harvests/*/owner"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F047",
+      "domain": "AGR",
+      "source_name": "commodity_unit",
+      "question": "Komoditas, bentuk (gabah/beras/dll), satuan?",
+      "representation": "enum",
+      "display_when": "harvest_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "non-gabah perlu P41",
+      "knowledge_ids": [
+        "AGR07"
+      ],
+      "source_ids": [
+        "S02",
+        "S61",
+        "S11"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Punya-Lahan-Pertanian-Ternyata-Wajib-Dizakatkan%2C-Begini-Caranya/1850",
+        "https://baznas.go.id/artikel-show/Pengertian-Wasaq-dalam-Zakat-Pertanian/242"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/harvests/*/commodity",
+        "/harvests/*/commodity_description",
+        "/harvests/*/quantity/unit"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F048",
+      "domain": "AGR",
+      "source_name": "harvest_quantity",
+      "question": "Jumlah hasil yang menjadi hak subjek?",
+      "representation": "decimal + unit",
+      "display_when": "harvest_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": ">=0; hak bagian diketahui",
+      "knowledge_ids": [
+        "AGR02",
+        "AGR09"
+      ],
+      "source_ids": [
+        "S02",
+        "S11",
+        "S23"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Pengertian-Wasaq-dalam-Zakat-Pertanian/242",
+        "https://sunnah.com/bukhari:1483"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/harvests/*/quantity/value"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F049",
+      "domain": "AGR",
+      "source_name": "irrigation",
+      "question": "Pengairan alami, berbiaya, campuran atau lainnya?",
+      "representation": "enum",
+      "display_when": "harvest_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "campuran/gratis kompleks review",
+      "knowledge_ids": [
+        "AGR08"
+      ],
+      "source_ids": [
+        "S02",
+        "S23",
+        "S61"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1483",
+        "https://baznas.go.id/artikel-show/Punya-Lahan-Pertanian-Ternyata-Wajib-Dizakatkan%2C-Begini-Caranya/1850"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/harvests/*/irrigation"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F050",
+      "domain": "AGR",
+      "source_name": "other_costs",
+      "question": "Apakah ada biaya perawatan/biaya yang hendak dikurangi?",
+      "representation": "list/none",
+      "display_when": "harvest_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "tidak mengurangi tanpa sumber",
+      "knowledge_ids": [
+        "AGR08"
+      ],
+      "source_ids": [
+        "S02",
+        "S23",
+        "S61"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1483",
+        "https://baznas.go.id/artikel-show/Punya-Lahan-Pertanian-Ternyata-Wajib-Dizakatkan%2C-Begini-Caranya/1850"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/harvests/*/costs"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F051",
+      "domain": "LIV",
+      "source_name": "species",
+      "question": "Spesies dan jumlah per kelompok ternak?",
+      "representation": "enum + integer",
+      "display_when": "herd_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "unta/sapi/kerbau/kuda/kambing; lain review",
+      "knowledge_ids": [
+        "LIV02",
+        "LIV12"
+      ],
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/herds/*/species",
+        "/herds/*/count"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F052",
+      "domain": "LIV",
+      "source_name": "husbandry",
+      "question": "Penggembalaan umum, kandang, campuran?",
+      "representation": "enum",
+      "display_when": "herd_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "kandang ke kandidat niaga; campuran review",
+      "knowledge_ids": [
+        "LIV12"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/herds/*/husbandry"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F053",
+      "domain": "LIV",
+      "source_name": "herd_history",
+      "question": "Riwayat jumlah dan hak ternak dalam periode?",
+      "representation": "event list",
+      "display_when": "herd_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "tidak minta haulSatisfied",
+      "knowledge_ids": [
+        "GEN16",
+        "LIV03"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S48",
+        "S03"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-dengan-Benar/2498",
+        "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/herds/*/history"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F054",
+      "domain": "LIV",
+      "source_name": "herd_purpose",
+      "question": "Dikembangbiakkan, dijual, bekerja, atau campuran?",
+      "representation": "enum",
+      "display_when": "herd_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "hewan kerja/campuran review",
+      "knowledge_ids": [
+        "LIV12"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/herds/*/purpose"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F055",
+      "domain": "FSH",
+      "source_name": "fishery_kind",
+      "question": "Budidaya atau tangkapan?",
+      "representation": "enum",
+      "display_when": "fishery_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "per event atau kontinu",
+      "knowledge_ids": [
+        "FSH01",
+        "FSH06"
+      ],
+      "source_ids": [
+        "S02",
+        "S53",
+        "S54"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Zakat-Perikanan%3A-Pengertian%2C-Nisab%2C-Haul%2C-dan-Cara-Menghitungnya/2017",
+        "https://garuda.kemdiktisaintek.go.id/documents/detail/3646131"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fisheries/*/kind"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F056",
+      "domain": "FSH",
+      "source_name": "yield_value",
+      "question": "Nilai hasil yang menjadi hak subjek?",
+      "representation": "decimal IDR",
+      "display_when": "fishery_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "sumber harga, tanggal panen",
+      "knowledge_ids": [
+        "FSH02",
+        "FSH06"
+      ],
+      "source_ids": [
+        "S02",
+        "S53",
+        "S54"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Zakat-Perikanan%3A-Pengertian%2C-Nisab%2C-Haul%2C-dan-Cara-Menghitungnya/2017",
+        "https://garuda.kemdiktisaintek.go.id/documents/detail/3646131"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fisheries/*/yield_valuation"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F057",
+      "domain": "FSH",
+      "source_name": "costs",
+      "question": "Biaya relevan yang terpisah dari nilai hasil?",
+      "representation": "list/none/unknown",
+      "display_when": "fishery_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "biaya material: konflik basis",
+      "knowledge_ids": [
+        "FSH05"
+      ],
+      "source_ids": [
+        "S02",
+        "S53"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Zakat-Perikanan%3A-Pengertian%2C-Nisab%2C-Haul%2C-dan-Cara-Menghitungnya/2017"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fisheries/*/costs"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F058",
+      "domain": "FSH",
+      "source_name": "event_scope",
+      "question": "Panen/tangkapan tunggal atau rangkaian?",
+      "representation": "enum + date",
+      "display_when": "fishery_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "kontinu: perlu definisi scope",
+      "knowledge_ids": [
+        "FSH06"
+      ],
+      "source_ids": [
+        "S02",
+        "S53",
+        "S54"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Zakat-Perikanan%3A-Pengertian%2C-Nisab%2C-Haul%2C-dan-Cara-Menghitungnya/2017",
+        "https://garuda.kemdiktisaintek.go.id/documents/detail/3646131"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/fisheries/*/event_scope",
+        "/fisheries/*/at"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F059",
+      "domain": "MIN",
+      "source_name": "extraction_right",
+      "question": "Hak dan izin hasil ekstraksi usaha diketahui?",
+      "representation": "evidence/unknown",
+      "display_when": "mining_record_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "jangan menyimpulkan hak dari lokasi",
+      "knowledge_ids": [
+        "MIN05"
+      ],
+      "source_ids": [
+        "S02",
+        "S55"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/mining_records/*/rights_status",
+        "/mining_records/*/rights_evidence_ids"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F060",
+      "domain": "MIN",
+      "source_name": "output_value",
+      "question": "Nilai hasil tambang milik subjek?",
+      "representation": "decimal IDR",
+      "display_when": "mining_record_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "sumber harga dan tanggal",
+      "knowledge_ids": [
+        "MIN02",
+        "MIN06"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/mining_records/*/output_valuation"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F061",
+      "domain": "MIN",
+      "source_name": "extraction_cost",
+      "question": "Biaya pengolahan/hak konsesi/biaya relevan?",
+      "representation": "list/none/unknown",
+      "display_when": "mining_record_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "biaya material review",
+      "knowledge_ids": [
+        "MIN06"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/mining_records/*/costs"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F062",
+      "domain": "MIN",
+      "source_name": "output_history",
+      "question": "Histori hasil dan kepemilikan hingga haul?",
+      "representation": "event list",
+      "display_when": "mining_record_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "haul PMA; perubahan kompleks review",
+      "knowledge_ids": [
+        "MIN03",
+        "GEN16"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S48"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-dengan-Benar/2498"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/mining_records/*/history"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F063",
+      "domain": "IND",
+      "source_name": "activity",
+      "question": "Produksi barang, jasa badan usaha, atau campuran?",
+      "representation": "enum",
+      "display_when": "business.activity in MANUFACTURING,BUSINESS_SERVICE,MIXED",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "campuran dan jasa pribadi dibedakan",
+      "knowledge_ids": [
+        "IND05",
+        "IND06"
+      ],
+      "source_ids": [
+        "S02",
+        "S43",
+        "S05",
+        "S04"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://fatwamui.com/storage/537/HUKUM-ZAKAT-PERUSAHAAN.pdf",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/businesses/*/activity"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F064",
+      "domain": "IND",
+      "source_name": "segment_statement",
+      "question": "Laporan per segmen barang/jasa?",
+      "representation": "list financial statements",
+      "display_when": "business.activity == MIXED",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "jangan menggabung jika basis/nisab berbeda",
+      "knowledge_ids": [
+        "IND06",
+        "TRD09"
+      ],
+      "source_ids": [
+        "S02",
+        "S04",
+        "S43"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+        "https://fatwamui.com/storage/537/HUKUM-ZAKAT-PERUSAHAAN.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/businesses/*/segments"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F065",
+      "domain": "INC",
+      "source_name": "income_events",
+      "question": "Setiap penerimaan: tanggal, jenis, bruto, sumber, ID?",
+      "representation": "event list",
+      "display_when": "income_event_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "THR/bonus tidak dihitung dua kali",
+      "knowledge_ids": [
+        "INC17"
+      ],
+      "source_ids": [
+        "S05",
+        "S39",
+        "S45"
+      ],
+      "source_urls": [
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+        "https://fatwamui.com/storage/459/Ijtima%27-Ulama-Tahun-2018-tentang-OBYEK-ZAKAT-PENGHASILAN.pdf",
+        "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/income_events"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F066",
+      "domain": "INC",
+      "source_name": "period",
+      "question": "Periode bulan/tahun dan kelengkapan ledger?",
+      "representation": "enum/date range",
+      "display_when": "income_event_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "bulan rendah bukan keputusan tahunan",
+      "knowledge_ids": [
+        "INC13"
+      ],
+      "source_ids": [
+        "S60",
+        "S05"
+      ],
+      "source_urls": [
+        "https://baznas.go.id/artikel-show/Panduan-Zakat-Penghasilan-Lengkap-untuk-Pemula-hingga-Profesional/2620",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/income_contexts/*/period"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F067",
+      "domain": "INC",
+      "source_name": "khm_parameter",
+      "question": "Acuan KHM/PTKZ resmi, jika menilai alternatif neto?",
+      "representation": "parameter ref/unknown",
+      "display_when": "policy_comparison_requests_net_income",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_SELECTS_REFERENCE_NOT_VALUE",
+      "validation": "bukan biaya bebas pengguna; P38 belum tersedia",
+      "knowledge_ids": [
+        "INC11"
+      ],
+      "source_ids": [
+        "S39"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/459/Ijtima%27-Ulama-Tahun-2018-tentang-OBYEK-ZAKAT-PENGHASILAN.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/income_contexts/*/khm_parameter_record_id"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F068",
+      "domain": "INC",
+      "source_name": "digital_activity",
+      "question": "Apakah penerimaan dari kreator digital? Jenis konten/sumber halal atau meragukan?",
+      "representation": "enum/unknown",
+      "display_when": "income_event.kind == DIGITAL_INCOME",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "khusus Ijtima 2024, campuran review",
+      "knowledge_ids": [
+        "INC14",
+        "INC16"
+      ],
+      "source_ids": [
+        "S44"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/644/ZAKAT-YOUTUBER%2C-SELEBGRAM-DAN-PELAKU-EKONOMI-KREATIF-DIGITAL-LAINNYA.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/income_events/*/digital_activity_description"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F069",
+      "domain": "INC",
+      "source_name": "calendar_constraint",
+      "question": "Tahun buku syamsiyah karena kesulitan penggunaan qamariyah?",
+      "representation": "evidence/unknown",
+      "display_when": "digital_profile_requests_solar_calendar",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "P36 khusus, tidak umum",
+      "knowledge_ids": [
+        "INC15"
+      ],
+      "source_ids": [
+        "S44"
+      ],
+      "source_urls": [
+        "https://fatwamui.com/storage/644/ZAKAT-YOUTUBER%2C-SELEBGRAM-DAN-PELAKU-EKONOMI-KREATIF-DIGITAL-LAINNYA.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/income_contexts/*/calendar_difficulty_claim",
+        "/income_contexts/*/calendar_difficulty_evidence_ids"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F070",
+      "domain": "RIK",
+      "source_name": "found_context",
+      "question": "Benda temuan: hilang modern, peninggalan lama, hasil tambang, atau belum jelas?",
+      "representation": "enum",
+      "display_when": "found_object_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "calon luqatah/rikaz/tambang, bukan status hak",
+      "knowledge_ids": [
+        "RIK05",
+        "MIN05"
+      ],
+      "source_ids": [
+        "S56",
+        "S14",
+        "S02",
+        "S55"
+      ],
+      "source_urls": [
+        "https://sunnah.com/bukhari:2436",
+        "https://baznas.go.id/artikel-show/Harta-Rikaz%3A-Pengertian%2C-Hukum%2C-dan-Ketentuan-Zakatnya/2104",
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/found_objects/*/context",
+        "/found_objects/*/context_description"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F071",
+      "domain": "RIK",
+      "source_name": "heritage_suspected",
+      "question": "Apakah ada dugaan cagar budaya?",
+      "representation": "true/false/unknown",
+      "display_when": "found_object_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "true/unknown => referral/review",
+      "knowledge_ids": [
+        "RIK06"
+      ],
+      "source_ids": [
+        "S55"
+      ],
+      "source_urls": [
+        "https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/found_objects/*/heritage_suspected"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F072",
+      "domain": "RIK",
+      "source_name": "legal_right_evidence",
+      "question": "Bukti hak/porsi yang ditetapkan otoritas?",
+      "representation": "evidence/unknown",
+      "display_when": "found_object_added",
+      "required_for_decision": "WHEN_BRANCH_ACTIVE; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "tanpa hak sah tidak final",
+      "knowledge_ids": [
+        "RIK07"
+      ],
+      "source_ids": [
+        "S02",
+        "S25",
+        "S55"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1499",
+        "https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/found_objects/*/legal_right_status",
+        "/found_objects/*/legal_right_evidence_ids"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F073",
+      "domain": "RIK",
+      "source_name": "legal_share_value",
+      "question": "Nilai porsi temuan yang menjadi hak sah?",
+      "representation": "decimal + valuation",
+      "display_when": "found_object.legal_right_status == DOCUMENTED",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "bukan nilai seluruh temuan tanpa hak",
+      "knowledge_ids": [
+        "RIK07"
+      ],
+      "source_ids": [
+        "S02",
+        "S25",
+        "S55"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://sunnah.com/bukhari:1499",
+        "https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/found_objects/*/legal_share_valuation"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F074",
+      "domain": "XAS",
+      "source_name": "event_link",
+      "question": "Apakah aset berasal dari penghasilan/transfer/hasil usaha lain?",
+      "representation": "IDs + event dates",
+      "display_when": "multiple_related_entities or scenario_requested",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "hubungan bukan pembebasan otomatis",
+      "knowledge_ids": [
+        "XAS09",
+        "XAS12"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S32",
+        "S05",
+        "S42"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+        "https://www.w3.org/TR/prov-o/",
+        "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+        "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "CASE_INPUT",
+      "pointer_templates": [
+        "/event_links"
+      ],
+      "row_selector": null
+    },
+    {
+      "field_id": "F075",
+      "domain": "XAS",
+      "source_name": "scenario_change",
+      "question": "Perubahan apa yang ingin disimulasikan?",
+      "representation": "property + old/new + date",
+      "display_when": "scenario_requested",
+      "required_for_decision": "CONDITIONAL_BY_CATEGORY_POLICY; UNKNOWN_OR_NULL_ALLOWED_AS_INCOMPLETE",
+      "input_authority": "USER_RAW_FACT",
+      "validation": "copy snapshot; parameter version cocok",
+      "knowledge_ids": [
+        "XAS13",
+        "XAS14"
+      ],
+      "source_ids": [
+        "S02",
+        "S18",
+        "S32",
+        "S28"
+      ],
+      "source_urls": [
+        "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "https://baznas.go.id/artikel-show/Dari-Nisab-hingga-Perhitungan%2C-Panduan-Menunaikan-Zakat-Mal/2746",
+        "https://www.w3.org/TR/prov-o/",
+        "https://www.w3.org/TR/owl2-direct-semantics/"
+      ],
+      "legacy_display_replaced": "Selalu jika modul aktif",
+      "notes": "Nilai ini fakta; kesimpulan nisab/haul/wajib dihitung sistem.",
+      "location_namespace": "SCENARIO_REQUEST",
+      "pointer_templates": [
+        "/changes"
+      ],
+      "row_selector": null
+    }
+  ],
+  "pointer_template_convention": "RFC6901-style paths with * for an array item. These are templates expanded by UI binding; not literal JSONPointer to an existing single element. Conditional filters in row_selector. REFERENCE_REGISTRY pointers refer to admin source registry, not public payload.",
+  "supplemental_fields": [
+    {
+      "field_id": "SF01",
+      "question": "Apakah beberapa baris ini bagian dari satu kejadian panen yang sama?",
+      "pointer_templates": [
+        "/harvests/*/harvest_group_event_id"
+      ],
+      "required_when": "Possible split event materially changes aggregation; otherwise optional.",
+      "reason": "Preserve one event identity without treating separate harvests as one obligation."
+    },
+    {
+      "field_id": "SF02",
+      "question": "Musim atau siklus panen mana yang dicatat?",
+      "pointer_templates": [
+        "/harvests/*/season_id"
+      ],
+      "required_when": "Event/season scope ambiguous; otherwise optional.",
+      "reason": "Season evidence alone does not establish legal aggregation."
+    },
+    {
+      "field_id": "SF03",
+      "question": "Kapan siklus operasi normal usaha ini berakhir menurut laporan?",
+      "pointer_templates": [
+        "/statements/*/normal_operating_cycle_end"
+      ],
+      "required_when": "Classification of current assets/liabilities depends materially on operating cycle; otherwise optional.",
+      "reason": "PMA1 definitions distinguish normal cycle from one-year heuristic; retain exact factual end date."
+    },
+    {
+      "field_id": "SF04",
+      "question": "Komponen mana saja yang dicakup oleh pernyataan kelengkapan ini?",
+      "pointer_templates": [
+        "/completeness_declarations/*/member_entity_ids",
+        "/completeness_declarations/*/scope_kind"
+      ],
+      "required_when": "Multi-item or ambiguous group scope; user confirms system-proposed raw membership.",
+      "reason": "Completeness must identify scope, not a global yes checkbox."
+    }
+  ]
+}

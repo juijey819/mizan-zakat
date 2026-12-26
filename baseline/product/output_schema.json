@@ -1,0 +1,1710 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zakat-kbr:schema:result:1.0",
+  "title": "Zakat KBR scoped result and provenance v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "artifact_kind": {
+      "enum": [
+        "ENGINE_RESULT",
+        "EXPECTED_OUTPUT_FIXTURE"
+      ]
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+    },
+    "case_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+    },
+    "execution_status": {
+      "enum": [
+        "SUCCESS",
+        "FAILED",
+        "NOT_RUN"
+      ]
+    },
+    "generated_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ontology_version": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "ruleset_version": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "parameter_dataset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+      }
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "profile_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+      }
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/context"
+      }
+    },
+    "classifications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/classification"
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assessment"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "reasoning_steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "passages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/passage"
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/parameter"
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/comparison"
+      }
+    },
+    "totals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "total_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          },
+          "kind": {
+            "enum": [
+              "COMPLETE_COMPATIBLE_TOTAL",
+              "KNOWN_SUBTOTAL"
+            ]
+          },
+          "member_calculation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            }
+          },
+          "excluded_assessment_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            }
+          },
+          "amount": {
+            "$ref": "#/$defs/measure"
+          },
+          "completeness": {
+            "enum": [
+              "COMPLETE",
+              "PARTIAL"
+            ]
+          },
+          "reasoning_step_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            }
+          }
+        },
+        "required": [
+          "total_id",
+          "kind",
+          "member_calculation_ids",
+          "excluded_assessment_ids",
+          "amount",
+          "completeness",
+          "reasoning_step_ids"
+        ]
+      }
+    },
+    "notice": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "follow_up_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          },
+          "scope_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          },
+          "category_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "field_path": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "why_needed": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "material_effect": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blocking_tasks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "question_id",
+          "scope_id",
+          "field_path",
+          "question",
+          "why_needed"
+        ]
+      }
+    },
+    "asset_relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "relationship_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "entity_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "causal_effect": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reasoning_step_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "relationship_id",
+          "kind",
+          "entity_ids",
+          "summary",
+          "causal_effect"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_kind",
+    "case_id",
+    "case_revision",
+    "run_id",
+    "execution_status",
+    "generated_at",
+    "ontology_version",
+    "ruleset_version",
+    "parameter_dataset_ids",
+    "input_hash",
+    "profile_ids",
+    "synthetic",
+    "contexts",
+    "classifications",
+    "assessments",
+    "issues",
+    "reasoning_steps",
+    "passages",
+    "parameters",
+    "comparisons",
+    "totals",
+    "notice"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "description": "String desimal nonnegatif kanonis, tanpa pemisah ribuan, exponent, NaN, Infinity, atau null. Field yang memang boleh kosong membungkus tipe ini dalam anyOf dengan null. Hasil yang belum dapat ditentukan tidak membuat final calculation; jangan mengisi measure.value dengan null atau0 sebagai pengganti unknown."
+    },
+    "signed_decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "description": "Desimal nonnegatif dalam representasi string kanonis, tanpa pemisah ribuan, exponent, NaN, atau Infinity. Backend Decimal; null berarti belum diketahui."
+        },
+        "unit": {
+          "enum": [
+            "IDR",
+            "G_GOLD",
+            "G_SILVER",
+            "KG_PADDY",
+            "KG_FOOD",
+            "L_FOOD",
+            "HEAD",
+            "SHARE",
+            "RATIO",
+            "UNKNOWN"
+          ]
+        },
+        "species": {
+          "anyOf": [
+            {
+              "enum": [
+                "GOAT",
+                "SHEEP",
+                "CATTLE",
+                "CAMEL",
+                "HORSE",
+                "BUFFALO"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qualifier": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "species",
+        "qualifier"
+      ]
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issue_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "MISSING",
+            "REVIEW",
+            "INFO"
+          ]
+        },
+        "field_pointers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "blocks_tasks": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "T1",
+              "T2",
+              "T3",
+              "T4"
+            ]
+          }
+        },
+        "required_action": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "source_passage_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "issue_id",
+        "code",
+        "severity",
+        "field_pointers",
+        "message",
+        "blocks_tasks",
+        "required_action",
+        "source_passage_ids"
+      ]
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "criterion_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "status": {
+          "enum": [
+            "SATISFIED",
+            "NOT_SATISFIED",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "CONFLICT"
+          ]
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/signed_measure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/measure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "reasoning_step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "criterion_id",
+        "status",
+        "basis",
+        "threshold",
+        "reason_codes",
+        "reasoning_step_ids"
+      ]
+    },
+    "calculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calculation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "kind": {
+          "enum": [
+            "ASSESSED_AMOUNT",
+            "NO_AMOUNT_DUE",
+            "CONDITIONAL_ESTIMATE",
+            "IN_KIND_DUE"
+          ]
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/signed_measure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+              "description": "Desimal nonnegatif dalam representasi string kanonis, tanpa pemisah ribuan, exponent, NaN, atau Infinity. Backend Decimal; null berarti belum diketahui."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "formula_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "raw_result": {
+          "$ref": "#/$defs/measure"
+        },
+        "display_result": {
+          "$ref": "#/$defs/measure"
+        },
+        "rounding_policy_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "parameter_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "reasoning_step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "previously_accounted": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/measure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remaining_payable": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/measure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "calculation_id",
+        "kind",
+        "basis",
+        "rate",
+        "formula_id",
+        "raw_result",
+        "display_result",
+        "rounding_policy_id",
+        "parameter_ids",
+        "reasoning_step_ids"
+      ]
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assessment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "assessment_context_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "category_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "category_policy_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "group_member_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "input_status": {
+          "enum": [
+            "VALID",
+            "INCOMPLETE",
+            "INVALID"
+          ]
+        },
+        "decision_status": {
+          "enum": [
+            "ESTABLISHED",
+            "NOT_ESTABLISHED",
+            "UNDETERMINED"
+          ]
+        },
+        "readiness": {
+          "enum": [
+            "EXECUTABLE",
+            "REVIEW_REQUIRED",
+            "UNSUPPORTED"
+          ]
+        },
+        "completeness": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL"
+          ]
+        },
+        "coverage_status": {
+          "enum": [
+            "NONE",
+            "CONFIRMED_SAME_OBLIGATION",
+            "UNVERIFIED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/criterion"
+          }
+        },
+        "calculations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/calculation"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "issue_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "reasoning_step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "statement": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "assessment_id",
+        "assessment_context_id",
+        "category_id",
+        "category_policy_id",
+        "group_member_ids",
+        "input_status",
+        "decision_status",
+        "readiness",
+        "completeness",
+        "coverage_status",
+        "criteria",
+        "calculations",
+        "reason_codes",
+        "issue_ids",
+        "reasoning_step_ids",
+        "statement"
+      ]
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "classification_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "assessment_context_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "classified_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "candidate_category_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "selected_category_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "UNIQUE",
+            "AMBIGUOUS",
+            "UNCLASSIFIED"
+          ]
+        },
+        "reasoning_step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facts_used": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "consequences": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disposition": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recommended_branch": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alternatives_considered": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "follow_up_needed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "required": [
+        "classification_id",
+        "assessment_context_id",
+        "classified_entity_ids",
+        "candidate_category_ids",
+        "selected_category_id",
+        "status",
+        "reasoning_step_ids"
+      ]
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "kind": {
+          "enum": [
+            "OWL_ENTAILMENT",
+            "RULE_FIRING",
+            "SWRL_SUPPORT_WITNESS",
+            "VALIDATION",
+            "POLICY_SELECTION",
+            "AGGREGATION",
+            "CALCULATION",
+            "TEMPORAL_EVALUATION",
+            "SCENARIO_COMPARISON",
+            "DECISION_COMBINATION"
+          ]
+        },
+        "execution_state": {
+          "enum": [
+            "EXECUTED",
+            "EXPECTED_NOT_RUN"
+          ]
+        },
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "axiom_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "input_fact_pointers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "input_step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "output_statement": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "parameter_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "source_passage_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "evidence_basis": {
+          "enum": [
+            "ENGINE_EVENT",
+            "VERIFIED_ENTAILMENT",
+            "INSTRUMENTED_OPERATION",
+            "SWRL_SUPPORT_WITNESS",
+            "EXPECTED_FIXTURE"
+          ]
+        },
+        "engine_evidence_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "witness": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "rule_id": {
+                  "$ref": "#/$defs/id"
+                },
+                "run_id": {
+                  "$ref": "#/$defs/id"
+                },
+                "variable_bindings": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "antecedent_fact_ids": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/id"
+                  }
+                },
+                "head_assertion_ids": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/id"
+                  }
+                },
+                "checked_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "checker_version": {
+                  "type": "string"
+                },
+                "interpretation": {
+                  "const": "Verified supporting rule match; not chronological firing claim"
+                }
+              },
+              "required": [
+                "rule_id",
+                "run_id",
+                "variable_bindings",
+                "antecedent_fact_ids",
+                "head_assertion_ids",
+                "checked_at",
+                "checker_version",
+                "interpretation"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "step_id",
+        "kind",
+        "execution_state",
+        "rule_ids",
+        "axiom_ids",
+        "input_fact_pointers",
+        "input_step_ids",
+        "output_statement",
+        "parameter_ids",
+        "source_passage_ids",
+        "evidence_basis",
+        "engine_evidence_ref",
+        "witness"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "SWRL_SUPPORT_WITNESS"
+              },
+              "execution_state": {
+                "const": "EXECUTED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "witness": {
+                "type": "object"
+              },
+              "evidence_basis": {
+                "const": "SWRL_SUPPORT_WITNESS"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "RULE_FIRING"
+              },
+              "execution_state": {
+                "const": "EXECUTED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "engine_evidence_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_basis": {
+                "const": "ENGINE_EVENT"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "passage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "passage_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "locator": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "version_label": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "evidence_role": {
+          "enum": [
+            "LEGAL_BASIS",
+            "RELIGIOUS_BASIS",
+            "OPERATIONAL_GUIDANCE",
+            "MODELING_DECISION",
+            "PARAMETER",
+            "TECHNICAL_STANDARD"
+          ]
+        },
+        "paraphrase": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification_status": {
+          "enum": [
+            "VERIFIED_PRIMARY",
+            "VERIFIED_OFFICIAL_SUMMARY",
+            "PENDING_PRIMARY",
+            "TEST_FIXTURE"
+          ]
+        },
+        "retrieved_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "passage_id",
+        "source_id",
+        "title",
+        "url",
+        "locator",
+        "version_label",
+        "evidence_role",
+        "paraphrase",
+        "retrieved_at",
+        "content_hash",
+        "verification_status"
+      ]
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parameter_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "IDR",
+                "G_GOLD",
+                "G_SILVER",
+                "KG_PADDY",
+                "KG_FOOD",
+                "L_FOOD",
+                "HEAD",
+                "SHARE",
+                "RATIO",
+                "GRAM",
+                "KILOGRAM",
+                "LITRE",
+                "ONE",
+                "HIJRI_CALENDAR_MONTH",
+                "ISO8601_DATETIME",
+                "UNKNOWN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "jurisdiction_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "category_scope_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "passage_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "value_datetime": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_series": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/decimal"
+                  },
+                  "source_record_id": {
+                    "$ref": "#/$defs/id"
+                  }
+                },
+                "required": [
+                  "at",
+                  "value",
+                  "source_record_id"
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "external_record_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "registry_unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "IDR",
+                "GRAM",
+                "KILOGRAM",
+                "LITRE",
+                "HEAD",
+                "ONE",
+                "HIJRI_CALENDAR_MONTH",
+                "ISO8601_DATETIME"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commodity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "per_unit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activation_state": {
+          "enum": [
+            "STATIC",
+            "LIVE_REQUIRED",
+            "CONDITIONAL_REVIEW",
+            "HISTORICAL_ONLY"
+          ]
+        },
+        "valid_from_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date_precision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "availability_reason": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "parameter_id",
+        "dataset_id",
+        "name",
+        "value",
+        "unit",
+        "valid_from",
+        "valid_to",
+        "jurisdiction_id",
+        "category_scope_ids",
+        "passage_ids",
+        "synthetic",
+        "value_datetime",
+        "value_series",
+        "external_record_id",
+        "registry_unit",
+        "commodity",
+        "per_unit",
+        "activation_state",
+        "valid_from_date",
+        "valid_to_date",
+        "date_precision",
+        "availability_reason"
+      ],
+      "description": "Snapshot of a used OR explicitly reviewed parameter. Preserve type, physical unit, commodity/per-unit and original precision. A null validity or value must not be fabricated; final calculation gate evaluates activation/scope. This metadata projection can show held parameters without enabling them."
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assessment_context_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "profile_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "profile_version": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "assessment_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "jurisdiction_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "assessment_context_id",
+        "subject_id",
+        "profile_id",
+        "profile_version",
+        "period_start",
+        "period_end",
+        "assessment_at",
+        "jurisdiction_id",
+        "scenario_id"
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "comparison_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "baseline_assessment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "alternative_assessment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "comparable": {
+          "type": "boolean"
+        },
+        "comparison_kind": {
+          "enum": [
+            "FACT_CHANGE",
+            "PARAMETER_SENSITIVITY",
+            "POLICY_COMPARISON"
+          ]
+        },
+        "change_summary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "baseline_statement": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "alternative_statement": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                },
+                "unit": {
+                  "enum": [
+                    "IDR",
+                    "G_GOLD",
+                    "G_SILVER",
+                    "KG_PADDY",
+                    "KG_FOOD",
+                    "L_FOOD",
+                    "HEAD",
+                    "SHARE",
+                    "RATIO",
+                    "UNKNOWN"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "unit"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "reasoning_step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "comparison_id",
+        "baseline_assessment_id",
+        "alternative_assessment_id",
+        "comparable",
+        "comparison_kind",
+        "change_summary",
+        "baseline_statement",
+        "alternative_statement",
+        "delta",
+        "reason_codes",
+        "reasoning_step_ids"
+      ]
+    },
+    "signed_measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/signed_decimal"
+        },
+        "unit": {
+          "enum": [
+            "IDR",
+            "G_GOLD",
+            "G_SILVER",
+            "KG_PADDY",
+            "KG_FOOD",
+            "L_FOOD",
+            "HEAD",
+            "SHARE",
+            "RATIO",
+            "UNKNOWN"
+          ]
+        },
+        "species": {
+          "anyOf": [
+            {
+              "enum": [
+                "GOAT",
+                "SHEEP",
+                "CATTLE",
+                "CAMEL",
+                "HORSE",
+                "BUFFALO"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qualifier": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "species",
+        "qualifier"
+      ],
+      "description": "Allows negative derived net basis or loss; does not permit negative zakat due."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "artifact_kind": {
+            "const": "EXPECTED_OUTPUT_FIXTURE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution_status": {
+            "const": "NOT_RUN"
+          },
+          "generated_at": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_kind": {
+            "const": "ENGINE_RESULT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution_status": {
+            "enum": [
+              "SUCCESS",
+              "FAILED"
+            ]
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  ]
+}

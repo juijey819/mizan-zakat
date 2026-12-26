@@ -1,0 +1,309 @@
+{
+  "version": "1.0",
+  "description": "Independent competency and UAT test suite (UAT-01 through UAT-20) grounded in Indonesian zakat regulations and domain validation.",
+  "cases": [
+    {
+      "uat_id": "UAT-01",
+      "title": "Ordinary mid-month salary (SK BAZNAS 15/2026)",
+      "module": "INC",
+      "task": "T3",
+      "ui_inputs": {
+        "date": "2026-12-14",
+        "muslim": "TRUE",
+        "age": "ADULT",
+        "profile": "profile_ID_MAIN_v1",
+        "items": [
+          {
+            "module": "INC",
+            "label": "Gaji bulanan",
+            "kind": "SALARY",
+            "amount": "10.000.000",
+            "receipt_status": "RECEIVED",
+            "received": "2026-12-14",
+            "complete": "TRUE"
+          }
+        ]
+      },
+      "expected": {
+        "category": "income",
+        "decision_status": "ESTABLISHED",
+        "amount_value": "250000.000",
+        "unit": "IDR",
+        "nisab": "7640144",
+        "rate": "0.025",
+        "issues_absent": ["INCOME_PERIOD_REQUIRED"]
+      }
+    },
+    {
+      "uat_id": "UAT-02",
+      "title": "Salary Rp6M + bonus Rp2M within single income assessment",
+      "module": "INC",
+      "task": "T4",
+      "ui_inputs": {
+        "date": "2026-12-14",
+        "muslim": "TRUE",
+        "age": "ADULT",
+        "profile": "profile_ID_MAIN_v1",
+        "items": [
+          {
+            "module": "INC",
+            "label": "Gaji bulanan",
+            "kind": "SALARY",
+            "amount": "6.000.000",
+            "receipt_status": "RECEIVED",
+            "received": "2026-12-14",
+            "complete": "TRUE"
+          }
+        ]
+      },
+      "alternative": {
+        "date": "2026-12-14",
+        "muslim": "TRUE",
+        "age": "ADULT",
+        "profile": "profile_ID_MAIN_v1",
+        "items": [
+          {
+            "module": "INC",
+            "label": "Gaji bulanan",
+            "kind": "SALARY",
+            "amount": "6.000.000",
+            "receipt_status": "RECEIVED",
+            "received": "2026-12-14",
+            "complete": "TRUE"
+          },
+          {
+            "module": "INC",
+            "label": "Bonus proyek",
+            "kind": "BONUS",
+            "amount": "2.000.000",
+            "receipt_status": "RECEIVED",
+            "received": "2026-12-14",
+            "complete": "TRUE"
+          }
+        ]
+      },
+      "expected": {
+        "baseline_status": "UNDETERMINED",
+        "alternative_status": "ESTABLISHED",
+        "alternative_basis": "8000000",
+        "alternative_amount": "200000.000"
+      }
+    },
+    {
+      "uat_id": "UAT-03",
+      "title": "Irregular freelance income below monthly nisab (Rp4M + Rp2M)",
+      "module": "INC",
+      "task": "T3",
+      "ui_inputs": {
+        "date": "2026-12-14",
+        "muslim": "TRUE",
+        "age": "ADULT",
+        "profile": "profile_ID_MAIN_v1",
+        "items": [
+          {
+            "module": "INC",
+            "label": "Proyek freelance 1",
+            "kind": "PROFESSIONAL_FEE",
+            "amount": "4.000.000",
+            "receipt_status": "RECEIVED",
+            "received": "2026-12-05",
+            "complete": "TRUE"
+          },
+          {
+            "module": "INC",
+            "label": "Proyek freelance 2",
+            "kind": "PROFESSIONAL_FEE",
+            "amount": "2.000.000",
+            "receipt_status": "RECEIVED",
+            "received": "2026-12-12",
+            "complete": "TRUE"
+          }
+        ]
+      },
+      "expected": {
+        "decision_status": "UNDETERMINED",
+        "must_not_exempt_annually": true,
+        "must_have_follow_up": true
+      }
+    },
+    {
+      "uat_id": "UAT-04",
+      "title": "Income boundaries (at/below/above nisab, expected, previously_accounted, 2025 historical)",
+      "module": "INC",
+      "subcases": [
+        {"id": "at_nisab", "amount": "7640144", "date": "2026-12-14", "expected_status": "ESTABLISHED", "expected_zakat": "191003.600"},
+        {"id": "below_1rp", "amount": "7640143", "date": "2026-12-14", "expected_status": "UNDETERMINED"},
+        {"id": "above_1rp", "amount": "7640145", "date": "2026-12-14", "expected_status": "ESTABLISHED", "expected_zakat": "191003.625"},
+        {"id": "expected_only", "amount": "10000000", "receipt_status": "EXPECTED", "date": "2026-12-14", "expected_status": "UNDETERMINED"},
+        {"id": "prior_paid", "amount": "10000000", "previously_accounted": "150000", "date": "2026-12-14", "expected_status": "ESTABLISHED", "expected_remaining": "100000.000"},
+        {"id": "hist_2025", "amount": "7200000", "date": "2025-11-20", "profile": "profile_ID_BAZNAS_2025_v1", "expected_status": "ESTABLISHED", "expected_zakat": "180000.000"}
+      ]
+    },
+    {
+      "uat_id": "UAT-05",
+      "title": "Gold bars (savings) vs worn daily jewelry",
+      "module": "MET",
+      "subcases": [
+        {"id": "gold_bar_90g_24k", "kind": "GOLD", "amount": "90", "purity": "1", "purpose": "SAVING", "held": "2025-01-01", "continuous": "TRUE", "complete": "TRUE", "expected_status": "ESTABLISHED", "expected_zakat": "2.250"},
+        {"id": "gold_18k_100g_below_nisab", "kind": "GOLD", "amount": "100", "purity": "0.75", "purpose": "SAVING", "held": "2025-01-01", "continuous": "TRUE", "complete": "TRUE", "expected_status": "NOT_ESTABLISHED"},
+        {"id": "gold_jewelry_daily_use", "kind": "GOLD", "amount": "100", "purity": "0.9", "purpose": "DAILY_USE", "held": "2025-01-01", "continuous": "TRUE", "complete": "TRUE", "expected_status": "UNDETERMINED", "expected_issue": "METAL_REVIEW"}
+      ]
+    },
+    {
+      "uat_id": "UAT-06",
+      "title": "Gold savings 60g vs resale inventory 40g",
+      "module": "MET",
+      "expected": {
+        "saving_60g_category": "gold",
+        "resale_40g_category": "trade",
+        "saving_60g_status": "NOT_ESTABLISHED"
+      }
+    },
+    {
+      "uat_id": "UAT-07",
+      "title": "Savings Rp150M haul stability vs drop below nisab vs missing history",
+      "module": "MON",
+      "expected": {
+        "always_above_status": "ESTABLISHED",
+        "always_above_zakat": "3750000.000",
+        "dropped_below_reset_status": "NOT_ESTABLISHED",
+        "missing_history_status": "UNDETERMINED"
+      }
+    },
+    {
+      "uat_id": "UAT-08",
+      "title": "Entrusted funds Rp20M in Rp150M savings + internal account transfers",
+      "module": "MON",
+      "expected": {
+        "adjusted_personal_basis": "130000000",
+        "internal_transfer_excluded": true,
+        "relationships": ["EMBEDDED_CUSTODY_DEDUCTION", "INTERNAL_TRANSFER_NON_INCOME"]
+      }
+    },
+    {
+      "uat_id": "UAT-09",
+      "title": "Stocks: trading vs long-term productive sector vs issuer coverage vs unsupported sukuk",
+      "module": "MON",
+      "subcases": [
+        {"id": "trading", "intent": "TRADING", "sector": "TRADE", "amount": "200000000", "expected_status": "ESTABLISHED", "expected_zakat": "5000000.000"},
+        {"id": "longterm_no_profit", "intent": "LONG_TERM", "sector": "INDUSTRY", "amount": "200000000", "expected_status": "UNDETERMINED", "expected_issue": "SHARE_METHOD_REVIEW"},
+        {"id": "longterm_with_profit", "intent": "LONG_TERM", "sector": "INDUSTRY", "net_profit": "200000000", "expected_status": "ESTABLISHED", "expected_zakat": "5000000.000"},
+        {"id": "sukuk_unsupported", "kind": "SUKUK", "expected_status": "UNDETERMINED", "expected_issue": "UNSUPPORTED"}
+      ]
+    },
+    {
+      "uat_id": "UAT-10",
+      "title": "Business and trade with balance-sheet components (excluding fixed equipment)",
+      "module": "TRD",
+      "expected": {
+        "category": "trade",
+        "operational_equipment_excluded": true,
+        "decision_status": "ESTABLISHED"
+      }
+    },
+    {
+      "uat_id": "UAT-11",
+      "title": "Agriculture: rain-fed 10%, paid irrigation 5%, mixed irrigation review, below threshold 652 kg",
+      "module": "AGR",
+      "subcases": [
+        {"id": "rain_653", "amount": "653", "irrigation": "NATURAL_ONLY", "expected_zakat": "65.3"},
+        {"id": "paid_1000", "amount": "1000", "irrigation": "PAID_ONLY", "expected_zakat": "50"},
+        {"id": "mixed_review", "amount": "1000", "irrigation": "MIXED", "expected_issue": "IRRIGATION_REVIEW"},
+        {"id": "below_652", "amount": "652", "irrigation": "NATURAL_ONLY", "expected_status": "NOT_ESTABLISHED", "expected_zakat": "0"}
+      ]
+    },
+    {
+      "uat_id": "UAT-12",
+      "title": "Livestock: 40 goats (1 goat), 39 goats (not due), stall-fed/resale classification",
+      "module": "LIV",
+      "subcases": [
+        {"id": "goat_40", "amount": "40", "husbandry": "PUBLIC_GRAZING", "purpose": "BREEDING", "expected_zakat": "1", "unit": "HEAD"},
+        {"id": "goat_39", "amount": "39", "husbandry": "PUBLIC_GRAZING", "purpose": "BREEDING", "expected_status": "NOT_ESTABLISHED"},
+        {"id": "goat_resale_trade", "amount": "40", "purpose": "RESALE", "expected_category": "trade"}
+      ]
+    },
+    {
+      "uat_id": "UAT-13",
+      "title": "Zakat Fitrah: single person & family dependents (2.5 kg PMA / 3.5 L / 2.7 kg MUI alt)",
+      "module": "FIT",
+      "expected": {
+        "self_only_kg": "2.5",
+        "self_plus_2_dependents_kg": "7.5",
+        "mui_alt_self_plus_2_kg": "8.1",
+        "idr_unverified_review": "FITRAH_TARIFF_UNVERIFIED"
+      }
+    },
+    {
+      "uat_id": "UAT-14",
+      "title": "Fishery: capture vs aquaculture",
+      "module": "FSH",
+      "expected": {
+        "capture_established_zakat": "5000000.000",
+        "aquaculture_established_zakat": "5000000.000"
+      }
+    },
+    {
+      "uat_id": "UAT-15",
+      "title": "Mining: documented mining output vs disputed rights",
+      "module": "MIN",
+      "expected": {
+        "documented_zakat": "7500000.000",
+        "disputed_issue": "MINING_RIGHTS_REVIEW"
+      }
+    },
+    {
+      "uat_id": "UAT-16",
+      "title": "Industry: manufacturing net current assets excluding fixed machinery",
+      "module": "IND",
+      "expected": {
+        "category": "industrialGoods",
+        "operational_excluded": true,
+        "established_zakat": "7500000.000"
+      }
+    },
+    {
+      "uat_id": "UAT-17",
+      "title": "Rikaz and found property discovery circumstances",
+      "module": "RIK",
+      "subcases": [
+        {"id": "buried_treasure_own_land", "context": "OLD_DEPOSIT", "heritage": "FALSE", "rights": "DOCUMENTED", "expected_category": "rikaz", "expected_rate": "0.2", "expected_zakat": "10000000.0"},
+        {"id": "modern_lost_luqatah", "context": "MODERN_LOST_ITEM", "expected_issue": "LUQATAH_NO_RIKAZ", "expected_no_amount": true},
+        {"id": "mineral_on_site", "context": "MINING_OUTPUT", "expected_must_not_be_rikaz_20": true},
+        {"id": "heritage_suspected", "context": "OLD_DEPOSIT", "heritage": "TRUE", "expected_issue": "RIKAZ_RIGHT_OR_HERITAGE_REVIEW"}
+      ]
+    },
+    {
+      "uat_id": "UAT-18",
+      "title": "Master competency case (8 holdings, partial established Rp250k + relationships + follow-ups)",
+      "module": "MENYELURUH",
+      "expected": {
+        "income_established": "250000.000",
+        "gold_saving_60g_status": "NOT_ESTABLISHED",
+        "custody_status": "NOT_ESTABLISHED",
+        "money_savings_status": "UNDETERMINED",
+        "trade_gold_40g_status": "UNDETERMINED",
+        "securities_status": "UNDETERMINED",
+        "must_not_fabricate_grand_total": true
+      }
+    },
+    {
+      "uat_id": "UAT-19",
+      "title": "Counterfactual T4 isolation tests",
+      "module": "T4",
+      "expected": {
+        "bonus_received_delta": "750000.000",
+        "baseline_unmodified": true
+      }
+    },
+    {
+      "uat_id": "UAT-20",
+      "title": "Invalid, incomplete, negative, and conflicting inputs",
+      "module": "ERROR_HANDLING",
+      "expected": {
+        "negative_rejected": "NEGATIVE_OR_INVALID_NUMBER",
+        "missing_amount_undetermined": true,
+        "incomplete_group_isolated_from_valid_group": true
+      }
+    }
+  ]
+}

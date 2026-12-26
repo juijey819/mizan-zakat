@@ -1,0 +1,158 @@
+[
+  {
+    "module": "AGR",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "65.3",
+        "unit": "KG_PADDY",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "FIT",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "2.5",
+        "unit": "KG_FOOD",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "INC",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "250000.000",
+        "unit": "IDR",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "MET",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "2.125",
+        "unit": "G_GOLD",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "MON",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "2500000.000",
+        "unit": "IDR",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "TRD",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "2500000.000",
+        "unit": "IDR",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "IND",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "2500000.000",
+        "unit": "IDR",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "LIV",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "1",
+        "unit": "HEAD",
+        "species": "GOAT",
+        "qualifier": "LB30/1.0.0; umur tidak disebutkan pada baris; jenis kelamin tidak disebutkan pada baris"
+      }
+    ]
+  },
+  {
+    "module": "FSH",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "2500000.000",
+        "unit": "IDR",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "MIN",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "2500000.000",
+        "unit": "IDR",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "RIK",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "20000000.0",
+        "unit": "IDR",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "CORP",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "2500000.000",
+        "unit": "IDR",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  },
+  {
+    "module": "SHARE",
+    "decision": "ESTABLISHED",
+    "amounts": [
+      {
+        "value": "2500000.000",
+        "unit": "IDR",
+        "species": null,
+        "qualifier": null
+      }
+    ]
+  }
+]

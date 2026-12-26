@@ -1,0 +1,19 @@
+@prefix z: <https://example.org/ahaf/zakat#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+z:ContextShape a sh:NodeShape ; sh:targetClass z:AssessmentContext ;
+ sh:property [ sh:path z:contextSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class z:Subject ] ;
+ sh:property [ sh:path z:contextStandard ; sh:minCount 1 ; sh:maxCount 1 ; sh:class z:StandardProfile ] ;
+ sh:property [ sh:path z:contextPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class z:AssessmentPeriod ] .
+z:AssessmentShape a sh:NodeShape ; sh:targetClass z:ZakatAssessment ;
+ sh:property [ sh:path z:assessmentContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class z:AssessmentContext ] .
+z:EvaluationShape a sh:NodeShape ; sh:targetClass z:CriterionEvaluation ;
+ sh:property [ sh:path z:evaluationOfAssessment ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path z:criterionStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( z:met z:notMet z:notRequired z:unknown z:criterionConflict ) ] .
+z:ObligationOutputShape a sh:NodeShape ; sh:targetClass z:ObligationAssessment ;
+ sh:property [ sh:path z:decisionStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( z:decisionEstablished z:decisionNotEstablished z:decisionUndetermined ) ] .
+z:SnapshotShape a sh:NodeShape ; sh:targetClass z:AssetSnapshot ;
+ sh:property [ sh:path z:snapshotOf ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path z:metalMassGram ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path z:purityFraction ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .

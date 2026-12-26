@@ -1,0 +1,60 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix z: <https://example.org/ahaf/zakat#> .
+
+z:demoCalculation a owl:NamedIndividual,
+        z:CalculationAssessment ;
+    z:assessmentContext z:demoContext ;
+    z:basedOnObligation z:demoObligation ;
+    z:readinessStatus z:readinessExecutable .
+
+z:demoEvaluation a owl:NamedIndividual,
+        z:CriterionEvaluation ;
+    z:criterionStatus z:met ;
+    z:evaluationOfAssessment z:demoObligation .
+
+z:demoSnapshot a owl:NamedIndividual,
+        z:AssetSnapshot ;
+    z:snapshotOf z:demoAsset .
+
+z:demoStep a owl:NamedIndividual,
+        z:ReasoningStep ;
+    z:usesRule z:demoRule .
+
+z:demoAsset a owl:NamedIndividual,
+        z:GoldAsset .
+
+z:demoPassage a owl:NamedIndividual,
+        z:SourcePassage ;
+    z:passageOf z:demoSource ;
+    z:sourceLocator "2.3 Satisfaction in an Interpretation" .
+
+z:demoPeriod a owl:NamedIndividual,
+        z:AssessmentPeriod .
+
+z:demoProfile a owl:NamedIndividual,
+        z:StandardProfile .
+
+z:demoRule a owl:NamedIndividual,
+        z:KnowledgeRule ;
+    z:citesPassage z:demoPassage .
+
+z:demoSource a owl:NamedIndividual,
+        z:KnowledgeSource ;
+    z:sourceTitle "Synthetic technical fixture: OWL semantics" ;
+    z:sourceURL "https://www.w3.org/TR/owl2-direct-semantics/"^^xsd:anyURI .
+
+z:demoSubject a owl:NamedIndividual,
+        z:Person .
+
+z:demoContext a owl:NamedIndividual,
+        z:AssessmentContext ;
+    z:contextPeriod z:demoPeriod ;
+    z:contextStandard z:demoProfile ;
+    z:contextSubject z:demoSubject .
+
+z:demoObligation a owl:NamedIndividual,
+        z:ObligationAssessment ;
+    z:assessmentContext z:demoContext ;
+    z:decisionStatus z:decisionEstablished .
+

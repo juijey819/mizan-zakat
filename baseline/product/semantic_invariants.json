@@ -1,0 +1,180 @@
+{
+  "version": "1.0",
+  "invariants": [
+    {
+      "id": "INV01",
+      "requirement": "Final income/wealth decision belongs to context(subject,period,profile,categoryPolicy); never Person or Asset global status.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV02",
+      "requirement": "Unknown/null != false/zero. Schema VALID != decision input VALID; SHACL/backend checks complete domain facts.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV03",
+      "requirement": "decision ESTABLISHED requires all mandatory T2 criteria SATISFIED or category-explicit NOT_APPLICABLE and no issue blocking the chosen T2 proof. An amount/conversion issue blocking onlyT3 does not revoke independently establishedT2; final calculation still requires T3gates.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV04",
+      "requirement": "decision NOT_ESTABLISHED requires at least one conclusively failed mandatory criterion whose failed status cannot be repaired by missing same-scope items; unknown other facts may not invalidate that proof. Negative nisab requires complete aggregation scope.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV05",
+      "requirement": "readiness REVIEW_REQUIRED or UNSUPPORTED cannot return an unqualified final amount for the affected calculation branch. It does not alone force decision UNDETERMINED: inspect blocks_tasks; T2alreadyproven can remainESTABLISHED if onlyT3blocked. Optional CONDITIONAL_ESTIMATE carries profile assumptions and is excluded from complete totals.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV06",
+      "requirement": "execution FAILED cannot become NOT_ESTABLISHED or amount0.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV07",
+      "requirement": "scope/owner/time identities unique. Identical duplicate record canonicalized with audit; conflicting duplicates invalidate affected scope.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV08",
+      "requirement": "Entity references must resolve within authorized case/context or pinned published reference registry; client cannot resolve arbitrary filesystem/URL.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV09",
+      "requirement": "Compare and aggregate only compatible units/currencies/valuation instants/categoryPolicy groups. No sum of grams of distinct metals or units without explicit conversion.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV10",
+      "requirement": "Nisab threshold is inclusive (>=) where source says reaches threshold; rate applies to selected basis per formula, not excess unless source specifically states otherwise.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV11",
+      "requirement": "Parameters require matching category, time range [validFrom,validTo), region hierarchy explicitly allowed, policy version, purity basis and units. Multiple equal-priority matches are conflict, not last-wins.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV12",
+      "requirement": "Backend uses decimal exact arithmetic. Round only final presentation using named policy; do not let display rounding change threshold test. Preserve raw values and units.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV13",
+      "requirement": "Lifecycle state of source is separate from legal hierarchy. An amendment replaces only specified passage/category and date scope.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV14",
+      "requirement": "Published artifacts immutable per version. A run pins input, ontology, rule, policy, parameter, source manifest, engine/config versions and source hashes if archived.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV15",
+      "requirement": "Scenario always new snapshot and inference graph. No reuse of mutable inference output. Delta only after explicit comparability test; changed profile displayed as policy comparison.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV16",
+      "requirement": "Every rule claim as executed must have actual engine event or verified operation evidence. Related bibliography and planned rules cannot become execution trace.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV17",
+      "requirement": "Each derived conclusion connects to facts/previous steps and rule or axiom identifiers. Sources have locator, version, role and verification status; quotation length controlled.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV18",
+      "requirement": "SHACL/payload errors are not ontology inconsistency; consistency check is not a proof of religious validity. Reports label each gate separately.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV19",
+      "requirement": "SWRL receives only selected context-scoped named records; no creating anonymous new cases as substitute for backend context creation.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV20",
+      "requirement": "Coverage by company is independent of obligation existence. Mark same obligation only with subject,asset,period,scope evidence; no blanket waiver or extra payment validation task.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV21",
+      "requirement": "A portfolio total requires complete inventory, compatible measurement, no unresolved overlap, no held branch, and no duplicate covered obligation. Otherwise only known subtotals by unit/scope.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV22",
+      "requirement": "Conditional question hidden in UI may still be required by changed classification. Reclassification reruns completeness, never assumes hidden field false.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV23",
+      "requirement": "Public users may edit own raw facts and choose approved profiles/scenarios, never source verification, rule activation, official price, or law statuses.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV24",
+      "requirement": "Source-lawfulness classification requiring expert interpretation is not solved by trusting an unqualified checkbox; disputed/mixed sources trigger component split/review and self-report is labeled.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV25",
+      "requirement": "No names, NIK, bank account numbers, credentials or precise GPS required; use pseudonymous subject/entity IDs. Raw financial data and religion not logged by default.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV26",
+      "requirement": "Date-times preserve timezone/precision. Hijri duration must use versioned calendar conversion policy; no universal354/365 day substitution. Exact uncertain cutoff asks clarification/refers.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV27",
+      "requirement": "A minority/guardian role affects who reports/acts; do not infer no zakat from age alone without CategoryPolicy source.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV28",
+      "requirement": "Aggregate ownership fraction applied exactly once, and flag quantity_scope to avoid double prorating already-owned quantities.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV29",
+      "requirement": "Draft/fixture source verification cannot pass public readiness. Verified citations do not imply direct expert validation.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV30",
+      "requirement": "Case ledger declaration is user assertion, not proof of completeness. Report decision as under supplied facts/profile, preserve evidence strength without fabricated certainty percentage.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV31",
+      "requirement": "For complete interval minimum evidence: balance unit/currency, members, owner, period, price and maximum-threshold registry align. minBalance>=maxThreshold is sufficient for nisab continuity only; minBalance<maxThreshold is inconclusive without simultaneous observations. Gaps or boundary disagreement remain incomplete.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV32",
+      "requirement": "Policy effectivity is selected from explicit applicability metadata. SKBAZNAS15/2026 starts21Feb2026; do not invent Jan1 effectivity from title2026. Annual income period crossing enactment requires a documented period-applicability rule or review; do not prorate or treat retroactive automatically.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV33",
+      "requirement": "Below nisab proof with complete group basis can conclude NOT_ESTABLISHED while haul is absent because missing haul cannot reverse failed nisab. Never demand irrelevant fields simply to fill every form. Missing possible group members can reverse basis, so that branch stays UNDETERMINED.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV34",
+      "requirement": "Input validator compares share/purity fractions as Decimal and enforces0..1; negative financial assets rejected, signed net derived bases allowed. Ownership fraction applied once relative to quantity_scope.",
+      "verification": "ENGINE_TEST_PENDING"
+    },
+    {
+      "id": "INV35",
+      "requirement": "Date/source roles distinct: retrieved_at, issued_at, effective_from, valid_to, assessment_at, valuation_at, period_start/end. Issuance year or retrieval date cannot replace legal/parameter applicability.",
+      "verification": "ENGINE_TEST_PENDING"
+    }
+  ]
+}

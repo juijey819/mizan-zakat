@@ -1,0 +1,4030 @@
+{
+  "note": "An empty explicit test link is not zero required testing. Task-level tests and per-rule test obligations still apply. IDs denote design linkage, not actual runtime firing.",
+  "rules": [
+    {
+      "rule_id": "R001",
+      "domain": "GEN",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "GEN01"
+      ],
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_locator": "GEN01: Pasal 1; Pasal 1 angka 1,4",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_SUBJECT_PERSON",
+        "SW_SUBJECT_ENTITY"
+      ],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Classify candidate subject only; individual Muslim or business Muslim ownership evidenced. Do not infer obligation.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R002",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN03"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ],
+      "source_locator": "GEN03: Pasal 2(2) a-b",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R002_OWNERSHIP",
+        "SW_R002_LAWFUL"
+      ],
+      "legacy_cases": [],
+      "competency_questions": [
+        "CQ04"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Set basic asset eligibility MET only when ownership FULL and lawfulness LAWFUL are explicit for this assessment component. Subject eligibility is a separate necessary criterion.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R003",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN03",
+        "GEN14",
+        "GEN20"
+      ],
+      "source_ids": [
+        "S02",
+        "S08",
+        "S37",
+        "S41",
+        "S44",
+        "S63"
+      ],
+      "source_locator": "GEN03: Pasal 2(2) a-b | GEN14: PMA Pasal 2(2)a; Fatwa 67 Kedua; syarat emas | GEN20: PMA Pasal 2(2)b; Fatwa 13/2011 Pertama 1-4; Ijtima 2024 C angka 2 khusus digital",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Known third-party ownership or unlawful component excludes that component; preserve facts and reason. Unknown does not fail eligibility. Recompute remaining group.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R004",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN04"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "GEN04: Pasal 2(2)c; 28(1)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R004"
+      ],
+      "legacy_cases": [
+        "TC07",
+        "TC08",
+        "TC12",
+        "TC13",
+        "TC15",
+        "TC16",
+        "TC19",
+        "TC20",
+        "TC22",
+        "TC25",
+        "TC42",
+        "TC43",
+        "TC51",
+        "TC52",
+        "TC65",
+        "TC68",
+        "TC73"
+      ],
+      "competency_questions": [
+        "CQ05"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "If nisab required and compatible units/profile/date and complete base >= threshold, criterion=MET. Equality qualifies.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R005",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN04"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "GEN04: Pasal 2(2)c; 28(1)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R005"
+      ],
+      "legacy_cases": [
+        "TC09",
+        "TC24",
+        "TC28",
+        "TC51",
+        "TC52",
+        "TC66",
+        "TC81"
+      ],
+      "competency_questions": [
+        "CQ05"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "If nisab required and complete compatible group base < threshold, criterion=NOT_MET. Incomplete account list cannot establish this negative.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R006",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN05",
+        "GEN15",
+        "GEN16"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S48",
+        "S62"
+      ],
+      "source_locator": "GEN05: Pasal 1 angka 7; 2(2)d | GEN15: Bagian haul dan fluktuasi; syarat 4; contoh tabungan | GEN16: Pasal 1 angka 7; panduan saldo",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R006"
+      ],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Time service derives anniversary and category-specific temporal proof. Set MET only with sufficient evidence; mere purchase date is insufficient for a continuity policy.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R007",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN05"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "GEN05: Pasal 1 angka 7; 2(2)d",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R007"
+      ],
+      "legacy_cases": [
+        "TC10",
+        "TC39",
+        "TC69"
+      ],
+      "competency_questions": [
+        "CQ06"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "If reliable timeline proves no full required interval, NOT_MET; missing timeline is UNKNOWN. Do not project future obligation as already due.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R008",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN06"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ],
+      "source_locator": "GEN06: Pasal 2(3)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R008"
+      ],
+      "legacy_cases": [
+        "TC22",
+        "TC37"
+      ],
+      "competency_questions": [
+        "CQ04"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Set haul NOT_APPLICABLE only for the explicit PMA exceptions and applicable profile. MUI digital/shares sector-specific profiles require their own temporal choice.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R009",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN01",
+        "GEN03",
+        "GEN04",
+        "GEN05",
+        "GEN06",
+        "XAS16"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S28",
+        "S31",
+        "S32",
+        "S37"
+      ],
+      "source_locator": "GEN01: Pasal 1; Pasal 1 angka 1,4 | GEN03: Pasal 2(2) a-b | GEN04: Pasal 2(2)c; 28(1) | GEN05: Pasal 1 angka 7; 2(2)d | GEN06: Pasal 2(3) | XAS16: Direct Semantics; SHACL; PROV-O",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R009_SET_1",
+        "SW_R009_SET_2",
+        "SW_R009_SET_3",
+        "SW_R009_SET_4"
+      ],
+      "legacy_cases": [
+        "TC07",
+        "TC08",
+        "TC12",
+        "TC13",
+        "TC15",
+        "TC19",
+        "TC22",
+        "TC46",
+        "TC65",
+        "TC73"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "T2 finalizer requires all T2-mandatory criteria SATISFIED (or justified NOT_APPLICABLE), resolved classification, and complete evidence/parameters required by the chosen T2 proof. Filter closed validation issues by blocks_tasks and proof relevance: no issue may block that T2 proof. Complete T3 calculation inputs are not a T2 requirement when the T2 proof is independent; a T3-only cash conversion issue must not revoke ESTABLISHED. Final amount generation remains subject to its separate T3 gates.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R010",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN03",
+        "GEN04",
+        "GEN05"
+      ],
+      "source_ids": [
+        "S02",
+        "S37"
+      ],
+      "source_locator": "GEN03: Pasal 2(2) a-b | GEN04: Pasal 2(2)c; 28(1) | GEN05: Pasal 1 angka 7; 2(2)d",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R010_REQUIRED_FAILURE"
+      ],
+      "legacy_cases": [
+        "TC09",
+        "TC10",
+        "TC39"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "A proven necessary-condition failure yields NOT_ESTABLISHED_FOR_SCOPE. Other missing facts may coexist if unable to change the failure; below-nisab requires complete group.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R011",
+      "domain": "FIT",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "FIT01",
+        "FIT07"
+      ],
+      "source_ids": [
+        "S02",
+        "S21"
+      ],
+      "source_locator": "FIT01: Pasal 1 angka 3; hadis 1503 | FIT07: Hadis 1503",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "OWL_CLASSIFICATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC01"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Create fitrah assessment candidates per unique person; user actor/household is not the obligated-person count.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R012",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "FIT02",
+        "FIT08",
+        "FIT09",
+        "FIT11",
+        "FIT14"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40",
+        "S49",
+        "S50"
+      ],
+      "source_locator": "FIT02: Pasal 2(4) | FIT08: Kedua 1; Pasal 2(4) | FIT09: Kedua 1; penjelasan keluarga | FIT11: Bayi; waktu wajib; Kedua 1 | FIT14: Kedua 1; Pasal 2(4)",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R009_SET_4"
+      ],
+      "legacy_cases": [
+        "TC01"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Establish fitrah only when person/time/responsibility and adequate surplus criteria all evidenced; use R085–R090.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R013",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "FIT02"
+      ],
+      "source_ids": [
+        "S02",
+        "S07"
+      ],
+      "source_locator": "FIT02: Pasal 2(4)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC05"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "If known resources <= relevant basic needs, surplus criterion NOT_MET; no claim household member count was automatically invalid.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R014",
+      "domain": "FIT",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "FIT03",
+        "FIT06",
+        "FIT12"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40"
+      ],
+      "source_locator": "FIT03: PMA Pasal 30(1); BAZNAS; MUI 65 Kedua 3 | FIT06: Pasal 30(1); pedoman fitrah | FIT12: Kedua 3; Pasal 30; SK 14 dirujuk",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC01"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "If mass chosen and fitrah eligibility established, quantity=count(unique eligible persons)*P28; MUI alternate separately usesP37.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R015",
+      "domain": "FIT",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "FIT03",
+        "FIT06"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40"
+      ],
+      "source_locator": "FIT03: PMA Pasal 30(1); BAZNAS; MUI 65 Kedua 3 | FIT06: Pasal 30(1); pedoman fitrah",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC02"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "If volume chosen, quantity=count(unique eligible persons)*P29. Never add kilograms and litres or treat them as measured physical equality.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R016",
+      "domain": "FIT",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "FIT04",
+        "FIT05",
+        "FIT06"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40"
+      ],
+      "source_locator": "FIT04: Pasal 3(2),30(2)-(3); MUI 65 Kedua 4-6 | FIT05: SK 14/2026 menurut halaman resmi | FIT06: Pasal 30(1); pedoman fitrah",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC03",
+        "TC04"
+      ],
+      "competency_questions": [
+        "CQ08"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "If money chosen, multiply count by valid matching tariff. No automatic national fallback50,000 for local institutions.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R017",
+      "domain": "MET",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "MET01",
+        "MET10"
+      ],
+      "source_ids": [
+        "S02",
+        "S08",
+        "S16"
+      ],
+      "source_locator": "MET01: Pasal 1 angka 8,4-6 | MET10: Emas yang wajib dizakati",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R017"
+      ],
+      "legacy_cases": [
+        "TC07"
+      ],
+      "competency_questions": [
+        "CQ01"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Gold stored/investment classifies MET candidate. Gold inventory for resale also has material type but resolves assessment scope toTRD.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R018",
+      "domain": "MET",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "MET01"
+      ],
+      "source_ids": [
+        "S02",
+        "S08"
+      ],
+      "source_locator": "MET01: Pasal 1 angka 8,4-6",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R018_SILVER",
+        "SW_R018_OTHER"
+      ],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Silver/other precious metal generates MET candidate, subject to purpose resolution and eligibility.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R019",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MET02"
+      ],
+      "source_ids": [
+        "S02",
+        "S22"
+      ],
+      "source_locator": "MET02: Pasal 4; hadis 1573",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC07",
+        "TC08",
+        "TC09",
+        "TC51",
+        "TC65",
+        "TC66"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Only eligible pure stored gold in a single-metal group: threshold85g. Otherwise do not force mass85g onto gross alloy mass.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R020",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MET03"
+      ],
+      "source_ids": [
+        "S02",
+        "S22"
+      ],
+      "source_locator": "MET03: Pasal 5; hadis 1573",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC12"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Only eligible silver in a single-metal group: threshold595g; required haul and ownership remain separate.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R021",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MET04",
+        "MET05"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "MET04: Pasal 6 | MET05: Pasal 7(2)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC13"
+      ],
+      "competency_questions": [
+        "CQ11"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Mixed distinct metals/other metal underPMA7(2): sum unique eligible values; compare to85*compatible gold price. All valuations use same date/currency.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R022",
+      "domain": "MET",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "MET02",
+        "MET03",
+        "MET04",
+        "MET07"
+      ],
+      "source_ids": [
+        "S02",
+        "S08",
+        "S22"
+      ],
+      "source_locator": "MET02: Pasal 4; hadis 1573 | MET03: Pasal 5; hadis 1573 | MET04: Pasal 6 | MET07: Pasal 4-5",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC07",
+        "TC08",
+        "TC12",
+        "TC13",
+        "TC65"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "If established, amount=eligible base*0.025 on full base. Return gram or currency consistent with selected base, never excess-over-nisab-only.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R023",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MET08",
+        "MET09"
+      ],
+      "source_ids": [
+        "S15",
+        "S16",
+        "S18"
+      ],
+      "source_locator": "MET08: Bagian perhiasan | MET09: Bagian nisab; buyback",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC14",
+        "TC67"
+      ],
+      "competency_questions": [
+        "CQ07"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Personal-use jewellery or unresolved alloy method yields REVIEW_REQUIRED; classification/physical facts still returned. This guard must be active.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R024",
+      "domain": "MON",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "MON01"
+      ],
+      "source_ids": [
+        "S02",
+        "S17"
+      ],
+      "source_locator": "MON01: Pasal 1 angka 9; bagian uang",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R024"
+      ],
+      "legacy_cases": [
+        "TC15"
+      ],
+      "competency_questions": [
+        "CQ01"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Cash, bank/e-money balances and deposits generate money candidates only if rights belong to subject; third-party deposits excluded.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R025",
+      "domain": "MON",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "MON03"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "MON03: Pasal 9",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R025"
+      ],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Recognize security candidate; this classification does not supply a generic valuation method for every instrument.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R026",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MON02",
+        "MON03",
+        "MON04"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "MON02: Pasal 8 | MON03: Pasal 9 | MON04: Pasal 10(2)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC15",
+        "TC16",
+        "TC68"
+      ],
+      "competency_questions": [
+        "CQ11"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Pool capital-basis money/securities only when selected methods are compatible; net-profit shares are separate; deduplicate and then compare85*gold_price.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R027",
+      "domain": "MON",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "MON02",
+        "MON06"
+      ],
+      "source_ids": [
+        "S02",
+        "S18"
+      ],
+      "source_locator": "MON02: Pasal 8 | MON06: Pasal 8,10",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC15",
+        "TC68",
+        "TC73"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "If established, amount=money_base*0.025. Base excludes known unlawful interest and duplicate components.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R028",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MON07",
+        "MON08",
+        "MON11",
+        "MON12",
+        "MON13",
+        "MON14",
+        "MON16"
+      ],
+      "source_ids": [
+        "S02",
+        "S12",
+        "S13",
+        "S42",
+        "S65"
+      ],
+      "source_locator": "MON07: Pasal 9; artikel saham; MUI 2021 C 3-4 | MON08: Paragraf nisab dan formula | MON11: C 4a; Pasal 9-12 | MON12: C 4b(1) | MON13: C 4b(2)-(3) | MON14: C 3a-c | MON16: C 2a-e",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC17"
+      ],
+      "competency_questions": [
+        "CQ07"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Missing resolvable facts=>NEEDS_INPUT; methodological conflict=>REVIEW_REQUIRED; unsupported product method=>UNSUPPORTED. Never turn these into zero.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R029",
+      "domain": "TRD",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "TRD01"
+      ],
+      "source_ids": [
+        "S09"
+      ],
+      "source_locator": "TRD01: Definisi harta niaga",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R029"
+      ],
+      "legacy_cases": [],
+      "competency_questions": [
+        "CQ01"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Business inventory held for resale/profit generatesTRD candidate. Personal assets merely capable of sale are insufficient.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R030",
+      "domain": "TRD",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "TRD02",
+        "GEN08",
+        "GEN09",
+        "TRD06",
+        "TRD07",
+        "TRD08"
+      ],
+      "source_ids": [
+        "S02",
+        "S09",
+        "S51",
+        "S58"
+      ],
+      "source_locator": "TRD02: Pasal 12 | GEN08: Pasal 1 angka 11 | GEN09: Pasal 1 angka 12 | TRD06: Komponen; ketentuan harta; Pasal 12 | TRD07: Pasal 12; formula artikel | TRD08: Pasal 1 angka 12,12; komponen",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC19",
+        "TC20",
+        "TC40",
+        "TC41",
+        "TC100"
+      ],
+      "competency_questions": [
+        "CQ09"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "net_base=current_assets_total-eligible_current_liabilities; retain signed difference for explanation; no negative zakat output.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R031",
+      "domain": "TRD",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "TRD03"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "TRD03: Pasal 11,13",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC19",
+        "TC20",
+        "TC52",
+        "TC79"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Trade threshold=85*valid gold price;income2026fixedthreshold is forbidden in this slot.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R032",
+      "domain": "TRD",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "TRD02",
+        "TRD03"
+      ],
+      "source_ids": [
+        "S02",
+        "S09"
+      ],
+      "source_locator": "TRD02: Pasal 12 | TRD03: Pasal 11,13",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC19",
+        "TC79"
+      ],
+      "competency_questions": [
+        "CQ09"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Established trade amount=net_trade_base*0.025. If net_base<threshold with complete group, scoped not-established.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R033",
+      "domain": "AGR",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "AGR01"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "AGR01: Pasal 1 angka 13; 15",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R033"
+      ],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Agriculture/plantation/forestry produce createsAGR candidate; resale of bought produce belongsTRD.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R034",
+      "domain": "AGR",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "AGR02"
+      ],
+      "source_ids": [
+        "S02",
+        "S11"
+      ],
+      "source_locator": "AGR02: Pasal 14(1)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC22",
+        "TC24",
+        "TC25"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Direct comparable paddy kg uses threshold653kg. Rice and another commodity require sourced conversion, not the same numeric threshold.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R035",
+      "domain": "AGR",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "AGR03"
+      ],
+      "source_ids": [
+        "S02",
+        "S23"
+      ],
+      "source_locator": "AGR03: Pasal 14(2)-(3); hadis 1483",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R035"
+      ],
+      "legacy_cases": [
+        "TC22",
+        "TC25"
+      ],
+      "competency_questions": [
+        "CQ08"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Exclusive rain-fed and no unresolved maintenance-rate issue selects0.10.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R036",
+      "domain": "AGR",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "AGR03"
+      ],
+      "source_ids": [
+        "S02",
+        "S23"
+      ],
+      "source_locator": "AGR03: Pasal 14(2)-(3); hadis 1483",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R036"
+      ],
+      "legacy_cases": [
+        "TC23"
+      ],
+      "competency_questions": [
+        "CQ08"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Exclusive paid irrigation with unambiguous maintenance selects0.05; natural free irrigation and mixed modes go toR038.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R037",
+      "domain": "AGR",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "AGR05"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "AGR05: Pasal 14",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC22",
+        "TC23",
+        "TC25",
+        "TC84"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Established harvest due=full eligible harvest base*selected single rate, for the same harvest scope.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R038",
+      "domain": "AGR",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "AGR02",
+        "AGR06"
+      ],
+      "source_ids": [
+        "S02",
+        "S11"
+      ],
+      "source_locator": "AGR02: Pasal 14(1) | AGR06: Contoh panen dan Pasal 14",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC26",
+        "TC85",
+        "TC86"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Mixed/free-irrigation ambiguity or absent commodity conversion=>REVIEW_REQUIRED/NEEDS_INPUT according to cause; no invented7.5% default.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R039",
+      "domain": "LIV",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "LIV01",
+        "LIV02"
+      ],
+      "source_ids": [
+        "S02",
+        "S03"
+      ],
+      "source_locator": "LIV01: Pasal 16 | LIV02: Pasal 17; lampiran",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R039"
+      ],
+      "legacy_cases": [
+        "TC28",
+        "TC29"
+      ],
+      "competency_questions": [
+        "CQ01"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Recognized species genuinely pastured on public grazing generatesLIV candidate; unsupported species remain recognized but no table fabricated.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R040",
+      "domain": "LIV",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "LIV01",
+        "TRD05"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "LIV01: Pasal 16 | TRD05: Pasal 16(2)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R040"
+      ],
+      "legacy_cases": [
+        "TC27"
+      ],
+      "competency_questions": [
+        "CQ01"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Caged animals underPMA16(2) routeTRD candidate; require business/ownership facts before obligation. Never assess a household pet as trade solely because caged.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R041",
+      "domain": "LIV",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "LIV03",
+        "LIV04",
+        "LIV05"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S24"
+      ],
+      "source_locator": "LIV03: Pasal 18; lampiran 2015 | LIV04: Lampiran hlm 4 | LIV05: Lampiran hlm 6",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC28",
+        "TC29",
+        "TC32"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Use species threshold5/30/40 when applicable. Cattle threshold recognition can be determined while due-package remains review; horse normative conflict blocks final obligation.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R042",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "LIV04",
+        "LIV05"
+      ],
+      "source_ids": [
+        "S03",
+        "S24"
+      ],
+      "source_locator": "LIV04: Lampiran hlm 4 | LIV05: Lampiran hlm 6",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC29",
+        "TC30",
+        "TC31",
+        "TC32",
+        "TC33",
+        "TC89"
+      ],
+      "competency_questions": [
+        "CQ08",
+        "CQ10"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "If exactly one applicable verified band and no normative conflict, return structured package species/sex/age/count. Multiple/no bands is a control result, never nearest-band rounding.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R043",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "LIV06",
+        "LIV07",
+        "LIV08",
+        "LIV09",
+        "LIV11"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S10",
+        "S24",
+        "S57"
+      ],
+      "source_locator": "LIV06: Lampiran hlm 5; tabel sapi BAZNAS | LIV07: Lampiran hlm 5 | LIV08: Pasal 17; lampiran hlm 5 | LIV09: Hadis 1576; lampiran hlm 5 | LIV11: Lampiran hlm 4; Bukhari 1454",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC34",
+        "TC35",
+        "TC36",
+        "TC95"
+      ],
+      "competency_questions": [
+        "CQ07",
+        "CQ10"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Exact120cattle/horses and any conflicted band =>REVIEW_REQUIRED with table locator; do not patch to121 or infer from next row.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R044",
+      "domain": "FSH",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "FSH01"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "FSH01: Pasal 19(1)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R044"
+      ],
+      "legacy_cases": [
+        "TC37"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Aquaculture or fishing catch generateFSH; not automatically salary/professional income.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R045",
+      "domain": "FSH",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "FSH02",
+        "FSH03"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "FSH02: Pasal 19(2)-(3) | FSH03: Pasal 2(3),20",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC37"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "For a defined event and resolved base, threshold85*gold_price, no haul inPMA scope.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R046",
+      "domain": "FSH",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "FSH04",
+        "FSH05",
+        "FSH06",
+        "FSH02"
+      ],
+      "source_ids": [
+        "S02",
+        "S53",
+        "S54"
+      ],
+      "source_locator": "FSH04: Pasal 19 | FSH05: Pasal 19-20; pengertian | FSH06: Pasal 19-20; artikel; abstrak | FSH02: Pasal 19(2)-(3)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC37"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Only established unambiguous selected base gets amount=base*0.025. Alternative estimates must have separate kindCONDITIONAL_ESTIMATE and cannot setESTABLISHED.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R047",
+      "domain": "MIN",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "MIN01"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "MIN01: Pasal 1 angka 15; 21(3)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R047"
+      ],
+      "legacy_cases": [
+        "TC38"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Lawful extraction activity with subject rights generatesMIN; mining is not rikaz discovery.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R048",
+      "domain": "MIN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MIN02",
+        "MIN03"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "MIN02: Pasal 21(1)-(2) | MIN03: Pasal 22",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC38"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Threshold85*gold_price and haul criterion perPMA22; merely reaching threshold does not satisfyhaul.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R049",
+      "domain": "MIN",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "MIN02",
+        "MIN03",
+        "MIN06"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "MIN02: Pasal 21(1)-(2) | MIN03: Pasal 22 | MIN06: Pasal 2,21-22",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC38"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Only established unambiguous mining base gets amount=base*0.025. Material disputed costs block final nominal.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R050",
+      "domain": "IND",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "IND01"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "IND01: Pasal 1 angka 16; 23",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R050"
+      ],
+      "legacy_cases": [
+        "TC40"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Business production goods generatesIND-goods; household sale and employee wage are distinct.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R051",
+      "domain": "IND",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "IND01"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "IND01: Pasal 1 angka 16; 23",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R051"
+      ],
+      "legacy_cases": [
+        "TC41"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Business production services generatesIND-services; individual professional receipts generateINC instead.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R052",
+      "domain": "IND",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "IND02",
+        "IND04"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "IND02: Pasal 23(1) | IND04: Pasal 23(3),24,25",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC40"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "IND-goods threshold85*gold_price; same base logic asR030, no duplicateTRD charge for the same scope.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R053",
+      "domain": "IND",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "IND03",
+        "IND04"
+      ],
+      "source_ids": [
+        "S02",
+        "S04"
+      ],
+      "source_locator": "IND03: Pasal 23(2); perubahan hanya 26(1) | IND04: Pasal 23(3),24,25",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC41",
+        "TC100"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "IND-services threshold653*compatible paddy price perPMA23(2); do not replace by85g based on amendment26(1).",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R054",
+      "domain": "IND",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "IND04"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "IND04: Pasal 23(3),24,25",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC40",
+        "TC41",
+        "TC100"
+      ],
+      "competency_questions": [
+        "CQ09"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Established industry amount=net_current_base*0.025 after applicable branch threshold andhaul.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R055",
+      "domain": "INC",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "INC01"
+      ],
+      "source_ids": [
+        "S05",
+        "S35",
+        "S36"
+      ],
+      "source_locator": "INC01: Fatwa 3/2003 bagian definisi",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R055"
+      ],
+      "legacy_cases": [],
+      "competency_questions": [
+        "CQ02"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Salary/honorarium/professional lawful receipt to individual generatesINC; bank transfers between self accounts do not.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R056",
+      "domain": "INC",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "INC08"
+      ],
+      "source_ids": [
+        "S19",
+        "S44"
+      ],
+      "source_locator": "INC08: Ijtima 2024 C 1-2",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC45"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Recognize digital income and attach specific MUI 2024 review/selection route; generic income rule cannot silently erase digital temporal conditions.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R057",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "INC06",
+        "INC12",
+        "INC17",
+        "INC13"
+      ],
+      "source_ids": [
+        "KA_SK15_2026",
+        "S05",
+        "S06",
+        "S18",
+        "S39",
+        "S45",
+        "S46",
+        "S60"
+      ],
+      "source_locator": "INC06: Pengumuman 24 Feb; SK 15/2026 | INC12: Objek bruto; bagian nisab 2026 | INC17: Definisi; C 1-2; objek bruto | INC13: Bagian nisab; Ketiga angka 2",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC42"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Sum unique lawfulgross receipts in full selected year; if matchingSK15/2026selected and effective assessment date, compare91,681,728.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R058",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "INC06",
+        "INC12",
+        "INC13"
+      ],
+      "source_ids": [
+        "KA_SK15_2026",
+        "S05",
+        "S06",
+        "S18",
+        "S45",
+        "S46",
+        "S60"
+      ],
+      "source_locator": "INC06: Pengumuman 24 Feb; SK 15/2026 | INC12: Objek bruto; bagian nisab 2026 | INC13: Bagian nisab; Ketiga angka 2",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC43"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Monthly gross matching2026profile compare7,640,144. Below monthly threshold says only this monthly scope, and activates annual-check prompt.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R059",
+      "domain": "INC",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "INC02",
+        "INC11",
+        "INC12",
+        "INC15"
+      ],
+      "source_ids": [
+        "KA_SK15_2026",
+        "S04",
+        "S05",
+        "S39",
+        "S44",
+        "S45",
+        "S46"
+      ],
+      "source_locator": "INC02: Pasal 26; Fatwa Kedua/Keempat | INC11: C 3-8, PDF hlm 7-8 | INC12: Objek bruto; bagian nisab 2026 | INC15: C 1e, PDF hlm 4",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC42",
+        "TC43"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Established chosen-period income amount=grossbase*0.025. Annual assessment cannot be added to included monthly assessments as separate liability.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R060",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "INC05"
+      ],
+      "source_ids": [
+        "S05"
+      ],
+      "source_locator": "INC05: Ketiga angka 2",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC44"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Incomplete year with receipts below threshold=>NEEDS_INPUT or prospective estimate; no full-year NOT_ESTABLISHED.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R061",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "INC09",
+        "INC11",
+        "INC12",
+        "INC13"
+      ],
+      "source_ids": [
+        "S05",
+        "S39",
+        "S45",
+        "S46",
+        "S60"
+      ],
+      "source_locator": "INC09: Fatwa Ketiga; Ijtima 2018 C 3-8; publikasi SK 2026 | INC11: C 3-8, PDF hlm 7-8 | INC12: Objek bruto; bagian nisab 2026 | INC13: Bagian nisab; Ketiga angka 2",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Requested net-method without supportedKHM/PTKZ or material basis/time conflict=>REVIEW_REQUIRED; missing administrative parameter may beNEEDS_INPUT.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R062",
+      "domain": "RIK",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "RIK01"
+      ],
+      "source_ids": [
+        "S02",
+        "S14"
+      ],
+      "source_locator": "RIK01: Pasal 1 angka 18; pengertian rikaz",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R062"
+      ],
+      "legacy_cases": [
+        "TC46"
+      ],
+      "competency_questions": [
+        "CQ03"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "GenerateRIK only after lawful ownership/share and rikaz origin established by evidence; anonymous discovery description not enough.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R063",
+      "domain": "RIK",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "RIK01"
+      ],
+      "source_ids": [
+        "S02",
+        "S14"
+      ],
+      "source_locator": "RIK01: Pasal 1 angka 18; pengertian rikaz",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC47"
+      ],
+      "competency_questions": [
+        "CQ03"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Potential lost property =>luqatah candidate/referral; do not assess20% merely because found.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R064",
+      "domain": "RIK",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "RIK02"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "RIK02: Pasal 2(3),28(1)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R064_NISAB"
+      ],
+      "legacy_cases": [
+        "TC46",
+        "TC110"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "ValidRIK category makes nisab andhaul NOT_APPLICABLE; generalownership/lawfulness remain necessary.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R065",
+      "domain": "RIK",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "RIK03",
+        "RIK04"
+      ],
+      "source_ids": [
+        "S02",
+        "S14",
+        "S25"
+      ],
+      "source_locator": "RIK03: Pasal 28(2),29; hadis 1499 | RIK04: Pasal 28; ketentuan rikaz",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC46"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "EstablishedRIK amount=lawfulsharevalue*0.20; no minimum threshold.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R066",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S32"
+      ],
+      "source_locator": "XAS02: Pasal 7(2),10(2),12; PROV-O",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC48"
+      ],
+      "competency_questions": [
+        "CQ12"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Same economic item repeated in same scope flags duplicate. Exact repeats can be reconciled with audit; inconsistent values INVALID_INPUT.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R067",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS03",
+        "XAS12",
+        "XAS11"
+      ],
+      "source_ids": [
+        "S02",
+        "S05",
+        "S42"
+      ],
+      "source_locator": "XAS03: Pasal 8,10,27; Fatwa Ketiga | XAS12: Pasal 8,10,27; Fatwa 3; C 3 | XAS11: C 3a-c",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC49"
+      ],
+      "competency_questions": [
+        "CQ02",
+        "CQ12"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Link flow to stock; flag interaction for scope review. This relation alone does not imply duplicate taxation or automatic exemption.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R068",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS01",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S32"
+      ],
+      "source_locator": "XAS01: Pasal 7(2),10(2) | XAS02: Pasal 7(2),10(2),12; PROV-O",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC50"
+      ],
+      "competency_questions": [
+        "CQ11"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Different owners or incompatible valuation dates split assessments; no cross-owner pooling. Sharedownership needs lawful-share policy.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R069",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS04"
+      ],
+      "source_ids": [
+        "S28",
+        "S32"
+      ],
+      "source_locator": "XAS04: Semantik monotonic; provenance",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC51",
+        "TC52"
+      ],
+      "competency_questions": [
+        "CQ13"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Create independent immutable scenario input and new run; do not copy derived obligation/amount frombaseline.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R070",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS04",
+        "XAS06"
+      ],
+      "source_ids": [
+        "S28",
+        "S32",
+        "S33"
+      ],
+      "source_locator": "XAS04: Semantik monotonic; provenance | XAS06: PROV-O; SPARQL 1.1",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC51",
+        "TC52",
+        "TC55",
+        "TC112"
+      ],
+      "competency_questions": [
+        "CQ13"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "If comparable completed scopes, return delta exactamount and statuschange; if either unavailable returndelta=null with reason.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R071",
+      "domain": "XAS",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "XAS05"
+      ],
+      "source_ids": [
+        "S28",
+        "S31"
+      ],
+      "source_locator": "XAS05: Direct Semantics; SHACL",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SHACL_VALIDATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC06",
+        "TC11",
+        "TC21",
+        "TC56"
+      ],
+      "competency_questions": [
+        "CQ06",
+        "CQ07"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Produce NEEDS_INPUT with specificmissingfields; if known methodological blocker also preserve its issue. No obligation from lackofdata.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R072",
+      "domain": "XAS",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "MON09",
+        "FIT05",
+        "GEN10",
+        "GEN11"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04",
+        "S06",
+        "S07",
+        "S18"
+      ],
+      "source_locator": "MON09: Panduan 24 Nov 2026 | FIT05: SK 14/2026 menurut halaman resmi | GEN10: Pasal I-II PMA 69/2015 | GEN11: Pasal I-II PMA 31/2019",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SHACL_VALIDATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC04",
+        "TC18",
+        "TC54",
+        "TC57",
+        "TC58"
+      ],
+      "competency_questions": [
+        "CQ05",
+        "CQ08",
+        "CQ15"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Parameterpurpose/unit/date/region/quality mismatch blocks calculation and produces specific issue; actual malformed supplieddata=>INVALID_INPUT.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R073",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS05",
+        "LIV06",
+        "MON07"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S10",
+        "S12",
+        "S28",
+        "S31",
+        "S42",
+        "S65"
+      ],
+      "source_locator": "XAS05: Direct Semantics; SHACL | LIV06: Lampiran hlm 5; tabel sapi BAZNAS | MON07: Pasal 9; artikel saham; MUI 2021 C 3-4",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "No main policy or unresolved necessary conflict=>REVIEW_REQUIRED. Documented alternative to explicitmain does not automatically block every calculation.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R074",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS06"
+      ],
+      "source_ids": [
+        "S32",
+        "S33"
+      ],
+      "source_locator": "XAS06: PROV-O; SPARQL 1.1",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SPARQL_RETRIEVAL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC53"
+      ],
+      "competency_questions": [
+        "CQ14"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Build evidence only from actual execution/derivation steps. Static related-rule list cannot be presented as fired-ruletrace.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R075",
+      "domain": "GEN",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN12",
+        "GEN14"
+      ],
+      "source_ids": [
+        "S02",
+        "S08",
+        "S41"
+      ],
+      "source_locator": "GEN12: Kedua 1, hlm 4 | GEN14: PMA Pasal 2(2)a; Fatwa 67 Kedua; syarat emas",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC65"
+      ],
+      "competency_questions": [
+        "CQ16"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Gadai syariah yang terkonfirmasi mempertahankan pemilik sebagai pemberi gadai. Penguasaan barang oleh penerima gadai tidak menjadikannya pemilik.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R076",
+      "domain": "GEN",
+      "tasks": [
+        "T2",
+        "T4"
+      ],
+      "knowledge_ids": [
+        "GEN13",
+        "XAS10"
+      ],
+      "source_ids": [
+        "S41"
+      ],
+      "source_locator": "GEN13: Kedua 2-3, hlm 4 | XAS10: Kedua 1-3",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC65"
+      ],
+      "competency_questions": [
+        "CQ16"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Sertakan barang gadai yang layak tepat satu kali dalam kelompok harta sejenis milik pemberi gadai. Jangan mengurangi lalu menambahkan barang yang sama melalui jalur lain.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R077",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN14"
+      ],
+      "source_ids": [
+        "S02",
+        "S08",
+        "S41"
+      ],
+      "source_locator": "GEN14: PMA Pasal 2(2)a; Fatwa 67 Kedua; syarat emas",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC66"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Barang titipan dengan pemilik pihak lain yang diketahui dikeluarkan dari basis pemegang. Pengeluaran ini tidak menyatakan pihak pemilik bebas zakat.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R078",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN14",
+        "XAS16"
+      ],
+      "source_ids": [
+        "S02",
+        "S08",
+        "S28",
+        "S31",
+        "S32",
+        "S41"
+      ],
+      "source_locator": "GEN14: PMA Pasal 2(2)a; Fatwa 67 Kedua; syarat emas | XAS16: Direct Semantics; SHACL; PROV-O",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SHACL_VALIDATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Alokasi hak yang belum diketahui meminta data tambahan. Sengketa hak atau metode pembagian yang belum ditetapkan memerlukan review. Dilarang menebak pembagian50%.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R079",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN15",
+        "GEN16",
+        "MON10"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S48",
+        "S62"
+      ],
+      "source_locator": "GEN15: Bagian haul dan fluktuasi; syarat 4; contoh tabungan | GEN16: Pasal 1 angka 7; panduan saldo | MON10: Contoh beberapa simpanan; Pasal 10(2)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_TEMPORAL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC69"
+      ],
+      "competency_questions": [
+        "CQ17"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Bukti putus kontinuitas harus memakai saldo dan ambang historis pada tanggal yang sama. Mulai ulang hanya pada pemulihan yang terbukti. Kegagalan uji minimum saldo versus maksimum ambang berarti UNKNOWN, bukan bukti saldo pernah di bawah nisab.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R080",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN15",
+        "GEN16"
+      ],
+      "source_ids": [
+        "S02",
+        "S47",
+        "S48",
+        "S62"
+      ],
+      "source_locator": "GEN15: Bagian haul dan fluktuasi; syarat 4; contoh tabungan | GEN16: Pasal 1 angka 7; panduan saldo",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_TEMPORAL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC68"
+      ],
+      "competency_questions": [
+        "CQ17"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Kontinuitas terbukti melalui riwayat berpasangan yang lengkap, atau bukti minimum saldo>=maksimum ambang sepanjang interval yang sama. Ulang tahun menurut kalender Hijriah terpilih juga harus tercapai. Uji batas konservatif ini adalah metode teknik pembuktian, bukan syarat fikih baru.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R081",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN16",
+        "XAS16"
+      ],
+      "source_ids": [
+        "S02",
+        "S28",
+        "S31",
+        "S32",
+        "S47",
+        "S48"
+      ],
+      "source_locator": "GEN16: Pasal 1 angka 7; panduan saldo | XAS16: Direct Semantics; SHACL; PROV-O",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SHACL_VALIDATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC70"
+      ],
+      "competency_questions": [
+        "CQ17"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Minta bukti waktu yang memang diperlukan oleh profil temporal terpilih. Jangan meminta histori tabungan untuk kategori yang tidak memerlukan haul.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R082",
+      "domain": "GEN",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "GEN17",
+        "XAS16"
+      ],
+      "source_ids": [
+        "S18",
+        "S28",
+        "S31",
+        "S32",
+        "S45",
+        "S46",
+        "S62"
+      ],
+      "source_locator": "GEN17: SK 15 menurut publikasi; nisab emas | XAS16: Direct Semantics; SHACL; PROV-O",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SHACL_VALIDATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Periksa tujuan, mutu, tanggal berlaku, satuan, dan cakupan harga. Harga yang hilang berbeda dari harga yang salah lingkup. Harga hari ini bukan pengganti harga historis.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R083",
+      "domain": "MON",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "GEN19"
+      ],
+      "source_ids": [
+        "S47",
+        "S52"
+      ],
+      "source_locator": "GEN19: Utang dalam zakat tabungan; pengurang pada kalkulator",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC72"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Utang pribadi jangka pendek yang relevan dengan hasil membutuhkan metode pengurang yang terpilih. Jika belum ada, hasil memerlukan review; estimasi bruto bersyarat tidak boleh diberi label nominal final.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R084",
+      "domain": "GEN",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "GEN20"
+      ],
+      "source_ids": [
+        "S02",
+        "S44",
+        "S63"
+      ],
+      "source_locator": "GEN20: PMA Pasal 2(2)b; Fatwa 13/2011 Pertama 1-4; Ijtima 2024 C angka 2 khusus digital",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Keluarkan hanya komponen yang secara eksplisit diketahui haram. Jika nilainya tidak dapat dipisahkan, minta rincian atau review. Penanganan hak pemilik/pertobatan tidak diganti dengan pembayaran zakat.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R085",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "FIT08",
+        "FIT11"
+      ],
+      "source_ids": [
+        "S02",
+        "S40",
+        "S49",
+        "S50"
+      ],
+      "source_locator": "FIT08: Kedua 1; Pasal 2(4) | FIT11: Bayi; waktu wajib; Kedua 1",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_TEMPORAL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC59"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Unsur waktu fitrah terpenuhi bila jiwa diketahui lahir sebelum batas lokal dan masih hidup ketika memasuki Syawal, serta status Muslim dinilai pada waktu yang relevan. Waktu tepat batas yang tidak pasti memerlukan review; batas di masa depan hanya mendukung skenario prospektif.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R086",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "FIT11"
+      ],
+      "source_ids": [
+        "S40",
+        "S49",
+        "S50"
+      ],
+      "source_locator": "FIT11: Bayi; waktu wajib; Kedua 1",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_TEMPORAL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC62"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Kematian sebelum batas atau kelahiran sesudah batas membuktikan kegagalan unsur waktu sesuai profil. Data kematian yang hilang tidak sama dengan pernyataan jiwa masih hidup.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R087",
+      "domain": "FIT",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "knowledge_ids": [
+        "FIT09",
+        "FIT10"
+      ],
+      "source_ids": [
+        "S40",
+        "S49"
+      ],
+      "source_locator": "FIT09: Kedua 1; penjelasan keluarga | FIT10: Bagian anak mandiri",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC63"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Hubungan nafkah yang benar-benar dilaporkan membentuk kandidat tanggungan. Tinggal serumah saja tidak cukup; identitas jiwa harus diperiksa agar tidak muncul pada dua penanggung untuk scope yang sama.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R088",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "FIT14",
+        "FIT02"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40"
+      ],
+      "source_locator": "FIT14: Kedua 1; Pasal 2(4) | FIT02: Pasal 2(4)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC60"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Jika sumber yang tersedia<=kebutuhan pokok yang relevan untuk malam/hari raya, unsur surplus tidak terpenuhi. Jangan memasukkan seluruh pengeluaran tahunan sebagai kebutuhan periode fitrah.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R089",
+      "domain": "FIT",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "FIT08",
+        "FIT09",
+        "FIT14"
+      ],
+      "source_ids": [
+        "S02",
+        "S40",
+        "S49"
+      ],
+      "source_locator": "FIT08: Kedua 1; Pasal 2(4) | FIT09: Kedua 1; penjelasan keluarga | FIT14: Kedua 1; Pasal 2(4)",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC59"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Tetapkan jumlah jiwa hanya setelah seluruh syarat individu dan nafkah terpenuhi, identitas unik, serta surplus cukup menutup kebutuhan zakat semua jiwa dalam scope. Satuan sumber dan kebutuhan harus sebanding.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R090",
+      "domain": "FIT",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "FIT09",
+        "FIT14"
+      ],
+      "source_ids": [
+        "S02",
+        "S40",
+        "S49"
+      ],
+      "source_locator": "FIT09: Kedua 1; penjelasan keluarga | FIT14: Kedua 1; Pasal 2(4)",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC61"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Surplus positif yang tidak cukup untuk semua tanggungan, atau tanggung jawab yang bertumpuk, memerlukan review. Dilarang memilih anggota keluarga dengan floor(surplus/tarif).",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R091",
+      "domain": "FIT",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "FIT12",
+        "FIT03"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40"
+      ],
+      "source_locator": "FIT12: Kedua 3; Pasal 30; SK 14 dirujuk | FIT03: PMA Pasal 30(1); BAZNAS; MUI 65 Kedua 3",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC64"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan implementasi bersama dengan R014. Hasil utama2,5kg per jiwa dan alternatif MUI2,7kg harus menjadi keluaran terpisah, bukan dua komponen total.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R092",
+      "domain": "FIT",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "FIT13",
+        "FIT05"
+      ],
+      "source_ids": [
+        "S02",
+        "S07",
+        "S40"
+      ],
+      "source_locator": "FIT13: Kedua 4-6; Pasal 30 | FIT05: SK 14/2026 menurut halaman resmi",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC59"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan implementasi bersama dengan R016. Penjelasan uang yang diamanahkan untuk pangan hanya dipasang ketika profil MUI relevan; tidak melakukan validasi pembayaran.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R093",
+      "domain": "MET",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MET11",
+        "GEN13"
+      ],
+      "source_ids": [
+        "S02",
+        "S41"
+      ],
+      "source_locator": "MET11: Kedua 1-3; Pasal 4,7 | GEN13: Kedua 2-3, hlm 4",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC65"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Gabungkan identitas unik emas simpanan yang layak, termasuk yang digadai. Hak tidak disimpulkan hanya dari lokasi atau siapa yang sedang memegang barang.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R094",
+      "domain": "MET",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MET12"
+      ],
+      "source_ids": [
+        "S16",
+        "S62"
+      ],
+      "source_locator": "MET12: Contoh emas murni; nisab",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC67"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Massa fisik emas murni ekuivalen dapat dihitung sebagai berat kotor×fraksi kemurnian. Jika metode fikih basis paduan belum dipilih, hasil nominal tetap memerlukan review.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R095",
+      "domain": "MON",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "MON10",
+        "XAS09"
+      ],
+      "source_ids": [
+        "S02",
+        "S32",
+        "S47"
+      ],
+      "source_locator": "MON10: Contoh beberapa simpanan; Pasal 10(2) | XAS09: Pasal 10; agregasi; provenance",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC71"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Transfer berpasangan antar rekening pemilik yang sama tidak menjadi penghasilan baru. Saldo akhir sah pada kedua rekening tetap dapat dimiliki bersamaan. Deduplikasi berdasarkan peristiwa/aset yang sama, bukan semata pemilik sama.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R096",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MON11",
+        "MON15",
+        "MON18"
+      ],
+      "source_ids": [
+        "S02",
+        "S42",
+        "S65"
+      ],
+      "source_locator": "MON11: C 4a; Pasal 9-12 | MON15: C 1d-e; C 3d | MON18: C 4a; artikel saham; Pasal 9",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC73"
+      ],
+      "competency_questions": [
+        "CQ18"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Untuk saham trading dalam cabang yang didukung, basis adalah jumlah kuantitas×harga pasar pada tanggal haul yang sama. Kas terpisah hanya digabung bila kompatibel dan tidak menduplikasi nilai yang sudah dihitung. Interaksi pengecualian sektor perlu ditangani.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R097",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "MON12"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_locator": "MON12: C 4b(1)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC74"
+      ],
+      "competency_questions": [
+        "CQ18"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Saham investasi jangka panjang industri/jasa/ekstraktif menjadi kandidat basis keuntungan bersih. Diperlukan keuntungan yang dapat diatribusikan kepada hak pemegang; nilai pasar bukan penggantinya.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R098",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "MON13",
+        "MON15"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_locator": "MON13: C 4b(2)-(3) | MON15: C 1d-e; C 3d",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC75"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Saham pertanian jangka panjang diarahkan ke assessment terkait pertanian. Perhitungan memerlukan alokasi hasil yang sah serta fakta sektornya.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R099",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "MON13"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_locator": "MON13: C 4b(2)-(3)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Saham perdagangan jangka panjang diarahkan ke assessment terkait niaga. Alokasi basis dan periode yang kompatibel harus tersedia.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R100",
+      "domain": "MON",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "MON14",
+        "XAS11"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_locator": "MON14: C 3a-c | XAS11: C 3a-c",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R100"
+      ],
+      "legacy_cases": [
+        "TC76"
+      ],
+      "competency_questions": [
+        "CQ18"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Bukti cakupan zakat emiten hanya memengaruhi coverage_status pada hak/periode/objek yang sama. Penilaian kewajiban tetap dicatat terpisah. Jangan mengubah subjek menjadi tidak wajib secara global.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R101",
+      "domain": "MON",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "MON14",
+        "XAS11"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_locator": "MON14: C 3a-c | XAS11: C 3a-c",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC77"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Jika perusahaan diklaim telah membayar tetapi cakupannya belum diketahui, minta bukti hak/periode/objek. Bila tidak dapat diselesaikan, lakukan review. Jangan langsung mengasumsikan sudah tercakup atau pasti belum tercakup.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R102",
+      "domain": "MON",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "MON16",
+        "XAS16"
+      ],
+      "source_ids": [
+        "S28",
+        "S31",
+        "S32",
+        "S42"
+      ],
+      "source_locator": "MON16: C 2a-e | XAS16: Direct Semantics; SHACL; PROV-O",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SHACL_VALIDATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Bukti kelayakan instrumen yang hilang/kedaluwarsa meminta data; bukti yang bertentangan memerlukan review. Sistem tidak menjadi screener investasi baru berdasarkan rasio fatwa lama.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R103",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "MON17",
+        "MON08"
+      ],
+      "source_ids": [
+        "S13",
+        "S59"
+      ],
+      "source_locator": "MON17: Surat berharga, ketentuan 2 | MON08: Paragraf nisab dan formula",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "OWL_CLASSIFICATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC78"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Sukuk/reksa dana dikenali beserta jenis akad dan hak. Metode alternatif dicatat sebagai latar sampai profil produk benar-benar diadopsi; tidak ada nominal generik yang otomatis berlaku.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R104",
+      "domain": "TRD",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "TRD06",
+        "TRD07"
+      ],
+      "source_ids": [
+        "S02",
+        "S51",
+        "S58"
+      ],
+      "source_locator": "TRD06: Komponen; ketentuan harta; Pasal 12 | TRD07: Pasal 12; formula artikel",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC79"
+      ],
+      "competency_questions": [
+        "CQ19"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Aktiva lancar adalah jumlah komponen bisnis unik yang layak: kas, persediaan untuk dijual, dan piutang lancar tertagih. Mesin operasional tidak dimasukkan sebagai stok hanya karena bisa dijual.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R105",
+      "domain": "TRD",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "TRD07"
+      ],
+      "source_ids": [
+        "S02",
+        "S51"
+      ],
+      "source_locator": "TRD07: Pasal 12; formula artikel",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SHACL_VALIDATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC80"
+      ],
+      "competency_questions": [
+        "CQ19"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "API menerima tepat satu mode, TOTAL atau COMPONENTS. Rekonsiliasi dua versi dilakukan di UI/staging, lalu pengguna memilih satu sebelum mengirim. Payload final yang masih memuat kedua basis ditolakHTTP 422 dengan alasan spesifik. Server tidak menjumlahkan total dengan rinciannya.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R106",
+      "domain": "TRD",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "TRD08",
+        "TRD02"
+      ],
+      "source_ids": [
+        "S02",
+        "S09",
+        "S51"
+      ],
+      "source_locator": "TRD08: Pasal 1 angka 12,12; komponen | TRD02: Pasal 12",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC79",
+        "TC81"
+      ],
+      "competency_questions": [
+        "CQ19"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Kurangi kewajiban lancar usaha yang memenuhi definisi PMA pada tanggal laporan/haul yang sama. Utang pribadi atau jangka panjang tidak dianggap layak secara otomatis. Siklus operasi yang lebih panjang memerlukan fakta tanggal yang tepat.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R107",
+      "domain": "TRD",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "TRD06",
+        "TRD08"
+      ],
+      "source_ids": [
+        "S02",
+        "S51",
+        "S58"
+      ],
+      "source_locator": "TRD06: Komponen; ketentuan harta; Pasal 12 | TRD08: Pasal 1 angka 12,12; komponen",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC82"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Piutang yang diragukan atau utang pribadi dan usaha yang bercampur dengan alokasi belum jelas memerlukan review; sistem meminta rincian yang memengaruhi basis.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R108",
+      "domain": "TRD",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "TRD09",
+        "GEN18"
+      ],
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04",
+        "S40",
+        "S42",
+        "S43",
+        "S45"
+      ],
+      "source_locator": "TRD09: C 5; Pasal 12 | GEN18: Pasal kategori; lampiran; perubahan; keputusan terkait",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC83"
+      ],
+      "competency_questions": [
+        "CQ20"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Jika profil utama PMA dipilih, hitung basis PMA dengan input lengkap. Estimasi MUI memakai basis laba terpisah. Jangan merata-ratakan keduanya; perbedaan material ditampilkan beserta sumber.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R109",
+      "domain": "TRD",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "TRD10",
+        "GEN14"
+      ],
+      "source_ids": [
+        "S02",
+        "S08",
+        "S41",
+        "S43",
+        "S58"
+      ],
+      "source_locator": "TRD10: Ketentuan shareholder; A deskripsi, C 1-4 | GEN14: PMA Pasal 2(2)a; Fatwa 67 Kedua; syarat emas",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Perusahaan dengan pemilik Muslim/non-Muslim dan metode alokasi kewajiban yang belum diketahui memerlukan review. Kepemilikan tunggal yang jelas mengikuti cabang biasa; persentase tidak ditebak.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R110",
+      "domain": "AGR",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "AGR07",
+        "AGR02"
+      ],
+      "source_ids": [
+        "S02",
+        "S11",
+        "S61"
+      ],
+      "source_locator": "AGR07: Pasal 14; contoh hasil padi | AGR02: Pasal 14(1)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC84"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Bandingkan kuantitas gabah yang kompatibel dengan653kg. Operator>=adalah interpretasi minimum berdasarkan Pasal1(6) dan14(1); kata melebihi pada14(3) dicatat. Jangan menyamakan bentuk/kadar air yang tidak kompatibel.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R111",
+      "domain": "AGR",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "AGR07"
+      ],
+      "source_ids": [
+        "S02",
+        "S11",
+        "S61"
+      ],
+      "source_locator": "AGR07: Pasal 14; contoh hasil padi",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Normalisasi komoditas hanya memakai parameter konversi yang mendukung jenis, bentuk, satuan, lokasi, dan waktu. Data parameter yang hilang meminta masukan; metode yang belum diadopsi memerlukan review.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R112",
+      "domain": "AGR",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "AGR08",
+        "AGR03"
+      ],
+      "source_ids": [
+        "S02",
+        "S23",
+        "S61"
+      ],
+      "source_locator": "AGR08: Pasal 14(2); Bukhari 1483; cara pengairan | AGR03: Pasal 14(2)-(3); hadis 1483",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R035",
+        "SW_R036"
+      ],
+      "legacy_cases": [
+        "TC84"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan implementasi pemilihan kadar R035 danR036. Pengairan campuran, gratis, atau sifat biaya yang ambigu tidak dipaksa ke salah satu cabang.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R113",
+      "domain": "AGR",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "AGR09",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S23",
+        "S32"
+      ],
+      "source_locator": "AGR09: Pasal 14-15; hadis pengairan | XAS02: Pasal 7(2),10(2),12; PROV-O",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC87"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Pisahkan kandidat peristiwa panen, lalu bentuk kelompok hanya bila identitas kejadian/musim dan kebijakan penggabungan mendukung. Jangan menyimpulkan per-panennya di bawah nisab jika penggabungan yang belum jelas dapat mengubah hasil.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R114",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "LIV10"
+      ],
+      "source_ids": [
+        "S03",
+        "S24"
+      ],
+      "source_locator": "LIV10: Lampiran hlm 6; Bukhari 1454",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC90",
+        "TC91",
+        "TC92",
+        "TC93"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Untuk kambing>300, interpretasi akademik terpilih menghasilkan floor(jumlah/100). Uji300=3,301=3,399=3,400=4,499=4,500=5. Label sebagai interpretasi klausul, bukan tabel eksplisit untuk setiap bilangan.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R115",
+      "domain": "LIV",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "LIV09",
+        "LIV11",
+        "LIV07"
+      ],
+      "source_ids": [
+        "S03",
+        "S10",
+        "S24",
+        "S57"
+      ],
+      "source_locator": "LIV09: Hadis 1576; lampiran hlm 5 | LIV11: Lampiran hlm 4; Bukhari 1454 | LIV07: Lampiran hlm 5",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC94"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Unta>129 atau sapi/kuda pada kebijakan yang berkonflik menghasilkan review. Teks sumber boleh ditampilkan untuk penjelasan, tetapi paket final tidak diciptakan.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R116",
+      "domain": "LIV",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "LIV12"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "LIV12: Pasal 16-18",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R039",
+        "SW_R040"
+      ],
+      "legacy_cases": [
+        "TC88"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan keluarga klasifikasi R039 danR040. Penggembalaan umum dan kandang usaha dibedakan. Mode campuran yang belum jelas tidak menghasilkan dua kewajiban atas basis yang sama.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R117",
+      "domain": "FSH",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "FSH05",
+        "FSH06",
+        "FSH02"
+      ],
+      "source_ids": [
+        "S02",
+        "S53",
+        "S54"
+      ],
+      "source_locator": "FSH05: Pasal 19-20; pengertian | FSH06: Pasal 19-20; artikel; abstrak | FSH02: Pasal 19(2)-(3)",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC96"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Perikanan satu kejadian dengan hak jelas dan tanpa perbedaan material basis bruto-neto dapat memakai nilai hasil sebagai basis. Ambang85g emas, kadar2,5%, dan haul tidak dipersyaratkan sesuai profil PMA.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R118",
+      "domain": "FSH",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "FSH05",
+        "FSH06"
+      ],
+      "source_ids": [
+        "S02",
+        "S53",
+        "S54"
+      ],
+      "source_locator": "FSH05: Pasal 19-20; pengertian | FSH06: Pasal 19-20; artikel; abstrak",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC97"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Biaya material, perbedaan basis bruto/neto, atau tangkapan kontinu dengan periode belum ditetapkan memerlukan review. Estimasi tiap metode dipisahkan dan tidak dijumlahkan.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R119",
+      "domain": "MIN",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "MIN05"
+      ],
+      "source_ids": [
+        "S02",
+        "S55"
+      ],
+      "source_locator": "MIN05: Pasal 1 angka 15,18;21; UU Cagar Budaya",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC98"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Kegiatan ekstraksi dengan hak yang jelas menjadi kandidat pertambangan. Keberadaan mineral dalam penguasaan seseorang tidak dengan sendirinya membuktikan haknya atau klasifikasi rikaz.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R120",
+      "domain": "MIN",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "MIN06",
+        "MIN02",
+        "MIN03"
+      ],
+      "source_ids": [
+        "S02"
+      ],
+      "source_locator": "MIN06: Pasal 2,21-22 | MIN02: Pasal 21(1)-(2) | MIN03: Pasal 22",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC98"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Perhitungan tambang2,5% dilakukan hanya ketika basis, hak, nisab, dan haul sudah terselesaikan. Jika tidak, klasifikasi dapat tetap ditampilkan tetapi nominal final kosong.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R121",
+      "domain": "MIN",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "MIN06",
+        "GEN14"
+      ],
+      "source_ids": [
+        "S02",
+        "S08",
+        "S41"
+      ],
+      "source_locator": "MIN06: Pasal 2,21-22 | GEN14: PMA Pasal 2(2)a; Fatwa 67 Kedua; syarat emas",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC99"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Persoalan hak konsesi atau metode biaya tambang memerlukan review. Nilai faktual yang belum diisi meminta data. Kedua penyebab tidak disamakan.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R122",
+      "domain": "IND",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "IND05",
+        "IND01"
+      ],
+      "source_ids": [
+        "S02",
+        "S05",
+        "S43"
+      ],
+      "source_locator": "IND05: Pasal 23-27; C 4-5; definisi penghasilan | IND01: Pasal 1 angka 16; 23",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R051"
+      ],
+      "legacy_cases": [
+        "TC100"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan klasifikasi R051. Penerima jasa badan usaha masuk cabang industri jasa, sedangkan profesional perorangan masuk penghasilan. Jika bentuk penerima belum jelas, minta fakta.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R123",
+      "domain": "IND",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "IND06",
+        "TRD09"
+      ],
+      "source_ids": [
+        "S02",
+        "S04",
+        "S43"
+      ],
+      "source_locator": "IND06: Pasal 23-25; perubahan Pasal 26 | TRD09: C 5; Pasal 12",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC101"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Usaha barang/jasa campuran tanpa segmentasi yang memadai memerlukan review karena ambangnya berbeda. Dilarang merata-ratakan nisab emas dan gabah.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R124",
+      "domain": "INC",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "INC12",
+        "INC17",
+        "INC06"
+      ],
+      "source_ids": [
+        "KA_SK15_2026",
+        "S05",
+        "S06",
+        "S18",
+        "S39",
+        "S45",
+        "S46"
+      ],
+      "source_locator": "INC12: Objek bruto; bagian nisab 2026 | INC17: Definisi; C 1-2; objek bruto | INC06: Pengumuman 24 Feb; SK 15/2026",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC102"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan agregasi ledger pada R057 danR058. Identitas penerimaan dibuat unik sebelum penjumlahan. Ringkasan bulanan dan tahunan adalah sudut pandang periode yang berbeda, bukan dua arus penerimaan.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R125",
+      "domain": "INC",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "INC11",
+        "INC05"
+      ],
+      "source_ids": [
+        "S05",
+        "S39"
+      ],
+      "source_locator": "INC11: C 3-8, PDF hlm 7-8 | INC05: Ketiga angka 2",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Profil alternatif MUI 2018 menghitung neto=bruto−pengurang kebutuhan yang sah. Tanpa KHM/PTKZ yang memiliki sumber dan cakupan sesuai, nominal/putusan neto belum final. PTKP pajak atauUMR tidak otomatis menggantikannya.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R126",
+      "domain": "INC",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "INC11",
+        "INC12",
+        "GEN18"
+      ],
+      "source_ids": [
+        "KA_SK15_2026",
+        "S02",
+        "S03",
+        "S04",
+        "S39",
+        "S40",
+        "S42",
+        "S45",
+        "S46"
+      ],
+      "source_locator": "INC11: C 3-8, PDF hlm 7-8 | INC12: Objek bruto; bagian nisab 2026 | GEN18: Pasal kategori; lampiran; perubahan; keputusan terkait",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC103"
+      ],
+      "competency_questions": [
+        "CQ20"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Laporkan perbedaan hasil profil yang material. Nilai alternatif yang belum dapat dihitung tetap null; jangan membuat estimasi kebutuhan fiktif atau memberi label konsensus.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R127",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "INC13"
+      ],
+      "source_ids": [
+        "S05",
+        "S60"
+      ],
+      "source_locator": "INC13: Bagian nisab; Ketiga angka 2",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC104"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan kontrol R060. Pendapatan bulan rendah tidak membuktikan pembebasan tahunan. Pertanyaan berikutnya harus menyebut periode/penerimaan yang belum tersedia.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R128",
+      "domain": "INC",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "knowledge_ids": [
+        "INC14"
+      ],
+      "source_ids": [
+        "S44"
+      ],
+      "source_locator": "INC14: C 1a-d, PDF hlm 3-4",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Klasifikasikan penerimaan digital berdasarkan kegiatan dan kehalalan yang dilaporkan dengan konteks profil khusus. Uraian yang dihasilkan AI sendiri bukan bukti sertifikasi halal.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R129",
+      "domain": "INC",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "INC15"
+      ],
+      "source_ids": [
+        "S44"
+      ],
+      "source_locator": "INC15: C 1e, PDF hlm 4",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC105"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Kadar0,0257 hanya dipilih pada konteks bisnis digital MUI 2024 yang menggunakan tahun buku syamsiyah karena kesulitan qamariyah. Pemilihan kadar saja belum menetapkan kewajiban atau basis nominal.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R130",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "INC16"
+      ],
+      "source_ids": [
+        "S44"
+      ],
+      "source_locator": "INC16: C 2, PDF hlm 4",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC106"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Penerimaan digital yang secara eksplisit tidak halal dikeluarkan dari basis zakat. Arahan penanganannya terpisah; jangan menyatakan membayar zakat membuat sumber tersebut halal.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R131",
+      "domain": "INC",
+      "tasks": [
+        "T2"
+      ],
+      "knowledge_ids": [
+        "INC17",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S05",
+        "S32",
+        "S39",
+        "S45"
+      ],
+      "source_locator": "INC17: Definisi; C 1-2; objek bruto | XAS02: Pasal 7(2),10(2),12; PROV-O",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SHACL_VALIDATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC107"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "THR/bonus yang sudah masuk ringkasan bulan harus direkonsiliasi sebagai peristiwa yang sama. Nilai yang bertentangan pada ID sama ditolak sampai dikoreksi; hasil rekonsiliasi dicatat.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R132",
+      "domain": "RIK",
+      "tasks": [
+        "T1"
+      ],
+      "knowledge_ids": [
+        "RIK05"
+      ],
+      "source_ids": [
+        "S14",
+        "S56"
+      ],
+      "source_locator": "RIK05: Bukhari 2436; pengertian rikaz",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC109"
+      ],
+      "competency_questions": [
+        "CQ21"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan klasifikasi/kontrol R063. Barang modern yang hilang bukan rikaz otomatis; arahkan ke penyelesaian hak pemilik yang sesuai.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R133",
+      "domain": "RIK",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "knowledge_ids": [
+        "RIK06"
+      ],
+      "source_ids": [
+        "S55"
+      ],
+      "source_locator": "RIK06: Pasal 23-24",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC108"
+      ],
+      "competency_questions": [
+        "CQ21"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Dugaan cagar budaya mengaktifkan rujukan ke otoritas dan menahan asumsi kepemilikan serta perhitungan20%. Rujuk UU 11/2010 Pasal23–24; jangan mengarang sanksi.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R134",
+      "domain": "RIK",
+      "tasks": [
+        "T3"
+      ],
+      "knowledge_ids": [
+        "RIK07",
+        "RIK03"
+      ],
+      "source_ids": [
+        "S02",
+        "S25",
+        "S55"
+      ],
+      "source_locator": "RIK07: Pasal 28-29; Bukhari 1499; Pasal 23-24 | RIK03: Pasal 28(2),29; hadis 1499",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC110"
+      ],
+      "competency_questions": [
+        "CQ21"
+      ],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan perhitungan R065:20% hanya dari bagian rikaz yang asal dan haknya sudah ditetapkan secara sah.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R135",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS09"
+      ],
+      "source_ids": [
+        "S02",
+        "S32",
+        "S47"
+      ],
+      "source_locator": "XAS09: Pasal 10; agregasi; provenance",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC71"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan penautan transfer R095 dan deduplikasi R066. Dua saldo yang benar-benar berbeda tidak dihapus hanya karena berasal dari sumber penghasilan yang sama.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R136",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS11"
+      ],
+      "source_ids": [
+        "S42"
+      ],
+      "source_locator": "XAS11: C 3a-c",
+      "readiness_decision": "MERGE_IMPLEMENTATION",
+      "primary_layer": "SWRL_INFERENCE",
+      "formal_rule_ids": [
+        "SW_R100"
+      ],
+      "legacy_cases": [
+        "TC76"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Gunakan kontrol cakupan R100. Jangan hitung lagi kewajiban saham yang sama bila cakupannya terbukti. Sistem tidak menilai waktu, bentuk, atau kecukupan pembayaran emiten.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R137",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS12",
+        "XAS03"
+      ],
+      "source_ids": [
+        "S02",
+        "S05",
+        "S42"
+      ],
+      "source_locator": "XAS12: Pasal 8,10,27; Fatwa 3; C 3 | XAS03: Pasal 8,10,27; Fatwa Ketiga",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC111"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Catat kewajiban arus penghasilan dan harta simpanan dalam scope terpisah. Jangan memberi pengurang universal. Masalah interaksi dapat menahan total gabungan tanpa menghapus hasil individual yang sah.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R138",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS13",
+        "XAS14"
+      ],
+      "source_ids": [
+        "S02",
+        "S18",
+        "S28",
+        "S32"
+      ],
+      "source_locator": "XAS13: Pasal 4-14; harga buyback; provenance | XAS14: PROV-O; semantik OWL",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CALCULATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC112"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Perubahan harga membuat snapshot baru dan menilai ulang basis/ambang yang terpengaruh. Nisab gram emas murni tidak berubah hanya karena harga rupiah berubah. Harga baru tidak menulis ulang histori kontinuitas lama.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R139",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS14",
+        "TRD01",
+        "MET01"
+      ],
+      "source_ids": [
+        "S02",
+        "S08",
+        "S09",
+        "S28",
+        "S32"
+      ],
+      "source_locator": "XAS14: PROV-O; semantik OWL | TRD01: Definisi harta niaga | MET01: Pasal 1 angka 8,4-6",
+      "readiness_decision": "IMPLEMENT_WITH_GUARDS",
+      "primary_layer": "BACKEND_CONTROL",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC113"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Perubahan tujuan aset memicu klasifikasi dan evaluasi periode baru. Status haul dari tujuan lama tidak diwariskan tanpa aturan kesinambungan yang sesuai.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R140",
+      "domain": "XAS",
+      "tasks": [
+        "T4"
+      ],
+      "knowledge_ids": [
+        "XAS15",
+        "XAS14"
+      ],
+      "source_ids": [
+        "S28",
+        "S32",
+        "S39",
+        "S42"
+      ],
+      "source_locator": "XAS15: PROV-O; dasar penetapan; C | XAS14: PROV-O; semantik OWL",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SPARQL_RETRIEVAL",
+      "formal_rule_ids": [],
+      "legacy_cases": [],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Tampilkan bukti per hasil. Total hanya untuk scope yang selesai, satuan mata uang sebanding, dan tidak tumpang tindih. Hasil yang ditahan atau tidak didukung tetap tampil beserta alasan.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    },
+    {
+      "rule_id": "R141",
+      "domain": "XAS",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "knowledge_ids": [
+        "XAS16",
+        "XAS02"
+      ],
+      "source_ids": [
+        "S02",
+        "S28",
+        "S31",
+        "S32"
+      ],
+      "source_locator": "XAS16: Direct Semantics; SHACL; PROV-O | XAS02: Pasal 7(2),10(2),12; PROV-O",
+      "readiness_decision": "IMPLEMENT_CONTROL",
+      "primary_layer": "SHACL_VALIDATION",
+      "formal_rule_ids": [],
+      "legacy_cases": [
+        "TC114"
+      ],
+      "competency_questions": [],
+      "new_acceptance_mentions": [],
+      "contract": "Tolak kuantitas fisik negatif, nilaiNaN/infinite, jumlah yang formatnya salah, rentang waktu tidak sah, dan ID bentrok. Basis neto/kerugian bertanda negatif yang sah adalah hasil turunan, bukan kesalahan input otomatis.",
+      "execution_status": "SPECIFICATION_NOT_FULL_ENGINE_EXECUTION"
+    }
+  ]
+}

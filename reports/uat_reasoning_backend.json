@@ -1,0 +1,118 @@
+{
+  "ontology_sha256": "7d03be856d0257b85da2c2ac2a3641709ac5327df6a4d94a0f95d7a9d53019c7",
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "outcomes": [
+    {
+      "uat_id": "REASONING-PELLET",
+      "status": "PASS",
+      "detail": "Pellet direct & ablation ok"
+    },
+    {
+      "uat_id": "UAT-01",
+      "status": "PASS",
+      "detail": "Rp250.000 immediately for 10.000.000/10 jt; blank 2nd entry raises INCOME_AMOUNT_REQUIRED with nisab shown"
+    },
+    {
+      "uat_id": "UAT-02",
+      "status": "PASS",
+      "detail": "Salary 6M -> bonus 2M establishes Rp200.000"
+    },
+    {
+      "uat_id": "UAT-03",
+      "status": "PASS",
+      "detail": "Sub-nisab freelance keeps annual obligation UNDETERMINED with guidance"
+    },
+    {
+      "uat_id": "UAT-04",
+      "status": "PASS",
+      "detail": "Exact boundaries + prior paid + historical SK 13/2025 ok"
+    },
+    {
+      "uat_id": "UAT-05",
+      "status": "PASS",
+      "detail": "Gold 90g = 2.25g, daily jewelry retained for scholarly review"
+    },
+    {
+      "uat_id": "UAT-06",
+      "status": "PASS",
+      "detail": "Gold 60g saving vs 40g resale classified into separate categories"
+    },
+    {
+      "uat_id": "UAT-07",
+      "status": "PASS",
+      "detail": "Savings Rp150M continuous haul above 127.5M nisab yields Rp3.750.000"
+    },
+    {
+      "uat_id": "UAT-08",
+      "status": "PASS",
+      "detail": "Custody deducted to Rp130M and transfer excluded"
+    },
+    {
+      "uat_id": "UAT-09",
+      "status": "PASS",
+      "detail": "Stock trading & long-term net-profit methods verified without unnecessary document barriers"
+    },
+    {
+      "uat_id": "UAT-10",
+      "status": "PASS",
+      "detail": "Trade balance net Rp200M -> Rp5.000.000"
+    },
+    {
+      "uat_id": "UAT-11",
+      "status": "PASS",
+      "detail": "Agriculture rain 10% (65.3kg) and paid 5% (50kg) verified"
+    },
+    {
+      "uat_id": "UAT-12",
+      "status": "PASS",
+      "detail": "Livestock 40 goats -> 1 goat"
+    },
+    {
+      "uat_id": "UAT-13",
+      "status": "PASS",
+      "detail": "Fitrah self + 2 dependents = 7.5 kg"
+    },
+    {
+      "uat_id": "UAT-14",
+      "status": "PASS",
+      "detail": "Fishery established"
+    },
+    {
+      "uat_id": "UAT-15",
+      "status": "PASS",
+      "detail": "Mining documented established"
+    },
+    {
+      "uat_id": "UAT-16",
+      "status": "PASS",
+      "detail": "Industry established"
+    },
+    {
+      "uat_id": "UAT-17",
+      "status": "PASS",
+      "detail": "Rikaz vs Luqatah distinguished"
+    },
+    {
+      "uat_id": "UAT-18",
+      "status": "PASS",
+      "detail": "Master Case partial Rp250k established without fake grand total"
+    },
+    {
+      "uat_id": "UAT-19",
+      "status": "PASS",
+      "detail": "Counterfactual isolated delta +Rp750k"
+    },
+    {
+      "uat_id": "UAT-20",
+      "status": "PASS",
+      "detail": "Negative rejected & unresolved group isolated from valid income"
+    },
+    {
+      "uat_id": "UAT-21",
+      "status": "PASS",
+      "detail": "Pure OWL KB + Indonesian notes + debt/urf/FSH-costs/Fitrah-IDR follow-ups verified"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "scope": "Cross-artifact static integrity only; semantic proof remains in separate ontology report. No SWRLAPI, public app, or expert execution claim.",
+  "checked_at_utc": "2026-12-13T02:01:49.493517+00:00",
+  "checks": [
+    {
+      "name": "source IDs unique",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "original workbook preserved",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "all 141 rule IDs map to a layer once",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "all 141 rule IDs have a knowledge contract once",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "traceability covers same 141 IDs",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "migration coverage class",
+      "status": "PASS",
+      "details": {
+        "expected": 117,
+        "mapped": 117
+      }
+    },
+    {
+      "name": "migration coverage object_property",
+      "status": "PASS",
+      "details": {
+        "expected": 68,
+        "mapped": 68
+      }
+    },
+    {
+      "name": "migration coverage data_property",
+      "status": "PASS",
+      "details": {
+        "expected": 68,
+        "mapped": 68
+      }
+    },
+    {
+      "name": "migration coverage individual",
+      "status": "PASS",
+      "details": {
+        "expected": 46,
+        "mapped": 46
+      }
+    },
+    {
+      "name": "catalog uniqueness/count classes",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "catalog uniqueness/count object_properties",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "catalog uniqueness/count data_properties",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "catalog uniqueness/count individuals",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "migration targets resolve",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "normative and technical source ID links resolve",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "rule to legacy proposition links resolve",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "33 concrete SWRL specifications unique",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "rule to concrete SWRL or family links resolve",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "eleven domain category mappings present",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "all bridge category/status individuals declared",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "main profile identity is identical across bridge and policy configuration",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "41 parameter IDs complete",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "income 2026 monthly and annual amounts agree",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "income 2026 effective scope preserved",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "unverified cash fitrah remains review-only",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "expert validation not claimed",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "business acceptance tests retain NOT_RUN",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "114 legacy cases retain engine NOT_RUN",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "primary document hash PMA_52_2014",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "primary document hash PMA_69_2015",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "primary document hash PMA_31_2019",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "primary document hash SK_BAZNAS_13_2025",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "primary document hash SK_BAZNAS_15_2026",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "ontology report is PASS within stated scope",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "ontology tested artifact unchanged schema_catalog.json",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "ontology tested artifact unchanged ontology_schema_reference.owl",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "ontology tested artifact unchanged axiom_smoke_combined.owl",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "ontology tested artifact unchanged swrl_rule_spec.json",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "ontology tested artifact unchanged rule_layer_map.json",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "contract report has no failure",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "RDF declarations match catalog classes",
+      "status": "PASS",
+      "details": {
+        "expected": 146,
+        "actual": 146
+      }
+    },
+    {
+      "name": "RDF declarations match catalog object_properties",
+      "status": "PASS",
+      "details": {
+        "expected": 132,
+        "actual": 132
+      }
+    },
+    {
+      "name": "RDF declarations match catalog data_properties",
+      "status": "PASS",
+      "details": {
+        "expected": 138,
+        "actual": 138
+      }
+    },
+    {
+      "name": "RDF declarations match catalog individuals",
+      "status": "PASS",
+      "details": {
+        "expected": 69,
+        "actual": 69
+      }
+    },
+    {
+      "name": "Turtle and RDF/XML reference graphs agree after decimal lexical normalization",
+      "status": "PASS",
+      "details": {
+        "raw_rdf_isomorphic": false,
+        "normalization": "Only xsd:decimal lexical equivalents, e.g.0 versus0.0; no node/type/property differences are ignored."
+      }
+    }
+  ],
+  "counts": {
+    "passed": 45,
+    "failed": 0
+  }
+}

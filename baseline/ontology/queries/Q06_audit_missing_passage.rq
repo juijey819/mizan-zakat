@@ -1,0 +1,13 @@
+PREFIX z: <https://example.org/ahaf/zakat#>
+SELECT DISTINCT ?policy ?rule WHERE {
+  ?assessment z:assessmentContext ?context ; z:selectedCategoryPolicy ?policy .
+  FILTER(BOUND(?requestedContext) && ?context = ?requestedContext)
+  ?policy z:policyAllowsRule ?rule .
+  ?rule z:ruleEnabled true .
+  FILTER NOT EXISTS {
+    ?rule z:citesPassage ?passage .
+    ?passage z:passageOf ?source ; z:sourceLocator ?locator .
+    ?source z:sourceURL ?url .
+  }
+}
+ORDER BY ?policy ?rule

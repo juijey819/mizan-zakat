@@ -1,0 +1,25 @@
+# Selected direct SWRL examples; authoritative complete set is swrl_rules_complete.txt
+
+SW_R017
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, gold) ^ policyAllowsRule(?cp, R017_v1) ^ ruleEnabled(R017_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ GoldAsset(?asset) ^ hasPurpose(?s, investment) -> proposedCategory(?r, gold)
+
+SW_R018_SILVER
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, silver) ^ policyAllowsRule(?cp, R018_v1) ^ ruleEnabled(R018_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ SilverAsset(?asset) -> proposedCategory(?r, silver)
+
+SW_R018_OTHER
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, otherMetal) ^ policyAllowsRule(?cp, R018_v1) ^ ruleEnabled(R018_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ OtherMetalAsset(?asset) -> proposedCategory(?r, otherMetal)
+
+SW_R024
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, money) ^ policyAllowsRule(?cp, R024_v1) ^ ruleEnabled(R024_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ MoneyAsset(?asset) -> proposedCategory(?r, money)
+
+SW_R025
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, securities) ^ policyAllowsRule(?cp, R025_v1) ^ ruleEnabled(R025_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ SecurityAsset(?asset) -> proposedCategory(?r, securities)
+
+SW_R029
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, trade) ^ policyAllowsRule(?cp, R029_v1) ^ ruleEnabled(R029_v1, true) ^ classifiedSnapshot(?r, ?s) ^ hasPurpose(?s, tradePurpose) -> proposedCategory(?r, trade)
+
+SW_R033
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, agriculture) ^ policyAllowsRule(?cp, R033_v1) ^ ruleEnabled(R033_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ AgriculturalOutput(?asset) -> proposedCategory(?r, agriculture)
+
+SW_R039
+ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, livestock) ^ policyAllowsRule(?cp, R039_v1) ^ ruleEnabled(R039_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ LivestockAsset(?asset) ^ hasHusbandryMethod(?s, publicGrazing) -> proposedCategory(?r, livestock)

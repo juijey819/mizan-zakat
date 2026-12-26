@@ -1,0 +1,8140 @@
+{
+  "main": {
+    "file": "zakat-integrated.owl",
+    "sha256": "dd4573cfd1f59d31f893419fac9cceab41a556c55c52b72ac4364fb15a72afcc",
+    "triples": 25719,
+    "individuals": 1305,
+    "classes": 165,
+    "imports": 0,
+    "assertedRates": 0,
+    "logicalRules": 141,
+    "sources": 98,
+    "passages": 433,
+    "tasks": [
+      "Task1_AssetIncomeClassification",
+      "Task2_ObligationAssessment",
+      "Task3_CalculationAssessment",
+      "Task4_MultiAssetScenarioReasoning"
+    ],
+    "parameters": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41"
+    ],
+    "onlyNamed": [
+      "ONTOLOGY_KNOWLEDGE_ENRICHMENT_1_3",
+      "ONTOLOGY_KNOWLEDGE_ENRICHMENT_1_3_1"
+    ],
+    "ObjectProperty": {
+      "allowsNotRequiredCriterion": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "Criterion"
+        ],
+        "assertions": 55
+      },
+      "alternative": {
+        "domain": [
+          "ScenarioComparison"
+        ],
+        "range": [
+          "ZakatAssessment"
+        ],
+        "assertions": 0
+      },
+      "applicableRate": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "RateParameter"
+        ],
+        "assertions": 0
+      },
+      "assessesCategory": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 0
+      },
+      "assessmentContext": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "AssessmentContext"
+        ],
+        "assertions": 0
+      },
+      "assessmentHarvest": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "HarvestEvent"
+        ],
+        "assertions": 0
+      },
+      "assessmentRun": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ReasoningRun"
+        ],
+        "assertions": 0
+      },
+      "assessmentSubjectSnapshot": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "SubjectSnapshot"
+        ],
+        "assertions": 0
+      },
+      "bandDueItem": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "AnimalDueItem"
+        ],
+        "assertions": 15
+      },
+      "basedOnObligation": {
+        "domain": [
+          "CalculationAssessment"
+        ],
+        "range": [
+          "ObligationAssessment"
+        ],
+        "assertions": 0
+      },
+      "baseline": {
+        "domain": [
+          "ScenarioComparison"
+        ],
+        "range": [
+          "ZakatAssessment"
+        ],
+        "assertions": 0
+      },
+      "basisUnit": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 0
+      },
+      "broaderCategory": {
+        "domain": [
+          "ZakatCategory"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 16
+      },
+      "bundleIncludesStep": {
+        "domain": [
+          "EvidenceBundle"
+        ],
+        "range": [
+          "ReasoningStep"
+        ],
+        "assertions": 0
+      },
+      "categoryPolicyUsesBackendPolicy": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "BackendDecisionPolicy"
+        ],
+        "assertions": 183
+      },
+      "citesPassage": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 130
+      },
+      "classificationStatus": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "ClassificationStatus"
+        ],
+        "assertions": 0
+      },
+      "classificationSubjectSnapshot": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "SubjectSnapshot"
+        ],
+        "assertions": 0
+      },
+      "classifiedFitrah": {
+        "domain": [],
+        "range": [],
+        "assertions": 0
+      },
+      "classifiedIncome": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "classifiedSnapshot": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "completenessStatus": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "CompletenessStatus"
+        ],
+        "assertions": 0
+      },
+      "componentIncome": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "componentLiability": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "Liability"
+        ],
+        "assertions": 0
+      },
+      "componentSnapshot": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "contextHousehold": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "Household"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesDiscovery": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "DiscoveryEvent"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesHarvest": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "HarvestEvent"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesIncome": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesOwnership": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "OwnershipRecord"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesSnapshot": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesStatement": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "FinancialStatement"
+        ],
+        "assertions": 0
+      },
+      "contextPeriod": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "AssessmentPeriod"
+        ],
+        "assertions": 0
+      },
+      "contextStandard": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "StandardProfile"
+        ],
+        "assertions": 0
+      },
+      "contextSubject": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "contextSubjectSnapshot": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "SubjectSnapshot"
+        ],
+        "assertions": 0
+      },
+      "coverageAsset": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "ShareAsset"
+        ],
+        "assertions": 0
+      },
+      "coverageIssuer": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "Issuer"
+        ],
+        "assertions": 0
+      },
+      "coverageStatus": {
+        "domain": [
+          "ObligationAssessment"
+        ],
+        "range": [
+          "CoverageStatus"
+        ],
+        "assertions": 0
+      },
+      "coverageSubject": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "criterionEvaluationOfRun": {
+        "domain": [
+          "CriterionEvaluation"
+        ],
+        "range": [
+          "ReasoningRun"
+        ],
+        "assertions": 0
+      },
+      "criterionStatus": {
+        "domain": [
+          "CriterionEvaluation"
+        ],
+        "range": [
+          "CriterionStatus"
+        ],
+        "assertions": 0
+      },
+      "decisionStatus": {
+        "domain": [
+          "ObligationAssessment"
+        ],
+        "range": [
+          "DecisionStatus"
+        ],
+        "assertions": 0
+      },
+      "dependentPerson": {
+        "domain": [
+          "ResponsibilityRecord"
+        ],
+        "range": [
+          "Person"
+        ],
+        "assertions": 0
+      },
+      "evaluatesCriterion": {
+        "domain": [
+          "CriterionEvaluation"
+        ],
+        "range": [
+          "Criterion"
+        ],
+        "assertions": 0
+      },
+      "evaluationOfAssessment": {
+        "domain": [
+          "CriterionEvaluation"
+        ],
+        "range": [
+          "ZakatAssessment"
+        ],
+        "assertions": 0
+      },
+      "executionStatus": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "ExecutionStatus"
+        ],
+        "assertions": 0
+      },
+      "factContext": {
+        "domain": [
+          "FactAssertion"
+        ],
+        "range": [
+          "AssessmentContext"
+        ],
+        "assertions": 0
+      },
+      "hasAnimalDueItem": {
+        "domain": [
+          "CalculationResult"
+        ],
+        "range": [
+          "AnimalDueItem"
+        ],
+        "assertions": 0
+      },
+      "hasBalanceObservation": {
+        "domain": [
+          "AssessmentGroup"
+        ],
+        "range": [
+          "BalanceObservation"
+        ],
+        "assertions": 0
+      },
+      "hasBasisComponent": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "BasisComponent"
+        ],
+        "assertions": 0
+      },
+      "hasCalculationResult": {
+        "domain": [
+          "CalculationAssessment"
+        ],
+        "range": [
+          "CalculationResult"
+        ],
+        "assertions": 0
+      },
+      "hasClassificationResult": {
+        "domain": [
+          "ClassificationAssessment"
+        ],
+        "range": [
+          "ClassificationResult"
+        ],
+        "assertions": 0
+      },
+      "hasConflict": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ConflictRecord"
+        ],
+        "assertions": 0
+      },
+      "hasCoverage": {
+        "domain": [
+          "ShareHolding"
+        ],
+        "range": [
+          "ShareZakatCoverage"
+        ],
+        "assertions": 0
+      },
+      "hasCurrentAsset": {
+        "domain": [
+          "FinancialStatement"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "hasCurrentLiability": {
+        "domain": [
+          "FinancialStatement"
+        ],
+        "range": [
+          "CurrentLiability"
+        ],
+        "assertions": 0
+      },
+      "hasEvaluation": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "CriterionEvaluation"
+        ],
+        "assertions": 0
+      },
+      "hasEvidenceBundle": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "EvidenceBundle"
+        ],
+        "assertions": 0
+      },
+      "hasEvidenceSource": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "KnowledgeSource"
+        ],
+        "assertions": 0
+      },
+      "hasFinancialStatement": {
+        "domain": [
+          "BusinessEntity"
+        ],
+        "range": [
+          "FinancialStatement"
+        ],
+        "assertions": 0
+      },
+      "hasFoundObject": {
+        "domain": [
+          "DiscoveryEvent"
+        ],
+        "range": [
+          "FoundObject"
+        ],
+        "assertions": 0
+      },
+      "hasGroup": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "AssessmentGroup"
+        ],
+        "assertions": 0
+      },
+      "hasHarvestOutput": {
+        "domain": [
+          "HarvestEvent"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "hasHusbandryMethod": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "HusbandryMethod"
+        ],
+        "assertions": 0
+      },
+      "hasIncomeEvent": {
+        "domain": [
+          "Subject"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "hasIncomeLedger": {
+        "domain": [
+          "Subject"
+        ],
+        "range": [
+          "IncomeLedger"
+        ],
+        "assertions": 0
+      },
+      "hasIndustrySegment": {
+        "domain": [
+          "BusinessEntity"
+        ],
+        "range": [
+          "IndustrySegment"
+        ],
+        "assertions": 0
+      },
+      "hasInputIssue": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "InputIssue"
+        ],
+        "assertions": 0
+      },
+      "hasIrrigationMethod": {
+        "domain": [
+          "HarvestEvent"
+        ],
+        "range": [
+          "IrrigationMethod"
+        ],
+        "assertions": 0
+      },
+      "hasJustification": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "InferenceJustification"
+        ],
+        "assertions": 0
+      },
+      "hasKnowledgeSourceType": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "KnowledgeSourceType"
+        ],
+        "assertions": 66
+      },
+      "hasLegalReferral": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "LegalReferral"
+        ],
+        "assertions": 0
+      },
+      "hasMember": {
+        "domain": [
+          "Household"
+        ],
+        "range": [
+          "Person"
+        ],
+        "assertions": 0
+      },
+      "hasNeedsRecord": {
+        "domain": [
+          "Subject"
+        ],
+        "range": [
+          "EssentialNeedsRecord"
+        ],
+        "assertions": 0
+      },
+      "hasOpinion": {
+        "domain": [
+          "ConflictRecord"
+        ],
+        "range": [
+          "FiqhOpinion"
+        ],
+        "assertions": 0
+      },
+      "hasOwnershipRecord": {
+        "domain": [
+          "Asset"
+        ],
+        "range": [
+          "OwnershipRecord"
+        ],
+        "assertions": 0
+      },
+      "hasPledgeRecord": {
+        "domain": [
+          "Asset"
+        ],
+        "range": [
+          "PledgeRecord"
+        ],
+        "assertions": 0
+      },
+      "hasPolicyDecision": {
+        "domain": [
+          "StandardProfile"
+        ],
+        "range": [
+          "PolicyDecision"
+        ],
+        "assertions": 0
+      },
+      "hasPurpose": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "AssetPurpose"
+        ],
+        "assertions": 0
+      },
+      "hasReasoningStep": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ReasoningStep"
+        ],
+        "assertions": 0
+      },
+      "hasResponsibilityRecord": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "ResponsibilityRecord"
+        ],
+        "assertions": 0
+      },
+      "hasSnapshot": {
+        "domain": [
+          "Asset"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "hasValidationReport": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "ValidationReport"
+        ],
+        "assertions": 0
+      },
+      "hasValuation": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "ValuationObservation"
+        ],
+        "assertions": 0
+      },
+      "includesSnapshot": {
+        "domain": [
+          "AssessmentGroup"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "inputStatus": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "InputStatus"
+        ],
+        "assertions": 0
+      },
+      "issuedBy": {
+        "domain": [
+          "ShareHolding"
+        ],
+        "range": [
+          "Issuer"
+        ],
+        "assertions": 0
+      },
+      "ledgerIncludesIncome": {
+        "domain": [
+          "IncomeLedger"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "logicalRuleCitesPassage": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 567
+      },
+      "logicalRuleHasTestCase": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "PolicyTestCase"
+        ],
+        "assertions": 536
+      },
+      "logicalRuleImplementedByRule": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "KnowledgeRule"
+        ],
+        "assertions": 48
+      },
+      "logicalRulePrimaryLayer": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "RuleImplementationLayer"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleReferencesSource": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "KnowledgeSource"
+        ],
+        "assertions": 416
+      },
+      "logicalRuleSecondaryLayer": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "RuleImplementationLayer"
+        ],
+        "assertions": 282
+      },
+      "logicalRuleSupportsTask": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "AssessmentTask"
+        ],
+        "assertions": 163
+      },
+      "needsPeriod": {
+        "domain": [
+          "EssentialNeedsRecord"
+        ],
+        "range": [
+          "AssessmentPeriod"
+        ],
+        "assertions": 0
+      },
+      "needsUnit": {
+        "domain": [
+          "EssentialNeedsRecord"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 0
+      },
+      "opinionEvidence": {
+        "domain": [
+          "FiqhOpinion"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 0
+      },
+      "originatesFromIncome": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "parameterEvidence": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 91
+      },
+      "parameterUnit": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 73
+      },
+      "parameterUsedByPolicy": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "CategoryPolicy"
+        ],
+        "assertions": 0
+      },
+      "passageOf": {
+        "domain": [
+          "SourcePassage"
+        ],
+        "range": [
+          "KnowledgeSource"
+        ],
+        "assertions": 433
+      },
+      "pledgeOwnershipRecord": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "OwnershipRecord"
+        ],
+        "assertions": 0
+      },
+      "pledgedAsset": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "pledgee": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "pledgor": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "policyAllowsRule": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "KnowledgeRule"
+        ],
+        "assertions": 223
+      },
+      "policyAppliesToCategory": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 165
+      },
+      "policyCategory": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 16
+      },
+      "policyCitesPassage": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 6
+      },
+      "policyDecisionAppliesToCategory": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 68
+      },
+      "policyDecisionHasParameter": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "ZakatParameter"
+        ],
+        "assertions": 62
+      },
+      "policyDecisionHasSource": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "KnowledgeSource"
+        ],
+        "assertions": 79
+      },
+      "policyEvidence": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 24
+      },
+      "policyHasGuard": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "PolicyGuard"
+        ],
+        "assertions": 97
+      },
+      "policyHasInputRequirement": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "PolicyInputRequirement"
+        ],
+        "assertions": 22
+      },
+      "policyHasTestCase": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "PolicyTestCase"
+        ],
+        "assertions": 99
+      },
+      "policyImplementedBy": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "ImplementationEntryPoint"
+        ],
+        "assertions": 22
+      },
+      "policyOfProfile": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "StandardProfile"
+        ],
+        "assertions": 16
+      },
+      "policySupportsTask": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "AssessmentTask"
+        ],
+        "assertions": 58
+      },
+      "policyUsesParameter": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "ZakatParameter"
+        ],
+        "assertions": 85
+      },
+      "proposedCategory": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 0
+      },
+      "readinessStatus": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ReadinessStatus"
+        ],
+        "assertions": 0
+      },
+      "recordAsset": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "recordOwner": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "reportedCriterion": {
+        "domain": [],
+        "range": [],
+        "assertions": 0
+      },
+      "requiresCriterion": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "Criterion"
+        ],
+        "assertions": 73
+      },
+      "responsibilityPeriod": {
+        "domain": [
+          "ResponsibilityRecord"
+        ],
+        "range": [
+          "AssessmentPeriod"
+        ],
+        "assertions": 0
+      },
+      "responsiblePerson": {
+        "domain": [
+          "ResponsibilityRecord"
+        ],
+        "range": [
+          "Person"
+        ],
+        "assertions": 0
+      },
+      "resultContext": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "AssessmentContext"
+        ],
+        "assertions": 0
+      },
+      "resultOfAssessment": {
+        "domain": [
+          "CalculationResult"
+        ],
+        "range": [
+          "CalculationAssessment"
+        ],
+        "assertions": 0
+      },
+      "resultUnit": {
+        "domain": [
+          "CalculationResult"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 0
+      },
+      "runContext": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "AssessmentContext"
+        ],
+        "assertions": 0
+      },
+      "runProducesAssessment": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "ZakatAssessment"
+        ],
+        "assertions": 0
+      },
+      "scenarioAssessment": {
+        "domain": [
+          "Scenario"
+        ],
+        "range": [
+          "ScenarioAssessment"
+        ],
+        "assertions": 0
+      },
+      "selectedBand": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "LivestockBand"
+        ],
+        "assertions": 0
+      },
+      "selectedCategory": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 0
+      },
+      "selectedCategoryPolicy": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "CategoryPolicy"
+        ],
+        "assertions": 0
+      },
+      "snapshotOf": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "snapshotOwner": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "stepProducesFact": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "DerivedFact"
+        ],
+        "assertions": 0
+      },
+      "stepUsesFact": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "FactAssertion"
+        ],
+        "assertions": 0
+      },
+      "stepUsesParameter": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "ZakatParameter"
+        ],
+        "assertions": 0
+      },
+      "stepUsesPolicy": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "CategoryPolicy"
+        ],
+        "assertions": 0
+      },
+      "subjectSnapshotContext": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "AssessmentContext"
+        ],
+        "assertions": 0
+      },
+      "subjectSnapshotOf": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "testCaseSupportsTask": {
+        "domain": [
+          "PolicyTestCase"
+        ],
+        "range": [
+          "AssessmentTask"
+        ],
+        "assertions": 161
+      },
+      "thresholdUnit": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 0
+      },
+      "transferFrom": {
+        "domain": [
+          "TransferEvent"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "transferTo": {
+        "domain": [
+          "TransferEvent"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "usesParameter": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ZakatParameter"
+        ],
+        "assertions": 0
+      },
+      "usesRule": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "KnowledgeRule"
+        ],
+        "assertions": 0
+      },
+      "valuationUnit": {
+        "domain": [
+          "ValuationObservation"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 0
+      }
+    },
+    "DatatypeProperty": {
+      "allDataValid": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "amountDue": {
+        "domain": [
+          "CalculationResult"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "animalCount": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "animalDueAgeRequirement": {
+        "domain": [
+          "AnimalDueItem"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 11
+      },
+      "animalDueCount": {
+        "domain": [
+          "AnimalDueItem"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 14
+      },
+      "animalDueQualityRequirement": {
+        "domain": [
+          "AnimalDueItem"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "animalDueSexRequirement": {
+        "domain": [
+          "AnimalDueItem"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 15
+      },
+      "animalDueSpecies": {
+        "domain": [
+          "AnimalDueItem"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 15
+      },
+      "assessmentDate": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "assetID": {
+        "domain": [
+          "Asset"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "assetValueIDR": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "availableResources": {
+        "domain": [
+          "EssentialNeedsRecord"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "bandActivationState": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandBlockedReason": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 19
+      },
+      "bandDoNotInfer": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandLower": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 31
+      },
+      "bandPolicyBranch": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandRecordKind": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandSourceText": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "bandSpeciesCode": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandTableVersion": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandUpper": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 28
+      },
+      "basisComplete": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "basisValue": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "birthAt": {
+        "domain": [
+          "Person"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "blockingIssueCount": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "businessActivityCode": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "classificationClosureComplete": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "classificationID": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "commodityName": {
+        "domain": [
+          "HarvestEvent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "comparableBasisConfirmed": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "completeFactsConfirmed": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "componentDisposition": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "componentReasonCode": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "componentValue": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "contextID": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "contextInputVersion": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "contextJurisdiction": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "coverageEnd": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "coverageEvidenceRef": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "coverageMatched": {
+        "domain": [
+          "ObligationAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "coverageStart": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "coverageVerificationStatus": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "criterionSetKey": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 16
+      },
+      "deathAt": {
+        "domain": [
+          "Person"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "eligiblePersonCount": {
+        "domain": [
+          "CalculationAssessment"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "extractionRightsConfirmed": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "factID": {
+        "domain": [
+          "FactAssertion"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "factObservedAt": {
+        "domain": [
+          "FactAssertion"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "factOrigin": {
+        "domain": [
+          "FactAssertion"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "factPayload": {
+        "domain": [
+          "FactAssertion"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "foundObjectKindCode": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "fullOwnedComponentCount": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "fullOwnershipConfirmed": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "guardCode": {
+        "domain": [
+          "PolicyGuard"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 82
+      },
+      "harvestDate": {
+        "domain": [
+          "HarvestEvent"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "harvestQuantityKg": {
+        "domain": [
+          "HarvestEvent"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "implementationLayerCode": {
+        "domain": [
+          "RuleImplementationLayer"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 8
+      },
+      "includedComponentCount": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "incomeAmountIDR": {
+        "domain": [
+          "IncomeEvent"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "incomeEventID": {
+        "domain": [
+          "IncomeEvent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "incomeKindCode": {
+        "domain": [
+          "IncomeEvent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "incomeReceivedAt": {
+        "domain": [
+          "IncomeEvent"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "isEconomicallyIndependent": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "issueCode": {
+        "domain": [
+          "InputIssue"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "issuerSector": {
+        "domain": [
+          "Issuer"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "issuerSectorCode": {
+        "domain": [
+          "ShareHolding"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "jurisdictionCode": {
+        "domain": [
+          "StandardProfile"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "justificationMethod": {
+        "domain": [
+          "InferenceJustification"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "justificationVerified": {
+        "domain": [
+          "InferenceJustification"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "knownLawfulComponentCount": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "lawfulOriginConfirmed": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "liabilityAmountIDR": {
+        "domain": [
+          "CurrentLiability"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "logicalRuleActivationSemantics": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleAmbiguityNote": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleCanonicalID": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 145
+      },
+      "logicalRuleCommonGuardContract": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleDomainCode": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleDomainContract": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleExpectedOutcome": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleID": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleImplementationContract": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleLegacyStatus": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleOriginalCondition": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleReadinessDecision": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleRequiredPredicate": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 903
+      },
+      "logicalRuleSemanticInput": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 472
+      },
+      "logicalRuleSourceKnowledgeID": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 279
+      },
+      "logicalRuleSourceLocator": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleSourceNote": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleTaskScopeGuard": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "metalMassGram": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "muslimOwnedEntityConfirmed": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "muslimSubject": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "needsAmount": {
+        "domain": [
+          "EssentialNeedsRecord"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "observationAt": {
+        "domain": [
+          "BalanceObservation"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "observedThresholdIDR": {
+        "domain": [
+          "BalanceObservation"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "observedValueIDR": {
+        "domain": [
+          "BalanceObservation"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "ownershipEnd": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "ownershipShare": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "ownershipStart": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "parameterActivationReason": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 41
+      },
+      "parameterActivationState": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "parameterAllowedDomainCode": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 57
+      },
+      "parameterAllowedPolicyBranch": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 66
+      },
+      "parameterCommodityCode": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 26
+      },
+      "parameterDatePrecision": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "parameterFallbackPolicy": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 41
+      },
+      "parameterJurisdiction": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "parameterKind": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "parameterPerUnit": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 7
+      },
+      "parameterQuality": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 23
+      },
+      "parameterRole": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "parameterSourceUnitLabel": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 41
+      },
+      "parameterUnboundedEndMeaning": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 41
+      },
+      "parameterValidFrom": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "date"
+        ],
+        "assertions": 66
+      },
+      "parameterValidUntil": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "date"
+        ],
+        "assertions": 2
+      },
+      "parameterValue": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 35
+      },
+      "parameterValueDateTime": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "parameterValueSeriesReference": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "parameterVerificationAsOf": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "date"
+        ],
+        "assertions": 41
+      },
+      "parameterVersion": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "passageClaimScope": {
+        "domain": [],
+        "range": [],
+        "assertions": 287
+      },
+      "passageEvidenceClassification": {
+        "domain": [],
+        "range": [],
+        "assertions": 260
+      },
+      "passageInterpretationBoundary": {
+        "domain": [],
+        "range": [],
+        "assertions": 288
+      },
+      "passageKnowledgeID": {
+        "domain": [],
+        "range": [],
+        "assertions": 260
+      },
+      "passagePageNumber": {
+        "domain": [],
+        "range": [],
+        "assertions": 0
+      },
+      "passageRepresentation": {
+        "domain": [
+          "SourcePassage"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "passageSummary": {
+        "domain": [],
+        "range": [],
+        "assertions": 287
+      },
+      "passageText": {
+        "domain": [
+          "SourcePassage"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "passageTextStatus": {
+        "domain": [],
+        "range": [],
+        "assertions": 260
+      },
+      "periodCalendarCode": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "periodCalendarEvidence": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "periodEnd": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "periodKind": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "periodStart": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "periodTimeZone": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "pledgeEnd": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "pledgeStart": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "policyActionDescription": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyApplicabilityDescription": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyAuthorityKind": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyDecisionAlternatives": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionApiStatusContract": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionBoundaryBehavior": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionChangeNote": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 20
+      },
+      "policyDecisionDomainCode": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionExpertValidation": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionID": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionImplementationState": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionIssue": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionKey": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionMainDecision": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionPublicReleaseApproval": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionScientificStatus": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyID": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyImplementationPath": {
+        "domain": [
+          "ImplementationEntryPoint"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyInputDescription": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyStatus": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "policyVersion": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "purityFraction": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "requiredCriteriaClosed": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "responsibilityConfirmed": {
+        "domain": [
+          "ResponsibilityRecord"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "responsibilityEvidenceRef": {
+        "domain": [
+          "ResponsibilityRecord"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "ruleActivationMode": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "ruleEnabled": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 27
+      },
+      "ruleID": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "ruleKind": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "ruleReviewStatus": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "ruleVersion": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runEndedAt": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "runID": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runInputDigest": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runOntologyDigest": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runParameterDigest": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runRuleDigest": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runSoftwareManifest": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runStartedAt": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "snapshotDate": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "sourceAccessDate": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "date"
+        ],
+        "assertions": 25
+      },
+      "sourceAccessStatus": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 40
+      },
+      "sourceArchivedBytes": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 5
+      },
+      "sourceArchivedLocalFile": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 5
+      },
+      "sourceArchivedPages": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 5
+      },
+      "sourceArchivedSHA256": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 5
+      },
+      "sourceArchivedStatus": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 5
+      },
+      "sourceAuthorityNote": {
+        "domain": [],
+        "range": [],
+        "assertions": 15
+      },
+      "sourceDigest": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "sourceEffectiveFrom": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "date"
+        ],
+        "assertions": 5
+      },
+      "sourceEvidenceStatus": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 15
+      },
+      "sourceExpertReviewed": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 98
+      },
+      "sourceExpertValidated": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 40
+      },
+      "sourceGeneralLocator": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 78
+      },
+      "sourceLegacyStatusNote": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 65
+      },
+      "sourceLocator": {
+        "domain": [
+          "SourcePassage"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 433
+      },
+      "sourcePublicationDateAsRecorded": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 69
+      },
+      "sourcePublisher": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 80
+      },
+      "sourceReadStatus": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 98
+      },
+      "sourceRetrievalReference": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 25
+      },
+      "sourceRetrievedAt": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "sourceSignatureVerification": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 5
+      },
+      "sourceTier": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 40
+      },
+      "sourceTitle": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 98
+      },
+      "sourceURL": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "anyURI"
+        ],
+        "assertions": 98
+      },
+      "sourceUseNote": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 40
+      },
+      "sourceVerificationNote": {
+        "domain": [],
+        "range": [],
+        "assertions": 17
+      },
+      "sourceVersion": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "standardVersion": {
+        "domain": [
+          "StandardProfile"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "statementDate": {
+        "domain": [
+          "FinancialStatement"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "stepBindings": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "stepConclusion": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "stepEngine": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "stepEvidenceDigest": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "stepIndex": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "stepKind": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "stepOutcome": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "subjectID": {
+        "domain": [
+          "Subject"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "surplusConfirmed": {
+        "domain": [
+          "FitrahPersonAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "taskCode": {
+        "domain": [
+          "AssessmentTask"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 4
+      },
+      "taskName": {
+        "domain": [
+          "AssessmentTask"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 4
+      },
+      "temporalEvaluationCode": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "testCaseDomainCode": {
+        "domain": [
+          "PolicyTestCase"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 61
+      },
+      "testCaseID": {
+        "domain": [
+          "PolicyTestCase"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 187
+      },
+      "testCaseState": {
+        "domain": [
+          "PolicyTestCase"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 187
+      },
+      "thresholdValue": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "transferID": {
+        "domain": [
+          "TransferEvent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "transferValueIDR": {
+        "domain": [
+          "TransferEvent"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "unitCode": {
+        "domain": [
+          "Unit"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 8
+      },
+      "validationConforms": {
+        "domain": [
+          "ValidationReport"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "validationResults": {
+        "domain": [
+          "ValidationReport"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "validationShapeDigest": {
+        "domain": [
+          "ValidationReport"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "valuationAt": {
+        "domain": [
+          "ValuationObservation"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "valuationValue": {
+        "domain": [
+          "ValuationObservation"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      }
+    }
+  },
+  "test": {
+    "file": "zakat-integrated-test.owl",
+    "sha256": "2dc1130d6a5d3412380ee5cd301c65c3760798309c3416ea515651f4e137bbb1",
+    "triples": 25787,
+    "individuals": 1320,
+    "classes": 165,
+    "imports": 0,
+    "assertedRates": 0,
+    "logicalRules": 141,
+    "sources": 98,
+    "passages": 433,
+    "tasks": [
+      "Task1_AssetIncomeClassification",
+      "Task2_ObligationAssessment",
+      "Task3_CalculationAssessment",
+      "Task4_MultiAssetScenarioReasoning"
+    ],
+    "parameters": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "P33",
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41"
+    ],
+    "onlyNamed": [
+      "ONTOLOGY_KNOWLEDGE_ENRICHMENT_1_3",
+      "ONTOLOGY_KNOWLEDGE_ENRICHMENT_1_3_1"
+    ],
+    "ObjectProperty": {
+      "allowsNotRequiredCriterion": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "Criterion"
+        ],
+        "assertions": 55
+      },
+      "alternative": {
+        "domain": [
+          "ScenarioComparison"
+        ],
+        "range": [
+          "ZakatAssessment"
+        ],
+        "assertions": 0
+      },
+      "applicableRate": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "RateParameter"
+        ],
+        "assertions": 0
+      },
+      "assessesCategory": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 0
+      },
+      "assessmentContext": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "AssessmentContext"
+        ],
+        "assertions": 3
+      },
+      "assessmentHarvest": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "HarvestEvent"
+        ],
+        "assertions": 3
+      },
+      "assessmentRun": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ReasoningRun"
+        ],
+        "assertions": 0
+      },
+      "assessmentSubjectSnapshot": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "SubjectSnapshot"
+        ],
+        "assertions": 0
+      },
+      "bandDueItem": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "AnimalDueItem"
+        ],
+        "assertions": 15
+      },
+      "basedOnObligation": {
+        "domain": [
+          "CalculationAssessment"
+        ],
+        "range": [
+          "ObligationAssessment"
+        ],
+        "assertions": 0
+      },
+      "baseline": {
+        "domain": [
+          "ScenarioComparison"
+        ],
+        "range": [
+          "ZakatAssessment"
+        ],
+        "assertions": 0
+      },
+      "basisUnit": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 0
+      },
+      "broaderCategory": {
+        "domain": [
+          "ZakatCategory"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 16
+      },
+      "bundleIncludesStep": {
+        "domain": [
+          "EvidenceBundle"
+        ],
+        "range": [
+          "ReasoningStep"
+        ],
+        "assertions": 0
+      },
+      "categoryPolicyUsesBackendPolicy": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "BackendDecisionPolicy"
+        ],
+        "assertions": 183
+      },
+      "citesPassage": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 130
+      },
+      "classificationStatus": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "ClassificationStatus"
+        ],
+        "assertions": 0
+      },
+      "classificationSubjectSnapshot": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "SubjectSnapshot"
+        ],
+        "assertions": 0
+      },
+      "classifiedFitrah": {
+        "domain": [],
+        "range": [],
+        "assertions": 0
+      },
+      "classifiedIncome": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "classifiedSnapshot": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "completenessStatus": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "CompletenessStatus"
+        ],
+        "assertions": 0
+      },
+      "componentIncome": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "componentLiability": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "Liability"
+        ],
+        "assertions": 0
+      },
+      "componentSnapshot": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "contextHousehold": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "Household"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesDiscovery": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "DiscoveryEvent"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesHarvest": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "HarvestEvent"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesIncome": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesOwnership": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "OwnershipRecord"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesSnapshot": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "contextIncludesStatement": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "FinancialStatement"
+        ],
+        "assertions": 0
+      },
+      "contextPeriod": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "AssessmentPeriod"
+        ],
+        "assertions": 3
+      },
+      "contextStandard": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "StandardProfile"
+        ],
+        "assertions": 3
+      },
+      "contextSubject": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 3
+      },
+      "contextSubjectSnapshot": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "SubjectSnapshot"
+        ],
+        "assertions": 0
+      },
+      "coverageAsset": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "ShareAsset"
+        ],
+        "assertions": 0
+      },
+      "coverageIssuer": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "Issuer"
+        ],
+        "assertions": 0
+      },
+      "coverageStatus": {
+        "domain": [
+          "ObligationAssessment"
+        ],
+        "range": [
+          "CoverageStatus"
+        ],
+        "assertions": 0
+      },
+      "coverageSubject": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "criterionEvaluationOfRun": {
+        "domain": [
+          "CriterionEvaluation"
+        ],
+        "range": [
+          "ReasoningRun"
+        ],
+        "assertions": 0
+      },
+      "criterionStatus": {
+        "domain": [
+          "CriterionEvaluation"
+        ],
+        "range": [
+          "CriterionStatus"
+        ],
+        "assertions": 0
+      },
+      "decisionStatus": {
+        "domain": [
+          "ObligationAssessment"
+        ],
+        "range": [
+          "DecisionStatus"
+        ],
+        "assertions": 0
+      },
+      "dependentPerson": {
+        "domain": [
+          "ResponsibilityRecord"
+        ],
+        "range": [
+          "Person"
+        ],
+        "assertions": 0
+      },
+      "evaluatesCriterion": {
+        "domain": [
+          "CriterionEvaluation"
+        ],
+        "range": [
+          "Criterion"
+        ],
+        "assertions": 0
+      },
+      "evaluationOfAssessment": {
+        "domain": [
+          "CriterionEvaluation"
+        ],
+        "range": [
+          "ZakatAssessment"
+        ],
+        "assertions": 0
+      },
+      "executionStatus": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "ExecutionStatus"
+        ],
+        "assertions": 0
+      },
+      "factContext": {
+        "domain": [
+          "FactAssertion"
+        ],
+        "range": [
+          "AssessmentContext"
+        ],
+        "assertions": 0
+      },
+      "hasAnimalDueItem": {
+        "domain": [
+          "CalculationResult"
+        ],
+        "range": [
+          "AnimalDueItem"
+        ],
+        "assertions": 0
+      },
+      "hasBalanceObservation": {
+        "domain": [
+          "AssessmentGroup"
+        ],
+        "range": [
+          "BalanceObservation"
+        ],
+        "assertions": 0
+      },
+      "hasBasisComponent": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "BasisComponent"
+        ],
+        "assertions": 0
+      },
+      "hasCalculationResult": {
+        "domain": [
+          "CalculationAssessment"
+        ],
+        "range": [
+          "CalculationResult"
+        ],
+        "assertions": 0
+      },
+      "hasClassificationResult": {
+        "domain": [
+          "ClassificationAssessment"
+        ],
+        "range": [
+          "ClassificationResult"
+        ],
+        "assertions": 0
+      },
+      "hasConflict": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ConflictRecord"
+        ],
+        "assertions": 0
+      },
+      "hasCoverage": {
+        "domain": [
+          "ShareHolding"
+        ],
+        "range": [
+          "ShareZakatCoverage"
+        ],
+        "assertions": 0
+      },
+      "hasCurrentAsset": {
+        "domain": [
+          "FinancialStatement"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "hasCurrentLiability": {
+        "domain": [
+          "FinancialStatement"
+        ],
+        "range": [
+          "CurrentLiability"
+        ],
+        "assertions": 0
+      },
+      "hasEvaluation": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "CriterionEvaluation"
+        ],
+        "assertions": 0
+      },
+      "hasEvidenceBundle": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "EvidenceBundle"
+        ],
+        "assertions": 0
+      },
+      "hasEvidenceSource": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "KnowledgeSource"
+        ],
+        "assertions": 0
+      },
+      "hasFinancialStatement": {
+        "domain": [
+          "BusinessEntity"
+        ],
+        "range": [
+          "FinancialStatement"
+        ],
+        "assertions": 0
+      },
+      "hasFoundObject": {
+        "domain": [
+          "DiscoveryEvent"
+        ],
+        "range": [
+          "FoundObject"
+        ],
+        "assertions": 0
+      },
+      "hasGroup": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "AssessmentGroup"
+        ],
+        "assertions": 0
+      },
+      "hasHarvestOutput": {
+        "domain": [
+          "HarvestEvent"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "hasHusbandryMethod": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "HusbandryMethod"
+        ],
+        "assertions": 0
+      },
+      "hasIncomeEvent": {
+        "domain": [
+          "Subject"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "hasIncomeLedger": {
+        "domain": [
+          "Subject"
+        ],
+        "range": [
+          "IncomeLedger"
+        ],
+        "assertions": 0
+      },
+      "hasIndustrySegment": {
+        "domain": [
+          "BusinessEntity"
+        ],
+        "range": [
+          "IndustrySegment"
+        ],
+        "assertions": 0
+      },
+      "hasInputIssue": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "InputIssue"
+        ],
+        "assertions": 0
+      },
+      "hasIrrigationMethod": {
+        "domain": [
+          "HarvestEvent"
+        ],
+        "range": [
+          "IrrigationMethod"
+        ],
+        "assertions": 2
+      },
+      "hasJustification": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "InferenceJustification"
+        ],
+        "assertions": 0
+      },
+      "hasKnowledgeSourceType": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "KnowledgeSourceType"
+        ],
+        "assertions": 66
+      },
+      "hasLegalReferral": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "LegalReferral"
+        ],
+        "assertions": 0
+      },
+      "hasMember": {
+        "domain": [
+          "Household"
+        ],
+        "range": [
+          "Person"
+        ],
+        "assertions": 0
+      },
+      "hasNeedsRecord": {
+        "domain": [
+          "Subject"
+        ],
+        "range": [
+          "EssentialNeedsRecord"
+        ],
+        "assertions": 0
+      },
+      "hasOpinion": {
+        "domain": [
+          "ConflictRecord"
+        ],
+        "range": [
+          "FiqhOpinion"
+        ],
+        "assertions": 0
+      },
+      "hasOwnershipRecord": {
+        "domain": [
+          "Asset"
+        ],
+        "range": [
+          "OwnershipRecord"
+        ],
+        "assertions": 0
+      },
+      "hasPledgeRecord": {
+        "domain": [
+          "Asset"
+        ],
+        "range": [
+          "PledgeRecord"
+        ],
+        "assertions": 0
+      },
+      "hasPolicyDecision": {
+        "domain": [
+          "StandardProfile"
+        ],
+        "range": [
+          "PolicyDecision"
+        ],
+        "assertions": 0
+      },
+      "hasPurpose": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "AssetPurpose"
+        ],
+        "assertions": 0
+      },
+      "hasReasoningStep": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ReasoningStep"
+        ],
+        "assertions": 0
+      },
+      "hasResponsibilityRecord": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "ResponsibilityRecord"
+        ],
+        "assertions": 0
+      },
+      "hasSnapshot": {
+        "domain": [
+          "Asset"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "hasValidationReport": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "ValidationReport"
+        ],
+        "assertions": 0
+      },
+      "hasValuation": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "ValuationObservation"
+        ],
+        "assertions": 0
+      },
+      "includesSnapshot": {
+        "domain": [
+          "AssessmentGroup"
+        ],
+        "range": [
+          "AssetSnapshot"
+        ],
+        "assertions": 0
+      },
+      "inputStatus": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "InputStatus"
+        ],
+        "assertions": 0
+      },
+      "issuedBy": {
+        "domain": [
+          "ShareHolding"
+        ],
+        "range": [
+          "Issuer"
+        ],
+        "assertions": 0
+      },
+      "ledgerIncludesIncome": {
+        "domain": [
+          "IncomeLedger"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "logicalRuleCitesPassage": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 567
+      },
+      "logicalRuleHasTestCase": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "PolicyTestCase"
+        ],
+        "assertions": 536
+      },
+      "logicalRuleImplementedByRule": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "KnowledgeRule"
+        ],
+        "assertions": 48
+      },
+      "logicalRulePrimaryLayer": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "RuleImplementationLayer"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleReferencesSource": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "KnowledgeSource"
+        ],
+        "assertions": 416
+      },
+      "logicalRuleSecondaryLayer": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "RuleImplementationLayer"
+        ],
+        "assertions": 282
+      },
+      "logicalRuleSupportsTask": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "AssessmentTask"
+        ],
+        "assertions": 163
+      },
+      "needsPeriod": {
+        "domain": [
+          "EssentialNeedsRecord"
+        ],
+        "range": [
+          "AssessmentPeriod"
+        ],
+        "assertions": 0
+      },
+      "needsUnit": {
+        "domain": [
+          "EssentialNeedsRecord"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 0
+      },
+      "opinionEvidence": {
+        "domain": [
+          "FiqhOpinion"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 0
+      },
+      "originatesFromIncome": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "IncomeEvent"
+        ],
+        "assertions": 0
+      },
+      "parameterEvidence": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 91
+      },
+      "parameterUnit": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 73
+      },
+      "parameterUsedByPolicy": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "CategoryPolicy"
+        ],
+        "assertions": 0
+      },
+      "passageOf": {
+        "domain": [
+          "SourcePassage"
+        ],
+        "range": [
+          "KnowledgeSource"
+        ],
+        "assertions": 433
+      },
+      "pledgeOwnershipRecord": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "OwnershipRecord"
+        ],
+        "assertions": 0
+      },
+      "pledgedAsset": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "pledgee": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "pledgor": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "policyAllowsRule": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "KnowledgeRule"
+        ],
+        "assertions": 223
+      },
+      "policyAppliesToCategory": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 165
+      },
+      "policyCategory": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 16
+      },
+      "policyCitesPassage": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 6
+      },
+      "policyDecisionAppliesToCategory": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 68
+      },
+      "policyDecisionHasParameter": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "ZakatParameter"
+        ],
+        "assertions": 62
+      },
+      "policyDecisionHasSource": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "KnowledgeSource"
+        ],
+        "assertions": 79
+      },
+      "policyEvidence": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "SourcePassage"
+        ],
+        "assertions": 24
+      },
+      "policyHasGuard": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "PolicyGuard"
+        ],
+        "assertions": 97
+      },
+      "policyHasInputRequirement": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "PolicyInputRequirement"
+        ],
+        "assertions": 22
+      },
+      "policyHasTestCase": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "PolicyTestCase"
+        ],
+        "assertions": 99
+      },
+      "policyImplementedBy": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "ImplementationEntryPoint"
+        ],
+        "assertions": 22
+      },
+      "policyOfProfile": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "StandardProfile"
+        ],
+        "assertions": 16
+      },
+      "policySupportsTask": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "AssessmentTask"
+        ],
+        "assertions": 58
+      },
+      "policyUsesParameter": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "ZakatParameter"
+        ],
+        "assertions": 85
+      },
+      "proposedCategory": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 0
+      },
+      "readinessStatus": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ReadinessStatus"
+        ],
+        "assertions": 0
+      },
+      "recordAsset": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "recordOwner": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "reportedCriterion": {
+        "domain": [],
+        "range": [],
+        "assertions": 0
+      },
+      "requiresCriterion": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "Criterion"
+        ],
+        "assertions": 73
+      },
+      "responsibilityPeriod": {
+        "domain": [
+          "ResponsibilityRecord"
+        ],
+        "range": [
+          "AssessmentPeriod"
+        ],
+        "assertions": 0
+      },
+      "responsiblePerson": {
+        "domain": [
+          "ResponsibilityRecord"
+        ],
+        "range": [
+          "Person"
+        ],
+        "assertions": 0
+      },
+      "resultContext": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "AssessmentContext"
+        ],
+        "assertions": 0
+      },
+      "resultOfAssessment": {
+        "domain": [
+          "CalculationResult"
+        ],
+        "range": [
+          "CalculationAssessment"
+        ],
+        "assertions": 0
+      },
+      "resultUnit": {
+        "domain": [
+          "CalculationResult"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 0
+      },
+      "runContext": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "AssessmentContext"
+        ],
+        "assertions": 0
+      },
+      "runProducesAssessment": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "ZakatAssessment"
+        ],
+        "assertions": 0
+      },
+      "scenarioAssessment": {
+        "domain": [
+          "Scenario"
+        ],
+        "range": [
+          "ScenarioAssessment"
+        ],
+        "assertions": 0
+      },
+      "selectedBand": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "LivestockBand"
+        ],
+        "assertions": 0
+      },
+      "selectedCategory": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "ZakatCategory"
+        ],
+        "assertions": 0
+      },
+      "selectedCategoryPolicy": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "CategoryPolicy"
+        ],
+        "assertions": 3
+      },
+      "snapshotOf": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "snapshotOwner": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "stepProducesFact": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "DerivedFact"
+        ],
+        "assertions": 0
+      },
+      "stepUsesFact": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "FactAssertion"
+        ],
+        "assertions": 0
+      },
+      "stepUsesParameter": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "ZakatParameter"
+        ],
+        "assertions": 0
+      },
+      "stepUsesPolicy": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "CategoryPolicy"
+        ],
+        "assertions": 0
+      },
+      "subjectSnapshotContext": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "AssessmentContext"
+        ],
+        "assertions": 0
+      },
+      "subjectSnapshotOf": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "Subject"
+        ],
+        "assertions": 0
+      },
+      "testCaseSupportsTask": {
+        "domain": [
+          "PolicyTestCase"
+        ],
+        "range": [
+          "AssessmentTask"
+        ],
+        "assertions": 161
+      },
+      "thresholdUnit": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 0
+      },
+      "transferFrom": {
+        "domain": [
+          "TransferEvent"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "transferTo": {
+        "domain": [
+          "TransferEvent"
+        ],
+        "range": [
+          "Asset"
+        ],
+        "assertions": 0
+      },
+      "usesParameter": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "ZakatParameter"
+        ],
+        "assertions": 0
+      },
+      "usesRule": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "KnowledgeRule"
+        ],
+        "assertions": 0
+      },
+      "valuationUnit": {
+        "domain": [
+          "ValuationObservation"
+        ],
+        "range": [
+          "Unit"
+        ],
+        "assertions": 0
+      }
+    },
+    "DatatypeProperty": {
+      "allDataValid": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 3
+      },
+      "amountDue": {
+        "domain": [
+          "CalculationResult"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "animalCount": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "animalDueAgeRequirement": {
+        "domain": [
+          "AnimalDueItem"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 11
+      },
+      "animalDueCount": {
+        "domain": [
+          "AnimalDueItem"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 14
+      },
+      "animalDueQualityRequirement": {
+        "domain": [
+          "AnimalDueItem"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "animalDueSexRequirement": {
+        "domain": [
+          "AnimalDueItem"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 15
+      },
+      "animalDueSpecies": {
+        "domain": [
+          "AnimalDueItem"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 15
+      },
+      "assessmentDate": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "assetID": {
+        "domain": [
+          "Asset"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "assetValueIDR": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "availableResources": {
+        "domain": [
+          "EssentialNeedsRecord"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "bandActivationState": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandBlockedReason": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 19
+      },
+      "bandDoNotInfer": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandLower": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 31
+      },
+      "bandPolicyBranch": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandRecordKind": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandSourceText": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "bandSpeciesCode": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandTableVersion": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 33
+      },
+      "bandUpper": {
+        "domain": [
+          "LivestockBand"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 28
+      },
+      "basisComplete": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "basisValue": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "birthAt": {
+        "domain": [
+          "Person"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "blockingIssueCount": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "businessActivityCode": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "classificationClosureComplete": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "classificationID": {
+        "domain": [
+          "ClassificationResult"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "commodityName": {
+        "domain": [
+          "HarvestEvent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "comparableBasisConfirmed": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "completeFactsConfirmed": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "componentDisposition": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "componentReasonCode": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "componentValue": {
+        "domain": [
+          "BasisComponent"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "contextID": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "contextInputVersion": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "contextJurisdiction": {
+        "domain": [
+          "AssessmentContext"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "coverageEnd": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "coverageEvidenceRef": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "coverageMatched": {
+        "domain": [
+          "ObligationAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "coverageStart": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "coverageVerificationStatus": {
+        "domain": [
+          "ShareZakatCoverage"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "criterionSetKey": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 16
+      },
+      "deathAt": {
+        "domain": [
+          "Person"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "eligiblePersonCount": {
+        "domain": [
+          "CalculationAssessment"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "extractionRightsConfirmed": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "factID": {
+        "domain": [
+          "FactAssertion"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "factObservedAt": {
+        "domain": [
+          "FactAssertion"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "factOrigin": {
+        "domain": [
+          "FactAssertion"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "factPayload": {
+        "domain": [
+          "FactAssertion"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "foundObjectKindCode": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "fullOwnedComponentCount": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "fullOwnershipConfirmed": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "guardCode": {
+        "domain": [
+          "PolicyGuard"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 82
+      },
+      "harvestDate": {
+        "domain": [
+          "HarvestEvent"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "harvestQuantityKg": {
+        "domain": [
+          "HarvestEvent"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "implementationLayerCode": {
+        "domain": [
+          "RuleImplementationLayer"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 8
+      },
+      "includedComponentCount": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "incomeAmountIDR": {
+        "domain": [
+          "IncomeEvent"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "incomeEventID": {
+        "domain": [
+          "IncomeEvent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "incomeKindCode": {
+        "domain": [
+          "IncomeEvent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "incomeReceivedAt": {
+        "domain": [
+          "IncomeEvent"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "isEconomicallyIndependent": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "issueCode": {
+        "domain": [
+          "InputIssue"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "issuerSector": {
+        "domain": [
+          "Issuer"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "issuerSectorCode": {
+        "domain": [
+          "ShareHolding"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "jurisdictionCode": {
+        "domain": [
+          "StandardProfile"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "justificationMethod": {
+        "domain": [
+          "InferenceJustification"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "justificationVerified": {
+        "domain": [
+          "InferenceJustification"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "knownLawfulComponentCount": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "lawfulOriginConfirmed": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "liabilityAmountIDR": {
+        "domain": [
+          "CurrentLiability"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "logicalRuleActivationSemantics": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleAmbiguityNote": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleCanonicalID": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 145
+      },
+      "logicalRuleCommonGuardContract": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleDomainCode": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleDomainContract": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleExpectedOutcome": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleID": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleImplementationContract": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleLegacyStatus": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleOriginalCondition": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleReadinessDecision": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleRequiredPredicate": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 903
+      },
+      "logicalRuleSemanticInput": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 472
+      },
+      "logicalRuleSourceKnowledgeID": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 279
+      },
+      "logicalRuleSourceLocator": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleSourceNote": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "logicalRuleTaskScopeGuard": {
+        "domain": [
+          "LogicalKnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 141
+      },
+      "metalMassGram": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "muslimOwnedEntityConfirmed": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "muslimSubject": {
+        "domain": [
+          "SubjectSnapshot"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "needsAmount": {
+        "domain": [
+          "EssentialNeedsRecord"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "observationAt": {
+        "domain": [
+          "BalanceObservation"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "observedThresholdIDR": {
+        "domain": [
+          "BalanceObservation"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "observedValueIDR": {
+        "domain": [
+          "BalanceObservation"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "ownershipEnd": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "ownershipShare": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "ownershipStart": {
+        "domain": [
+          "OwnershipRecord"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "parameterActivationReason": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 41
+      },
+      "parameterActivationState": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "parameterAllowedDomainCode": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 57
+      },
+      "parameterAllowedPolicyBranch": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 66
+      },
+      "parameterCommodityCode": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 26
+      },
+      "parameterDatePrecision": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "parameterFallbackPolicy": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 41
+      },
+      "parameterJurisdiction": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "parameterKind": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "parameterPerUnit": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 7
+      },
+      "parameterQuality": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 23
+      },
+      "parameterRole": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "parameterSourceUnitLabel": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 41
+      },
+      "parameterUnboundedEndMeaning": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 41
+      },
+      "parameterValidFrom": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "date"
+        ],
+        "assertions": 66
+      },
+      "parameterValidUntil": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "date"
+        ],
+        "assertions": 2
+      },
+      "parameterValue": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 35
+      },
+      "parameterValueDateTime": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "parameterValueSeriesReference": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "parameterVerificationAsOf": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "date"
+        ],
+        "assertions": 41
+      },
+      "parameterVersion": {
+        "domain": [
+          "ZakatParameter"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 74
+      },
+      "passageClaimScope": {
+        "domain": [],
+        "range": [],
+        "assertions": 287
+      },
+      "passageEvidenceClassification": {
+        "domain": [],
+        "range": [],
+        "assertions": 260
+      },
+      "passageInterpretationBoundary": {
+        "domain": [],
+        "range": [],
+        "assertions": 288
+      },
+      "passageKnowledgeID": {
+        "domain": [],
+        "range": [],
+        "assertions": 260
+      },
+      "passagePageNumber": {
+        "domain": [],
+        "range": [],
+        "assertions": 0
+      },
+      "passageRepresentation": {
+        "domain": [
+          "SourcePassage"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "passageSummary": {
+        "domain": [],
+        "range": [],
+        "assertions": 287
+      },
+      "passageText": {
+        "domain": [
+          "SourcePassage"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "passageTextStatus": {
+        "domain": [],
+        "range": [],
+        "assertions": 260
+      },
+      "periodCalendarCode": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "periodCalendarEvidence": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "periodEnd": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "periodKind": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "periodStart": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "periodTimeZone": {
+        "domain": [
+          "AssessmentPeriod"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "pledgeEnd": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "pledgeStart": {
+        "domain": [
+          "PledgeRecord"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "policyActionDescription": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyApplicabilityDescription": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyAuthorityKind": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyDecisionAlternatives": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionApiStatusContract": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionBoundaryBehavior": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionChangeNote": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 20
+      },
+      "policyDecisionDomainCode": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionExpertValidation": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionID": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionImplementationState": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionIssue": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionKey": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionMainDecision": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionPublicReleaseApproval": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 21
+      },
+      "policyDecisionScientificStatus": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 21
+      },
+      "policyID": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyImplementationPath": {
+        "domain": [
+          "ImplementationEntryPoint"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyInputDescription": {
+        "domain": [
+          "BackendDecisionPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "policyStatus": {
+        "domain": [
+          "PolicyDecision"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "policyVersion": {
+        "domain": [
+          "CategoryPolicy"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 22
+      },
+      "purityFraction": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "requiredCriteriaClosed": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "responsibilityConfirmed": {
+        "domain": [
+          "ResponsibilityRecord"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "responsibilityEvidenceRef": {
+        "domain": [
+          "ResponsibilityRecord"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "ruleActivationMode": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "ruleEnabled": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 27
+      },
+      "ruleID": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "ruleKind": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "ruleReviewStatus": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "ruleVersion": {
+        "domain": [
+          "KnowledgeRule"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runEndedAt": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "runID": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runInputDigest": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runOntologyDigest": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runParameterDigest": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runRuleDigest": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runSoftwareManifest": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "runStartedAt": {
+        "domain": [
+          "ReasoningRun"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "snapshotDate": {
+        "domain": [
+          "AssetSnapshot"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "sourceAccessDate": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "date"
+        ],
+        "assertions": 25
+      },
+      "sourceAccessStatus": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 40
+      },
+      "sourceArchivedBytes": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 5
+      },
+      "sourceArchivedLocalFile": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 5
+      },
+      "sourceArchivedPages": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 5
+      },
+      "sourceArchivedSHA256": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 5
+      },
+      "sourceArchivedStatus": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 5
+      },
+      "sourceAuthorityNote": {
+        "domain": [],
+        "range": [],
+        "assertions": 15
+      },
+      "sourceDigest": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "sourceEffectiveFrom": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "date"
+        ],
+        "assertions": 5
+      },
+      "sourceEvidenceStatus": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 15
+      },
+      "sourceExpertReviewed": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 98
+      },
+      "sourceExpertValidated": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 40
+      },
+      "sourceGeneralLocator": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 78
+      },
+      "sourceLegacyStatusNote": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 65
+      },
+      "sourceLocator": {
+        "domain": [
+          "SourcePassage"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 433
+      },
+      "sourcePublicationDateAsRecorded": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 69
+      },
+      "sourcePublisher": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 80
+      },
+      "sourceReadStatus": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 98
+      },
+      "sourceRetrievalReference": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 25
+      },
+      "sourceRetrievedAt": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "sourceSignatureVerification": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 5
+      },
+      "sourceTier": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 40
+      },
+      "sourceTitle": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 98
+      },
+      "sourceURL": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "anyURI"
+        ],
+        "assertions": 98
+      },
+      "sourceUseNote": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 40
+      },
+      "sourceVerificationNote": {
+        "domain": [],
+        "range": [],
+        "assertions": 17
+      },
+      "sourceVersion": {
+        "domain": [
+          "KnowledgeSource"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "standardVersion": {
+        "domain": [
+          "StandardProfile"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "statementDate": {
+        "domain": [
+          "FinancialStatement"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "stepBindings": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "stepConclusion": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "stepEngine": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "stepEvidenceDigest": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "stepIndex": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "integer"
+        ],
+        "assertions": 0
+      },
+      "stepKind": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "stepOutcome": {
+        "domain": [
+          "ReasoningStep"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "subjectID": {
+        "domain": [
+          "Subject"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "surplusConfirmed": {
+        "domain": [
+          "FitrahPersonAssessment"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "taskCode": {
+        "domain": [
+          "AssessmentTask"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 4
+      },
+      "taskName": {
+        "domain": [
+          "AssessmentTask"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 4
+      },
+      "temporalEvaluationCode": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "testCaseDomainCode": {
+        "domain": [
+          "PolicyTestCase"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 61
+      },
+      "testCaseID": {
+        "domain": [
+          "PolicyTestCase"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 187
+      },
+      "testCaseState": {
+        "domain": [
+          "PolicyTestCase"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 187
+      },
+      "thresholdValue": {
+        "domain": [
+          "ZakatAssessment"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "transferID": {
+        "domain": [
+          "TransferEvent"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "transferValueIDR": {
+        "domain": [
+          "TransferEvent"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      },
+      "unitCode": {
+        "domain": [
+          "Unit"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 8
+      },
+      "validationConforms": {
+        "domain": [
+          "ValidationReport"
+        ],
+        "range": [
+          "boolean"
+        ],
+        "assertions": 0
+      },
+      "validationResults": {
+        "domain": [
+          "ValidationReport"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "validationShapeDigest": {
+        "domain": [
+          "ValidationReport"
+        ],
+        "range": [
+          "string"
+        ],
+        "assertions": 0
+      },
+      "valuationAt": {
+        "domain": [
+          "ValuationObservation"
+        ],
+        "range": [
+          "dateTime"
+        ],
+        "assertions": 0
+      },
+      "valuationValue": {
+        "domain": [
+          "ValuationObservation"
+        ],
+        "range": [
+          "decimal"
+        ],
+        "assertions": 0
+      }
+    }
+  },
+  "rules": {
+    "SW_CRITERION_FAIL": {
+      "body": [
+        "ObligationAssessment(?var_a)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "reportedCriterion(?var_e, notMet)"
+      ],
+      "head": "criterionStatus(?var_e, notMet)",
+      "bound": [
+        "var_a",
+        "var_e"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-8bf36bddbb",
+        "S37-8bf36bddbb"
+      ]
+    },
+    "SW_CRITERION_MET": {
+      "body": [
+        "ObligationAssessment(?var_a)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "reportedCriterion(?var_e, met)"
+      ],
+      "head": "criterionStatus(?var_e, met)",
+      "bound": [
+        "var_a",
+        "var_e"
+      ],
+      "builtins": [],
+      "passages": [
+        "S01-bd3f1b23f8",
+        "S02-21d393d887",
+        "S02-bd3f1b23f8",
+        "S37-21d393d887"
+      ]
+    },
+    "SW_CRITERION_NA": {
+      "body": [
+        "ObligationAssessment(?var_a)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "reportedCriterion(?var_e, notRequired)"
+      ],
+      "head": "criterionStatus(?var_e, notRequired)",
+      "bound": [
+        "var_a",
+        "var_e"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-d1599ee738",
+        "S37-d1599ee738"
+      ]
+    },
+    "SW_FIT_CLASS": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "classifiedFitrah(?var_r, ?var_event)",
+        "eventIsFitrah(?var_event)"
+      ],
+      "head": "proposedCategory(?var_r, fitrah)",
+      "bound": [
+        "var_event",
+        "var_r"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-2e15ff30cb",
+        "S21-2e15ff30cb"
+      ]
+    },
+    "SW_MET_JEWELRY": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "GoldAsset(?var_asset)",
+        "hasPurpose(?var_s, personalUse)"
+      ],
+      "head": "proposedCategory(?var_r, gold)",
+      "bound": [
+        "var_asset",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-f5aaf4c159",
+        "S08-f5aaf4c159",
+        "S16-f5aaf4c159"
+      ]
+    },
+    "SW_MIN_CANDIDATE": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "MiningOutput(?var_asset)"
+      ],
+      "head": "proposedCategory(?var_r, mining)",
+      "bound": [
+        "var_asset",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-451ff15c6e"
+      ]
+    },
+    "SW_R002_LAWFUL": {
+      "body": [
+        "ruleEnabled(R002_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "greaterThan(?var_n, \"0\"^^<http://www.w3.org/2001/XMLSchema#integer>)",
+        "includedComponentCount(?var_a, ?var_n)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "knownLawfulComponentCount(?var_a, ?var_n)",
+        "evaluatesCriterion(?var_e, lawfulnessCriterion)",
+        "policyAllowsRule(?var_cp, R002_v1)",
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "criterionStatus(?var_e, met)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e",
+        "var_n"
+      ],
+      "builtins": [
+        "greaterThan"
+      ],
+      "passages": [
+        "S02-21d393d887",
+        "S37-21d393d887"
+      ]
+    },
+    "SW_R002_OWNERSHIP": {
+      "body": [
+        "ruleEnabled(R002_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "greaterThan(?var_n, \"0\"^^<http://www.w3.org/2001/XMLSchema#integer>)",
+        "includedComponentCount(?var_a, ?var_n)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "evaluatesCriterion(?var_e, ownershipCriterion)",
+        "policyAllowsRule(?var_cp, R002_v1)",
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "fullOwnedComponentCount(?var_a, ?var_n)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "criterionStatus(?var_e, met)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e",
+        "var_n"
+      ],
+      "builtins": [
+        "greaterThan"
+      ],
+      "passages": [
+        "S02-21d393d887",
+        "S37-21d393d887"
+      ]
+    },
+    "SW_R004": {
+      "body": [
+        "evaluatesCriterion(?var_e, nisabCriterion)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "basisComplete(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "basisUnit(?var_a, ?var_unit)",
+        "thresholdValue(?var_a, ?var_limit)",
+        "policyAllowsRule(?var_cp, R004_v1)",
+        "ruleEnabled(R004_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "greaterThanOrEqual(?var_basis, ?var_limit)",
+        "requiresCriterion(?var_cp, nisabCriterion)",
+        "thresholdUnit(?var_a, ?var_unit)",
+        "basisValue(?var_a, ?var_basis)",
+        "comparableBasisConfirmed(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "criterionStatus(?var_e, met)",
+      "bound": [
+        "var_a",
+        "var_basis",
+        "var_cp",
+        "var_e",
+        "var_limit",
+        "var_unit"
+      ],
+      "builtins": [
+        "greaterThanOrEqual"
+      ],
+      "passages": [
+        "S02-859f14a32a"
+      ]
+    },
+    "SW_R005": {
+      "body": [
+        "evaluatesCriterion(?var_e, nisabCriterion)",
+        "policyAllowsRule(?var_cp, R005_v1)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "basisComplete(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "basisUnit(?var_a, ?var_unit)",
+        "ruleEnabled(R005_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "thresholdValue(?var_a, ?var_limit)",
+        "requiresCriterion(?var_cp, nisabCriterion)",
+        "thresholdUnit(?var_a, ?var_unit)",
+        "basisValue(?var_a, ?var_basis)",
+        "comparableBasisConfirmed(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "lessThan(?var_basis, ?var_limit)",
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "criterionStatus(?var_e, notMet)",
+      "bound": [
+        "var_a",
+        "var_basis",
+        "var_cp",
+        "var_e",
+        "var_limit",
+        "var_unit"
+      ],
+      "builtins": [
+        "lessThan"
+      ],
+      "passages": [
+        "S02-859f14a32a"
+      ]
+    },
+    "SW_R006": {
+      "body": [
+        "evaluatesCriterion(?var_e, haulCriterion)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "ruleEnabled(R006_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "temporalEvaluationCode(?var_a, \"MET\"^^<http://www.w3.org/2001/XMLSchema#string>)",
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "policyAllowsRule(?var_cp, R006_v1)",
+        "requiresCriterion(?var_cp, haulCriterion)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "criterionStatus(?var_e, met)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-8e5cfb5be6",
+        "S47-8e5cfb5be6",
+        "S48-8e5cfb5be6",
+        "S62-8e5cfb5be6"
+      ]
+    },
+    "SW_R007": {
+      "body": [
+        "evaluatesCriterion(?var_e, haulCriterion)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "ruleEnabled(R007_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "policyAllowsRule(?var_cp, R007_v1)",
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "requiresCriterion(?var_cp, haulCriterion)",
+        "temporalEvaluationCode(?var_a, \"NOT_MET\"^^<http://www.w3.org/2001/XMLSchema#string>)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "criterionStatus(?var_e, notMet)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-91f1b31903"
+      ]
+    },
+    "SW_R008": {
+      "body": [
+        "evaluatesCriterion(?var_e, haulCriterion)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "ruleEnabled(R008_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "allowsNotRequiredCriterion(?var_cp, haulCriterion)",
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "policyAllowsRule(?var_cp, R008_v1)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "criterionStatus(?var_e, notRequired)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-d1599ee738",
+        "S37-d1599ee738"
+      ]
+    },
+    "SW_R009_SET_1": {
+      "body": [
+        "criterionStatus(?var_e1, met)",
+        "criterionStatus(?var_e0, met)",
+        "hasEvaluation(?var_a, ?var_e1)",
+        "hasEvaluation(?var_a, ?var_e0)",
+        "hasEvaluation(?var_a, ?var_e2)",
+        "criterionStatus(?var_e2, met)",
+        "blockingIssueCount(?var_a, \"0\"^^<http://www.w3.org/2001/XMLSchema#integer>)",
+        "requiredCriteriaClosed(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "evaluatesCriterion(?var_e2, subjectCriterion)",
+        "criterionSetKey(?var_cp, \"3f10d4d1027ed1cc8cc748712298d67ca07ebf072dbf86f858d5cedccb9e8168\"^^<http://www.w3.org/2001/XMLSchema#string>)",
+        "ObligationAssessment(?var_a)",
+        "ruleEnabled(R009_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "evaluatesCriterion(?var_e0, lawfulnessCriterion)",
+        "policyAllowsRule(?var_cp, R009_v1)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "evaluatesCriterion(?var_e1, ownershipCriterion)"
+      ],
+      "head": "decisionStatus(?var_a, decisionEstablished)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e0",
+        "var_e1",
+        "var_e2"
+      ],
+      "builtins": [],
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df"
+      ]
+    },
+    "SW_R009_SET_2": {
+      "body": [
+        "criterionStatus(?var_e1, met)",
+        "criterionStatus(?var_e0, met)",
+        "hasEvaluation(?var_a, ?var_e1)",
+        "hasEvaluation(?var_a, ?var_e0)",
+        "criterionStatus(?var_e4, met)",
+        "criterionSetKey(?var_cp, \"a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83\"^^<http://www.w3.org/2001/XMLSchema#string>)",
+        "evaluatesCriterion(?var_e2, nisabCriterion)",
+        "hasEvaluation(?var_a, ?var_e3)",
+        "criterionStatus(?var_e3, met)",
+        "evaluatesCriterion(?var_e0, haulCriterion)",
+        "hasEvaluation(?var_a, ?var_e2)",
+        "criterionStatus(?var_e2, met)",
+        "hasEvaluation(?var_a, ?var_e4)",
+        "evaluatesCriterion(?var_e4, subjectCriterion)",
+        "evaluatesCriterion(?var_e1, lawfulnessCriterion)",
+        "blockingIssueCount(?var_a, \"0\"^^<http://www.w3.org/2001/XMLSchema#integer>)",
+        "requiredCriteriaClosed(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "ObligationAssessment(?var_a)",
+        "ruleEnabled(R009_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "evaluatesCriterion(?var_e3, ownershipCriterion)",
+        "policyAllowsRule(?var_cp, R009_v1)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "decisionStatus(?var_a, decisionEstablished)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e0",
+        "var_e1",
+        "var_e2",
+        "var_e3",
+        "var_e4"
+      ],
+      "builtins": [],
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df"
+      ]
+    },
+    "SW_R009_SET_3": {
+      "body": [
+        "criterionStatus(?var_e1, met)",
+        "criterionStatus(?var_e0, met)",
+        "hasEvaluation(?var_a, ?var_e1)",
+        "hasEvaluation(?var_a, ?var_e0)",
+        "hasEvaluation(?var_a, ?var_e3)",
+        "criterionStatus(?var_e3, met)",
+        "hasEvaluation(?var_a, ?var_e2)",
+        "criterionStatus(?var_e2, met)",
+        "evaluatesCriterion(?var_e3, subjectCriterion)",
+        "blockingIssueCount(?var_a, \"0\"^^<http://www.w3.org/2001/XMLSchema#integer>)",
+        "requiredCriteriaClosed(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "evaluatesCriterion(?var_e1, nisabCriterion)",
+        "ObligationAssessment(?var_a)",
+        "ruleEnabled(R009_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "criterionSetKey(?var_cp, \"c4a28a9681fe2a95cd40d240876743358af1b24824dc3c78c9178c6784e812ef\"^^<http://www.w3.org/2001/XMLSchema#string>)",
+        "evaluatesCriterion(?var_e2, ownershipCriterion)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "evaluatesCriterion(?var_e0, lawfulnessCriterion)",
+        "policyAllowsRule(?var_cp, R009_v1)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "decisionStatus(?var_a, decisionEstablished)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e0",
+        "var_e1",
+        "var_e2",
+        "var_e3"
+      ],
+      "builtins": [],
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df"
+      ]
+    },
+    "SW_R009_SET_4": {
+      "body": [
+        "criterionSetKey(?var_cp, \"ecb6ffc29a51f4f4b766aff64b09174a6810cb02adf63c53ab65ba46b46c7f26\"^^<http://www.w3.org/2001/XMLSchema#string>)",
+        "evaluatesCriterion(?var_e1, fitrahTimeCriterion)",
+        "criterionStatus(?var_e1, met)",
+        "criterionStatus(?var_e0, met)",
+        "hasEvaluation(?var_a, ?var_e1)",
+        "hasEvaluation(?var_a, ?var_e0)",
+        "hasEvaluation(?var_a, ?var_e3)",
+        "criterionStatus(?var_e3, met)",
+        "hasEvaluation(?var_a, ?var_e2)",
+        "criterionStatus(?var_e2, met)",
+        "evaluatesCriterion(?var_e3, subjectCriterion)",
+        "blockingIssueCount(?var_a, \"0\"^^<http://www.w3.org/2001/XMLSchema#integer>)",
+        "evaluatesCriterion(?var_e2, responsibilityCriterion)",
+        "requiredCriteriaClosed(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "evaluatesCriterion(?var_e0, fitrahSurplusCriterion)",
+        "ObligationAssessment(?var_a)",
+        "ruleEnabled(R009_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "policyAllowsRule(?var_cp, R009_v1)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "decisionStatus(?var_a, decisionEstablished)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e0",
+        "var_e1",
+        "var_e2",
+        "var_e3"
+      ],
+      "builtins": [],
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S02-ddecbddff0",
+        "S07-ddecbddff0",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df",
+        "S40-ddecbddff0",
+        "S49-ddecbddff0",
+        "S50-ddecbddff0"
+      ]
+    },
+    "SW_R010_REQUIRED_FAILURE": {
+      "body": [
+        "requiresCriterion(?var_cp, ?var_criterion)",
+        "policyAllowsRule(?var_cp, R010_v1)",
+        "blockingIssueCount(?var_a, \"0\"^^<http://www.w3.org/2001/XMLSchema#integer>)",
+        "requiredCriteriaClosed(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "criterionStatus(?var_failed, notMet)",
+        "ObligationAssessment(?var_a)",
+        "evaluatesCriterion(?var_failed, ?var_criterion)",
+        "ruleEnabled(R010_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "hasEvaluation(?var_a, ?var_failed)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "decisionStatus(?var_a, decisionNotEstablished)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_criterion",
+        "var_failed"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-8bf36bddbb",
+        "S37-8bf36bddbb"
+      ]
+    },
+    "SW_R017": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, gold)",
+        "policyAllowsRule(?var_cp, R017_v1)",
+        "ruleEnabled(R017_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "GoldAsset(?var_asset)",
+        "hasPurpose(?var_s, investment)"
+      ],
+      "head": "proposedCategory(?var_r, gold)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-f5aaf4c159",
+        "S08-f5aaf4c159",
+        "S16-f5aaf4c159"
+      ]
+    },
+    "SW_R018_OTHER": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, otherMetal)",
+        "policyAllowsRule(?var_cp, R018_v1)",
+        "ruleEnabled(R018_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "OtherMetalAsset(?var_asset)"
+      ],
+      "head": "proposedCategory(?var_r, otherMetal)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-5c2a330f9c",
+        "S08-5c2a330f9c"
+      ]
+    },
+    "SW_R018_SILVER": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, silver)",
+        "policyAllowsRule(?var_cp, R018_v1)",
+        "ruleEnabled(R018_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "SilverAsset(?var_asset)"
+      ],
+      "head": "proposedCategory(?var_r, silver)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-5c2a330f9c",
+        "S08-5c2a330f9c"
+      ]
+    },
+    "SW_R024": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, money)",
+        "policyAllowsRule(?var_cp, R024_v1)",
+        "ruleEnabled(R024_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "MoneyAsset(?var_asset)"
+      ],
+      "head": "proposedCategory(?var_r, money)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-5eed6a8a72",
+        "S17-5eed6a8a72"
+      ]
+    },
+    "SW_R025": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, securities)",
+        "policyAllowsRule(?var_cp, R025_v1)",
+        "ruleEnabled(R025_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "SecurityAsset(?var_asset)"
+      ],
+      "head": "proposedCategory(?var_r, securities)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-776747afa4"
+      ]
+    },
+    "SW_R029": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, trade)",
+        "policyAllowsRule(?var_cp, R029_v1)",
+        "ruleEnabled(R029_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "hasPurpose(?var_s, tradePurpose)"
+      ],
+      "head": "proposedCategory(?var_r, trade)",
+      "bound": [
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S09-3c97ebb345"
+      ]
+    },
+    "SW_R033": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, agriculture)",
+        "policyAllowsRule(?var_cp, R033_v1)",
+        "ruleEnabled(R033_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "AgriculturalOutput(?var_asset)"
+      ],
+      "head": "proposedCategory(?var_r, agriculture)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-9787a8f581"
+      ]
+    },
+    "SW_R035": {
+      "body": [
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "ruleEnabled(R035_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "parameterRole(?var_rate, \"rate_rainFed\"^^<http://www.w3.org/2001/XMLSchema#string>)",
+        "hasIrrigationMethod(?var_harvest, rainFed)",
+        "policyCategory(?var_cp, agriculture)",
+        "assessmentHarvest(?var_a, ?var_harvest)",
+        "RateParameter(?var_rate)",
+        "policyAllowsRule(?var_cp, R035_v1)",
+        "policyUsesParameter(?var_cp, ?var_rate)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "applicableRate(?var_a, ?var_rate)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_harvest",
+        "var_rate"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-a71cdc69c4",
+        "S23-a71cdc69c4"
+      ]
+    },
+    "SW_R036": {
+      "body": [
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "hasIrrigationMethod(?var_harvest, costIrrigation)",
+        "ruleEnabled(R036_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "policyCategory(?var_cp, agriculture)",
+        "assessmentHarvest(?var_a, ?var_harvest)",
+        "RateParameter(?var_rate)",
+        "policyUsesParameter(?var_cp, ?var_rate)",
+        "parameterRole(?var_rate, \"rate_costIrrigation\"^^<http://www.w3.org/2001/XMLSchema#string>)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "policyAllowsRule(?var_cp, R036_v1)"
+      ],
+      "head": "applicableRate(?var_a, ?var_rate)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_harvest",
+        "var_rate"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-a71cdc69c4",
+        "S23-a71cdc69c4"
+      ]
+    },
+    "SW_R039": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, livestock)",
+        "policyAllowsRule(?var_cp, R039_v1)",
+        "ruleEnabled(R039_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "LivestockAsset(?var_asset)",
+        "hasHusbandryMethod(?var_s, publicGrazing)"
+      ],
+      "head": "proposedCategory(?var_r, livestock)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-fb66fedfe6",
+        "S03-fb66fedfe6"
+      ]
+    },
+    "SW_R040": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, trade)",
+        "policyAllowsRule(?var_cp, R040_v1)",
+        "ruleEnabled(R040_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "LivestockAsset(?var_asset)",
+        "hasHusbandryMethod(?var_s, stallFed)",
+        "hasPurpose(?var_s, tradePurpose)"
+      ],
+      "head": "proposedCategory(?var_r, trade)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-74f1e54c3a"
+      ]
+    },
+    "SW_R044": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, fishery)",
+        "policyAllowsRule(?var_cp, R044_v1)",
+        "ruleEnabled(R044_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "FisheryOutput(?var_asset)"
+      ],
+      "head": "proposedCategory(?var_r, fishery)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-8421e99656"
+      ]
+    },
+    "SW_R047": {
+      "body": [
+        "CategoryPolicy(?var_cp)",
+        "policyAllowsRule(?var_cp, R047_v1)",
+        "MiningOutput(?var_asset)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "ruleEnabled(R047_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "extractionRightsConfirmed(?var_s, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "policyCategory(?var_cp, mining)"
+      ],
+      "head": "proposedCategory(?var_r, mining)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-451ff15c6e"
+      ]
+    },
+    "SW_R050": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, industrialGoods)",
+        "policyAllowsRule(?var_cp, R050_v1)",
+        "ruleEnabled(R050_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classificationSubjectSnapshot(?var_r, ?var_ss)",
+        "businessActivityCode(?var_ss, \"GOODS_PRODUCTION\"^^<http://www.w3.org/2001/XMLSchema#string>)"
+      ],
+      "head": "proposedCategory(?var_r, industrialGoods)",
+      "bound": [
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_ss"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-a91bf724ed"
+      ]
+    },
+    "SW_R051": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, industrialService)",
+        "policyAllowsRule(?var_cp, R051_v1)",
+        "ruleEnabled(R051_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classificationSubjectSnapshot(?var_r, ?var_ss)",
+        "businessActivityCode(?var_ss, \"SERVICE_PRODUCTION\"^^<http://www.w3.org/2001/XMLSchema#string>)"
+      ],
+      "head": "proposedCategory(?var_r, industrialService)",
+      "bound": [
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_ss"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-a91bf724ed"
+      ]
+    },
+    "SW_R055": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, income)",
+        "policyAllowsRule(?var_cp, R055_v1)",
+        "ruleEnabled(R055_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedIncome(?var_r, ?var_income)",
+        "IncomeEvent(?var_income)"
+      ],
+      "head": "proposedCategory(?var_r, income)",
+      "bound": [
+        "var_cp",
+        "var_ctx",
+        "var_income",
+        "var_p",
+        "var_r"
+      ],
+      "builtins": [],
+      "passages": [
+        "S05-ac0656bc48",
+        "S35-ac0656bc48",
+        "S36-ac0656bc48"
+      ]
+    },
+    "SW_R062": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "resultContext(?var_r, ?var_ctx)",
+        "contextStandard(?var_ctx, ?var_p)",
+        "CategoryPolicy(?var_cp)",
+        "policyOfProfile(?var_cp, ?var_p)",
+        "policyCategory(?var_cp, rikaz)",
+        "policyAllowsRule(?var_cp, R062_v1)",
+        "ruleEnabled(R062_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "FoundObject(?var_asset)",
+        "foundObjectKindCode(?var_s, \"RIKAZ_DOCUMENTED\"^^<http://www.w3.org/2001/XMLSchema#string>)"
+      ],
+      "head": "proposedCategory(?var_r, rikaz)",
+      "bound": [
+        "var_asset",
+        "var_cp",
+        "var_ctx",
+        "var_p",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-cf5deb2a31",
+        "S14-cf5deb2a31"
+      ]
+    },
+    "SW_R064_NISAB": {
+      "body": [
+        "evaluatesCriterion(?var_e, nisabCriterion)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "policyAllowsRule(?var_cp, R064_v1)",
+        "ruleEnabled(R064_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "allowsNotRequiredCriterion(?var_cp, nisabCriterion)"
+      ],
+      "head": "criterionStatus(?var_e, notRequired)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-b2a95eabcc"
+      ]
+    },
+    "SW_R100": {
+      "body": [
+        "coverageMatched(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "ObligationAssessment(?var_a)",
+        "ruleEnabled(R100_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "ZakatAssessment(?var_a)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "policyAllowsRule(?var_cp, R100_v1)",
+        "allDataValid(?var_a, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "coverageStatus(?var_a, coverageConfirmedSameObligation)",
+      "bound": [
+        "var_a",
+        "var_cp"
+      ],
+      "builtins": [],
+      "passages": [
+        "S42-62cfe667f5"
+      ]
+    },
+    "SW_RIK_CANDIDATE": {
+      "body": [
+        "ClassificationResult(?var_r)",
+        "classifiedSnapshot(?var_r, ?var_s)",
+        "snapshotOf(?var_s, ?var_asset)",
+        "FoundObject(?var_asset)",
+        "foundObjectKindCode(?var_s, \"OLD_DEPOSIT\"^^<http://www.w3.org/2001/XMLSchema#string>)"
+      ],
+      "head": "proposedCategory(?var_r, rikaz)",
+      "bound": [
+        "var_asset",
+        "var_r",
+        "var_s"
+      ],
+      "builtins": [],
+      "passages": [
+        "S02-cf5deb2a31",
+        "S14-cf5deb2a31"
+      ]
+    },
+    "SW_SUBJECT_ENTITY": {
+      "body": [
+        "hasEvaluation(?var_a, ?var_e)",
+        "assessmentSubjectSnapshot(?var_a, ?var_ss)",
+        "muslimOwnedEntityConfirmed(?var_ss, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "policyAllowsRule(?var_cp, R001_v1)",
+        "subjectSnapshotOf(?var_ss, ?var_subject)",
+        "ObligationAssessment(?var_a)",
+        "BusinessEntity(?var_subject)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "evaluatesCriterion(?var_e, subjectCriterion)",
+        "ruleEnabled(R001_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "criterionStatus(?var_e, met)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e",
+        "var_ss",
+        "var_subject"
+      ],
+      "builtins": [],
+      "passages": [
+        "S01-bd3f1b23f8",
+        "S02-bd3f1b23f8"
+      ]
+    },
+    "SW_SUBJECT_PERSON": {
+      "body": [
+        "Person(?var_subject)",
+        "hasEvaluation(?var_a, ?var_e)",
+        "assessmentSubjectSnapshot(?var_a, ?var_ss)",
+        "policyAllowsRule(?var_cp, R001_v1)",
+        "subjectSnapshotOf(?var_ss, ?var_subject)",
+        "ObligationAssessment(?var_a)",
+        "muslimSubject(?var_ss, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)",
+        "selectedCategoryPolicy(?var_a, ?var_cp)",
+        "evaluatesCriterion(?var_e, subjectCriterion)",
+        "ruleEnabled(R001_v1, \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>)"
+      ],
+      "head": "criterionStatus(?var_e, met)",
+      "bound": [
+        "var_a",
+        "var_cp",
+        "var_e",
+        "var_ss",
+        "var_subject"
+      ],
+      "builtins": [],
+      "passages": [
+        "S01-bd3f1b23f8",
+        "S02-bd3f1b23f8"
+      ]
+    }
+  }
+}

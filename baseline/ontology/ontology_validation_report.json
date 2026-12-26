@@ -1,0 +1,365 @@
+{
+  "report_date_utc": "2026-12-13T02:01:43.315561+00:00",
+  "status": "PASS",
+  "artifact_scope": "Reference schema with selected structural axioms plus synthetic technical ABox; NOT all zakat rules or a deployed application.",
+  "checks": [
+    {
+      "id": "V01",
+      "name": "RDF/Turtle parse and nonempty schema",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "STRUCTURAL"
+    },
+    {
+      "id": "V02",
+      "name": "Schema counts exactly match JSON catalog",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "STRUCTURAL"
+    },
+    {
+      "id": "V03",
+      "name": "No class/property/individual IRI collisions",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "STRUCTURAL"
+    },
+    {
+      "id": "V04",
+      "name": "All141 legacy logical rule IDs mapped once",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "STRUCTURAL"
+    },
+    {
+      "id": "V05",
+      "name": "All concrete SWRL predicate signatures declared",
+      "status": "PASS",
+      "actual": [],
+      "expected": [],
+      "scope": "STATIC_RULE_SPEC"
+    },
+    {
+      "id": "V06",
+      "name": "All SWRL head variables bound in positive body",
+      "status": "PASS",
+      "actual": [],
+      "expected": [],
+      "scope": "STATIC_RULE_SPEC"
+    },
+    {
+      "id": "V07",
+      "name": "Concrete SWRL count matches manifest",
+      "status": "PASS",
+      "actual": 33,
+      "expected": 33,
+      "scope": "STATIC_RULE_SPEC"
+    },
+    {
+      "id": "Q01",
+      "name": "Q01_classification.rq parsed",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "SPARQL_PARSE"
+    },
+    {
+      "id": "Q02",
+      "name": "Q02_criteria_and_decision.rq parsed",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "SPARQL_PARSE"
+    },
+    {
+      "id": "Q03",
+      "name": "Q03_calculation_and_parameters.rq parsed",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "SPARQL_PARSE"
+    },
+    {
+      "id": "Q04",
+      "name": "Q04_scenario_and_flow_links.rq parsed",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "SPARQL_PARSE"
+    },
+    {
+      "id": "Q05",
+      "name": "Q05_evidence.rq parsed",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "SPARQL_PARSE"
+    },
+    {
+      "id": "Q06",
+      "name": "Q06_audit_missing_passage.rq parsed",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "SPARQL_PARSE"
+    },
+    {
+      "id": "QR01",
+      "name": "Q01_classification.rq synthetic row count",
+      "status": "PASS",
+      "actual": 1,
+      "expected": 1,
+      "scope": "SPARQL_SYNTHETIC_FIXTURE"
+    },
+    {
+      "id": "QB01",
+      "name": "Q01_classification.rq unbound context returns no rows",
+      "status": "PASS",
+      "actual": 0,
+      "expected": 0,
+      "scope": "SPARQL_CONTEXT_GUARD"
+    },
+    {
+      "id": "QR02",
+      "name": "Q02_criteria_and_decision.rq synthetic row count",
+      "status": "PASS",
+      "actual": 1,
+      "expected": 1,
+      "scope": "SPARQL_SYNTHETIC_FIXTURE"
+    },
+    {
+      "id": "QB02",
+      "name": "Q02_criteria_and_decision.rq unbound context returns no rows",
+      "status": "PASS",
+      "actual": 0,
+      "expected": 0,
+      "scope": "SPARQL_CONTEXT_GUARD"
+    },
+    {
+      "id": "QR03",
+      "name": "Q03_calculation_and_parameters.rq synthetic row count",
+      "status": "PASS",
+      "actual": 2,
+      "expected": 2,
+      "scope": "SPARQL_SYNTHETIC_FIXTURE"
+    },
+    {
+      "id": "QB03",
+      "name": "Q03_calculation_and_parameters.rq unbound context returns no rows",
+      "status": "PASS",
+      "actual": 0,
+      "expected": 0,
+      "scope": "SPARQL_CONTEXT_GUARD"
+    },
+    {
+      "id": "QR04",
+      "name": "Q04_scenario_and_flow_links.rq synthetic row count",
+      "status": "PASS",
+      "actual": 2,
+      "expected": 2,
+      "scope": "SPARQL_SYNTHETIC_FIXTURE"
+    },
+    {
+      "id": "QB04",
+      "name": "Q04_scenario_and_flow_links.rq unbound context returns no rows",
+      "status": "PASS",
+      "actual": 0,
+      "expected": 0,
+      "scope": "SPARQL_CONTEXT_GUARD"
+    },
+    {
+      "id": "QR05",
+      "name": "Q05_evidence.rq synthetic row count",
+      "status": "PASS",
+      "actual": 1,
+      "expected": 1,
+      "scope": "SPARQL_SYNTHETIC_FIXTURE"
+    },
+    {
+      "id": "QB05",
+      "name": "Q05_evidence.rq unbound context returns no rows",
+      "status": "PASS",
+      "actual": 0,
+      "expected": 0,
+      "scope": "SPARQL_CONTEXT_GUARD"
+    },
+    {
+      "id": "QR06",
+      "name": "Q06_audit_missing_passage.rq synthetic row count",
+      "status": "PASS",
+      "actual": 1,
+      "expected": 1,
+      "scope": "SPARQL_SYNTHETIC_FIXTURE"
+    },
+    {
+      "id": "QB06",
+      "name": "Q06_audit_missing_passage.rq unbound context returns no rows",
+      "status": "PASS",
+      "actual": 0,
+      "expected": 0,
+      "scope": "SPARQL_CONTEXT_GUARD"
+    },
+    {
+      "id": "DL01",
+      "name": "OWLAPI OWL2DLProfile on schema+fixture",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "OWL2DL_PROFILE_ACTUAL"
+    },
+    {
+      "id": "DL02",
+      "name": "HermiT consistency",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "HERMIT_ACTUAL"
+    },
+    {
+      "id": "DL03",
+      "name": "No unsatisfiable named classes",
+      "status": "PASS",
+      "actual": 0,
+      "expected": 0,
+      "scope": "HERMIT_ACTUAL"
+    },
+    {
+      "id": "DL04",
+      "name": "GoldAsset entails MetalAsset",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "HERMIT_ACTUAL"
+    },
+    {
+      "id": "DL05",
+      "name": "met entails AcceptableCriterionEvaluation",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "HERMIT_ACTUAL"
+    },
+    {
+      "id": "DL06",
+      "name": "met does not entail FailedCriterionEvaluation",
+      "status": "PASS",
+      "actual": false,
+      "expected": false,
+      "scope": "HERMIT_ACTUAL"
+    },
+    {
+      "id": "DL07",
+      "name": "CalculationPermitted defined-class inference",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "HERMIT_ACTUAL"
+    },
+    {
+      "id": "DL08",
+      "name": "Inverse snapshot property",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "HERMIT_ACTUAL"
+    },
+    {
+      "id": "DL09",
+      "name": "Provenance property chain",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "HERMIT_ACTUAL"
+    },
+    {
+      "id": "DL10",
+      "name": "Transitive category relation",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "HERMIT_ACTUAL"
+    },
+    {
+      "id": "DL11",
+      "name": "No opposite obligation decision entailed",
+      "status": "PASS",
+      "actual": false,
+      "expected": false,
+      "scope": "HERMIT_ACTUAL"
+    },
+    {
+      "id": "DL12",
+      "name": "Contradictory functional status rejected",
+      "status": "PASS",
+      "actual": false,
+      "expected": false,
+      "scope": "HERMIT_NEGATIVE_FIXTURE"
+    },
+    {
+      "id": "DL13",
+      "name": "Non-simple functional role rejected by profile checker",
+      "status": "PASS",
+      "actual": false,
+      "expected": false,
+      "scope": "OWL2DL_NEGATIVE_FIXTURE"
+    },
+    {
+      "id": "DL14",
+      "name": "Missing named profile remains OWL consistent (OWA)",
+      "status": "PASS",
+      "actual": true,
+      "expected": true,
+      "scope": "HERMIT_OPEN_WORLD_FIXTURE"
+    },
+    {
+      "id": "DL15",
+      "name": "Removing acceptable axiom removes entailment",
+      "status": "PASS",
+      "actual": false,
+      "expected": false,
+      "scope": "HERMIT_AXIOM_ABLATION"
+    }
+  ],
+  "counts": {
+    "pass": 40,
+    "fail": 0
+  },
+  "manifest": {
+    "python": "3.12.16",
+    "rdflib": "7.6.0",
+    "owlready2": "0.51",
+    "jpype": "1.8.1",
+    "java": "21.0.13.1",
+    "hermit_jar_sha256": "97e53f519720a0a2e328556e03b806aa239347c85e57637a935e6433ed2ad3a8",
+    "hermit_cli_version": "1.3.8.1099 (separately observed before harness)",
+    "embedded_owlapi_package_manifest_label": "1.3.8.1099",
+    "embedded_owlapi_version_note": "Manifest label belongs to bundled JAR and must not be interpreted as standalone OWLAPI version."
+  },
+  "schema_counts": {
+    "classes": 146,
+    "object_properties": 132,
+    "data_properties": 138,
+    "individuals": 69
+  },
+  "concrete_swrl_count": 33,
+  "source_hashes": {
+    "schema_catalog.json": "f5913842993c3e13e3adf8d2f99e7c77986a03c5f74ea3eb04dfd87f34a5a944",
+    "ontology_schema_reference.owl": "65aab742cd07240f49e09df8b899246cb9af72d9a07697e72cb341c2bf18aa52",
+    "axiom_smoke_combined.owl": "1618bc93537afb646164f9b8058d708e029cffabc10d648fb72630071738a777",
+    "swrl_rule_spec.json": "31019a84dabf0a169015c062a13c035336cf9455fa004a51af7ebeb5ec2245d2",
+    "rule_layer_map.json": "9245f7e580465ad4f0ee8850d2fb7dbf13fac6f561d7c41b890c79f84317337d"
+  },
+  "not_run": [
+    "SWRLAPI/Drools parse and execution of33rules",
+    "Production worker bridge parity",
+    "SWRL rule ablation",
+    "Full domain acceptance suite",
+    "Protégé GUI open/classify parity",
+    "Independent expert/fiqh verification",
+    "SHACL semantic execution (shapes parsed only)"
+  ]
+}

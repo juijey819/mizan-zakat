@@ -1,0 +1,194 @@
+{
+  "version": "1.0",
+  "questions": [
+    {
+      "cq_id": "CQ01",
+      "tasks": "T1",
+      "question": "Kategori apa yang sesuai dengan aset, aktivitas dan tujuan kepemilikan?",
+      "legacy_concepts": "Asset, AssetSnapshot, ZakatCategory, candidateCategory",
+      "legacy_rules": "R017;R024;R029;R039;R040",
+      "legacy_cases": "TC07;TC27",
+      "legacy_method": "OWL/SWRL"
+    },
+    {
+      "cq_id": "CQ02",
+      "tasks": "T1",
+      "question": "Apa beda arus penghasilan dan stok tabungan yang terkait?",
+      "legacy_concepts": "IncomeEvent, AssetSnapshot, originatesFromIncome",
+      "legacy_rules": "R055;R067",
+      "legacy_cases": "TC49",
+      "legacy_method": "OWL/SPARQL"
+    },
+    {
+      "cq_id": "CQ03",
+      "tasks": "T1",
+      "question": "Apakah suatu temuan benar-benar kandidat rikaz?",
+      "legacy_concepts": "FoundObject, RikazAsset",
+      "legacy_rules": "R062;R063",
+      "legacy_cases": "TC46;TC47",
+      "legacy_method": "SWRL/Review"
+    },
+    {
+      "cq_id": "CQ04",
+      "tasks": "T2",
+      "question": "Syarat apa yang berlaku pada kategori dan periode ini?",
+      "legacy_concepts": "Criterion, StandardProfile, requiresCriterion",
+      "legacy_rules": "R002;R008",
+      "legacy_cases": "TC22;TC39",
+      "legacy_method": "OWL/SPARQL"
+    },
+    {
+      "cq_id": "CQ05",
+      "tasks": "T2",
+      "question": "Apakah basis memenuhi nisab dengan unit yang tepat?",
+      "legacy_concepts": "ZakatParameter, basisValue, thresholdValue",
+      "legacy_rules": "R004;R005;R072",
+      "legacy_cases": "TC08;TC09;TC54",
+      "legacy_method": "SWRL/Backend"
+    },
+    {
+      "cq_id": "CQ06",
+      "tasks": "T2",
+      "question": "Apa yang terjadi jika haul belum tercapai atau datanya kosong?",
+      "legacy_concepts": "CriterionEvaluation, CriterionStatus",
+      "legacy_rules": "R007;R071",
+      "legacy_cases": "TC10;TC11",
+      "legacy_method": "SHACL/Backend"
+    },
+    {
+      "cq_id": "CQ07",
+      "tasks": "T2",
+      "question": "Mengapa satu kasus belum dapat diputuskan?",
+      "legacy_concepts": "ConflictRecord, assessmentStatus",
+      "legacy_rules": "R023;R028;R043;R071",
+      "legacy_cases": "TC14;TC17;TC34",
+      "legacy_method": "Backend/SPARQL"
+    },
+    {
+      "cq_id": "CQ08",
+      "tasks": "T3",
+      "question": "Bagaimana memilih metode, kadar, parameter yang berlaku?",
+      "legacy_concepts": "RateParameter, LivestockBand, usesParameter",
+      "legacy_rules": "R016;R035;R036;R042;R072",
+      "legacy_cases": "TC03;TC04;TC22;TC33",
+      "legacy_method": "OWL/SWRL/Backend"
+    },
+    {
+      "cq_id": "CQ09",
+      "tasks": "T3",
+      "question": "Bagaimana basis niaga atau industri dihitung?",
+      "legacy_concepts": "FinancialStatement, hasCurrentAsset, hasCurrentLiability",
+      "legacy_rules": "R030;R032;R054",
+      "legacy_cases": "TC19;TC41",
+      "legacy_method": "Backend"
+    },
+    {
+      "cq_id": "CQ10",
+      "tasks": "T3",
+      "question": "Apa keluaran ternak dalam satuan ekor dan jenis?",
+      "legacy_concepts": "LivestockBand, selectedBand",
+      "legacy_rules": "R042;R043",
+      "legacy_cases": "TC29;TC34",
+      "legacy_method": "SPARQL/Backend"
+    },
+    {
+      "cq_id": "CQ11",
+      "tasks": "T4",
+      "question": "Aset mana yang memang diatur untuk digabung?",
+      "legacy_concepts": "AssessmentGroup, includesSnapshot",
+      "legacy_rules": "R021;R026;R068",
+      "legacy_cases": "TC13;TC15;TC50",
+      "legacy_method": "Backend"
+    },
+    {
+      "cq_id": "CQ12",
+      "tasks": "T4",
+      "question": "Adakah tumpang tindih data atau potensi kewajiban ganda?",
+      "legacy_concepts": "AssetSnapshot, originatesFromIncome",
+      "legacy_rules": "R066;R067",
+      "legacy_cases": "TC48;TC49",
+      "legacy_method": "SHACL/Backend"
+    },
+    {
+      "cq_id": "CQ13",
+      "tasks": "T4",
+      "question": "Apa dampak perubahan nilai, kuantitas, atau waktu?",
+      "legacy_concepts": "ScenarioComparison, baseline, alternative",
+      "legacy_rules": "R069;R070",
+      "legacy_cases": "TC51;TC52",
+      "legacy_method": "Backend"
+    },
+    {
+      "cq_id": "CQ14",
+      "tasks": "T1,T2,T3,T4",
+      "question": "Sumber dan rule apa yang benar-benar mendukung hasil?",
+      "legacy_concepts": "ReasoningStep, KnowledgeRule, SourcePassage",
+      "legacy_rules": "R074",
+      "legacy_cases": "TC53",
+      "legacy_method": "OWL chain/SPARQL"
+    },
+    {
+      "cq_id": "CQ15",
+      "tasks": "T2,T3",
+      "question": "Apakah parameter berasal dari versi yang berlaku?",
+      "legacy_concepts": "ZakatParameter, parameterVersion, StandardProfile",
+      "legacy_rules": "R072",
+      "legacy_cases": "TC04;TC57;TC58",
+      "legacy_method": "Backend/SHACL"
+    },
+    {
+      "cq_id": "CQ16",
+      "tasks": "T1,T2,T4",
+      "question": "Apakah harta gadai tetap masuk kelompok milik pemberi gadai?",
+      "legacy_concepts": "PledgeRecord, recordOwner, hasPledgeRecord",
+      "legacy_rules": "R075;R076",
+      "legacy_cases": "TC65",
+      "legacy_method": "OWL/SWRL + aggregation"
+    },
+    {
+      "cq_id": "CQ17",
+      "tasks": "T2,T3",
+      "question": "Bagaimana sistem menetapkan ulang haul jika saldo grup sempat turun di bawah nisab?",
+      "legacy_concepts": "BalanceObservation, AssessmentGroup, observationAt",
+      "legacy_rules": "R079;R080;R081",
+      "legacy_cases": "TC68;TC69;TC70",
+      "legacy_method": "Backend temporal + SWRL"
+    },
+    {
+      "cq_id": "CQ18",
+      "tasks": "T1,T3,T4",
+      "question": "Bagaimana tujuan saham, sektor emiten dan cakupan zakat perusahaan memengaruhi hasil?",
+      "legacy_concepts": "ShareHolding, Issuer, ShareZakatCoverage",
+      "legacy_rules": "R096;R097;R100",
+      "legacy_cases": "TC73;TC74;TC76",
+      "legacy_method": "OWL/SWRL + Backend"
+    },
+    {
+      "cq_id": "CQ19",
+      "tasks": "T2,T3",
+      "question": "Apakah biaya dan kewajiban telah masuk dalam basis atau dihitung ulang?",
+      "legacy_concepts": "FinancialStatement, CurrentLiability, InputIssue",
+      "legacy_rules": "R104;R105;R106",
+      "legacy_cases": "TC79;TC80;TC81",
+      "legacy_method": "SHACL + Backend"
+    },
+    {
+      "cq_id": "CQ20",
+      "tasks": "T2,T3",
+      "question": "Apa yang terjadi jika bruto dan neto penghasilan atau basis perusahaan berbeda hasil?",
+      "legacy_concepts": "StandardProfile, PolicyDecision, ConflictRecord",
+      "legacy_rules": "R126;R108",
+      "legacy_cases": "TC103;TC83",
+      "legacy_method": "Backend + evidence"
+    },
+    {
+      "cq_id": "CQ21",
+      "tasks": "T1,T2",
+      "question": "Bagaimana membedakan luqatah, dugaan cagar budaya dan rikaz sah?",
+      "legacy_concepts": "LuqatahCandidate, CulturalHeritageSuspect, LegalReferral",
+      "legacy_rules": "R132;R133;R134",
+      "legacy_cases": "TC108;TC109;TC110",
+      "legacy_method": "OWL/SWRL + legal gate"
+    }
+  ]
+}

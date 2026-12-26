@@ -1,0 +1,29 @@
+ABLATION SW_MET_RESALE_TO_TRADE,SW_R029 (ABL_RES_GOLD_RESALE proposedCategory trade): with_rule=true without_rule=false
+ABLATION SW_SHARE_TRADING_METHOD (ABL_RES_SHARE_TRD proposedCategoryPolicy policy_SHARE_MUI_TRADING_PLAIN_securities_v1): with_rule=true without_rule=false
+ABLATION SW_SHARE_LONGTERM_METHOD (ABL_RES_SHARE_LT proposedCategoryPolicy policy_SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE_securities_v1): with_rule=true without_rule=false
+ABLATION SW_CUSTODY_OWNERSHIP_FAIL (ABL_EVAL_CUSTODY criterionStatus notMet): with_rule=true without_rule=false
+ABLATION SW_INTERNAL_TRANSFER_EXCLUDED (ABL_RES_TRANSFER proposedDisposition dispositionInternalTransfer): with_rule=true without_rule=false
+ABLATION SW_R004 (ABL_EVAL_NISAB criterionStatus met): with_rule=true without_rule=false
+PASS ALL ABLATIONS (6 rules)
+REASONING-PELLET   PASS | Pellet direct & ablation ok
+UAT-01             PASS | Rp250.000 immediately for 10.000.000/10 jt; blank 2nd entry raises INCOME_AMOUNT_REQUIRED with nisab shown
+UAT-02             PASS | Salary 6M -> bonus 2M establishes Rp200.000
+UAT-03             PASS | Sub-nisab freelance keeps annual obligation UNDETERMINED with guidance
+UAT-04             PASS | Exact boundaries + prior paid + historical SK 13/2025 ok
+UAT-05             PASS | Gold 90g = 2.25g, daily jewelry retained for scholarly review
+UAT-06             PASS | Gold 60g saving vs 40g resale classified into separate categories
+UAT-07             PASS | Savings Rp150M continuous haul above 127.5M nisab yields Rp3.750.000
+UAT-08             PASS | Custody deducted to Rp130M and transfer excluded
+UAT-09             PASS | Stock trading method verified
+UAT-10             PASS | Trade balance net Rp200M -> Rp5.000.000
+UAT-11             PASS | Agriculture rain 10% (65.3kg) and paid 5% (50kg) verified
+UAT-12             PASS | Livestock 40 goats -> 1 goat
+UAT-13             PASS | Fitrah self + 2 dependents = 7.5 kg
+UAT-14             PASS | Fishery established
+UAT-15             PASS | Mining documented established
+UAT-16             PASS | Industry established
+UAT-17             PASS | Rikaz vs Luqatah distinguished
+UAT-18             PASS | Master Case partial Rp250k established without fake grand total
+UAT-19             PASS | Counterfactual isolated delta +Rp750k
+UAT-20             PASS | Negative rejected & unresolved group isolated from valid income
+REASONING SUMMARY: 21/21 PASS, 0 FAIL

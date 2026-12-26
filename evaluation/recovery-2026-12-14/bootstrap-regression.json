@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "Windows bootstrap guard only",
+  "commands": [
+    {
+      "command": "bash run",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Entry point Bash memerlukan Python POSIX. Di Windows gunakan powershell -ExecutionPolicy Bypass -File run.ps1 atau test.ps1; WSL 2 tidak diperlukan.\n"
+    },
+    {
+      "command": "bash test",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Entry point Bash memerlukan Python POSIX. Di Windows gunakan powershell -ExecutionPolicy Bypass -File run.ps1 atau test.ps1; WSL 2 tidak diperlukan.\n"
+    }
+  ]
+}

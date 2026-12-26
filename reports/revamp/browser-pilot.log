@@ -1,0 +1,14 @@
+[BROWSER pilot] UAT-01       PASS | Rp10 jt / Rp10.000.000 -> Rp250.000 & empty 2nd card pinpointed cleanly
+[BROWSER pilot] UAT-02       PASS | Single income flow supports inline bonus addition -> Rp200.000
+[BROWSER pilot] UAT-03       PASS | Sub-nisab freelance shows annual accumulation without fake exemption
+[BROWSER pilot] UAT-05_06    PASS | Gold 60g saving vs 40g resale classified into gold + trade cleanly
+[BROWSER pilot] UAT-07       PASS | Savings Rp150M + gold price + stable haul works directly (Rp3.750.000)
+[BROWSER pilot] UAT-08_09    PASS | Custody Rp20M reduces basis to Rp130M and Share Trading yields Rp5M
+[BROWSER pilot] UAT-10       PASS | Trade component balance sheet excludes machinery -> Rp5.000.000
+[BROWSER pilot] UAT-11_12    PASS | Agriculture 65.3 kg and Livestock 1 goat work cleanly with ordinary inputs
+[BROWSER pilot] UAT-13       PASS | Fitrah self + 2 dependents works cleanly -> 7.5 kg
+[BROWSER pilot] UAT-14_15_16 PASS | Fishery, Mining, Industry work cleanly with ordinary inputs
+[BROWSER pilot] UAT-17       PASS | Rikaz form exposes full discovery taxonomy & refuses 20% rikaz on natural minerals
+[BROWSER pilot] UAT-18_19    FAIL | TimeoutError: Timeout 90000ms exceeded while waiting for event "response"
+[BROWSER pilot] UAT-20       PASS | Negative amount blocked cleanly in UI with visible alert
+BROWSER SUMMARY (pilot): 12/13 PASS, 1 FAIL

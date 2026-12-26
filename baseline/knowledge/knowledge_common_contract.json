@@ -1,0 +1,77 @@
+{
+  "status": "IMPLEMENTATION_SPECIFICATION_NOT_EXPERT_APPROVAL",
+  "assessment_identity": [
+    "subject_id",
+    "assessment_group_id",
+    "period_id",
+    "snapshot_id",
+    "profile_version"
+  ],
+  "calculation_gate": "For each selected final T3 output: its required input evidence is VALID, its method is executable, decision_status is ESTABLISHED, matching parameters and eligible base are complete, and no issue.blocks_tasks blocks that T3 branch. A global REVIEW_REQUIRED caused only by a different task/output does not revoke independently proven T2 or another independently executable output.",
+  "rule_invariants": [
+    "Missing is not false.",
+    "Unknown numeric facts are not zero. Omit an unavailable final calculation (calculations=[] when no other calculation is returned); only schema-declared nullable basis/threshold fields may be null. An emitted measure.value is always a numeric string, never null.",
+    "Do not infer halal status from lack of a prohibited label.",
+    "Alternative profiles never contribute twice to a grand total.",
+    "A failed necessary criterion can support a scoped negative verdict only if its own evidence is sufficient; below-nisab additionally requires a complete compatible group.",
+    "Profile disagreement is an explanation dimension; it does not silently replace the chosen default.",
+    "Computation result is a conditional assessment under declared facts and selected profile, not an expert certificate."
+  ],
+  "source_policy": "PMA category rules and amendments are default operational choices; MUI specific extensions and BAZNAS scoped parameter instruments are explicitly selected. This is not a legal claim that one kind of source supersedes every other kind.",
+  "source_tiers": [
+    "original regulation or signed decision/fatwa",
+    "official institutional publication reporting its own decision",
+    "institutional explanatory guidance",
+    "research context; not a direct zakat rule"
+  ],
+  "validity": "2026 context; matching later parameter publications require a new version, not an in-place edit",
+  "payment_validation": "EXCLUDED; issuer coverage is only a documentary scope fact for avoiding duplicate shareholder assessment, not payment validity auditing",
+  "profile_label": "ID-ACADEMIC-2026-v1",
+  "profile_iri": "https://example.org/ahaf/zakat#profile_ID_MAIN_v1",
+  "profile_local_id": "profile_ID_MAIN_v1",
+  "api_status_dimensions": {
+    "input_status": [
+      "VALID",
+      "INCOMPLETE",
+      "INVALID"
+    ],
+    "readiness": [
+      "EXECUTABLE",
+      "REVIEW_REQUIRED",
+      "UNSUPPORTED"
+    ],
+    "decision_status": [
+      "ESTABLISHED",
+      "NOT_ESTABLISHED",
+      "UNDETERMINED"
+    ],
+    "coverage_status": "Use the exact enum in the product API contract."
+  },
+  "criterion_not_applicable": "NOT_APPLICABLE is allowed for criterion evaluations and for coverage_status where specified in the product schema; it is never a member of the API decision_status enum.",
+  "internal_routing_labels_not_api_fields": {
+    "ACCEPT": {
+      "input_status": "VALID",
+      "readiness": "EXECUTABLE",
+      "scope_note": "These values apply to the accepted task/output; aggregate status also accounts for other relevant issues. decision_status comes from T2 reasoning."
+    },
+    "NEEDS_INPUT": {
+      "input_status": "INCOMPLETE",
+      "decision_status_rule": "Evaluate issue.blocks_tasks and the selected proof. If the issue prevents the required T2 proof, decision_status is UNDETERMINED unless an independent sufficient negative proof is already valid. If the issue affects only T3 or T4, retain an independently proven ESTABLISHED or NOT_ESTABLISHED decision; no final calculation is emitted for the blocked output."
+    },
+    "REVIEW_REQUIRED": {
+      "readiness": "REVIEW_REQUIRED",
+      "decision_status_rule": "Evaluate issue.blocks_tasks and the selected proof. If the issue prevents the required T2 proof, decision_status is UNDETERMINED unless an independent sufficient negative proof is already valid. If the issue affects only T3 or T4, retain an independently proven ESTABLISHED or NOT_ESTABLISHED decision; no final calculation is emitted for the blocked output."
+    },
+    "UNSUPPORTED": {
+      "readiness": "UNSUPPORTED",
+      "decision_status_rule": "Evaluate issue.blocks_tasks and the selected proof. If the issue prevents the required T2 proof, decision_status is UNDETERMINED unless an independent sufficient negative proof is already valid. If the issue affects only T3 or T4, retain an independently proven ESTABLISHED or NOT_ESTABLISHED decision; no final calculation is emitted for the blocked output."
+    },
+    "INVALID_INPUT": {
+      "input_status": "INVALID",
+      "decision_status_rule": "Malformed final API input is rejected by the canonical API. Any retained assessment conclusion must belong to a separately valid proof or prior immutable snapshot; never derive a new T2 conclusion from invalid evidence."
+    }
+  },
+  "early_negative_policy": "A scoped negative proof is allowed only when its path-specific required evidence validates as VALID. Missing irrelevant fields are not required on that path. INCOMPLETE evidence needed by the T2 proof implies UNDETERMINED; missing T3-only evidence does not revoke independently proven T2.",
+  "task_scoped_status_rule": "Evaluate issue.blocks_tasks and the selected proof. If the issue prevents the required T2 proof, decision_status is UNDETERMINED unless an independent sufficient negative proof is already valid. If the issue affects only T3 or T4, retain an independently proven ESTABLISHED or NOT_ESTABLISHED decision; no final calculation is emitted for the blocked output.",
+  "fitrah_parameter_selection": "P28 is required only for the main mass output; P29 only for the volume output; a verified matching tariff is required for the cash output. P37 belongs only to the explicitly selected MUI mass alternative. These parameters are not an all-of requirement. P30 is CONDITIONAL_REVIEW and cannot produce a final cash amount until its instrument, effectivity and scope are verified."
+}

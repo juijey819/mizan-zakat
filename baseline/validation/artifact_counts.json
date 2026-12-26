@@ -1,0 +1,23 @@
+{
+  "classes": 146,
+  "object_properties": 132,
+  "data_properties": 138,
+  "individuals": 69,
+  "annotation_properties": 5,
+  "original_knowledge_propositions": 154,
+  "legacy_logical_rule_ids": 141,
+  "concrete_swrl_rules": 33,
+  "category_policy_branches": 14,
+  "policy_decisions": 21,
+  "parameters": 41,
+  "livestock_records": 33,
+  "legacy_input_fields": 75,
+  "supplemental_input_fields": 4,
+  "competency_questions": 21,
+  "acceptance_test_specifications": 71,
+  "legacy_test_cases": 114,
+  "gap_records": 23,
+  "source_records": 83,
+  "primary_documents_archived": 5,
+  "sparql_queries": 6
+}

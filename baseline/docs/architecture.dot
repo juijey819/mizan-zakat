@@ -1,0 +1,31 @@
+digraph Zakat {
+graph [rankdir=TB,bgcolor="white",nodesep=0.30,ranksep=0.38,pad=0.18];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,color="#68868c",fillcolor="#eef6f6",margin="0.15,0.10"];
+edge [color="#58727a",arrowsize=0.6,fontname="DejaVu Sans",fontsize=8];
+form [label="Fakta pengguna
+Form adaptif"];
+valid [label="Validasi + konteks immutable"];
+semantic [label="OWL + SWRL
+Klasifikasi dan evaluasi kriteria",fillcolor="#d9eeec"];
+registry [label="Profil, parameter, sumber
+Versi + waktu + scope",fillcolor="#f0eadc"];
+decision [label="Keputusan dalam scope",shape=diamond,fillcolor="#d9eeec"];
+need [label="Data belum cukup
+Pertanyaan relevan"];
+review [label="Metode/cakupan tertahan
+Alasan dan rujukan"];
+calc [label="Perhitungan Decimal / paket
+Jika jalur mengizinkan"];
+report [label="Hasil + graph dukungan
+Fakta – aturan – sumber",fillcolor="#cde4e0"];
+scenario [label="Skenario baru
+Baseline tetap utuh"];
+form -> valid -> semantic -> decision;
+registry -> semantic;
+decision -> need [label="kurang fakta"];
+decision -> review [label="perlu telaah"];
+decision -> calc [label="putusan didukung"];
+need -> form [style=dashed];
+review -> report;calc -> report;
+report -> scenario;scenario -> valid [style=dashed,label="konteks baru"];
+}

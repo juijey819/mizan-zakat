@@ -1,0 +1,148 @@
+Requirement already satisfied: fastapi==0.141.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 2)) (0.141.1)
+Requirement already satisfied: uvicorn==0.52.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 3)) (0.52.1)
+Requirement already satisfied: jsonschema==4.26.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 4)) (4.26.0)
+Requirement already satisfied: hijridate==2.5.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 5)) (2.5.0)
+Requirement already satisfied: rdflib==7.6.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 6)) (7.6.0)
+Requirement already satisfied: owlrl==7.1.4 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 7)) (7.1.4)
+Requirement already satisfied: pyshacl==0.30.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 8)) (0.30.1)
+Requirement already satisfied: tzdata==2026.6 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 9)) (2026.6)
+Requirement already satisfied: starlette>=0.46.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (1.10.0)
+Requirement already satisfied: pydantic>=2.9.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (2.14.4)
+Requirement already satisfied: typing-extensions>=4.8.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (4.16.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (0.4.5)
+Requirement already satisfied: annotated-doc>=0.0.2 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (0.0.7)
+Requirement already satisfied: click>=7.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from uvicorn==0.52.1->-r requirements.txt (line 3)) (8.5.1)
+Requirement already satisfied: h11>=0.8 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from uvicorn==0.52.1->-r requirements.txt (line 3)) (0.16.0)
+Requirement already satisfied: attrs>=22.2.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (26.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (2026.9.1)
+Requirement already satisfied: pyparsing<4,>=2.1.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from rdflib==7.6.0->-r requirements.txt (line 6)) (3.3.3)
+Requirement already satisfied: packaging>=21.3 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pyshacl==0.30.1->-r requirements.txt (line 8)) (26.4)
+Requirement already satisfied: prettytable>=3.7.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pyshacl==0.30.1->-r requirements.txt (line 8)) (3.19.0)
+Requirement already satisfied: wcwidth>=0.3.5 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from prettytable>=3.7.0->pyshacl==0.30.1->-r requirements.txt (line 8)) (0.9.6)
+Requirement already satisfied: annotated-types>=0.6.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pydantic>=2.9.0->fastapi==0.141.1->-r requirements.txt (line 2)) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pydantic>=2.9.0->fastapi==0.141.1->-r requirements.txt (line 2)) (2.50.5)
+Requirement already satisfied: html5rdf<2,>=1.2 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from rdflib[html]!=7.1.2,<8.0,>=7.1.1->pyshacl==0.30.1->-r requirements.txt (line 8)) (1.2.1)
+Requirement already satisfied: anyio<5,>=4.0.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from starlette>=0.46.0->fastapi==0.141.1->-r requirements.txt (line 2)) (4.16.0)
+Requirement already satisfied: idna>=2.8 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from anyio<5,>=4.0.0->starlette>=0.46.0->fastapi==0.141.1->-r requirements.txt (line 2)) (3.22)
+INFO:     Started server process [15876]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56224 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56225 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64253 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64253 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52396 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52396 - "GET /v1/knowledge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64253 - "GET /examples.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64253 - "GET /assets/mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52396 - "GET /assets/landscape.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64253 - "GET /assets/plus-jakarta-sans-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56998 - "GET /assets/source-serif-4-italic.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58658 - "GET /assets/source-serif-4-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52396 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52396 - "POST /v1/tasks/T4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58130 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58130 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56817 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56817 - "GET /v1/knowledge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58130 - "GET /examples.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56817 - "GET /assets/landscape.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58130 - "GET /assets/mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58130 - "GET /assets/plus-jakarta-sans-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63930 - "GET /assets/source-serif-4-italic.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50544 - "GET /assets/source-serif-4-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56817 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56817 - "POST /v1/tasks/T4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59867 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59867 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51362 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51362 - "GET /v1/knowledge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59867 - "GET /examples.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59867 - "GET /assets/mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51362 - "GET /assets/landscape.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59867 - "GET /assets/plus-jakarta-sans-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57350 - "GET /assets/source-serif-4-italic.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52947 - "GET /assets/source-serif-4-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51362 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51362 - "POST /v1/tasks/T4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53342 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53342 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "GET /v1/knowledge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53342 - "GET /examples.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "GET /assets/landscape.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53342 - "GET /assets/mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53342 - "GET /assets/plus-jakarta-sans-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54530 - "GET /assets/source-serif-4-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55215 - "GET /assets/source-serif-4-italic.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "POST /v1/tasks/T4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58260 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58260 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52917 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52917 - "GET /v1/knowledge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58260 - "GET /examples.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58260 - "GET /assets/mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58260 - "GET /assets/landscape.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52917 - "GET /assets/plus-jakarta-sans-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57798 - "GET /assets/source-serif-4-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52013 - "GET /assets/source-serif-4-italic.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58946 - "POST /v1/tasks/T1 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:50485 - "POST /v1/tasks/T1 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:51254 - "POST /v1/tasks/T2 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:49672 - "POST /v1/tasks/T1 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:53648 - "GET /v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64591 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64591 - "GET /v1/knowledge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /examples.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /assets/mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64591 - "GET /assets/landscape.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /assets/plus-jakarta-sans-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56101 - "GET /assets/source-serif-4-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64213 - "GET /assets/source-serif-4-italic.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64591 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64591 - "POST /v1/tasks/T4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60299 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60299 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59830 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59830 - "GET /v1/knowledge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60299 - "GET /examples.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60299 - "GET /assets/mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59830 - "GET /assets/landscape.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58156 - "GET /assets/source-serif-4-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55838 - "GET /assets/source-serif-4-italic.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60299 - "GET /assets/plus-jakarta-sans-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59830 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59830 - "POST /v1/tasks/T4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53378 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53270 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53378 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53270 - "GET /v1/knowledge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53378 - "GET /examples.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53378 - "GET /assets/mark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53270 - "GET /assets/source-serif-4-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53378 - "GET /assets/plus-jakarta-sans-normal.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53270 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53270 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60937 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60937 - "GET /assets/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60937 - "GET /v1/knowledge HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64409 - "GET /examples.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64409 - "GET /assets/plus-jakarta-sans-normal.woff2 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:64409 - "GET /assets/source-serif-4-normal.woff2 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59116 - "POST /v1/tasks/T1 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:60164 - "POST /v1/tasks/T1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53780 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60718 - "POST /v1/tasks/T3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63783 - "GET /assets/source-serif-4-italic.woff2 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:63693 - "POST /v1/tasks/T3 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63693 - "POST /v1/tasks/T3 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:64650 - "POST /v1/tasks/T1 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:56552 - "POST /v1/tasks/T1 HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:59505 - "POST /v1/tasks/T1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58891 - "POST /v1/tasks/T3 HTTP/1.1" 422 Unprocessable Entity

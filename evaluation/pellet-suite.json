@@ -1,0 +1,1351 @@
+{
+  "runtime": [
+    {
+      "id": "agr-at-threshold",
+      "domain": "AGR",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT01"
+      ]
+    },
+    {
+      "id": "fit-mass",
+      "domain": "FIT",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "fit-volume",
+      "domain": "FIT",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "met-gold",
+      "domain": "MET",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "met-silver",
+      "domain": "MET",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "mon-group",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT59"
+      ]
+    },
+    {
+      "id": "mon-share-trading",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "trd-net",
+      "domain": "TRD",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "liv-goat",
+      "domain": "LIV",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "fsh-event",
+      "domain": "FSH",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "min-rights",
+      "domain": "MIN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "ind-goods",
+      "domain": "IND",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "ind-services",
+      "domain": "IND",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "inc-2026-month",
+      "domain": "INC",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "rik-no-nisab",
+      "domain": "RIK",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "liv-goat-301",
+      "domain": "LIV",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "liv-goat-399",
+      "domain": "LIV",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "liv-goat-400",
+      "domain": "LIV",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "agr-paid",
+      "domain": "AGR",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "agr-below",
+      "domain": "AGR",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT07"
+      ]
+    },
+    {
+      "id": "agr-missing",
+      "domain": "AGR",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "agr-mixed-irrigation",
+      "domain": "AGR",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT34"
+      ]
+    },
+    {
+      "id": "agr-coffee",
+      "domain": "AGR",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT33"
+      ]
+    },
+    {
+      "id": "fit-money-held",
+      "domain": "FIT",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT70"
+      ]
+    },
+    {
+      "id": "fit-partial",
+      "domain": "FIT",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "fit-birth-after",
+      "domain": "FIT",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT22"
+      ]
+    },
+    {
+      "id": "fit-no-surplus-proof",
+      "domain": "FIT",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT71"
+      ]
+    },
+    {
+      "id": "met-haul-missing",
+      "domain": "MET",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "met-just-acquired",
+      "domain": "MET",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT05"
+      ]
+    },
+    {
+      "id": "met-low-mass-short-circuit",
+      "domain": "MET",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "met-daily-jewelry",
+      "domain": "MET",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT25"
+      ]
+    },
+    {
+      "id": "mon-extrema-not-simultaneous",
+      "domain": "MON",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT60"
+      ]
+    },
+    {
+      "id": "mon-incomplete",
+      "domain": "MON",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT06"
+      ]
+    },
+    {
+      "id": "mon-price-missing",
+      "domain": "MON",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT16"
+      ]
+    },
+    {
+      "id": "mon-price-conflict",
+      "domain": "MON",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "trd-negative-basis",
+      "domain": "TRD",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT31"
+      ]
+    },
+    {
+      "id": "trd-cycle-missing",
+      "domain": "TRD",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT68"
+      ]
+    },
+    {
+      "id": "liv-39-goat",
+      "domain": "LIV",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "liv-cattle-120",
+      "domain": "LIV",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "fsh-cost-conflict",
+      "domain": "FSH",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT37"
+      ]
+    },
+    {
+      "id": "min-rights-disputed",
+      "domain": "MIN",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT38"
+      ]
+    },
+    {
+      "id": "ind-below",
+      "domain": "IND",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "inc-jan-unavailable",
+      "domain": "INC",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "inc-digital",
+      "domain": "INC",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "rik-heritage",
+      "domain": "RIK",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "rik-no-proof",
+      "domain": "RIK",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "subject-unknown",
+      "domain": "AGR",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT20"
+      ]
+    },
+    {
+      "id": "negative-value",
+      "domain": "GEN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT08"
+      ]
+    },
+    {
+      "id": "json-number",
+      "domain": "GEN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT09"
+      ]
+    },
+    {
+      "id": "derived-field",
+      "domain": "GEN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT53"
+      ]
+    },
+    {
+      "id": "unknown-owner",
+      "domain": "GEN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT57"
+      ]
+    },
+    {
+      "id": "fixture-public",
+      "domain": "GEN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT58"
+      ]
+    },
+    {
+      "id": "ownership-fraction",
+      "domain": "GEN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT65"
+      ]
+    },
+    {
+      "id": "unknown-group-member",
+      "domain": "GEN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT69"
+      ]
+    },
+    {
+      "id": "dataset-injection",
+      "domain": "GEN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT54"
+      ]
+    },
+    {
+      "id": "policy-comparison",
+      "domain": "FIT",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "state": "PASS",
+      "baseline_tests": []
+    },
+    {
+      "id": "issuer-coverage",
+      "domain": "MON",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT28",
+        "AT29"
+      ]
+    },
+    {
+      "id": "split-harvest",
+      "domain": "AGR",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT67"
+      ]
+    },
+    {
+      "id": "duplicates",
+      "domain": "AGR",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT10"
+      ]
+    },
+    {
+      "id": "scenarios",
+      "domain": "AGR",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT02"
+      ]
+    },
+    {
+      "id": "local-api",
+      "domain": "GEN",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "state": "PASS",
+      "baseline_tests": [
+        "AT51",
+        "AT52",
+        "AT56"
+      ]
+    }
+  ],
+  "baseline_acceptance": [
+    {
+      "id": "AT01",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "title": "Panen tepat ambang raw facts",
+      "state": "PASS"
+    },
+    {
+      "id": "AT02",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Skenario melewati batas nisab",
+      "state": "PASS"
+    },
+    {
+      "id": "AT03",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "title": "Jenis emas untuk dijual memicu niaga",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT04",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Haul tidak diketahui berbeda dari belum haul",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT05",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Baru memperoleh aset cukup untuk kesimpulan temporal",
+      "state": "PASS"
+    },
+    {
+      "id": "AT06",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Satu komponen dibawah nisab belum membuktikan seluruh grup",
+      "state": "PASS"
+    },
+    {
+      "id": "AT07",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Angka tidak diketahui tidak diubah menjadi nol",
+      "state": "PASS"
+    },
+    {
+      "id": "AT08",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Nominal negatif ditolak",
+      "state": "PASS"
+    },
+    {
+      "id": "AT09",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Nominal finansial harus string desimal",
+      "state": "PASS"
+    },
+    {
+      "id": "AT10",
+      "tasks": [
+        "T1",
+        "T4"
+      ],
+      "title": "Duplikat identik tidak dihitung dua kali",
+      "state": "PASS"
+    },
+    {
+      "id": "AT11",
+      "tasks": [
+        "T1",
+        "T4"
+      ],
+      "title": "Duplikat berbeda nilai memblokir scope",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT12",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Transfer internal bukan arus penghasilan baru",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT13",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Dua pemilik tidak digabung",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT14",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif fitrah tidak cocok tahun",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT15",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif lokal tidak cocok wilayah",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT16",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Nisab income tidak dipakai untuk tabungan",
+      "state": "PASS"
+    },
+    {
+      "id": "AT17",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Tabel ternak usang ditolak",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT18",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Perubahan income tidak mengubah industri jasa otomatis",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT19",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Dua parameter aktif sama kuat adalah konflik",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT20",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Status Muslim unknown tidak menjadi false",
+      "state": "PASS"
+    },
+    {
+      "id": "AT21",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Fitrah surplus parsial tidak menetapkan semua jiwa",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT22",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Waktu lahir setelah cutoff",
+      "state": "PASS"
+    },
+    {
+      "id": "AT23",
+      "tasks": [
+        "T3",
+        "T4"
+      ],
+      "title": "Pilihan fitrah kg dan liter tidak dijumlah",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT24",
+      "tasks": [
+        "T2",
+        "T4"
+      ],
+      "title": "Gadai mempertahankan owner jika fakta sesuai",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT25",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Perhiasan tidak memakai rumus emas murni otomatis",
+      "state": "PASS"
+    },
+    {
+      "id": "AT26",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Haul tabungan reset terikat profil kontinuitas",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT27",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Utang pribadi material tidak dikurangi otomatis",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT28",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Coverage saham hanya scope tepat",
+      "state": "PASS"
+    },
+    {
+      "id": "AT29",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Coverage terkonfirmasi tidak berarti kewajiban tidak ada",
+      "state": "PASS"
+    },
+    {
+      "id": "AT30",
+      "tasks": [
+        "T3"
+      ],
+      "title": "Total neraca dan komponen tidak ditambah",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT31",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Basis neto negatif bukan zakat negatif",
+      "state": "PASS"
+    },
+    {
+      "id": "AT32",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Piutang sengketa tidak dianggap0",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT33",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Kopi tidak dibandingkan langsung653kg",
+      "state": "PASS"
+    },
+    {
+      "id": "AT34",
+      "tasks": [
+        "T3"
+      ],
+      "title": "Irigasi campuran tidak otomatis7.5persen",
+      "state": "PASS"
+    },
+    {
+      "id": "AT35",
+      "tasks": [
+        "T1",
+        "T3"
+      ],
+      "title": "Ternak kandang resale memicu niaga",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT36",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Batas tabel ternak belum sah ditahan",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT37",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Biaya perikanan material",
+      "state": "PASS"
+    },
+    {
+      "id": "AT38",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Hak tambang tidak jelas",
+      "state": "PASS"
+    },
+    {
+      "id": "AT39",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "title": "Industri campuran perlu segmen",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT40",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Satu bulan rendah bukan keputusan tahunan",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT41",
+      "tasks": [
+        "T3"
+      ],
+      "title": "Kalender solar tidak otomatis2.57persen",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT42",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "title": "Benda diduga cagar budaya memicu referral",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT43",
+      "tasks": [
+        "T1"
+      ],
+      "title": "Dompet bukan rikaz otomatis",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT44",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Income dan stok tabungan terhubung bukan otomatis bebas",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT45",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Delta beda unit dilarang",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT46",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Perubahan kategori membuang inferensi lama",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT47",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Simulasi perubahan harga tidak mengubah histori nyata",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT48",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Every output can trace actual support",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT49",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Engine failure berbeda dari no obligation",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT50",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Rule/policy update tidak mengubah hasil lama",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT51",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "POST retry idempotent",
+      "state": "PASS"
+    },
+    {
+      "id": "AT52",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Stale case revision rejected",
+      "state": "PASS"
+    },
+    {
+      "id": "AT53",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Public API cannot accept inferred status",
+      "state": "PASS"
+    },
+    {
+      "id": "AT54",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Public API cannot activate arbitrary parameter",
+      "state": "PASS"
+    },
+    {
+      "id": "AT55",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Satu scope unresolved tidak menghapus scope valid",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT56",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "No cross-user evidence leaks",
+      "state": "PASS"
+    },
+    {
+      "id": "AT57",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Unknown reference ID not silently fabricated",
+      "state": "PASS"
+    },
+    {
+      "id": "AT58",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Public result cannot cite fixture as verified primary",
+      "state": "PASS"
+    },
+    {
+      "id": "AT59",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Minimum interval membuktikan kontinuitas",
+      "state": "PASS"
+    },
+    {
+      "id": "AT60",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Minimum lebih rendah dari maksimum tidak membuktikan pelanggaran simultan",
+      "state": "PASS"
+    },
+    {
+      "id": "AT61",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Celak interval histori",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT62",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "SK15/2026 belum berlaku pada asesmen Januari",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT63",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Periode tahunan melewati perubahan kebijakan",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT64",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Nisab jelas gagal tidak perlu haul tak relevan",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT65",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Ownership fraction tidak boleh lebih1",
+      "state": "PASS"
+    },
+    {
+      "id": "AT66",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Basis sudah porsi pemilik tidak dikalikan lagi",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "AT67",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Satu panen dipecah beberapa baris",
+      "state": "PASS"
+    },
+    {
+      "id": "AT68",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Siklus operasi relevan diminta sebelum klasifikasi neraca",
+      "state": "PASS"
+    },
+    {
+      "id": "AT69",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Deklarasi kelengkapan mempunyai anggota yang jelas",
+      "state": "PASS"
+    },
+    {
+      "id": "AT70",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif P30 tertahan tidak mematikan hasil massa atau menjadi nominal final",
+      "state": "PASS"
+    },
+    {
+      "id": "AT71",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif hilang dapat menghalangi T2 jika diperlukan untuk bukti surplus",
+      "state": "PASS"
+    }
+  ]
+}

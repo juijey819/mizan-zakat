@@ -1,0 +1,822 @@
+{
+  "input": {
+    "schema_version": "1.0",
+    "case_id": "case-example",
+    "case_revision": 1,
+    "context": {
+      "assessment_at": "2026-12-13T12:00:00+07:00",
+      "timezone": "Asia/Jakarta",
+      "jurisdiction_id": "ID",
+      "institution_scope_id": null,
+      "requested_profile_id": "profile_ID_MAIN_v1",
+      "parameter_dataset_id": "ID-ACADEMIC-2026-v1",
+      "period": {
+        "start": "2026-12-13T00:00:00+07:00",
+        "end": "2026-12-14T00:00:00+07:00",
+        "calendar": "HIJRI",
+        "calendar_dataset_id": "UMM_AL_QURA_HIJRIDATE_2_5_0",
+        "coverage_declared": "COMPLETE"
+      },
+      "mode": "SIMULATION",
+      "synthetic": true
+    },
+    "subjects": [
+      {
+        "subject_id": "subject-example",
+        "subject_type": "PERSON",
+        "muslim_status": "TRUE",
+        "business_muslim_ownership_fraction": null,
+        "age_role": "ADULT",
+        "guardian_subject_id": null,
+        "evidence_ids": [
+          "ev-example"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev-example",
+        "kind": "TEST_FIXTURE",
+        "description": "Fakta hipotetis untuk uji.",
+        "source_id": null,
+        "passage_id": null,
+        "document_date": null,
+        "issuer": null
+      }
+    ],
+    "found_objects": [
+      {
+        "found_object_id": "found-example",
+        "found_at": "2026-12-13T12:00:00+07:00",
+        "subject_id": "subject-example",
+        "context": "MODERN_LOST_ITEM",
+        "context_description": "Asal didokumentasikan dalam fixture.",
+        "heritage_suspected": "FALSE",
+        "legal_right_status": "UNKNOWN",
+        "legal_right_evidence_ids": [],
+        "legal_share_valuation": {
+          "amount": {
+            "value": "10000000",
+            "currency": "IDR"
+          },
+          "at": "2026-12-13T12:00:00+07:00",
+          "price_record_id": null,
+          "basis_description": "Valuasi hipotetis porsi.",
+          "evidence_ids": [
+            "ev-example"
+          ]
+        },
+        "evidence_ids": [
+          "ev-example"
+        ],
+        "source_facts": {
+          "activity_description": "Kegiatan hipotetis yang halal.",
+          "declared_lawfulness": "LAWFUL",
+          "evidence_ids": [
+            "ev-example"
+          ]
+        }
+      }
+    ]
+  },
+  "result": {
+    "schema_version": "1.0",
+    "artifact_kind": "ENGINE_RESULT",
+    "case_id": "case-example",
+    "case_revision": 1,
+    "run_id": "run-7eb4062a4d854782b39c",
+    "execution_status": "SUCCESS",
+    "generated_at": "2026-12-26T10:18:51.627526+00:00",
+    "ontology_version": "sha256:7d03be856d0257b85da2c2ac2a3641709ac5327df6a4d94a0f95d7a9d53019c7",
+    "ruleset_version": "sha256:dc0619f03aa135951a4cdb72df0207c31c0d11e6f8904e6e51dd4bca3258c862",
+    "parameter_dataset_ids": [
+      "ID-ACADEMIC-2026-v1"
+    ],
+    "input_hash": "fa2029965aed68bcd2a9c5e68ade59cf4cc9f8986ec28858007416280c2d58b8",
+    "profile_ids": [
+      "profile_ID_MAIN_v1"
+    ],
+    "synthetic": true,
+    "contexts": [
+      {
+        "assessment_context_id": "context-run-7eb4062a4d854782b39c-1",
+        "subject_id": "subject-example",
+        "profile_id": "profile_ID_MAIN_v1",
+        "profile_version": "1.0.0",
+        "period_start": "2026-12-13T00:00:00+07:00",
+        "period_end": "2026-12-14T00:00:00+07:00",
+        "assessment_at": "2026-12-13T12:00:00+07:00",
+        "jurisdiction_id": "ID",
+        "scenario_id": null
+      }
+    ],
+    "classifications": [
+      {
+        "classification_id": "classification-1",
+        "assessment_context_id": "context-run-7eb4062a4d854782b39c-1",
+        "classified_entity_ids": [
+          "found-example"
+        ],
+        "candidate_category_ids": [],
+        "selected_category_id": null,
+        "status": "UNCLASSIFIED",
+        "reasoning_step_ids": [
+          "step-3"
+        ],
+        "explanation": "Barang hilang modern atau benda yang memiliki ciri pemilik termasuk kandidat luqatah (wajib diumumkan kepada pemiliknya), bukan rikaz.",
+        "facts_used": [
+          "konteks=MODERN_LOST_ITEM",
+          "dugaan_cagar_budaya=FALSE",
+          "lahan=UNKNOWN",
+          "ciri_pemilik=UNKNOWN"
+        ],
+        "consequences": "Tidak dikenai zakat rikaz 20%.",
+        "recommended_branch": null,
+        "alternatives_considered": [],
+        "follow_up_needed": [],
+        "disposition": "luqatah_candidate",
+        "evidence": {
+          "decision_id": "classification-1",
+          "task": "T1",
+          "scope": [
+            "found-example"
+          ],
+          "asserted_fact_pointers": [
+            "/found_objects/0"
+          ],
+          "inferred_facts": [],
+          "source_passage_ids": [
+            "S02-6eb134f03d",
+            "S55-3f8a4600be"
+          ],
+          "policy": null,
+          "missing_facts": [],
+          "conflict": false
+        }
+      }
+    ],
+    "assessments": [],
+    "issues": [
+      {
+        "issue_id": "issue-1",
+        "code": "LUQATAH_NO_RIKAZ",
+        "severity": "INFO",
+        "policy_ids": [
+          "BP-T1-SELECT"
+        ],
+        "assessment_id": null,
+        "message": "Temuan/transaksi tidak diklasifikasikan sebagai obyek zakat kategori yang diklaim.",
+        "field_pointers": [
+          "/found_objects/0"
+        ],
+        "blocks_tasks": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "required_action": "Temuan/transaksi tidak diklasifikasikan sebagai obyek zakat kategori yang diklaim.",
+        "source_passage_ids": [
+          "S02-6eb134f03d",
+          "S55-3f8a4600be"
+        ]
+      }
+    ],
+    "reasoning_steps": [
+      {
+        "step_id": "step-1",
+        "kind": "VALIDATION",
+        "execution_state": "EXECUTED",
+        "rule_ids": [
+          "BP-VALIDATION"
+        ],
+        "axiom_ids": [],
+        "input_fact_pointers": [
+          "/context",
+          "/subjects",
+          "/evidence"
+        ],
+        "input_step_ids": [],
+        "output_statement": "Kontrak input, periode, profil, pemilik, anggota kelompok dan rujukan bukti sudah diperiksa.",
+        "parameter_ids": [],
+        "source_passage_ids": [
+          "S01-4fb39622b9",
+          "S02-170afb95bd"
+        ],
+        "evidence_basis": "INSTRUMENTED_OPERATION",
+        "engine_evidence_ref": null,
+        "witness": null
+      },
+      {
+        "step_id": "step-2",
+        "kind": "VALIDATION",
+        "execution_state": "EXECUTED",
+        "rule_ids": [
+          "BP-T1-FACTS",
+          "BP-IDENTITY"
+        ],
+        "axiom_ids": [],
+        "input_fact_pointers": [
+          "/found_objects/0"
+        ],
+        "input_step_ids": [],
+        "output_statement": "Proyeksi fakta klasifikasi dari bukti kasus.",
+        "parameter_ids": [],
+        "source_passage_ids": [
+          "S02-fb0bf76838"
+        ],
+        "evidence_basis": "INSTRUMENTED_OPERATION",
+        "engine_evidence_ref": null,
+        "witness": null
+      },
+      {
+        "step_id": "step-3",
+        "kind": "VALIDATION",
+        "execution_state": "EXECUTED",
+        "rule_ids": [
+          "BP-T1-SELECT"
+        ],
+        "axiom_ids": [],
+        "input_fact_pointers": [
+          "/found_objects/0"
+        ],
+        "input_step_ids": [
+          "step-2"
+        ],
+        "output_statement": "Pemilihan kategori diselesaikan dengan disposisi luqatah_candidate.",
+        "parameter_ids": [],
+        "source_passage_ids": [
+          "S02-6eb134f03d",
+          "S55-3f8a4600be"
+        ],
+        "evidence_basis": "INSTRUMENTED_OPERATION",
+        "engine_evidence_ref": null,
+        "witness": null
+      }
+    ],
+    "passages": [
+      {
+        "passage_id": "S01-4fb39622b9",
+        "source_id": "S01",
+        "title": "UU 23/2011 Pengelolaan Zakat",
+        "url": "https://peraturan.bpk.go.id/details/39267/uu-no-23-tahun-2011",
+        "locator": "Pasal 1 (definisi)",
+        "version_label": "2011-11-25",
+        "evidence_role": "LEGAL_BASIS",
+        "paraphrase": "Periksa bagian sumber yang dirujuk.",
+        "retrieved_at": null,
+        "retrieved_date": null,
+        "content_hash": null,
+        "verification_status": "PENDING_PRIMARY"
+      },
+      {
+        "passage_id": "S02-170afb95bd",
+        "source_id": "S02",
+        "title": "PMA 52/2014",
+        "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "locator": "Pasal 1–3 (lingkup domain)",
+        "version_label": "2014-11-28",
+        "evidence_role": "LEGAL_BASIS",
+        "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+        "retrieved_at": null,
+        "retrieved_date": "2026-12-13",
+        "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+        "verification_status": "VERIFIED_PRIMARY"
+      },
+      {
+        "passage_id": "S02-fb0bf76838",
+        "source_id": "S02",
+        "title": "PMA 52/2014",
+        "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "locator": "Pasal 1–3; Bab III",
+        "version_label": "2014-11-28",
+        "evidence_role": "LEGAL_BASIS",
+        "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+        "retrieved_at": null,
+        "retrieved_date": "2026-12-13",
+        "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+        "verification_status": "VERIFIED_PRIMARY"
+      },
+      {
+        "passage_id": "S02-6eb134f03d",
+        "source_id": "S02",
+        "title": "PMA 52/2014",
+        "url": "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+        "locator": "Pasal 2(2)–(3), Pasal 28–29",
+        "version_label": "2014-11-28",
+        "evidence_role": "LEGAL_BASIS",
+        "paraphrase": "Category rules, criteria, rates and source of boundary interpretation.",
+        "retrieved_at": null,
+        "retrieved_date": "2026-12-13",
+        "content_hash": "80633f323524f19da1f7d424c3f278e9398dbd08cd55be4a75d3703d069c3630",
+        "verification_status": "VERIFIED_PRIMARY"
+      },
+      {
+        "passage_id": "S55-3f8a4600be",
+        "source_id": "S55",
+        "title": "UU No. 11 Tahun 2010 tentang Cagar Budaya",
+        "url": "https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf",
+        "locator": "Pasal 23–24",
+        "version_label": "2010",
+        "evidence_role": "LEGAL_BASIS",
+        "paraphrase": "Suspectedheritage referral andownership subjecttoofficialdetermination.",
+        "retrieved_at": null,
+        "retrieved_date": "2026-12-13",
+        "content_hash": null,
+        "verification_status": "VERIFIED_OFFICIAL_SUMMARY"
+      }
+    ],
+    "parameters": [],
+    "comparisons": [],
+    "totals": [],
+    "follow_up_questions": [],
+    "asset_relationships": [],
+    "notice": "Penilaian akademik menurut profil dan fakta yang tercatat. Validasi ahli belum dilakukan.",
+    "audit": {
+      "task": "T3",
+      "pellet": [
+        {
+          "phase": "T1",
+          "assertions": [
+            [
+              "classification-1",
+              "classifiedSnapshot",
+              "classification-1-snapshot"
+            ],
+            [
+              "classification-1",
+              "resultContext",
+              "context-run-7eb4062a4d854782b39c-1"
+            ],
+            [
+              "classification-1",
+              "type",
+              "ClassificationResult"
+            ],
+            [
+              "classification-1-object",
+              "type",
+              "FoundObject"
+            ],
+            [
+              "classification-1-snapshot",
+              "foundObjectKindCode",
+              "s:MODERN_LOST_ITEM"
+            ],
+            [
+              "classification-1-snapshot",
+              "snapshotOf",
+              "classification-1-object"
+            ],
+            [
+              "context-run-7eb4062a4d854782b39c-1",
+              "contextStandard",
+              "profile_ID_MAIN_v1"
+            ],
+            [
+              "profile_ID_MAIN_v1",
+              "type",
+              "StandardProfile"
+            ]
+          ],
+          "queries": [
+            [
+              "classification-1",
+              "proposedCategory",
+              "agriculture"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "corporate"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "fitrah"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "fishery"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "income"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "industrialGoods"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "industrialService"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "livestock"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "gold"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "otherMetal"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "silver"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "mining"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "money"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "rikaz"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "securities"
+            ],
+            [
+              "classification-1",
+              "proposedCategory",
+              "trade"
+            ]
+          ],
+          "consistent": true,
+          "rules": 55,
+          "engine": "Pellet",
+          "observed": [],
+          "milliseconds": 140
+        }
+      ],
+      "raw": {
+        "schema_version": "1.0",
+        "case_id": "case-example",
+        "case_revision": 1,
+        "context": {
+          "assessment_at": "2026-12-13T12:00:00+07:00",
+          "timezone": "Asia/Jakarta",
+          "jurisdiction_id": "ID",
+          "institution_scope_id": null,
+          "requested_profile_id": "profile_ID_MAIN_v1",
+          "parameter_dataset_id": "ID-ACADEMIC-2026-v1",
+          "period": {
+            "start": "2026-12-13T00:00:00+07:00",
+            "end": "2026-12-14T00:00:00+07:00",
+            "calendar": "HIJRI",
+            "calendar_dataset_id": "UMM_AL_QURA_HIJRIDATE_2_5_0",
+            "coverage_declared": "COMPLETE"
+          },
+          "mode": "SIMULATION",
+          "synthetic": true
+        },
+        "subjects": [
+          {
+            "subject_id": "subject-example",
+            "subject_type": "PERSON",
+            "muslim_status": "TRUE",
+            "business_muslim_ownership_fraction": null,
+            "age_role": "ADULT",
+            "guardian_subject_id": null,
+            "evidence_ids": [
+              "ev-example"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "ev-example",
+            "kind": "TEST_FIXTURE",
+            "description": "Fakta hipotetis untuk uji.",
+            "source_id": null,
+            "passage_id": null,
+            "document_date": null,
+            "issuer": null
+          }
+        ],
+        "found_objects": [
+          {
+            "found_object_id": "found-example",
+            "found_at": "2026-12-13T12:00:00+07:00",
+            "subject_id": "subject-example",
+            "context": "MODERN_LOST_ITEM",
+            "context_description": "Asal didokumentasikan dalam fixture.",
+            "heritage_suspected": "FALSE",
+            "legal_right_status": "UNKNOWN",
+            "legal_right_evidence_ids": [],
+            "legal_share_valuation": {
+              "amount": {
+                "value": "10000000",
+                "currency": "IDR"
+              },
+              "at": "2026-12-13T12:00:00+07:00",
+              "price_record_id": null,
+              "basis_description": "Valuasi hipotetis porsi.",
+              "evidence_ids": [
+                "ev-example"
+              ]
+            },
+            "evidence_ids": [
+              "ev-example"
+            ],
+            "source_facts": {
+              "activity_description": "Kegiatan hipotetis yang halal.",
+              "declared_lawfulness": "LAWFUL",
+              "evidence_ids": [
+                "ev-example"
+              ]
+            }
+          }
+        ]
+      },
+      "normalized": [
+        {
+          "id": "found-example",
+          "subject": "subject-example",
+          "path": "/found_objects/0",
+          "collection": "found_objects"
+        }
+      ],
+      "scopes": [],
+      "policies": [
+        {
+          "id": "BP-IDENTITY",
+          "implementation": "classification.collect / reasoner.contexts_for",
+          "input_conditions": "Jenis koleksi serta ID ekonomi, seluruh nilai baris, ID subjek, periode dan profil.",
+          "conclusion_or_action": "Gabungkan duplikat identik, tandai duplikat berbeda sebagai konflik, bentuk konteks terpisah per subjek.",
+          "citations": [
+            [
+              "S02",
+              "Pasal 2–3 (lingkup pemilik dan kategori)"
+            ]
+          ],
+          "passages": [
+            "S02-eff2b32db0"
+          ],
+          "test_cases": [
+            "duplicates",
+            "split-harvest"
+          ],
+          "guard_codes": [
+            "SUBJECT_ID_CONFLICT",
+            "CONFLICT"
+          ],
+          "version": "1.2.0-academic",
+          "authority": "OPERATIONAL",
+          "scope": [
+            "agriculture",
+            "fishery",
+            "fitrah",
+            "gold",
+            "income",
+            "industrialGoods",
+            "industrialService",
+            "livestock",
+            "mining",
+            "money",
+            "otherMetal",
+            "rikaz",
+            "securities",
+            "silver",
+            "trade"
+          ],
+          "exceptions": [
+            "SUBJECT_ID_CONFLICT",
+            "CONFLICT"
+          ],
+          "applicability_period": "Selama profil dan parameter kasus berlaku. Periksa interval parameter sebelum digunakan."
+        },
+        {
+          "id": "BP-T1-FACTS",
+          "implementation": "classification.record_facts",
+          "input_conditions": "Jenis aset, tujuan, pemeliharaan, bukti hak, jenis pendapatan dan identitas peristiwa.",
+          "conclusion_or_action": "Proyeksikan kelas, relasi, dan kode fakta kasus untuk Pellet dan SWRL.",
+          "citations": [
+            [
+              "S02",
+              "Pasal 1–3; Bab III"
+            ]
+          ],
+          "passages": [
+            "S02-fb0bf76838"
+          ],
+          "test_cases": [
+            "agr-at-threshold",
+            "met-daily-jewelry",
+            "min-rights",
+            "mon-share-trading",
+            "rik-no-nisab"
+          ],
+          "guard_codes": [],
+          "version": "1.2.0-academic",
+          "authority": "OPERATIONAL",
+          "scope": [
+            "agriculture",
+            "fishery",
+            "fitrah",
+            "gold",
+            "income",
+            "industrialGoods",
+            "industrialService",
+            "livestock",
+            "mining",
+            "money",
+            "otherMetal",
+            "rikaz",
+            "securities",
+            "silver",
+            "trade"
+          ],
+          "exceptions": [
+            "Jenis aset, tujuan, pemeliharaan, bukti hak, jenis pendapatan dan identitas peristiwa. · Jika prasyarat tidak tersedia, jangan terapkan tindakan."
+          ],
+          "applicability_period": "Selama profil dan parameter kasus berlaku. Periksa interval parameter sebelum digunakan."
+        },
+        {
+          "id": "BP-T1-SELECT",
+          "implementation": "classification.classify",
+          "input_conditions": "Satu kandidat teramati tanpa konflik, atau kandidat niaga dan kategori yang didukung dengan tujuan RESALE.",
+          "conclusion_or_action": "Pilih kandidat tunggal atau lingkup niaga untuk tujuan jual. Tahan klasifikasi yang konflik atau ambigu.",
+          "citations": [
+            [
+              "S02",
+              "Pasal 3, Pasal 4–13"
+            ]
+          ],
+          "passages": [
+            "S02-1481f1940b"
+          ],
+          "test_cases": [
+            "duplicates",
+            "met-gold",
+            "trd-net"
+          ],
+          "guard_codes": [
+            "CONFLICT",
+            "CATEGORY_REVIEW"
+          ],
+          "version": "1.2.0-academic",
+          "authority": "OPERATIONAL",
+          "scope": [
+            "agriculture",
+            "fishery",
+            "fitrah",
+            "gold",
+            "income",
+            "industrialGoods",
+            "industrialService",
+            "livestock",
+            "mining",
+            "money",
+            "otherMetal",
+            "rikaz",
+            "securities",
+            "silver",
+            "trade"
+          ],
+          "exceptions": [
+            "CONFLICT",
+            "CATEGORY_REVIEW"
+          ],
+          "applicability_period": "Selama profil dan parameter kasus berlaku. Periksa interval parameter sebelum digunakan."
+        },
+        {
+          "id": "BP-VALIDATION",
+          "implementation": "contracts.schema_validate / contracts.validate_case / contracts.validate_references",
+          "input_conditions": "Kontrak publik, referensi pemilik/bukti, fraksi, mode, dataset, periode, zona, anggota grup dan basis neraca.",
+          "conclusion_or_action": "Tolak input yang tidak memenuhi kontrak tertutup dan rujukan yang tidak sah sebelum inferensi. Jangan menerima hasil turunan dari pengguna.",
+          "citations": [
+            [
+              "S01",
+              "Pasal 1 (definisi)"
+            ],
+            [
+              "S02",
+              "Pasal 1–3 (lingkup domain)"
+            ]
+          ],
+          "passages": [
+            "S01-4fb39622b9",
+            "S02-170afb95bd"
+          ],
+          "test_cases": [
+            "dataset-injection",
+            "derived-field",
+            "fixture-public",
+            "json-number",
+            "local-api",
+            "negative-value",
+            "ownership-fraction",
+            "unknown-group-member",
+            "unknown-owner"
+          ],
+          "guard_codes": [
+            "SCHEMA_INVALID",
+            "BASIS_MODE_CONFLICT",
+            "CASE_LIMIT",
+            "DATASET_PROFILE_MISMATCH",
+            "FIXTURE_FORBIDDEN",
+            "MODE_MISMATCH",
+            "PERIOD_INVALID",
+            "TIMEZONE_MISMATCH",
+            "UNKNOWN_GROUP_MEMBER",
+            "FRACTION_OUT_OF_RANGE",
+            "UNKNOWN_EVIDENCE",
+            "UNKNOWN_SUBJECT"
+          ],
+          "version": "1.2.0-academic",
+          "authority": "OPERATIONAL",
+          "scope": [
+            "agriculture",
+            "fishery",
+            "fitrah",
+            "gold",
+            "income",
+            "industrialGoods",
+            "industrialService",
+            "livestock",
+            "mining",
+            "money",
+            "otherMetal",
+            "rikaz",
+            "securities",
+            "silver",
+            "trade"
+          ],
+          "exceptions": [
+            "SCHEMA_INVALID",
+            "BASIS_MODE_CONFLICT",
+            "CASE_LIMIT",
+            "DATASET_PROFILE_MISMATCH",
+            "FIXTURE_FORBIDDEN",
+            "MODE_MISMATCH",
+            "PERIOD_INVALID",
+            "TIMEZONE_MISMATCH",
+            "UNKNOWN_GROUP_MEMBER",
+            "FRACTION_OUT_OF_RANGE",
+            "UNKNOWN_EVIDENCE",
+            "UNKNOWN_SUBJECT"
+          ],
+          "applicability_period": "Akhir periode sesudah awal; offset waktu cocok dengan zona yang dinyatakan."
+        }
+      ],
+      "swrl": [],
+      "parameter_versions": {},
+      "references": {
+        "S02-eff2b32db0": {
+          "id": "S02-eff2b32db0",
+          "source_id": "S02",
+          "locator": "Pasal 2–3 (lingkup pemilik dan kategori)",
+          "summary": "",
+          "boundary": ""
+        },
+        "S02-fb0bf76838": {
+          "id": "S02-fb0bf76838",
+          "source_id": "S02",
+          "locator": "Pasal 1–3; Bab III",
+          "summary": "",
+          "boundary": ""
+        },
+        "S02-1481f1940b": {
+          "id": "S02-1481f1940b",
+          "source_id": "S02",
+          "locator": "Pasal 3, Pasal 4–13",
+          "summary": "",
+          "boundary": ""
+        },
+        "S01-4fb39622b9": {
+          "id": "S01-4fb39622b9",
+          "source_id": "S01",
+          "locator": "Pasal 1 (definisi)",
+          "summary": "",
+          "boundary": ""
+        },
+        "S02-170afb95bd": {
+          "id": "S02-170afb95bd",
+          "source_id": "S02",
+          "locator": "Pasal 1–3 (lingkup domain)",
+          "summary": "",
+          "boundary": ""
+        }
+      }
+    }
+  }
+}

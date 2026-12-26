@@ -1,0 +1,59 @@
+{
+  "audit_date": "2026-12-13",
+  "audit_kind": "SPECIFICATION_STATIC_CHECK",
+  "checks": [
+    {
+      "check": "all141original_rule_ids_present_unique",
+      "result": "PASS",
+      "count": 141
+    },
+    {
+      "check": "all23original_gap_ids_present_unique",
+      "result": "PASS",
+      "count": 23
+    },
+    {
+      "check": "policy_decisions_have_explicit_boundary",
+      "result": "PASS",
+      "count": 21
+    },
+    {
+      "check": "SK15_2026_original_available",
+      "result": "PASS",
+      "effective_from": "2026-02-21"
+    },
+    {
+      "check": "source_date_consensus_claims_limited",
+      "result": "PASS"
+    },
+    {
+      "check": "ontology_engine_execution",
+      "result": "NOT_RUN"
+    },
+    {
+      "check": "SWRL_execution",
+      "result": "NOT_RUN"
+    },
+    {
+      "check": "independent_expert_domain_review",
+      "result": "NOT_PERFORMED"
+    },
+    {
+      "check": "all_possible_zakat_variations_supported",
+      "result": "NO_SUCH_CLAIM"
+    },
+    {
+      "check": "criterion_applicability_complete_and_disjoint_for_each_branch",
+      "result": "PASS",
+      "count": 14
+    }
+  ],
+  "rule_decision_counts": {
+    "IMPLEMENT_WITH_GUARDS": 89,
+    "IMPLEMENT_CONTROL": 41,
+    "MERGE_IMPLEMENTATION": 11
+  },
+  "evidence_records_rechecked": 25,
+  "public_release": "NOT_APPROVED",
+  "remaining_gate": "Specified unresolved branches retain review/unsupported behavior. Main implementation must execute the supplied contract tests and validate actual reasoner semantics."
+}

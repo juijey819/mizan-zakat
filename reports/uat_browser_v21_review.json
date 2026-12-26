@@ -1,0 +1,18 @@
+{
+  "phase": "v21_review",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "records": [
+    {
+      "uat_id": "REV-V21-FEATURES",
+      "status": "PASS",
+      "detail": "Admin gold price, Corporate 70% PT, Livestock BAZNAS Sapi 35, and Fitrah ID-32 E2E verified"
+    },
+    {
+      "uat_id": "REV-V21-MONEY",
+      "status": "PASS",
+      "detail": "Multi-asset seeded benchmark + 7-day projection + Rp16.155.000 consolidated IDR total verified"
+    }
+  ]
+}

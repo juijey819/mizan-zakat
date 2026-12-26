@@ -1,0 +1,131 @@
+CompilerOracle: exclude javax/swing/text/GlyphView.getBreakSpot
+******************************************************************************** 
+**                                  Protege                                   ** 
+******************************************************************************** 
+ 
+----------------- Initialising and Starting the OSGi Framework ----------------- 
+FrameworkFactory Class: org.apache.felix.framework.FrameworkFactory 
+ 
+The OSGi framework has been initialised 
+------------------------------- Starting Bundles ------------------------------- 
+Starting bundle org.protege.common 
+Starting bundle org.eclipse.equinox.supplement 
+Starting bundle org.eclipse.equinox.common 
+Starting bundle org.protege.editor.core.application 
+Starting bundle org.eclipse.equinox.registry 
+Starting bundle org.apache.servicemix.bundles.aopalliance 
+Starting bundle org.apache.servicemix.bundles.javax-inject 
+Not starting bundle com.google.inject.multibindings explicitly because it is a fragment bundle. 
+Starting bundle com.google.guava 
+Starting bundle org.protege.editor.core.application 
+Starting bundle org.protege.common 
+Starting bundle com.google.inject 
+Starting bundle org.eclipse.equinox.supplement 
+Starting bundle slf4j.api 
+Starting bundle ch.qos.logback.classic 
+Starting bundle org.apache.commons.io 
+Starting bundle org.semanticweb.owl.owlapi 
+Starting bundle org.eclipse.equinox.common 
+Not starting bundle com.google.inject.assistedinject explicitly because it is a fragment bundle. 
+Starting bundle org.protege.editor.owl 
+Starting bundle jul.to.slf4j 
+Starting bundle org.eclipse.equinox.registry 
+Starting bundle ch.qos.logback.core 
+Starting bundle log4j.over.slf4j 
+Starting bundle org.jsr-305 
+Starting bundle org.coode.dlquery 
+Starting bundle org.coode.owlviz 
+Starting bundle org.protege.editor.owl.rdf 
+Starting bundle uk.ac.manchester.cs.owl.explanation 
+Starting bundle org.protege.ontograf 
+Starting bundle org.protege.owl.rdf 
+Starting bundle swrltab-plugin 
+Starting bundle com.clarkparsia.protege.plugin.pellet 
+Starting bundle org.semanticweb.hermit 
+Starting bundle cellfie 
+Starting bundle org.coode.browser 
+Starting bundle code-generation 
+Starting bundle existentialquery 
+The OSGi framework has been started 
+ 
+------------------------------------ Protege ----------------------------------- 
+Protege Desktop 
+Version 5.2.0, Build  
+ 
+ 
+----------------------------------- Platform ----------------------------------- 
+Java: JVM 1.8.0_40-b26  Memory: 1491M 
+Language: en, Country:  
+Framework: Apache Software Foundation (1.7)  
+OS: linux (6.18.64) 
+Processor: x86-64
+ 
+ 
+------------------------------------ Plugins ----------------------------------- 
+Plugin: DL Query (4.0.1) 
+Plugin: OWLViz (5.0.3) 
+Plugin: Protege SPARQL Plugin (2.0.1) 
+Plugin: Explanation Workbench (3.0.0) 
+Plugin: OntoGraf (2.0.3) 
+Plugin: OWLAPI RDF Library (2.0.2) 
+Plugin: SWRLTab Protege 5.0+ Plugin (1.0.3) 
+Plugin: Pellet Reasoner Plug-in (2.2.0) 
+Plugin: HermiT (1.3.8.413) 
+Plugin: Cellfie Protege 5.0+ Plugin (2.1.0) 
+Plugin: Browser View (OWLDoc) (3.0.3) 
+Plugin: OWL Code Generation Plug-in (2.0.0) 
+Plugin: Existential Query (2.0.0) 
+ 
+Dec 13, 2026 5:39:49 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+Processing command line argument: <run>/gui-91/input/zakat-integrated.owl 
+Dec 13, 2026 5:39:49 PM java.util.prefs.FileSystemPreferences$6 run
+WARNING: Prefs file removed in background <run>/gui-91/home/.java/.userPrefs/prefs.xml
+------------------------------- Auto-update Check ------------------------------ 
+Creating and setting up (default) editor kit for file:<run>/gui-91/input/zakat-integrated.owl 
+Auto-update last performed: Thu Jan 01 07:00:00 WIB 1970 
+Auto-update has not been performed today.  Running it. 
+ 
+------------------------------ Running Auto-update ----------------------------- 
+ 
+--- Searching for plugins --- 
+Checking https://raw.githubusercontent.com/protegeproject/autoupdate/master/update-info/5.0.0/plugins.repository 
+    Processing https://raw.githubusercontent.com/protegeproject/autoupdate/master/update-info/5.0.0/plugins.repository as a plugin registry 
+OWL API Version: 4.2.8.20170104-2310 
+        Cannot open remote plugin registry at raw.githubusercontent.com (Unknown Host) 
+ 
+------------------------------- Loading Ontology ------------------------------- 
+Loading ontology from file:<run>/gui-91/input/zakat-integrated.owl 
+Finished loading file:<run>/gui-91/input/zakat-integrated.owl 
+Loading for ontology and imports closure successfully completed in 1444 ms 
+ 
+### Excluding compile: javax.swing.text.GlyphView::getBreakSpot
+GUI-PROBE java=1.8.0_40-b26
+GUI-PROBE org.protege.editor.core.ui.workspace.WorkspaceFrame[frame0,228,86,1024x768,invalid,layout=java.awt.BorderLayout,title=1.3.2-pellet-datatype-fix (https://example.org/ahaf/zakat/integrated/1.3.2-pellet-datatype-fix)  : [<run>/gui-91/input/zakat-integrated.owl],resizable,normal,defaultCloseOperation=DO_NOTHING_ON_CLOSE,rootPane=javax.swing.JRootPane[,0,0,1024x768,invalid,layout=javax.swing.JRootPane$RootLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=16777673,maximumSize=,minimumSize=,preferredSize=],rootPaneCheckingEnabled=true] 1.3.2-pellet-datatype-fix (https://example.org/ahaf/zakat/integrated/1.3.2-pellet-datatype-fix)  : [<run>/gui-91/input/zakat-integrated.owl]
+GUI-PROBE ontology=OntologyID(OntologyIRI(<https://example.org/ahaf/zakat/integrated>) VersionIRI(<https://example.org/ahaf/zakat/integrated/1.3.2-pellet-datatype-fix>))
+GUI-PROBE menu=Start reasoner enabled=false
+GUI-PROBE menu=Synchronize reasoner enabled=false
+GUI-PROBE menu=Stop reasoner enabled=false
+GUI-PROBE menu=Explain inconsistent ontology enabled=false
+GUI-PROBE menu=Configure... enabled=true
+GUI-PROBE menu=HermiT 1.3.8.413 enabled=true
+GUI-PROBE menu=Pellet enabled=true
+GUI-PROBE menu=Start reasoner enabled=true
+------------------------------- Running Reasoner ------------------------------- 
+GUI-PROBE status=INITIALIZATION_IN_PROGRESS
+Pre-computing inferences: 
+    - class hierarchy 
+    - object property hierarchy 
+    - data property hierarchy 
+    - class assertions 
+    - object property assertions 
+    - same individuals 
+GUI-PROBE status=INITIALIZATION_IN_PROGRESS
+GUI-PROBE status=INITIALIZATION_IN_PROGRESS
+Ontologies processed in 25945 ms by Pellet 
+ 
+GUI-PROBE final=INITIALIZED
+GUI-PROBE engine=Pellet class=class com.clarkparsia.pellet.owlapiv3.PelletReasoner consistent=true
+GUI-PROBE unsatisfiable=[]
+GUI-PROBE rules=40
+GUI-PROBE DONE

@@ -1,0 +1,687 @@
+[
+  {
+    "policy_id": "POL01",
+    "version": "1.0.0",
+    "domain": "GEN",
+    "decision_key": "PMA_EXPLICIT_CATEGORY_WITH_VERSIONED_EXTENSIONS",
+    "issue": "Aturan umum",
+    "main_decision": "PMA 52/2014 + lampiran pengganti69/2015 + perubahan26(1)31/2019; daftar ekstensi MUI/BAZNAS per kategori ditetapkan eksplisit.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Jangan menilai prioritas sumber secara otomatis hanya dari tahun atau domain situs.",
+    "alternatives": "MUI/BAZNAS menambah rincian, tidak diam-diam menimpa aturan",
+    "parameter_ids": [
+      "P31",
+      "P34",
+      "P35",
+      "P39"
+    ],
+    "source_ids": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S28"
+    ],
+    "source_urls": [
+      "https://peraturan.bpk.go.id/details/39267/uu-no-23-tahun-2011",
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+      "https://www.w3.org/TR/owl2-direct-semantics/"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL02",
+    "version": "1.0.0",
+    "domain": "FIT",
+    "decision_key": "FITRAH_PERSON_AND_RESPONSIBILITY",
+    "issue": "Syarat dan tanggungan",
+    "main_decision": "Nilai per jiwa; hidup pada cutoff lokal akhir Ramadan serta memenuhi kebutuhan dasar. Orang satu rumah tidak otomatis satu tanggungan.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Cutoff belum diketahui→NEEDS_INPUT; lahir/meninggal tepat cutoff atau penanggung bertumpuk→REVIEW_REQUIRED; sebelum cutoff hasil prospektif.",
+    "alternatives": "Perbedaan waktu/nafkah rumit tetap review",
+    "parameter_ids": [
+      "P28",
+      "P29",
+      "P30",
+      "P37",
+      "P40"
+    ],
+    "source_ids": [
+      "S02",
+      "S40",
+      "S49",
+      "S50"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf",
+      "https://baznas.go.id/artikel-show/Yang-Wajib-Membayar-Zakat-Fitrah%3A-Jangan-Sampai-Salah-Paham/2148",
+      "https://nu.or.id/syariah/tuntunan-praktis-zakat-fitrah-jWpVw"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL03",
+    "version": "1.0.0",
+    "domain": "FIT",
+    "decision_key": "FITRAH_PMA_MAIN_MUI_DOCUMENTED",
+    "issue": "Kadar",
+    "main_decision": "Default2,5kg ATAU3,5liter; uang memakai nilai yang sesuai mutu/lokasi/tahun/lembaga. MUI2,7kg dicatat terpisah.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "PMA mass/volume outputs remain executable under their own guards. P30 cash Rp50,000 is CONDITIONAL_REVIEW because its original instrument, effectivity and scope are unverified. Withhold the affected final cash calculation; calculations=[] if no other calculation is returned, or explicitly use CONDITIONAL_ESTIMATE excluded from final totals. If T2 is independently proven from persons, cutoff, responsibility and physical surplus, retain decision_status=ESTABLISHED with readiness=REVIEW_REQUIRED for cash T3. If cash conversion is necessary to prove surplus, blocks_tasks includes T2 and T3 and decision_status remains UNDETERMINED. Choose parameters per output: P28 mass, P29 volume, verified matching tariff cash, P37 explicit MUI mass alternative; never require all simultaneously. Differences of 2.5/2.7 kg remain explicit.",
+    "alternatives": "MUI 65: 2,7 kg atau 3,5 L; uang amanah pangan",
+    "parameter_ids": [
+      "P28",
+      "P29",
+      "P30",
+      "P37",
+      "P40"
+    ],
+    "source_ids": [
+      "S02",
+      "S07",
+      "S40"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://baznas.go.id/zakatfitrah",
+      "https://fatwamui.com/storage/320/Fatwa-MUI-Nomor-65-Tahun-2022-tentang-Hukum-Masalah-masalah-terkait-Zakat-Fitrah.pdf"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL04",
+    "version": "1.0.0",
+    "domain": "MET",
+    "decision_key": "METAL_PLAIN_STORAGE",
+    "issue": "Logam",
+    "main_decision": "Emas simpanan murni85g; perak595g; logam campuran kategori berbeda dengan valuasi sejenis memakai nilai85g emas menurut7(2).",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Kemurnian campuran fisik dan perhiasan pemakaian perlu metode khusus; normalisasi berat×fraksi adalah matematika, belum cukup menjadi keputusan fikih.",
+    "alternatives": "Perhiasan wajar dan campuran kemurnian tidak diselesaikan",
+    "parameter_ids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "source_ids": [
+      "S02",
+      "S08",
+      "S15",
+      "S62",
+      "S64"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://baznas.go.id/zakatemas",
+      "https://baznas.go.id/artikel-show/Menghitung-Zakat-Emas-dan-Perak-dengan-Mudah/2242",
+      "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103",
+      "https://baznas.go.id/artikel-show/Nisab-Zakat-Penghasilan%2C-Emas%2C-dan-Tabungan%3A-Panduan-Lengkap/2508"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL05",
+    "version": "1.0.0",
+    "domain": "GEN",
+    "decision_key": "PAWN_RETENTION",
+    "issue": "Gadai",
+    "main_decision": "Pemilik tetap rahin jika gadai syariah, sertakan sekali dengan komoditas sejenis; syarat kategori tetap berlaku.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Akad atau pemilik tidak jelas→NEEDS_INPUT/REVIEW_REQUIRED; nilai utang tidak otomatis mengurangi gram emas.",
+    "alternatives": "Utang personal tidak otomatis menjadi pengurang",
+    "parameter_ids": [
+      "P31",
+      "P34",
+      "P35",
+      "P39"
+    ],
+    "source_ids": [
+      "S41",
+      "S02",
+      "S47"
+    ],
+    "source_urls": [
+      "https://fatwamui.com/storage/322/Fatwa-MUI-Nomor-67-Tahun-2022-tentang-Hukum-Zakat-Atas-Barang-yang-DIgadaikan.pdf",
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL06",
+    "version": "1.0.0",
+    "domain": "MON",
+    "decision_key": "SAVINGS_CONTINUITY_DECLARED",
+    "issue": "Haul tabungan",
+    "main_decision": "Pakai kontinuitas nisab untuk tabungan sebagai pilihan akademik eksplisit; putus ketika riwayat berpasangan membuktikan nilai di bawah ambang lalu mulai ulang saat pulih.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Bukti cukup: event history lengkap atau saldo-minimum≥threshold-maksimum sepanjang interval. Kegagalan inequality konservatif bukan bukti putus; histori diperlukan.",
+    "alternatives": "Metode snapshot akhir dari penjelasan BAZNAS dicatat",
+    "parameter_ids": [
+      "P05",
+      "P06"
+    ],
+    "source_ids": [
+      "S47",
+      "S48",
+      "S62"
+    ],
+    "source_urls": [
+      "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+      "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-dengan-Benar/2498",
+      "https://baznas.go.id/artikel-show/Nisab-dan-Haul-Zakat%3A-Pengertian%2C-Syarat%2C-dan-Contohnya/2103"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL07",
+    "version": "1.0.0",
+    "domain": "MON",
+    "decision_key": "MONEY_COMPATIBLE_POOL",
+    "issue": "Uang dan surat berharga",
+    "main_decision": "Agregasi uang/surat berharga hanya basis modal/nilai yang kompatibel, pemilik dan periode sama, ID unik; saham metode keuntungan dipisah dari kumpulan modal.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Jangan menjumlahkan nilai saham, dividen yang telah masuk kas, dan total rekening dua kali.",
+    "alternatives": "Saham memerlukan metode spesifik MUI 2021",
+    "parameter_ids": [
+      "P05",
+      "P06"
+    ],
+    "source_ids": [
+      "S02",
+      "S42",
+      "S47"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+      "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL08",
+    "version": "1.0.0",
+    "domain": "MON",
+    "decision_key": "SHARES_MUI_SPECIFIC",
+    "issue": "Saham",
+    "main_decision": "Trading mengikuti nilai pasar pada haul. Investasi jangka panjang industri/jasa/ekstraktif mengikuti keuntungan bersih; sektor pertanian/perdagangan diarahkan ke aturan sektor.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Plain trading bisa final sesuai profil. Sektor campuran, data keuntungan bersih/coverage emiten tidak lengkap→NEEDS_INPUT/REVIEW_REQUIRED. Tabel rasio2021 bukan screener investasi terkini.",
+    "alternatives": "Artikel BAZNAS formula laba/dividen dan contoh nilai aset",
+    "parameter_ids": [
+      "P05",
+      "P06"
+    ],
+    "source_ids": [
+      "S42",
+      "S65",
+      "S02"
+    ],
+    "source_urls": [
+      "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+      "https://baznas.go.id/zakatsaham",
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL09",
+    "version": "1.0.0",
+    "domain": "MON",
+    "decision_key": "DEBT_AND_COMPLEX_SECURITIES_BOUNDARY",
+    "issue": "Utang/sukuk/reksa dana",
+    "main_decision": "Uang sederhana tanpa isu utang material dihitung. Utang jatuh tempo yang memengaruhi hasil diperlakukan sebagai isu metode, bukan semua utang dipotong. Sukuk/reksa dana dikenali tetapi metode produk belum dibakukan.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Utang pribadi material→REVIEW_REQUIRED; sukuk/reksa dana tanpa metode terpilih→UNSUPPORTED untuk keputusan nominal, tetap berikan klasifikasi dan alasan.",
+    "alternatives": "Kalkulator Kemenag utang jatuh tempo; Muhammadiyah pokok + hasil",
+    "parameter_ids": [
+      "P05",
+      "P06"
+    ],
+    "source_ids": [
+      "S47",
+      "S52",
+      "S59",
+      "S13"
+    ],
+    "source_urls": [
+      "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Tabungan-Tanpa-Ribet/2628",
+      "https://simbi.kemenag.go.id/tools/kalkulator-zakat",
+      "https://hpt.muhammadiyah.or.id/wiki/putusan/tanfidz-fikih-zakat-kontemporer-2025",
+      "https://www.baznas.go.id/zakatreksadana"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL10",
+    "version": "1.0.0",
+    "domain": "TRD",
+    "decision_key": "TRADE_NET_CURRENT_ASSETS",
+    "issue": "Basis niaga",
+    "main_decision": "DefaultPMA: aktiva lancar minus kewajiban jangka pendek usaha; aset tetap operasional dikeluarkan dari stok. LabaMUI2021 sebagai pembanding terpisah.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Basis yang sama tidak boleh diberi dua algoritme sekaligus. Bisnis campur pemilik perlu alokasi sah; perbedaan laba/aset dicatat sebagai policy conflict.",
+    "alternatives": "MUI 2021 laba bersih perusahaan",
+    "parameter_ids": [
+      "P07",
+      "P08"
+    ],
+    "source_ids": [
+      "S02",
+      "S43",
+      "S51",
+      "S58"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://fatwamui.com/storage/537/HUKUM-ZAKAT-PERUSAHAAN.pdf",
+      "https://baznas.go.id/artikel-show/Cara-Menghitung-Zakat-Perdagangan-untuk-UMKM/2505",
+      "https://baznas.go.id/zakatperusahaan"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL11",
+    "version": "1.0.0",
+    "domain": "AGR",
+    "decision_key": "PADDY_EXPLICIT_IRRIGATION",
+    "issue": "Pertanian/perkebunan/kehutanan",
+    "main_decision": "Gabah langsung653kg; hujan eksklusif10%, irigasi berbiaya yang jelas5%; hasil panen bruto fisik pada profil ini tanpa pengurang biaya produksi tambahan.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Gabah/beras/komoditas tidak disamakan. Campuran/gratis atau konversi yang tidak bersumber→REVIEW_REQUIRED. Panen per musim dengan batas tidak jelas tidak digabung otomatis.",
+    "alternatives": "Konversi, biaya, irigasi gratis/campuran belum diselaraskan",
+    "parameter_ids": [
+      "P09",
+      "P10",
+      "P11",
+      "P41"
+    ],
+    "source_ids": [
+      "S02",
+      "S23",
+      "S61",
+      "S11"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://sunnah.com/bukhari:1483",
+      "https://baznas.go.id/artikel-show/Punya-Lahan-Pertanian-Ternyata-Wajib-Dizakatkan%2C-Begini-Caranya/1850",
+      "https://baznas.go.id/artikel-show/Pengertian-Wasaq-dalam-Zakat-Pertanian/242"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "threshold_operator": ">=",
+    "threshold_equality_status": "EXPLICIT_OPERATIONAL_INTERPRETATION",
+    "threshold_equality_basis": "PMA1(6) defines nisab as a minimum and14(1) sets653kg;14(3) uses melebihi. Equality inclusion is the chosen consistent interpretation, not a verbatim >= statement in14(3). Expert confirmation is a public-release gate.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL12",
+    "version": "1.0.0",
+    "domain": "LIV",
+    "decision_key": "LIVESTOCK_CHECKED_BANDS",
+    "issue": "Ternak",
+    "main_decision": "Kambing40–120:1,121–200:2,201–300:3; di atas300 gunakan floor(n/100) sebagai interpretasi akademik eksplisit. Unta5–129 memakai lampiran.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Cattle and horses preserve recognition/threshold explanation; conflicting due-animal packages require review. No fill of missing120. Unta>129 review. Caged business stock routesTRD with ownership/business prerequisites.",
+    "alternatives": "Hadis sapi dan BAZNAS berbeda; kuda khilaf; unta >129 ambigu",
+    "parameter_ids": [
+      "P12",
+      "P13",
+      "P14",
+      "P15"
+    ],
+    "source_ids": [
+      "S03",
+      "S24",
+      "S57",
+      "S10"
+    ],
+    "source_urls": [
+      "https://peraturan.bpk.go.id/Download/121723/Permenag%20Nomor%2069%20Tahun%202015.pdf",
+      "https://sunnah.com/bukhari:1454",
+      "https://sunnah.com/abudawud:1576",
+      "https://baznas.go.id/artikel-show/Nisab-dan-Kadar-Zakat-Ternak-Kambing-dan-Sapi/240"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL13",
+    "version": "1.0.0",
+    "domain": "FSH",
+    "decision_key": "FISHERY_SINGLE_EVENT_UNAMBIGUOUS_BASE",
+    "issue": "Perikanan",
+    "main_decision": "Budidaya/tangkapan per kejadian;85g emas,2,5%,tanpa haul. Basis sederhana ketika nilai bruto=neto atau basis telah ditetapkan dalam policy extension.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Biaya material/basis bruto-neto bertentangan/peristiwa kontinu→REVIEW_REQUIRED. Jangan memaksa user menyatakan biaya0 agar lolos.",
+    "alternatives": "BAZNAS basis laba bersih, artikel akademik kritik tangkap vs budidaya",
+    "parameter_ids": [
+      "P16",
+      "P17"
+    ],
+    "source_ids": [
+      "S02",
+      "S53",
+      "S54"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://baznas.go.id/artikel-show/Zakat-Perikanan%3A-Pengertian%2C-Nisab%2C-Haul%2C-dan-Cara-Menghitungnya/2017",
+      "https://garuda.kemdiktisaintek.go.id/documents/detail/3646131"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL14",
+    "version": "1.0.0",
+    "domain": "MIN",
+    "decision_key": "MINING_LEGITIMATE_OUTPUT",
+    "issue": "Tambang",
+    "main_decision": "Hasil ekstraksi dengan hak hasil jelas;85g emas,2,5%,haulPMA22. Basis nilai hasil sederhana tanpa sengketa biaya.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Hak konsesi/alokasi/biaya material→REVIEW_REQUIRED; jangan campur hasil ekstraksi dan temuanrikaz.",
+    "alternatives": "Interpretasi biaya, hak konsesi dan haul perubahan belum lengkap",
+    "parameter_ids": [
+      "P18",
+      "P19"
+    ],
+    "source_ids": [
+      "S02",
+      "S43"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://fatwamui.com/storage/537/HUKUM-ZAKAT-PERUSAHAAN.pdf"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL15",
+    "version": "1.0.0",
+    "domain": "IND",
+    "decision_key": "INDUSTRY_PMA_BRANCHES",
+    "issue": "Industri",
+    "main_decision": "Barang85g emas; badanusaha jasa653kg gabah; basisPMA12;2,5%;haul. Perubahan2019 hanyaPMA26(1), tidak menulis ulang23(2).",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Jasa profesional individu→INC; badanusaha→IND-service; segmen campuran tanpa neraca→REVIEW_REQUIRED.",
+    "alternatives": "MUI perusahaan laba; bisnis campuran belum disegmentasi",
+    "parameter_ids": [
+      "P20",
+      "P21",
+      "P22"
+    ],
+    "source_ids": [
+      "S02",
+      "S04",
+      "S43"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+      "https://fatwamui.com/storage/537/HUKUM-ZAKAT-PERUSAHAAN.pdf"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL16",
+    "version": "1.0.0",
+    "domain": "INC",
+    "decision_key": "BAZNAS_INCOME_2026_GROSS",
+    "issue": "Penghasilan umum 2026",
+    "main_decision": "Profil utama penghasilan 2026 memakai bruto halal menurut SK BAZNAS 15/2026: Rp91.681.728 per tahun atau Rp7.640.144 per bulan, kadar 2,5%. Ledger mencatat penerimaan rutin dan tidak rutin tanpa duplikasi.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "SK mulai berlaku 21 Februari 2026. Pisahkan tanggal berlaku dan label periode2026. Penilaian peristiwa sebelum tanggal itu memerlukan policy yang sesuai atau REVIEW_REQUIRED; jangan menganggap retroaktif. Perbedaan neto/KHM MUI2018 dicatat; jangan menyatakan14karat sudah disepakatiMUI.",
+    "alternatives": "Ijtima MUI 2018 bersih setelah KHM/PTKZ; Fatwa 3/2003",
+    "parameter_ids": [
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P32",
+      "P33",
+      "P36",
+      "P38"
+    ],
+    "source_ids": [
+      "S04",
+      "S05",
+      "S39",
+      "S45",
+      "S46",
+      "S60",
+      "KA_SK15_2026",
+      "KA_MUI2026"
+    ],
+    "source_urls": [
+      "https://peraturan.bpk.go.id/Download/121485/Permenag%20Nomor%2031%20Tahun%202019.pdf",
+      "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf",
+      "https://fatwamui.com/storage/459/Ijtima%27-Ulama-Tahun-2018-tentang-OBYEK-ZAKAT-PENGHASILAN.pdf",
+      "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265",
+      "https://baznas.go.id/artikel-show/Berapa-Zakat-Penghasilan-2%2C5-Persen-Simulasi-Perhitungan-dan-Gaji-Tahun-2026/2745",
+      "https://baznas.go.id/artikel-show/Panduan-Zakat-Penghasilan-Lengkap-untuk-Pemula-hingga-Profesional/2620",
+      "https://bucket-api.baznas.go.id/bucket-api/file?bucket=bzn-fdr-smb-p5739641&file=attachments/pemberitahuan/1772167046400425849_743-015---2026---SK-Ketua---Nilai-Zakat-Pendapatan-dan-Jasa-Tahun-2026.pdf",
+      "https://mui.or.id/baca/berita/komisi-fatwa-mui-masih-kaji-nisab-zakat-pendapatan-versi-baznas"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "effective_from": "2026-02-21",
+    "reporting_year": 2026,
+    "original_source_status": "ORIGINAL_SK_RETRIEVED",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL17",
+    "version": "1.0.0",
+    "domain": "INC",
+    "decision_key": "DIGITAL_CLASSIFY_WITH_SCOPED_MUI_EXTENSION",
+    "issue": "Ekonomi digital",
+    "main_decision": "Klasifikasi konten halal sebagai digitalincome; ketentuan khususMUI2024 dicatat lengkap. Rate2,57% hanya tahun syamsiyah bisnis yang memenuhi kondisi keputusan.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "PMA pengecualianhaul vsMUI2024 perlu metode waktu eksplisit; nominal finaldigital belum diaktifkan jika profil ini belum terpilih dan data tidak memenuhi.",
+    "alternatives": "MUI khusus haul/akumulasi dan 2,57% kalender syamsiyah dengan syarat",
+    "parameter_ids": [
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P32",
+      "P33",
+      "P36",
+      "P38"
+    ],
+    "source_ids": [
+      "S44",
+      "S45",
+      "S39"
+    ],
+    "source_urls": [
+      "https://fatwamui.com/storage/644/ZAKAT-YOUTUBER%2C-SELEBGRAM-DAN-PELAKU-EKONOMI-KREATIF-DIGITAL-LAINNYA.pdf",
+      "https://kotapariaman.baznas.go.id/berita/news-show/baznas-terbitkan-nilai-nisab-zakat-pendapatan-dan-jasa-tahun-2026/39265",
+      "https://fatwamui.com/storage/459/Ijtima%27-Ulama-Tahun-2018-tentang-OBYEK-ZAKAT-PENGHASILAN.pdf"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL18",
+    "version": "1.0.0",
+    "domain": "RIK",
+    "decision_key": "RIKAZ_LAWFUL_SHARE_ONLY",
+    "issue": "Rikaz dan temuan",
+    "main_decision": "Rikaz teridentifikasi, hak porsi sah sudah ditetapkan;20%,tanpa nisab/haul.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Dompet hilang→luqatah; dugaan cagarbudaya→rujukan; sistem tidak menetapkan hak milik atas temuan.",
+    "alternatives": "UU cagar budaya dan hadis luqatah membatasi hak temuan",
+    "parameter_ids": [
+      "P27"
+    ],
+    "source_ids": [
+      "S02",
+      "S25",
+      "S55",
+      "S56"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://sunnah.com/bukhari:1499",
+      "https://peraturan.bpk.go.id/Download/27798/UU%20Nomor%2011%20Tahun%202010.pdf",
+      "https://sunnah.com/bukhari:2436"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL19",
+    "version": "1.0.0",
+    "domain": "XAS",
+    "decision_key": "POOL_WITHOUT_UNIVERSAL_OFFSET",
+    "issue": "Lintas aset",
+    "main_decision": "Gabung hanya jenis yang basis/periode/haknya kompatibel dan memiliki dasar. Deduplikasi aset/event teknis. Coverage saham dariemiten hanya untuk hak/periode/objek yang terbukti.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Pendapatan yang menjadi tabungan tidak otomatis bebas/terpotong; waktu dan dasar kewajiban berbeda; bila interaksi belum terselesaikan tampilkan terpisah.",
+    "alternatives": "Hubungan gaji-tabungan dan gabungan semua maal belum universal",
+    "parameter_ids": [],
+    "source_ids": [
+      "S02",
+      "S41",
+      "S42",
+      "S05"
+    ],
+    "source_urls": [
+      "https://jdih.kemenag.go.id/regulation-download/peraturan-menteri-agama-nomor-52-tahun-2014-tentang-syarat-dan-tata-cara-penghitungan-zakat-mal-dan-zakat-fitrah-serta-pendayagunaan-zakat-untuk-usaha-produktif",
+      "https://fatwamui.com/storage/322/Fatwa-MUI-Nomor-67-Tahun-2022-tentang-Hukum-Zakat-Atas-Barang-yang-DIgadaikan.pdf",
+      "https://fatwamui.com/storage/539/HUKUM-ZAKAT-SAHAM.pdf",
+      "https://mui.or.id/storage/fatwa/cd196f609fae4e2b01ffd16c70aabc32-lampiran.pdf"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL20",
+    "version": "1.0.0",
+    "domain": "XAS",
+    "decision_key": "IMMUTABLE_SCENARIO_AND_EVIDENCE",
+    "issue": "Skenario dan bukti",
+    "main_decision": "Skenario baru memakai snapshot dan run baru; compare hanya hasil lengkap dengan unit dan cakupan kompatibel. Setiap keluaran termasuk alasan non-keputusan menaut fakta-rule-passage.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Tidak menyalin inferred status lama ke scenario; total campuranRp/kg/ekor dilarang.",
+    "alternatives": "Hasil bersyarat dan keputusan kurang informasi harus eksplisit",
+    "parameter_ids": [],
+    "source_ids": [
+      "S28",
+      "S31",
+      "S32",
+      "S33"
+    ],
+    "source_urls": [
+      "https://www.w3.org/TR/owl2-direct-semantics/",
+      "https://www.w3.org/TR/shacl/",
+      "https://www.w3.org/TR/prov-o/",
+      "https://www.w3.org/TR/sparql11-query/"
+    ],
+    "scientific_status": "SOURCE_BASED_WITH_EXPLICIT_IMPLEMENTATION_CHOICES",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "change_from_v02": "Clarified executable behavior and boundary; no assertion all fiqh differences resolved.",
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  },
+  {
+    "policy_id": "POL21",
+    "version": "1.0.0",
+    "domain": "GEN",
+    "decision_key": "ACTOR_IS_NOT_ASSET_OWNER",
+    "issue": "Anak, wali, pengisi form, dan pemilik bersama",
+    "main_decision": "Pisahkan actor dari subjectowner. Usia tidak otomatis menjadi alasan nolzakat. Fitrah anak ditangani profilFIT; harta anak/ketidakcakapan pada maal membutuhkan profileperwalian yang diverifikasi sebelum keputusan otomatis.",
+    "implementation_state": "ACCEPT",
+    "boundary_behavior": "Anak/wali pada maal→REVIEW_REQUIRED, tidak NOT_ESTABLISHED; alokasi kepemilikan bersama tidak dikenal→NEEDS_INPUT laluREVIEW_REQUIRED jika hukum kepemilikan sengketa.",
+    "alternatives": "Sumber institusional memberikan pandangan berbeda tentang baligh; tidak ada pemilihan universal dalam baselineini.",
+    "parameter_ids": [],
+    "source_ids": [
+      "S02",
+      "KA_GUARDIAN",
+      "KA_BALIGH"
+    ],
+    "source_urls": [
+      "https://simbi.kemenag.go.id/en/artikel/ijtihad-fiqih-zakat-tm-hasbi-ash-shiddieqy",
+      "https://baznas.go.id/artikel-show/Syarat-yang-Wajib-Dipenuhi-oleh-Orang-yang-Membayar-Zakat-Penghasilan/193"
+    ],
+    "scientific_status": "BOUNDARY_DOCUMENTED",
+    "expert_validation": "NOT_PERFORMED",
+    "public_release_approval": false,
+    "api_status_contract": "knowledge_common_contract.json: api_status_dimensions; routing labels in this audit are internal aliases, not additional API statuses."
+  }
+]

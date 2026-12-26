@@ -1,0 +1,327 @@
+{
+  "version": "2.0.0",
+  "generated_at": "2026-12-14T10:00:00+07:00",
+  "scope": "Muzakki assessment only across Zakat Fitrah and 11 Zakat Maal categories plus Cross-Asset/Counterfactual reasoning (T1-T4). Excludes Mustahik eligibility and external payment validation.",
+  "domains": [
+    {
+      "domain_id": "MET",
+      "name": "Emas, Perak, dan Logam Mulia",
+      "category_policies": ["MET_PMA_PLAIN"],
+      "sources": [
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 4, 5, 6, 7, 8, 9", "effective_from": "2014-11-28"},
+        {"source_id": "S41_MUI67", "locator": "Fatwa MUI No. 67 Tahun 2022 (Zakat Barang Digadaikan)", "effective_from": "2022-01-01"},
+        {"source_id": "S15", "locator": "BAZNAS Emas dan Perak (artikel 2242)", "effective_from": null}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-MET-01",
+          "tasks": ["T1", "T4"],
+          "question": "Apakah kepemilikan emas untuk simpanan vs untuk diperjualbelikan diklasifikasikan berbeda dan dipisahkan grup perhitungannya?",
+          "knowledge_ids": ["MET01", "TRD01", "GEN13"],
+          "owl_swrl_policy": ["SW_R017", "SW_MET_RESALE_TO_TRADE", "SW_R040_TRADE", "BP-METAL", "BP-T1-SELECT"],
+          "required_facts": ["assets/*/kind", "assets/*/purpose", "assets/*/owner"],
+          "intermediate_inference": "Saving/Investment gold -> gold group (MET_PMA_PLAIN, 85g pure gold); Resale gold -> trade inventory candidate (TRD_PMA_NET_CURRENT, currency IDR valuation).",
+          "final_decision": "Never combine gold held for savings and gold held as trade resale inventory into one weight group.",
+          "acceptance_tests": ["AT03", "MC03"],
+          "case_coverage": ["normal", "counterfactual"]
+        },
+        {
+          "cq_id": "CQ-MET-02",
+          "tasks": ["T2", "T3"],
+          "question": "Bagaimana pengaruh kemurnian (karat), perhiasan pakai harian, gadaian syariah, dan pengelompokan logam mulia lain?",
+          "knowledge_ids": ["MET02", "MET03", "MET04", "MET05", "MET11", "MET12", "MET13"],
+          "owl_swrl_policy": ["SW_R017", "SW_R018_SILVER", "SW_R018_OTHER", "SW_PLEDGE_OWNERSHIP_RETAIN", "BP-METAL"],
+          "required_facts": ["assets/*/metal/purity_fraction", "assets/*/metal/use_pattern", "assets/*/owner/control_restricted", "assets/*/pledge_status"],
+          "intermediate_inference": "Pure mass = gross_mass * purity_fraction; Sharia-pledged gold retains full owner basis without auto-subtracting loan; Daily reasonable jewelry -> REVIEW_REQUIRED; Other precious metals (or mixed metal portfolio) valued in IDR against 85g gold value (P04/P34).",
+          "final_decision": "Establish weight/IDR basis vs threshold (P01=85g, P02=595g, P04=85g gold equiv) with P03/P06=2.5% after verified 1 Hijri year haul; missing haul with weight < nisab on complete group short-circuits to NOT_ESTABLISHED (AT64).",
+          "acceptance_tests": ["AT04", "AT24", "AT64", "met-gold", "met-silver", "met-low-mass-short-circuit", "met-daily-jewelry"],
+          "case_coverage": ["normal", "boundary", "complex", "negative", "incomplete", "counterfactual"]
+        }
+      ]
+    },
+    {
+      "domain_id": "MON",
+      "name": "Uang Tunai dan Tabungan",
+      "category_policies": ["MON_PMA_COMPATIBLE_CAPITAL"],
+      "sources": [
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 24, Pasal 25", "effective_from": "2014-11-28"},
+        {"source_id": "S04", "locator": "PMA 31/2019 (Perubahan Pasal 26 -> 85g emas)", "effective_from": "2019-11-25"},
+        {"source_id": "S47", "locator": "BAZNAS Zakat Tabungan (artikel 2628 & 2498)", "effective_from": null}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-MON-01",
+          "tasks": ["T1", "T2", "T3", "T4"],
+          "question": "Bagaimana dana titipan orang lain, saldo tabungan berasal dari gaji, transfer antar-rekening, dan riwayat saldo memengaruhi nisab dan haul uang/tabungan?",
+          "knowledge_ids": ["MON01", "MON02", "MON10", "GEN15", "GEN16", "GEN19", "XAS09"],
+          "owl_swrl_policy": ["SW_R024", "SW_CUSTODY_EXCLUDED", "SW_INTERNAL_TRANSFER_NON_INCOME", "SW_R009_SET_2", "BP-MONEY", "BP-HAUL", "BP-GROUPING"],
+          "required_facts": ["assets/*/owner/relationship", "assets/*/valuation", "assets/*/history", "event_links", "personal_debts"],
+          "intermediate_inference": "Exclude CUSTODY balances completely from holder's zakat basis; detect INTERNAL_TRANSFER and FROM_INCOME links without erasing valid bank balances or auto-exempting post-haul savings; evaluate haul continuity across interval minima AND dated observations using hijridate.",
+          "final_decision": "Compare net personal IDR balance against P23 (85g) * live gold price (P34); breach below nisab resets haul to recovery point (AT26); coverage gaps yield INCOMPLETE (AT61); material personal debt triggers REVIEW_REQUIRED (AT27).",
+          "acceptance_tests": ["AT26", "AT27", "AT44", "AT61", "MC02", "MC04", "MC06", "MC07", "MC08"],
+          "case_coverage": ["normal", "boundary", "complex", "negative", "incomplete", "counterfactual"]
+        }
+      ]
+    },
+    {
+      "domain_id": "SEC",
+      "name": "Surat Berharga dan Saham",
+      "category_policies": ["SHARE_MUI_TRADING_PLAIN", "SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE"],
+      "sources": [
+        {"source_id": "S42", "locator": "Ijtima Ulama MUI VII Tahun 2021 / Fatwa Zakat Saham", "effective_from": "2021-11-11"},
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 24-25", "effective_from": "2014-11-28"},
+        {"source_id": "S59", "locator": "Tanfidz Fikih Zakat Kontemporer 2025 (Sukuk/Reksadana)", "effective_from": "2025-01-01"}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-SEC-01",
+          "tasks": ["T1", "T2", "T3", "T4"],
+          "question": "Bagaimana tujuan investasi (trading vs jangka panjang), sektor usaha emiten, dan bukti zakat perusahaan menentukan metode dan kewajiban saham?",
+          "knowledge_ids": ["MON11", "MON12", "MON13", "MON14", "MON15", "MON16", "MON17", "XAS11"],
+          "owl_swrl_policy": ["SW_R025", "SW_SHARE_TRADING", "SW_SHARE_LONGTERM_PRODUCTIVE", "SW_R100", "BP-SECURITIES"],
+          "required_facts": ["assets/*/kind", "assets/*/security/holding_intent", "assets/*/security/issuer_sector", "assets/*/security/net_profit", "assets/*/security/issuer_coverage"],
+          "intermediate_inference": "TRADING -> market value at haul (SHARE_MUI_TRADING_PLAIN); LONG_TERM + INDUSTRY/SERVICE/EXTRACTIVE -> net profit / mustaghallat basis (SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE); LONG_TERM + TRADE -> market value + profit or review; unknown/mixed sector or generic SUKUK/MUTUAL_FUND -> REVIEW_REQUIRED/UNSUPPORTED; verified issuer coverage marks coverageConfirmedSameObligation without erasing provenance.",
+          "final_decision": "Apply 2.5% rate against eligible basis (market value vs attributable net profit) when >= 85g gold value, 1 Hijri year haul satisfied, and not already covered by issuer-level zakat on the same obligation.",
+          "acceptance_tests": ["MC09", "mon-share-trading", "mon-share-covered", "mon-share-coverage-mismatch"],
+          "case_coverage": ["normal", "boundary", "complex", "negative", "incomplete", "counterfactual"]
+        }
+      ]
+    },
+    {
+      "domain_id": "TRD",
+      "name": "Perniagaan / Perdagangan",
+      "category_policies": ["TRD_PMA_NET_CURRENT"],
+      "sources": [
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 2(3), Pasal 21, Pasal 22", "effective_from": "2014-11-28"},
+        {"source_id": "S51", "locator": "BAZNAS Zakat Perdagangan UMKM (artikel 2505)", "effective_from": null}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-TRD-01",
+          "tasks": ["T1", "T2", "T3"],
+          "question": "Komponen aktiva lancar apa yang masuk basis perdagangan, bagaimana utang usaha jangka pendek dan siklus operasi ditangani, dan bagaimana mencegah duplikasi aset?",
+          "knowledge_ids": ["TRD01", "TRD06", "TRD07", "TRD08"],
+          "owl_swrl_policy": ["SW_R029", "SW_R040", "SW_MET_RESALE_TO_TRADE", "SW_R009_SET_2", "BP-TRADE", "BP-BALANCE-SHEET"],
+          "required_facts": ["statements/*/mode", "statements/*/total_current_assets", "statements/*/components", "statements/*/short_term_liabilities", "statements/*/normal_operating_cycle_end"],
+          "intermediate_inference": "Sum (cash + resale inventory + collectible receivables) minus verified short-term liabilities within operating cycle; reject TOTAL+COMPONENTS double sum (AT30); fixed operational assets excluded; DISPUTED/DOUBTFUL receivables trigger REVIEW_REQUIRED (AT32).",
+          "final_decision": "Compare net current business equity (IDR) against 85g gold IDR value after 1 Hijri year haul; rate 2.5% (P19).",
+          "acceptance_tests": ["AT03", "AT30", "AT32", "AT68", "trd-net", "trd-negative-basis", "trd-cycle-missing"],
+          "case_coverage": ["normal", "boundary", "complex", "negative", "incomplete", "counterfactual"]
+        }
+      ]
+    },
+    {
+      "domain_id": "AGR",
+      "name": "Pertanian, Perkebunan, dan Kehutanan",
+      "category_policies": ["AGR_PMA_PADDY_EXPLICIT_IRRIGATION"],
+      "sources": [
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 11, Pasal 12, Pasal 13, Pasal 14", "effective_from": "2014-11-28"},
+        {"source_id": "S23", "locator": "Sahih al-Bukhari 1483 (10% tadah hujan, 5% berbiaya)", "effective_from": null}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-AGR-01",
+          "tasks": ["T1", "T2", "T3"],
+          "question": "Kapan panen pertanian mencapai nisab 653 kg gabah (tanpa haul), bagaimana irigasi memilih 10% vs 5%, dan bagaimana komoditas non-gabah dikonversi?",
+          "knowledge_ids": ["AGR01", "AGR02", "AGR07", "AGR08", "AGR09"],
+          "owl_swrl_policy": ["SW_R033", "SW_R035", "SW_R036", "SW_R009_SET_3", "BP-AGRICULTURE"],
+          "required_facts": ["harvests/*/commodity", "harvests/*/quantity", "harvests/*/irrigation", "harvests/*/harvest_group_event_id", "harvests/*/conversion_record"],
+          "intermediate_inference": "Group harvests belonging to same harvest_group_event_id (never auto-merge distinct harvests solely by season); apply SW_R035 (P10=10% rainfed) or SW_R036 (P11=5% cost-irrigated); mixed/unknown irrigation or missing P41 equivalence record for non-paddy blocks unambiguous rate/T3.",
+          "final_decision": "At each harvest event (haul NOT_APPLICABLE): if >= 653 kg gabah equivalent (P09) -> rate * harvest basis.",
+          "acceptance_tests": ["AT01", "agr-at-threshold", "agr-paid", "agr-below", "agr-mixed-irrigation", "agr-coffee", "split-harvest"],
+          "case_coverage": ["normal", "boundary", "complex", "negative", "incomplete", "counterfactual"]
+        }
+      ]
+    },
+    {
+      "domain_id": "LIV",
+      "name": "Peternakan",
+      "category_policies": ["LIV_PMA_SUPPORTED_BAND"],
+      "sources": [
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 15, Pasal 16", "effective_from": "2014-11-28"},
+        {"source_id": "S03", "locator": "PMA 69/2015 Lampiran Tabel Ternak", "effective_from": "2015-11-18"}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-LIV-01",
+          "tasks": ["T1", "T2", "T3"],
+          "question": "Bagaimana spesies, pola pemeliharaan (gembala umum vs kandang/niaga), band PMA 69/2015, dan celah tabel (sapi 120, kuda, unta >129) ditangani?",
+          "knowledge_ids": ["LIV01", "LIV02", "LIV03", "LIV08", "LIV09", "LIV10", "LIV11", "LIV12"],
+          "owl_swrl_policy": ["SW_R039", "SW_R040", "SW_R009_SET_2", "BP-LIVESTOCK"],
+          "required_facts": ["herds/*/species", "herds/*/count", "herds/*/husbandry", "herds/*/purpose", "herds/*/history"],
+          "intermediate_inference": "Stall-fed/trade herds route to trade inventory (SW_R040); pasture herds match PMA 69/2015 schedule (rejecting superseded PMA 52/2014 schedule AT17); goat >300 uses explicit academic interpretation floor(n/100); cattle=120 / camel>129 / horse grazing -> REVIEW_REQUIRED.",
+          "final_decision": "Emit species-specific HEAD package per validated band after 1 Hijri year haul; reject fabricated resolution for unresolved bands (AT36).",
+          "acceptance_tests": ["AT17", "AT36", "liv-goat", "liv-39-goat", "liv-goat-301", "liv-goat-399", "liv-goat-400", "liv-cattle-120"],
+          "case_coverage": ["normal", "boundary", "complex", "negative", "incomplete"]
+        }
+      ]
+    },
+    {
+      "domain_id": "FSH",
+      "name": "Perikanan",
+      "category_policies": ["FSH_PMA_UNAMBIGUOUS_EVENT_BASE"],
+      "sources": [
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 19, Pasal 20", "effective_from": "2014-11-28"},
+        {"source_id": "S53", "locator": "BAZNAS Zakat Perikanan (artikel 2017)", "effective_from": null}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-FSH-01",
+          "tasks": ["T1", "T2", "T3"],
+          "question": "Kapan hasil tangkapan/budidaya perikanan dinilai per kejadian pada nisab 85g emas dan kadar 2.5%, serta kapan konflik biaya menahan perhitungan?",
+          "knowledge_ids": ["FSH01", "FSH02", "FSH05", "FSH06"],
+          "owl_swrl_policy": ["SW_R044", "SW_R009_SET_3", "BP-EVENT-OUTPUT"],
+          "required_facts": ["fisheries/*/kind", "fisheries/*/event_scope", "fisheries/*/yield_valuation", "fisheries/*/costs"],
+          "intermediate_inference": "Unambiguous single harvest/catch event with no disputed cost base evaluates on event receipt (no haul) against 85g gold IDR equivalent; material cost conflicts or continuous stream ambiguity yield REVIEW_REQUIRED.",
+          "final_decision": "When basis >= 85g gold IDR and cost basis unambiguous, zakat = 2.5% * yield value.",
+          "acceptance_tests": ["fsh-event", "fsh-cost-conflict"],
+          "case_coverage": ["normal", "complex", "negative", "incomplete"]
+        }
+      ]
+    },
+    {
+      "domain_id": "MIN",
+      "name": "Pertambangan",
+      "category_policies": ["MIN_PMA_UNAMBIGUOUS_OUTPUT_BASE"],
+      "sources": [
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 17, Pasal 18", "effective_from": "2014-11-28"}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-MIN-01",
+          "tasks": ["T1", "T2", "T3"],
+          "question": "Bagaimana hak izin ekstraksi, biaya pengolahan, nisab 85g emas, dan haul menentukan kewajiban usaha pertambangan?",
+          "knowledge_ids": ["MIN02", "MIN03", "MIN05", "MIN06"],
+          "owl_swrl_policy": ["SW_MIN_CANDIDATE", "SW_R047", "SW_R009_SET_2", "BP-EVENT-OUTPUT"],
+          "required_facts": ["mining_records/*/rights_status", "mining_records/*/output_valuation", "mining_records/*/costs", "mining_records/*/history"],
+          "intermediate_inference": "Require clear rights_status (disputed rights hold T2/T3) and unambiguous cost handling; evaluate haul & 85g gold threshold under PMA 52/2014 Pasal 17-18.",
+          "final_decision": "When rights, haul, and >=85g gold IDR value established without cost ambiguity, zakat = 2.5% * basis.",
+          "acceptance_tests": ["min-rights", "min-rights-disputed"],
+          "case_coverage": ["normal", "negative", "incomplete"]
+        }
+      ]
+    },
+    {
+      "domain_id": "IND",
+      "name": "Perindustrian (Barang & Jasa Badan Usaha)",
+      "category_policies": ["IND_GOODS_PMA", "IND_SERVICES_PMA"],
+      "sources": [
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 23(1)-(3)", "effective_from": "2014-11-28"},
+        {"source_id": "S04", "locator": "PMA 31/2019 (Mengubah hanya Pasal 26(1), tidak mengubah Pasal 23(2) 653kg)", "effective_from": "2019-11-25"}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-IND-01",
+          "tasks": ["T1", "T2", "T3"],
+          "question": "Mengapa industri barang memakai nisab 85g emas sedangkan industri jasa memakai 653kg gabah, dan mengapa usaha campuran wajib disegmentasi?",
+          "knowledge_ids": ["IND05", "IND06", "TRD09"],
+          "owl_swrl_policy": ["SW_R050", "SW_R051", "SW_R009_SET_2", "BP-BALANCE-SHEET"],
+          "required_facts": ["businesses/*/activity", "statements/*", "businesses/*/segments"],
+          "intermediate_inference": "MANUFACTURING -> industrialGoods (P23 85g gold); BUSINESS_SERVICE -> industrialService (P21 653kg paddy equivalent via verified price record, unaffected by PMA 31/2019 Pasal 26 change AT18); MIXED without segmented statements -> SEGMENT_ALLOCATION_MISSING REVIEW_REQUIRED (AT39).",
+          "final_decision": "Apply 2.5% net current basis when >= respective category nisab and haul verified.",
+          "acceptance_tests": ["AT18", "AT39", "ind-goods", "ind-services", "ind-below"],
+          "case_coverage": ["normal", "boundary", "complex", "negative", "incomplete"]
+        }
+      ]
+    },
+    {
+      "domain_id": "INC",
+      "name": "Pendapatan dan Jasa (Penghasilan Profesi)",
+      "category_policies": ["INC_BAZNAS_2026_GROSS"],
+      "sources": [
+        {"source_id": "KA_SK15_2026", "locator": "SK Ketua BAZNAS No. 15 Tahun 2026 Diktum Kesatu-Kedelapan", "effective_from": "2026-02-21"},
+        {"source_id": "ROOT_SK13_2025", "locator": "SK Ketua BAZNAS No. 13 Tahun 2025 Diktum Kesatu-Keenam", "effective_from": "2025-01-01", "effective_to": "2026-02-21"},
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 26-27", "effective_from": "2014-11-28"},
+        {"source_id": "S39", "locator": "Ijtima Ulama MUI 2018 (Alternatif Neto / KHM)", "effective_from": "2018-05-09"},
+        {"source_id": "S44", "locator": "Ijtima Ulama MUI 2024 (Ekonomi Kreatif Digital 2.57% tahun buku syamsiyah)", "effective_from": "2024-05-31"}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-INC-01",
+          "tasks": ["T1", "T2", "T3", "T4"],
+          "question": "Bagaimana zakat gaji bulanan dinilai langsung saat diterima tanpa menunggu akhir bulan kalender, bagaimana bonus diterima vs belum diterima digabung, dan bagaimana periode di bawah nisab bulanan / sebelum 21 Feb 2026 ditangani?",
+          "knowledge_ids": ["INC11", "INC12", "INC13", "INC14", "INC15", "INC16", "INC17"],
+          "owl_swrl_policy": ["SW_R055", "SW_INC_ELIGIBLE_RECEIPT", "SW_R009_SET_3", "BP-INCOME", "BP-PARAMETER"],
+          "required_facts": ["income_events/*/kind", "income_events/*/amount_gross", "income_events/*/received_at", "income_events/*/receipt_status", "income_events/*/previously_accounted_zakat", "context/assessment_at", "context/period"],
+          "intermediate_inference": "Separate RECEIVED (received_at <= assessment_at) vs EXPECTED/future income; exclude internal transfers & loans (AT41/MC04); enforce SK 15/2026 effective >= 2026-02-21 (AT62 PARAMETER_NOT_YET_EFFECTIVE / INCOME_EFFECTIVE_PERIOD_REVIEW for Jan 2026 under SK15, AT63 for cross-version unresolved annual span); sum all unique eligible receipts in the same calendar month (e.g. Rp10M salary + Rp30M received bonus = Rp40M -> Rp1M); if received >= P26 (Rp7,640,144) on assessment_at (e.g. 2026-12-14), settle immediately at 2.5% without waiting until month end; if < P26, defer definitive non-obligation verdict to annual P25 (Rp91,681,728) accumulation (AT40).",
+          "final_decision": "Rp10M received 2026-12-14 -> ESTABLISHED, gross zakat Rp250,000; with Rp30M bonus received same month -> Rp40M -> Rp1,000,000 gross assessed (preserving distinction from any prior accounted amount). Expected bonus excluded with targeted follow-up question.",
+          "acceptance_tests": ["AT40", "AT41", "AT62", "AT63", "MC01", "MC04", "inc-2026-month", "inc-jan-unavailable", "inc-digital"],
+          "case_coverage": ["normal", "boundary", "complex", "negative", "incomplete", "counterfactual"]
+        }
+      ]
+    },
+    {
+      "domain_id": "RIK",
+      "name": "Rikaz (Harta Temuan Purba)",
+      "category_policies": ["RIK_PMA_LAWFUL_SHARE"],
+      "sources": [
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 28", "effective_from": "2014-11-28"},
+        {"source_id": "S25", "locator": "Sahih al-Bukhari 1499 (Khums 1/5 = 20% rikaz)", "effective_from": null},
+        {"source_id": "S55", "locator": "UU No. 11 Tahun 2010 tentang Cagar Budaya", "effective_from": "2010-11-24"},
+        {"source_id": "S56", "locator": "Sahih al-Bukhari 2436 (Luqatah)", "effective_from": null}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-RIK-01",
+          "tasks": ["T1", "T2", "T3"],
+          "question": "Bagaimana membedakan rikaz sah, barang hilang modern (luqatah), dan benda diduga cagar budaya sebelum mengenakan kadar 20% tanpa nisab/haul?",
+          "knowledge_ids": ["RIK05", "RIK06", "RIK07"],
+          "owl_swrl_policy": ["SW_RIK_CANDIDATE", "SW_R062", "SW_R064_NISAB", "SW_R009_SET_1", "BP-FOUND"],
+          "required_facts": ["found_objects/*/context", "found_objects/*/heritage_suspected", "found_objects/*/legal_right_status", "found_objects/*/legal_share_valuation"],
+          "intermediate_inference": "MODERN_LOST_ITEM -> luqatah_candidate (never rikaz 20%, AT43); heritage_suspected != FALSE -> heritage_suspect referral REVIEW_REQUIRED (AT42); lawful share proven -> rikaz established with nisab & haul NOT_APPLICABLE (SW_R064_NISAB).",
+          "final_decision": "When heritage not suspected AND authority-confirmed lawful share valuation known -> 20% (P27) on lawful share immediately.",
+          "acceptance_tests": ["AT42", "AT43", "rik-no-nisab", "rik-heritage", "rik-no-proof"],
+          "case_coverage": ["normal", "complex", "negative", "incomplete"]
+        }
+      ]
+    },
+    {
+      "domain_id": "FIT",
+      "name": "Zakat Fitrah",
+      "category_policies": ["FIT_PMA_MAIN", "FIT_MUI_65_ALTERNATIVE"],
+      "sources": [
+        {"source_id": "S02", "locator": "PMA 52/2014 Pasal 2(4), Pasal 3, Pasal 30", "effective_from": "2014-11-28"},
+        {"source_id": "S40", "locator": "Fatwa MUI No. 65 Tahun 2022 (2.7 kg / 3.5 L / qimah makanan pokok)", "effective_from": "2022-05-01"},
+        {"source_id": "S07", "locator": "BAZNAS Zakat Fitrah", "effective_from": null}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-FIT-01",
+          "tasks": ["T1", "T2", "T3"],
+          "question": "Siapa jiwa yang wajib ditanggung berdasarkan waktu hidup/lahir vs batas terbenam matahari Idul Fitri, kecukupan surplus harta, dan mengapa hasil massa (2.5 kg PMA / 2.7 kg MUI) tidak otomatis menjadi tarif uang nasional?",
+          "knowledge_ids": ["FIT02", "FIT03", "FIT04", "FIT05", "FIT06", "FIT08", "FIT12", "FIT14"],
+          "owl_swrl_policy": ["SW_FIT_CLASS", "SW_R009_SET_4", "BP-FITRAH", "BP-PARAMETER"],
+          "required_facts": ["fitrah_households/*/dependents", "fitrah_households/*/cutoff_at", "fitrah_households/*/surplus_capacity", "fitrah_households/*/output_mode", "fitrah_households/*/tariff_parameter"],
+          "intermediate_inference": "Count unique eligible dependents alive across Ramadan-Syawal window before cutoff (AT21 checks partial surplus capacity: surplus covering < all members cannot blindly waive or establish all); separate physical mass (P28=2.5 kg or explicit MUI alt P37=2.7 kg) and volume (P29=3.5 L) from monetary P30 (CONDITIONAL_REVIEW; AT14 year mismatch, AT15 region mismatch, AT70 cash held without revoking physical mass, AT71 missing surplus conversion blocks T2).",
+          "final_decision": "Eligible count * P28 (2.5 kg/person) or P29 (3.5 L/person) or locally verified monetary tariff matching assessment region & year.",
+          "acceptance_tests": ["AT14", "AT15", "AT21", "AT70", "AT71", "fit-mass", "fit-volume", "fit-money-held", "fit-partial", "fit-birth-after", "fit-no-surplus-proof", "fit-policy-mui"],
+          "case_coverage": ["normal", "boundary", "complex", "negative", "incomplete", "counterfactual"]
+        }
+      ]
+    },
+    {
+      "domain_id": "XAS",
+      "name": "Penalaran Lintas Aset, Identitas Ekonomi, dan Skenario (T4)",
+      "category_policies": ["ALL"],
+      "sources": [
+        {"source_id": "S32", "locator": "W3C PROV-O Recommendation §3-4 (Provenance link without blind rule claim)", "effective_from": "2013-04-30"},
+        {"source_id": "S28", "locator": "W3C OWL 2 Direct Semantics & Pellet 2.2.0", "effective_from": "2012-12-11"},
+        {"source_id": "S02", "locator": "PMA 52/2014 (Integritas kepemilikan, grup, dan anti-ganda)", "effective_from": "2014-11-28"}
+      ],
+      "competency_questions": [
+        {
+          "cq_id": "CQ-XAS-01",
+          "tasks": ["T1", "T2", "T3", "T4"],
+          "question": "Bagaimana sistem mendeteksi duplikasi aset, transfer internal antar rekening, dana titipan, akumulasi dari gaji ke tabungan, porsi kepemilikan bersama, grup total parsial (KNOWN_SUBTOTAL), serta membandingkan perubahan skenario secara kausal?",
+          "knowledge_ids": ["XAS06", "XAS07", "XAS09", "XAS10", "XAS11", "XAS12", "XAS13", "XAS14", "XAS15", "XAS16"],
+          "owl_swrl_policy": ["SW_R100", "SW_R002_OWNERSHIP", "BP-IDENTITY", "BP-GROUPING", "BP-SCENARIO", "BP-ASSESS-BRIDGE"],
+          "required_facts": ["assets", "income_events", "transfers", "event_links", "subjects", "scenarios/changes"],
+          "intermediate_inference": "Deduplicate exact duplicates with audit trail while blocking conflicting duplicate values (AT11 CONFLICTING_DUPLICATE); isolate distinct owners & aggregate only compatible ownership groups once per fraction; prevent incomparable unit arithmetic (AT45 INCOMPARABLE_UNITS) and never mix alternative profiles; isolate snapshots cleanly for causal counterfactual comparison (AT47); produce KNOWN_SUBTOTAL per compatible unit while withholding overall COMPLETE total when any assessment branch is unresolved (AT55); trace every non-trivial claim to facts, rules/witnesses, and sources (AT48); pin rule/policy version for replay reproducibility (AT50).",
+          "final_decision": "Structured multi-assessment portfolio report distinguishing ESTABLISHED totals, KNOWN_SUBTOTAL, unresolved items, targeted follow-ups, and causal scenario diffs across all 10 Master Case counterfactuals.",
+          "acceptance_tests": ["AT11", "AT44", "AT45", "AT47", "AT48", "AT50", "AT55", "MC01", "MC02", "MC03", "MC04", "MC05", "MC06", "MC07", "MC08", "MC09", "MC10"],
+          "case_coverage": ["normal", "boundary", "complex", "negative", "incomplete", "counterfactual"]
+        }
+      ]
+    }
+  ]
+}

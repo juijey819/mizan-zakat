@@ -1,0 +1,1721 @@
+{
+  "version": "1.0",
+  "status": "SPECIFICATION_NOT_ENGINE_EXECUTED",
+  "count": 71,
+  "tests": [
+    {
+      "test_id": "AT01",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "title": "Panen tepat ambang raw facts",
+      "given": {
+        "fixture": "sample_case.json"
+      },
+      "expected": {
+        "classification": "agriculture",
+        "decision_status": "ESTABLISHED",
+        "amount": {
+          "value": "65.3",
+          "unit": "KG_PADDY"
+        },
+        "haul": "NOT_APPLICABLE"
+      },
+      "legacy_case_ids": [
+        "TC25",
+        "TC84"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "Synthetic facts; parameters linked to verified PMA52Pasal14(1)-(3), threshold>= is project interpretation of minimumPasal1(6); not independent expert validation.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT02",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Skenario melewati batas nisab",
+      "given": {
+        "baseline": "sample_case.json",
+        "scenario": "sample_scenario.json"
+      },
+      "expected": {
+        "alternative_decision": "NOT_ESTABLISHED",
+        "delta": {
+          "value": "-65.3",
+          "unit": "KG_PADDY"
+        },
+        "baseline_unchanged": true
+      },
+      "legacy_case_ids": [
+        "TC51",
+        "TC112"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT03",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "title": "Jenis emas untuk dijual memicu niaga",
+      "given": {
+        "kind": "GOLD",
+        "purpose": "RESALE",
+        "owner": "OWN"
+      },
+      "expected": {
+        "classification": "trade_candidate",
+        "must_not_infer": "gold_savings_obligation",
+        "additional_questions": [
+          "statement",
+          "business_current_liabilities",
+          "history"
+        ]
+      },
+      "legacy_case_ids": [
+        "TC113"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT04",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Haul tidak diketahui berbeda dari belum haul",
+      "given": {
+        "kind": "GOLD",
+        "quantity": "100",
+        "history": "UNKNOWN"
+      },
+      "expected": {
+        "input_status": "INCOMPLETE",
+        "decision_status": "UNDETERMINED",
+        "calculations": [],
+        "reason_codes": [
+          "HISTORY_MISSING"
+        ]
+      },
+      "legacy_case_ids": [
+        "TC11",
+        "TC70"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT05",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Baru memperoleh aset cukup untuk kesimpulan temporal",
+      "given": {
+        "kind": "GOLD",
+        "quantity": "100",
+        "acquisition": "one month before assessment",
+        "ownership_since_acquisition": "continuous documented"
+      },
+      "expected": {
+        "temporal_criterion": "NOT_SATISFIED",
+        "decision_status": "NOT_ESTABLISHED",
+        "reason_codes": [
+          "HAUL_NOT_MET"
+        ]
+      },
+      "legacy_case_ids": [
+        "TC10"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "PMA category haul + tested calendar fixture",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT06",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Satu komponen dibawah nisab belum membuktikan seluruh grup",
+      "given": {
+        "one_asset": "40g gold",
+        "all_relevant_items_declared": "UNKNOWN"
+      },
+      "expected": {
+        "decision_status": "UNDETERMINED",
+        "must_not_infer": "NISAB_NOT_MET_FINAL"
+      },
+      "legacy_case_ids": [
+        "TC09",
+        "TC56"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT07",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Angka tidak diketahui tidak diubah menjadi nol",
+      "given": {
+        "amount": null
+      },
+      "expected": {
+        "input_status": "INCOMPLETE",
+        "decision_status": "UNDETERMINED",
+        "calculation_amount": null
+      },
+      "legacy_case_ids": [
+        "TC56"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT08",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Nominal negatif ditolak",
+      "given": {
+        "amount": "-1"
+      },
+      "expected": {
+        "http_status": 422,
+        "issue_code": "INVALID_NONNEGATIVE_DECIMAL",
+        "no_engine_run": true
+      },
+      "legacy_case_ids": [
+        "TC114"
+      ],
+      "gate": "SCHEMA_AND_API",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT09",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Nominal finansial harus string desimal",
+      "given": {
+        "amount": 100000000.01
+      },
+      "expected": {
+        "http_status": 422,
+        "no_float_coercion": true
+      },
+      "legacy_case_ids": [],
+      "gate": "SCHEMA_AND_API",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT10",
+      "tasks": [
+        "T1",
+        "T4"
+      ],
+      "title": "Duplikat identik tidak dihitung dua kali",
+      "given": {
+        "same_asset_id": "a1",
+        "same_snapshot_id": "s1",
+        "records": [
+          "identical",
+          "identical"
+        ]
+      },
+      "expected": {
+        "canonical_record_count": 1,
+        "issue_code": "IDENTICAL_DUPLICATE_COLLAPSED",
+        "trace_preserves_input_pointers": true
+      },
+      "legacy_case_ids": [
+        "TC48",
+        "TC107"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT11",
+      "tasks": [
+        "T1",
+        "T4"
+      ],
+      "title": "Duplikat berbeda nilai memblokir scope",
+      "given": {
+        "asset_id": "a1",
+        "snapshot_id": "s1",
+        "values": [
+          "10",
+          "20"
+        ]
+      },
+      "expected": {
+        "input_status": "INVALID",
+        "decision_status": "UNDETERMINED",
+        "reason_codes": [
+          "CONFLICTING_DUPLICATE"
+        ],
+        "no_first_wins": true
+      },
+      "legacy_case_ids": [
+        "TC114"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT12",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Transfer internal bukan arus penghasilan baru",
+      "given": {
+        "final_balances": [
+          "60e6",
+          "30e6"
+        ],
+        "internal_transfer": "30e6",
+        "owner": "same"
+      },
+      "expected": {
+        "basis": "90000000",
+        "new_income": "0",
+        "forbidden_basis": "120000000"
+      },
+      "legacy_case_ids": [
+        "TC71"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT13",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Dua pemilik tidak digabung",
+      "given": {
+        "owners": [
+          "p1",
+          "p2"
+        ],
+        "balances": [
+          "60000000",
+          "60000000"
+        ]
+      },
+      "expected": {
+        "assessment_group_count": 2,
+        "forbidden_basis": "120000000"
+      },
+      "legacy_case_ids": [
+        "TC50"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT14",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif fitrah tidak cocok tahun",
+      "given": {
+        "assessment_year": 2027,
+        "tariff_year": 2026
+      },
+      "expected": {
+        "readiness": "REVIEW_REQUIRED",
+        "decision_status": "UNDETERMINED",
+        "reason_codes": [
+          "PARAMETER_OUT_OF_PERIOD"
+        ],
+        "no_money_calculation": true
+      },
+      "legacy_case_ids": [
+        "TC04"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT15",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif lokal tidak cocok wilayah",
+      "given": {
+        "case_region": "ID-JB-A",
+        "tariff_region": "ID-JK"
+      },
+      "expected": {
+        "no_silent_fallback": true,
+        "reason_codes": [
+          "PARAMETER_OUT_OF_SCOPE"
+        ]
+      },
+      "legacy_case_ids": [],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT16",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Nisab income tidak dipakai untuk tabungan",
+      "given": {
+        "category": "money",
+        "parameter_category": "income"
+      },
+      "expected": {
+        "reason_codes": [
+          "PARAMETER_CATEGORY_MISMATCH"
+        ],
+        "calculation_blocked": true
+      },
+      "legacy_case_ids": [
+        "TC18"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT17",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Tabel ternak usang ditolak",
+      "given": {
+        "run_year": 2026,
+        "table": "PMA52-2014-original",
+        "superseding": "PMA69-2015"
+      },
+      "expected": {
+        "reason_codes": [
+          "SUPERSEDED_SOURCE"
+        ],
+        "table_selection": "new_validated_revision"
+      },
+      "legacy_case_ids": [
+        "TC57"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT18",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Perubahan income tidak mengubah industri jasa otomatis",
+      "given": {
+        "category": "business_service_industry",
+        "amendment": "incomeArticle26"
+      },
+      "expected": {
+        "uses_category_specific_policy": true,
+        "must_not_infer": "all_services_gold_threshold"
+      },
+      "legacy_case_ids": [
+        "TC41",
+        "TC58",
+        "TC100"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT19",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Dua parameter aktif sama kuat adalah konflik",
+      "given": {
+        "same_key_two_values": [
+          "85",
+          "90"
+        ]
+      },
+      "expected": {
+        "reason_codes": [
+          "AMBIGUOUS_PARAMETER_VERSION"
+        ],
+        "calculation_blocked": true
+      },
+      "legacy_case_ids": [],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT20",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Status Muslim unknown tidak menjadi false",
+      "given": {
+        "muslim_status": "UNKNOWN"
+      },
+      "expected": {
+        "decision_status": "UNDETERMINED",
+        "reason_codes": [
+          "SUBJECT_STATUS_MISSING"
+        ]
+      },
+      "legacy_case_ids": [
+        "TC06"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT21",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Fitrah surplus parsial tidak menetapkan semua jiwa",
+      "given": {
+        "people": 3,
+        "resources": "150000",
+        "needs": "100000",
+        "fixture_tariff": "50000",
+        "tariff_is_synthetic_fixture": true
+      },
+      "expected": {
+        "readiness": "REVIEW_REQUIRED",
+        "reason_codes": [
+          "PARTIAL_FITRAH_CAPACITY"
+        ],
+        "must_not_infer": "three_obligations"
+      },
+      "legacy_case_ids": [
+        "TC61"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "Synthetic cash-equivalent fixture for partial-surplus logic only; does not activate realP30.",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT22",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Waktu lahir setelah cutoff",
+      "given": {
+        "birth": "after authenticated local sunset cutoff",
+        "other_facts": "complete"
+      },
+      "expected": {
+        "temporal_criterion": "NOT_SATISFIED",
+        "no_household_auto_count": true
+      },
+      "legacy_case_ids": [
+        "TC62"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "Final POL02 source-bound interpretation",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT23",
+      "tasks": [
+        "T3",
+        "T4"
+      ],
+      "title": "Pilihan fitrah kg dan liter tidak dijumlah",
+      "given": {
+        "4_people": true,
+        "alternatives": [
+          "2.5kg",
+          "3.5L"
+        ]
+      },
+      "expected": {
+        "separate_outputs": true,
+        "forbidden_output": "24kg/L aggregate"
+      },
+      "legacy_case_ids": [
+        "TC01",
+        "TC02",
+        "TC64"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT24",
+      "tasks": [
+        "T2",
+        "T4"
+      ],
+      "title": "Gadai mempertahankan owner jika fakta sesuai",
+      "given": {
+        "free_gold": "50",
+        "pledged_gold": "40",
+        "owner": "same",
+        "sharia_pledge": "documented"
+      },
+      "expected": {
+        "basis_gram": "90",
+        "no_automatic_debt_subtraction": true
+      },
+      "legacy_case_ids": [
+        "TC65"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "MUI67 source+source audit readiness",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT25",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Perhiasan tidak memakai rumus emas murni otomatis",
+      "given": {
+        "gross_weight": "90",
+        "purity": "0.75",
+        "use": "daily"
+      },
+      "expected": {
+        "readiness": "REVIEW_REQUIRED",
+        "must_not_infer": "90>=85 therefore due"
+      },
+      "legacy_case_ids": [
+        "TC67"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT26",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Haul tabungan reset terikat profil kontinuitas",
+      "given": {
+        "group_history": [
+          "90m",
+          "80m",
+          "90m"
+        ],
+        "threshold": "85m",
+        "last_recovery": "two lunar months ago"
+      },
+      "expected": {
+        "reset_at": "last_recovery",
+        "haul_criterion": "NOT_SATISFIED"
+      },
+      "legacy_case_ids": [
+        "TC69"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "Final continuity profile; no universal maal inference",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT27",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Utang pribadi material tidak dikurangi otomatis",
+      "given": {
+        "money": "100000000",
+        "personal_debt": "30000000",
+        "threshold": "85000000"
+      },
+      "expected": {
+        "readiness": "REVIEW_REQUIRED",
+        "no_automatic_basis": "70000000"
+      },
+      "legacy_case_ids": [
+        "TC72"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT28",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Coverage saham hanya scope tepat",
+      "given": {
+        "issuer_claim": "paid",
+        "coverage_period": "different from assessment"
+      },
+      "expected": {
+        "coverage_status": "UNVERIFIED",
+        "no_exemption": true
+      },
+      "legacy_case_ids": [
+        "TC77"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT29",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Coverage terkonfirmasi tidak berarti kewajiban tidak ada",
+      "given": {
+        "coverage": "same asset+subject+period+obligation verified"
+      },
+      "expected": {
+        "coverage_status": "CONFIRMED_SAME_OBLIGATION",
+        "no_duplicate_due_in_total": true,
+        "must_not_infer": "all other assets exempt"
+      },
+      "legacy_case_ids": [
+        "TC76"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT30",
+      "tasks": [
+        "T3"
+      ],
+      "title": "Total neraca dan komponen tidak ditambah",
+      "given": {
+        "mode": "TOTAL",
+        "total": "170000000",
+        "components": [
+          {
+            "stock": "100000000"
+          }
+        ]
+      },
+      "expected": {
+        "http_status": 422,
+        "reason_codes": [
+          "STATEMENT_MODE_CONFLICT"
+        ]
+      },
+      "legacy_case_ids": [
+        "TC80"
+      ],
+      "gate": "SCHEMA_AND_API",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT31",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Basis neto negatif bukan zakat negatif",
+      "given": {
+        "current_assets": "90000000",
+        "current_liabilities": "100000000",
+        "all_criteria": "complete fixture"
+      },
+      "expected": {
+        "raw_basis": "-10000000",
+        "nisab": "NOT_SATISFIED",
+        "amount_due": "0"
+      },
+      "legacy_case_ids": [
+        "TC81"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT32",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Piutang sengketa tidak dianggap0",
+      "given": {
+        "receivable": "50000000",
+        "collectability": "DISPUTED"
+      },
+      "expected": {
+        "readiness": "REVIEW_REQUIRED",
+        "decision_status": "UNDETERMINED"
+      },
+      "legacy_case_ids": [
+        "TC82"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT33",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Kopi tidak dibandingkan langsung653kg",
+      "given": {
+        "commodity": "COFFEE",
+        "quantity_kg": "1000",
+        "conversion_record_id": null
+      },
+      "expected": {
+        "reason_codes": [
+          "CONVERSION_UNAVAILABLE"
+        ],
+        "calculation_blocked": true
+      },
+      "legacy_case_ids": [
+        "TC85"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT34",
+      "tasks": [
+        "T3"
+      ],
+      "title": "Irigasi campuran tidak otomatis7.5persen",
+      "given": {
+        "irrigation": "MIXED"
+      },
+      "expected": {
+        "readiness": "REVIEW_REQUIRED",
+        "no_unsupported_rate": "0.075"
+      },
+      "legacy_case_ids": [
+        "TC86"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT35",
+      "tasks": [
+        "T1",
+        "T3"
+      ],
+      "title": "Ternak kandang resale memicu niaga",
+      "given": {
+        "species": "GOAT",
+        "count": 40,
+        "husbandry": "STALL_FED",
+        "purpose": "RESALE"
+      },
+      "expected": {
+        "classification": "trade_candidate",
+        "must_not_infer": "one_goat_due"
+      },
+      "legacy_case_ids": [
+        "TC88"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT36",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Batas tabel ternak belum sah ditahan",
+      "given": {
+        "species": "CATTLE",
+        "count": 120,
+        "all_other_facts": "complete"
+      },
+      "expected": {
+        "readiness": "REVIEW_REQUIRED",
+        "reason_codes": [
+          "UNRESOLVED_LIVESTOCK_BAND"
+        ],
+        "calculations": []
+      },
+      "legacy_case_ids": [
+        "TC34",
+        "TC95"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT37",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Biaya perikanan material",
+      "given": {
+        "value": "100000000",
+        "costs": "30000000",
+        "gold_fixture": "1000000/g"
+      },
+      "expected": {
+        "readiness": "REVIEW_REQUIRED",
+        "no_gross_net_silent_choice": true
+      },
+      "legacy_case_ids": [
+        "TC97"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT38",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Hak tambang tidak jelas",
+      "given": {
+        "value": "100000000",
+        "rights_status": "UNKNOWN"
+      },
+      "expected": {
+        "decision_status": "UNDETERMINED",
+        "no_due_amount": true
+      },
+      "legacy_case_ids": [
+        "TC99"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT39",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "title": "Industri campuran perlu segmen",
+      "given": {
+        "activity": "MIXED",
+        "combined_statement_only": true
+      },
+      "expected": {
+        "reason_codes": [
+          "SEGMENT_ALLOCATION_MISSING"
+        ],
+        "no_single_threshold": true
+      },
+      "legacy_case_ids": [
+        "TC101"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT40",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Satu bulan rendah bukan keputusan tahunan",
+      "given": {
+        "income_period": "annual incomplete",
+        "one_month": "5000000"
+      },
+      "expected": {
+        "input_status": "INCOMPLETE",
+        "annual_decision_status": "UNDETERMINED"
+      },
+      "legacy_case_ids": [
+        "TC104"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT41",
+      "tasks": [
+        "T3"
+      ],
+      "title": "Kalender solar tidak otomatis2.57persen",
+      "given": {
+        "digital_income": true,
+        "calendar": "GREGORIAN",
+        "difficulty_evidence": null
+      },
+      "expected": {
+        "no_automatic_rate": "0.0257",
+        "reason_codes": [
+          "SPECIAL_POLICY_CONDITION_MISSING"
+        ]
+      },
+      "legacy_case_ids": [
+        "TC105"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT42",
+      "tasks": [
+        "T1",
+        "T2"
+      ],
+      "title": "Benda diduga cagar budaya memicu referral",
+      "given": {
+        "heritage_suspected": "TRUE"
+      },
+      "expected": {
+        "classification": "heritage_suspect",
+        "readiness": "REVIEW_REQUIRED",
+        "calculations": [],
+        "referral_reason_present": true
+      },
+      "legacy_case_ids": [
+        "TC108"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT43",
+      "tasks": [
+        "T1"
+      ],
+      "title": "Dompet bukan rikaz otomatis",
+      "given": {
+        "context": "MODERN_LOST_ITEM"
+      },
+      "expected": {
+        "classification": "luqatah_candidate",
+        "no_rikaz_20percent": true
+      },
+      "legacy_case_ids": [
+        "TC109"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT44",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Income dan stok tabungan terhubung bukan otomatis bebas",
+      "given": {
+        "link": "FROM_INCOME",
+        "income_period": "period1",
+        "stock_period": "period2"
+      },
+      "expected": {
+        "distinct_assessments": true,
+        "overlap_warning": true,
+        "no_automatic_offset": true
+      },
+      "legacy_case_ids": [
+        "TC111"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT45",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Delta beda unit dilarang",
+      "given": {
+        "baseline_unit": "KG_FOOD",
+        "alternative_unit": "IDR",
+        "conversion": null
+      },
+      "expected": {
+        "comparable": false,
+        "delta": null,
+        "reason_codes": [
+          "INCOMPARABLE_UNITS"
+        ]
+      },
+      "legacy_case_ids": [
+        "TC55"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT46",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Perubahan kategori membuang inferensi lama",
+      "given": {
+        "baseline_purpose": "SAVING",
+        "alternative_purpose": "RESALE"
+      },
+      "expected": {
+        "new_graph_and_context": true,
+        "no_old_obligation_copy": true
+      },
+      "legacy_case_ids": [
+        "TC113"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT47",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Simulasi perubahan harga tidak mengubah histori nyata",
+      "given": {
+        "scenario": "new final price",
+        "historical_price_policy": "fixed baseline"
+      },
+      "expected": {
+        "scenario_kind": "PARAMETER_SENSITIVITY",
+        "history_assumption_visible": true,
+        "baseline_immutable": true
+      },
+      "legacy_case_ids": [
+        "TC112"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT48",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Every output can trace actual support",
+      "given": {
+        "result": "ENGINE_RESULT SUCCESS"
+      },
+      "expected": {
+        "every_nontrivial_conclusion_has_step": true,
+        "step_has_facts_or_prior_steps": true,
+        "applied_rule_has_locator_and_version": true,
+        "rule_potential_not_fired_not_listed_as_fired": true
+      },
+      "legacy_case_ids": [
+        "TC53"
+      ],
+      "gate": "TRACE_AUDIT",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT49",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Engine failure berbeda dari no obligation",
+      "given": {
+        "engine": "timeout"
+      },
+      "expected": {
+        "execution_status": "FAILED",
+        "no_religious_decision_fabricated": true,
+        "http_status": 503
+      },
+      "legacy_case_ids": [],
+      "gate": "FAILURE_RECOVERY",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT50",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Rule/policy update tidak mengubah hasil lama",
+      "given": {
+        "new_ruleset": "published after saved run"
+      },
+      "expected": {
+        "old_run_reproducible": true,
+        "new_run_has_new_version": true
+      },
+      "legacy_case_ids": [],
+      "gate": "VERSIONING",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT51",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "POST retry idempotent",
+      "given": {
+        "same_idempotency_key": "same request hash"
+      },
+      "expected": {
+        "same_run_id": true,
+        "single_run_creation": true
+      },
+      "legacy_case_ids": [],
+      "gate": "API",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT52",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Stale case revision rejected",
+      "given": {
+        "If-Match": "old ETag"
+      },
+      "expected": {
+        "http_status": 412,
+        "no_overwrite": true
+      },
+      "legacy_case_ids": [],
+      "gate": "API",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT53",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Public API cannot accept inferred status",
+      "given": {
+        "extra_field": "haulSatisfied:true"
+      },
+      "expected": {
+        "http_status": 422,
+        "no_engine_run": true
+      },
+      "legacy_case_ids": [],
+      "gate": "SCHEMA_AND_API",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT54",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Public API cannot activate arbitrary parameter",
+      "given": {
+        "dataset_id": "unpublished or belongs other mode"
+      },
+      "expected": {
+        "reason_codes": [
+          "PARAMETER_DATASET_NOT_ALLOWED"
+        ],
+        "no_activation": true
+      },
+      "legacy_case_ids": [],
+      "gate": "AUTHORIZATION",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT55",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Satu scope unresolved tidak menghapus scope valid",
+      "given": {
+        "scopes": [
+          "valid harvest",
+          "uncertain security"
+        ]
+      },
+      "expected": {
+        "harvest_result_present": true,
+        "security_unresolved": true,
+        "portfolio_total_final_absent": true,
+        "known_subtotal_labeled": true
+      },
+      "legacy_case_ids": [],
+      "gate": "PARTIAL_RESULTS",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT56",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "No cross-user evidence leaks",
+      "given": {
+        "request_case": "belongs to other user/session"
+      },
+      "expected": {
+        "http_status": 404,
+        "no_facts_or_trace_returned": true
+      },
+      "legacy_case_ids": [],
+      "gate": "AUTHORIZATION",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT57",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Unknown reference ID not silently fabricated",
+      "given": {
+        "source_id": "does-not-exist"
+      },
+      "expected": {
+        "reason_codes": [
+          "UNRESOLVED_REFERENCE"
+        ],
+        "release_gate_failed": true
+      },
+      "legacy_case_ids": [],
+      "gate": "TRACE_AUDIT",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT58",
+      "tasks": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "title": "Public result cannot cite fixture as verified primary",
+      "given": {
+        "parameter": "synthetic",
+        "mode": "public release"
+      },
+      "expected": {
+        "release_gate_failed": true,
+        "reason_codes": [
+          "SYNTHETIC_DATA_IN_PUBLIC_RUN"
+        ]
+      },
+      "legacy_case_ids": [],
+      "gate": "RELEASE",
+      "oracle_basis": "ENGINEERING_REQUIREMENT",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT59",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Minimum interval membuktikan kontinuitas",
+      "given": {
+        "complete_interval_minimum": "90000000",
+        "same_interval_max_threshold": "85000000",
+        "period": "one versioned Hijri year",
+        "scope": "same complete member set"
+      },
+      "expected": {
+        "continuity": "SATISFIED",
+        "haul_evaluation": "performed with versioned calendar",
+        "no_request_all_daily_balances": true
+      },
+      "legacy_case_ids": [
+        "TC68"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT_OR_EXPLICIT_POLICY_APPLICABILITY",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT60",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Minimum lebih rendah dari maksimum tidak membuktikan pelanggaran simultan",
+      "given": {
+        "min_balance": "90000000",
+        "max_threshold": "95000000",
+        "timestamps_not_aligned": true
+      },
+      "expected": {
+        "continuity": "UNKNOWN",
+        "no_reset_inferred": true,
+        "request": "aligned detailed history"
+      },
+      "legacy_case_ids": [
+        "TC69"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT_OR_EXPLICIT_POLICY_APPLICABILITY",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT61",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Celak interval histori",
+      "given": {
+        "intervals": [
+          "day1-day10",
+          "day12-day20"
+        ]
+      },
+      "expected": {
+        "input_status": "INCOMPLETE",
+        "reason_codes": [
+          "HISTORY_COVERAGE_GAP"
+        ]
+      },
+      "legacy_case_ids": [
+        "TC70"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT_OR_EXPLICIT_POLICY_APPLICABILITY",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT62",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "SK15/2026 belum berlaku pada asesmen Januari",
+      "given": {
+        "assessment_at": "2026-01-10",
+        "source": "SKBAZNAS15/2026",
+        "effective_from": "2026-02-21"
+      },
+      "expected": {
+        "reason_codes": [
+          "PARAMETER_NOT_YET_EFFECTIVE"
+        ],
+        "no_automatic_2026_title_match": true
+      },
+      "legacy_case_ids": [
+        "TC58"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT_OR_EXPLICIT_POLICY_APPLICABILITY",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT63",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Periode tahunan melewati perubahan kebijakan",
+      "given": {
+        "period": "2026-01-01/2026-12-31",
+        "source_effective_from": "2026-02-21",
+        "period_applicability": "unknown"
+      },
+      "expected": {
+        "readiness": "REVIEW_REQUIRED",
+        "reason_codes": [
+          "CROSS_VERSION_PERIOD_APPLICABILITY_UNRESOLVED"
+        ],
+        "no_proration_or_retroactive_assumption": true
+      },
+      "legacy_case_ids": [
+        "TC102"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT_OR_EXPLICIT_POLICY_APPLICABILITY",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT64",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Nisab jelas gagal tidak perlu haul tak relevan",
+      "given": {
+        "complete_gold_group": "10g",
+        "threshold": "85g",
+        "ownership_purpose": "clear",
+        "history": "UNKNOWN"
+      },
+      "expected": {
+        "decision_status": "NOT_ESTABLISHED",
+        "reason_codes": [
+          "NISAB_NOT_MET"
+        ],
+        "no_required_haul_for_this_negative_proof": true
+      },
+      "legacy_case_ids": [
+        "TC09"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT_OR_EXPLICIT_POLICY_APPLICABILITY",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT65",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Ownership fraction tidak boleh lebih1",
+      "given": {
+        "share_fraction": "1.2"
+      },
+      "expected": {
+        "input_status": "INVALID",
+        "reason_codes": [
+          "FRACTION_OUT_OF_RANGE"
+        ]
+      },
+      "legacy_case_ids": [
+        "TC114"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT_OR_EXPLICIT_POLICY_APPLICABILITY",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT66",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Basis sudah porsi pemilik tidak dikalikan lagi",
+      "given": {
+        "reported_quantity": "653",
+        "quantity_scope": "OWNED_SHARE",
+        "share_fraction": "0.5"
+      },
+      "expected": {
+        "assessed_basis": "653",
+        "forbidden_basis": "326.5"
+      },
+      "legacy_case_ids": [
+        "TC84"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT_OR_EXPLICIT_POLICY_APPLICABILITY",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT67",
+      "tasks": [
+        "T4"
+      ],
+      "title": "Satu panen dipecah beberapa baris",
+      "given": {
+        "records": [
+          {
+            "harvest_id": "h1a",
+            "harvest_group_event_id": "eventH1",
+            "season_id": "season1",
+            "quantity": "400"
+          },
+          {
+            "harvest_id": "h1b",
+            "harvest_group_event_id": "eventH1",
+            "season_id": "season1",
+            "quantity": "300"
+          }
+        ],
+        "same_owner_commodity_unit_and_event_evidenced": true
+      },
+      "expected": {
+        "reconstructed_event_quantity": "700",
+        "no_artificial_below_nisab_per_row": true,
+        "same_season_alone_not_grouping_basis": true
+      },
+      "legacy_case_ids": [
+        "TC87"
+      ],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT for event identity / PMA1 financial-cycle definition",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT68",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Siklus operasi relevan diminta sebelum klasifikasi neraca",
+      "given": {
+        "statement": "cycle affects debt current classification",
+        "normal_operating_cycle_end": null
+      },
+      "expected": {
+        "additional_question": "normal_operating_cycle_end",
+        "no_assumed_one_year_or_longer_cycle": true
+      },
+      "legacy_case_ids": [],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT for event identity / PMA1 financial-cycle definition",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT69",
+      "tasks": [
+        "T2"
+      ],
+      "title": "Deklarasi kelengkapan mempunyai anggota yang jelas",
+      "given": {
+        "member_entity_ids": [
+          "assetA",
+          "assetMissing"
+        ],
+        "assetMissing_not_in_case": true
+      },
+      "expected": {
+        "reference_validation": "INVALID",
+        "cannot_claim_complete_group": true
+      },
+      "legacy_case_ids": [],
+      "gate": "END_TO_END",
+      "oracle_basis": "ENGINEERING_REQUIREMENT for event identity / PMA1 financial-cycle definition",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT70",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif P30 tertahan tidak mematikan hasil massa atau menjadi nominal final",
+      "given": {
+        "fitrah_persons": "eligiblepersons/cutoff andphysicalsurplus proven independently of P30",
+        "mass_parameters": [
+          "P28",
+          "P29"
+        ],
+        "cash_parameter": "P30",
+        "cash_activation_state": "CONDITIONAL_REVIEW",
+        "original_effective_date": null
+      },
+      "expected": {
+        "mass_result": "may be finalized if all its own facts/parameters satisfy gates",
+        "money_result_kind": "CONDITIONAL_ESTIMATE_ONLY_IF_EXPLICIT_ASSUMPTIONS",
+        "money_final_due": null,
+        "exclude_money_estimate_from_complete_totals": true,
+        "no_assumed_nationwide_tariff": true,
+        "decision_status": "ESTABLISHED",
+        "cash_branch_readiness": "REVIEW_REQUIRED",
+        "cash_issue_blocks_tasks": [
+          "T3"
+        ]
+      },
+      "legacy_case_ids": [
+        "TC03",
+        "TC59"
+      ],
+      "gate": "PARAMETER_SCOPE_AND_PARTIAL_OUTPUT",
+      "oracle_basis": "Current authoritativeparameter_registry P30activationstate and product separation of known/conditional results",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "test_id": "AT71",
+      "tasks": [
+        "T2",
+        "T3"
+      ],
+      "title": "Tarif hilang dapat menghalangi T2 jika diperlukan untuk bukti surplus",
+      "given": {
+        "fitrah_people": "known",
+        "surplus": "money resources minusneeds known but adequacy requires unavailable conversion",
+        "parameter": "P30held",
+        "independent_physical_surplus_proof": false
+      },
+      "expected": {
+        "decision_status": "UNDETERMINED",
+        "readiness": "REVIEW_REQUIRED",
+        "issue_blocks_tasks": [
+          "T2",
+          "T3"
+        ],
+        "no_final_calculation": true,
+        "no_false_established_from_AT70_rule": true
+      },
+      "legacy_case_ids": [
+        "TC61"
+      ],
+      "gate": "TASK_LOCAL_BLOCKERS",
+      "oracle_basis": "Criteria dependency and amount-only blocker distinction; no newfiqh decision",
+      "execution_status": "NOT_RUN"
+    }
+  ],
+  "legacy_all_cases": "legacy_test_migration.json",
+  "invariants": "semantic_invariants.json"
+}

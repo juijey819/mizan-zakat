@@ -1,0 +1,9 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.3",
+  "pellet_plugin": "2.2.0",
+  "owlapi": "4.2.8",
+  "java": "openjdk version \"1.8.0_514\"\nOpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)\nOpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)\n",
+  "tzdata": "2026.6",
+  "node": "v24.18.0"
+}

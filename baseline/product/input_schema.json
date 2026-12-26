@@ -1,0 +1,2725 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zakat-kbr:schema:case:1.0",
+  "title": "Zakat KBR raw facts input v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+    },
+    "case_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assessment_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timezone": {
+          "enum": [
+            "Asia/Jakarta",
+            "Asia/Makassar",
+            "Asia/Jayapura"
+          ]
+        },
+        "jurisdiction_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "institution_scope_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested_profile_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "parameter_dataset_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "mode": {
+          "enum": [
+            "ACADEMIC",
+            "SIMULATION"
+          ]
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "income_period_applicability": {
+          "anyOf": [
+            {
+              "enum": [
+                "SK15_FROM_2026_02_21",
+                "SK13_2025_HISTORICAL",
+                "UNKNOWN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "historical_price_assumption": {
+          "anyOf": [
+            {
+              "enum": [
+                "FIXED_BASELINE",
+                "HISTORICAL_ASSUMED",
+                "SENSITIVITY_FINAL_ONLY"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "assessment_at",
+        "timezone",
+        "jurisdiction_id",
+        "institution_scope_id",
+        "requested_profile_id",
+        "parameter_dataset_id",
+        "period",
+        "mode",
+        "synthetic"
+      ]
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/subject"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "fitrah_requests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fitrah"
+      }
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statement"
+      }
+    },
+    "harvests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/harvest"
+      }
+    },
+    "herds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/herd"
+      }
+    },
+    "fisheries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fishery"
+      }
+    },
+    "mining_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mining"
+      }
+    },
+    "businesses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/business"
+      }
+    },
+    "income_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/income_event"
+      }
+    },
+    "income_contexts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/income_context"
+      }
+    },
+    "found_objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/found_object"
+      }
+    },
+    "event_links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event_link"
+      }
+    },
+    "personal_debts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subject_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          },
+          "debts": {
+            "$ref": "#/$defs/debt_set"
+          }
+        },
+        "required": [
+          "subject_id",
+          "debts"
+        ]
+      }
+    },
+    "completeness_declarations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/completeness_declaration"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "fact_provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fact_provenance"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "case_revision",
+    "context",
+    "subjects"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "description": "Desimal nonnegatif dalam representasi string kanonis, tanpa pemisah ribuan, exponent, NaN, atau Infinity. Backend Decimal; null berarti belum diketahui."
+    },
+    "signed_decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "truth": {
+      "enum": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN"
+      ]
+    },
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency": {
+          "const": "IDR"
+        }
+      },
+      "required": [
+        "value",
+        "currency"
+      ]
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "IDR",
+            "G_GOLD",
+            "G_SILVER",
+            "KG_PADDY",
+            "KG_FOOD",
+            "L_FOOD",
+            "HEAD",
+            "SHARE",
+            "RATIO",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ]
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "calendar": {
+          "enum": [
+            "GREGORIAN",
+            "HIJRI",
+            "UNKNOWN"
+          ]
+        },
+        "calendar_dataset_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_declared": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "calendar",
+        "coverage_declared"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "kind": {
+          "enum": [
+            "SELF_REPORT",
+            "DOCUMENT_REFERENCE",
+            "OFFICIAL_REGISTRY",
+            "TEST_FIXTURE"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "passage_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "document_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issuer": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "evidence_id",
+        "kind",
+        "description"
+      ]
+    },
+    "fact_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fact_pointer": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "reported_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "reported_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "fact_pointer",
+        "evidence_ids",
+        "reported_by",
+        "reported_at"
+      ]
+    },
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "relationship": {
+          "enum": [
+            "OWN",
+            "JOINT",
+            "CUSTODY",
+            "BORROWED",
+            "UNKNOWN"
+          ]
+        },
+        "share_fraction": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+              "description": "Desimal nonnegatif dalam representasi string kanonis, tanpa pemisah ribuan, exponent, NaN, atau Infinity. Backend Decimal; null berarti belum diketahui."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disputed": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "control_restricted": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "subject_id",
+        "relationship",
+        "share_fraction",
+        "disputed",
+        "control_restricted"
+      ],
+      "description": "Decimal ratio values must also satisfy 0..1 using Decimal in semantic validation; JSONSchema lexical type alone does not enforce numeric range of strings."
+    },
+    "ownership_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "event_kind": {
+          "enum": [
+            "ACQUIRED",
+            "DISPOSED",
+            "PARTIAL_TRANSFER",
+            "PLEDGED",
+            "REDEEMED"
+          ]
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "counterparty_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "event_id",
+        "at",
+        "event_kind",
+        "evidence_ids"
+      ]
+    },
+    "balance_observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "quantity": {
+          "$ref": "#/$defs/quantity"
+        },
+        "price_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "observation_id",
+        "at",
+        "quantity",
+        "price_record_ids",
+        "evidence_ids"
+      ]
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "granularity": {
+          "enum": [
+            "EVERY_CHANGE",
+            "DAILY",
+            "MONTHLY",
+            "SNAPSHOT_ONLY",
+            "UNKNOWN"
+          ]
+        },
+        "coverage_declared": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "UNKNOWN"
+          ]
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/balance_observation"
+          }
+        },
+        "ownership_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ownership_event"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "interval_minima": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interval_minimum_evidence"
+          }
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "granularity",
+        "coverage_declared",
+        "observations",
+        "ownership_events",
+        "evidence_ids"
+      ],
+      "description": "Sufficient temporal evidence may use complete event history or complete minimum-balance intervals with authenticated maximum applicable threshold over exactly the same interval. minBalance>=maxThreshold proves continuity only if coverage and identities are complete; failure of inequality does not prove actual breach. Input never supplies haul_met."
+    },
+    "source_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "activity_description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "declared_lawfulness": {
+          "enum": [
+            "LAWFUL",
+            "UNLAWFUL",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "activity_description",
+        "declared_lawfulness",
+        "evidence_ids"
+      ]
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cost_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "amount": {
+          "$ref": "#/$defs/money"
+        },
+        "incurred_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "included_in_reported_value": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "cost_id",
+        "description",
+        "amount",
+        "included_in_reported_value",
+        "evidence_ids"
+      ]
+    },
+    "debt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "debt_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "kind": {
+          "enum": [
+            "PERSONAL",
+            "BUSINESS_CURRENT",
+            "BUSINESS_LONG_TERM",
+            "UNKNOWN"
+          ]
+        },
+        "amount": {
+          "$ref": "#/$defs/money"
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "debt_id",
+        "kind",
+        "amount",
+        "due_at",
+        "evidence_ids"
+      ]
+    },
+    "cost_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "declaration": {
+          "enum": [
+            "NONE",
+            "LISTED",
+            "UNKNOWN"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cost"
+          }
+        }
+      },
+      "required": [
+        "declaration",
+        "items"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "declaration": {
+                "const": "NONE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "debt_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "declaration": {
+          "enum": [
+            "NONE",
+            "LISTED",
+            "UNKNOWN"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/debt"
+          }
+        }
+      },
+      "required": [
+        "declaration",
+        "items"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "declaration": {
+                "const": "NONE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "valuation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/money"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "price_record_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis_description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "amount",
+        "at",
+        "price_record_id",
+        "basis_description",
+        "evidence_ids"
+      ]
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "subject_type": {
+          "enum": [
+            "PERSON",
+            "BUSINESS"
+          ]
+        },
+        "muslim_status": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "business_muslim_ownership_fraction": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+              "description": "Desimal nonnegatif dalam representasi string kanonis, tanpa pemisah ribuan, exponent, NaN, atau Infinity. Backend Decimal; null berarti belum diketahui."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "age_role": {
+          "enum": [
+            "ADULT",
+            "MINOR",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "guardian_subject_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "subject_id",
+        "subject_type",
+        "muslim_status",
+        "age_role",
+        "guardian_subject_id",
+        "evidence_ids"
+      ],
+      "description": "muslim_status is reported for selected assessment context date, not inferred from app account or current login religion. If time of change matters, use evidence and context-specific case."
+    },
+    "pledge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "NONE",
+            "PLEDGED",
+            "UNKNOWN"
+          ]
+        },
+        "sharia_contract_declared": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "holder_subject_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ownership_retained": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "state",
+        "sharia_contract_declared",
+        "holder_subject_id",
+        "ownership_retained",
+        "evidence_ids"
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "snapshot_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "snapshot_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kind": {
+          "enum": [
+            "GOLD",
+            "SILVER",
+            "OTHER_PRECIOUS_METAL",
+            "CASH",
+            "BANK_BALANCE",
+            "DEPOSIT",
+            "EWALLET",
+            "SHARE",
+            "SUKUK",
+            "MUTUAL_FUND",
+            "INVENTORY",
+            "RECEIVABLE",
+            "FIXED_ASSET",
+            "OTHER",
+            "UNKNOWN"
+          ]
+        },
+        "purpose": {
+          "enum": [
+            "SAVING",
+            "DAILY_USE",
+            "RESALE",
+            "LONG_TERM_INVESTMENT",
+            "OPERATIONS",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "source_facts": {
+          "$ref": "#/$defs/source_facts"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/valuation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "$ref": "#/$defs/history"
+        },
+        "pledge": {
+          "$ref": "#/$defs/pledge"
+        },
+        "metal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/metal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "security": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/security"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "custody_amount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "NEW_EXTERNAL",
+                "FROM_INCOME",
+                "INTERNAL_TRANSFER",
+                "LOAN",
+                "GIFT",
+                "INHERITANCE",
+                "OTHER",
+                "UNKNOWN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asset_label": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "asset_id",
+        "snapshot_id",
+        "snapshot_at",
+        "kind",
+        "purpose",
+        "owner",
+        "source_facts",
+        "quantity",
+        "valuation",
+        "history",
+        "pledge",
+        "evidence_ids"
+      ]
+    },
+    "metal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purity_fraction": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+              "description": "Desimal nonnegatif dalam representasi string kanonis, tanpa pemisah ribuan, exponent, NaN, atau Infinity. Backend Decimal; null berarti belum diketahui."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "use_pattern": {
+          "enum": [
+            "STORED",
+            "REGULAR_USE",
+            "RESALE",
+            "UNKNOWN"
+          ]
+        },
+        "certificate_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "purity_fraction",
+        "use_pattern",
+        "certificate_evidence_ids"
+      ],
+      "description": "Decimal ratio values must also satisfy 0..1 using Decimal in semantic validation; JSONSchema lexical type alone does not enforce numeric range of strings."
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instrument_kind": {
+          "enum": [
+            "SHARE",
+            "SUKUK",
+            "MUTUAL_FUND",
+            "OTHER"
+          ]
+        },
+        "holding_intent": {
+          "enum": [
+            "TRADING",
+            "LONG_TERM",
+            "UNKNOWN"
+          ]
+        },
+        "issuer_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issuer_sector": {
+          "enum": [
+            "TRADE",
+            "AGRICULTURE",
+            "INDUSTRY",
+            "SERVICES",
+            "EXTRACTIVE",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "sharia_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "share_quantity": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "market_price_record_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "net_profit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/signed_money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "profit_definition": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issuer_coverage": {
+          "$ref": "#/$defs/issuer_coverage"
+        }
+      },
+      "required": [
+        "instrument_kind",
+        "holding_intent",
+        "issuer_id",
+        "issuer_sector",
+        "sharia_evidence_ids",
+        "issuer_coverage"
+      ]
+    },
+    "issuer_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "declared": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "subject_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "period": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/period"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope_description": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "declared",
+        "subject_id",
+        "asset_id",
+        "period",
+        "scope_description",
+        "evidence_ids"
+      ]
+    },
+    "fitrah_person": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "person_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "muslim_status": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "birth_event": {
+          "enum": [
+            "BEFORE_RAMADAN",
+            "DURING_RAMADAN",
+            "AFTER_RAMADAN",
+            "UNKNOWN"
+          ]
+        },
+        "birth_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "death_event": {
+          "enum": [
+            "NONE",
+            "BEFORE_CUTOFF",
+            "AFTER_CUTOFF",
+            "UNKNOWN"
+          ]
+        },
+        "death_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supporter_subject_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "financial_independence": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "relationship_to_supporter": {
+          "enum": [
+            "SELF",
+            "SPOUSE",
+            "CHILD",
+            "PARENT",
+            "OTHER",
+            "UNKNOWN"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "person_id",
+        "muslim_status",
+        "birth_event",
+        "birth_at",
+        "death_event",
+        "death_at",
+        "supporter_subject_id",
+        "financial_independence",
+        "relationship_to_supporter",
+        "evidence_ids"
+      ],
+      "description": "muslim_status refers to relevant local fitrah cutoff. Current status alone cannot establish a historical or prospective cutoff fact."
+    },
+    "fitrah": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fitrah_request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "payer_subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "persons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fitrah_person"
+          }
+        },
+        "available_resources": {
+          "$ref": "#/$defs/money"
+        },
+        "essential_needs": {
+          "$ref": "#/$defs/money"
+        },
+        "needs_description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "requested_unit": {
+          "enum": [
+            "KG_FOOD",
+            "L_FOOD",
+            "IDR"
+          ]
+        },
+        "food_kind": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "local_food_price_record_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local_cutoff_record_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local_tariff_record_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "fitrah_request_id",
+        "payer_subject_id",
+        "persons",
+        "available_resources",
+        "essential_needs",
+        "needs_description",
+        "requested_unit",
+        "food_kind",
+        "local_cutoff_record_id",
+        "local_food_price_record_id",
+        "local_tariff_record_id"
+      ]
+    },
+    "receivable": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "value": {
+          "$ref": "#/$defs/money"
+        },
+        "collectability": {
+          "enum": [
+            "COLLECTABLE",
+            "DISPUTED",
+            "UNCERTAIN"
+          ]
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "asset_id",
+        "value",
+        "collectability",
+        "due_at"
+      ]
+    },
+    "statement_component": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "CASH",
+            "INVENTORY",
+            "RECEIVABLE",
+            "OTHER_CURRENT",
+            "FIXED_OPERATIONAL",
+            "FIXED_FOR_SALE"
+          ]
+        },
+        "amount": {
+          "$ref": "#/$defs/money"
+        },
+        "valuation_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "collectability": {
+          "enum": [
+            "COLLECTABLE",
+            "DISPUTED",
+            "UNCERTAIN",
+            "NOT_APPLICABLE"
+          ]
+        }
+      },
+      "required": [
+        "component_id",
+        "asset_id",
+        "kind",
+        "amount",
+        "valuation_at",
+        "collectability"
+      ]
+    },
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "statement_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mode": {
+          "enum": [
+            "TOTAL",
+            "COMPONENTS"
+          ]
+        },
+        "current_asset_total": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/statement_component"
+          }
+        },
+        "current_liabilities": {
+          "$ref": "#/$defs/debt_set"
+        },
+        "net_profit_before_tax": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/signed_money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "net_profit_definition": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "$ref": "#/$defs/history"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "normal_operating_cycle_end": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Expected normal operating-cycle end from records; requested only when current-asset/liability classification depends on cycle duration. No invented longer-cycle default."
+        }
+      },
+      "required": [
+        "statement_id",
+        "subject_id",
+        "at",
+        "mode",
+        "current_asset_total",
+        "components",
+        "current_liabilities",
+        "net_profit_before_tax",
+        "net_profit_definition",
+        "history",
+        "evidence_ids"
+      ]
+    },
+    "harvest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "harvest_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "commodity": {
+          "enum": [
+            "PADDY",
+            "RICE",
+            "COFFEE",
+            "OTHER",
+            "UNKNOWN"
+          ]
+        },
+        "commodity_description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "quantity": {
+          "$ref": "#/$defs/quantity"
+        },
+        "quantity_scope": {
+          "enum": [
+            "GROSS_YIELD",
+            "OWNED_SHARE",
+            "UNKNOWN"
+          ]
+        },
+        "moisture_basis": {
+          "enum": [
+            "KNOWN_COMPATIBLE",
+            "UNSPECIFIED"
+          ]
+        },
+        "irrigation": {
+          "enum": [
+            "NATURAL_ONLY",
+            "PAID_ONLY",
+            "MIXED",
+            "FREE_ENGINEERED",
+            "UNKNOWN"
+          ]
+        },
+        "irrigation_description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "costs": {
+          "$ref": "#/$defs/cost_set"
+        },
+        "source_facts": {
+          "$ref": "#/$defs/source_facts"
+        },
+        "conversion_record_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/history"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "harvest_group_event_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Raw identity of a single event split across records; not a user decision that different harvests must be aggregated."
+        },
+        "season_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Pseudonymous season/cycle identifier, collected only if needed to resolve event scope. Same season does not by itself authorize aggregation."
+        }
+      },
+      "required": [
+        "harvest_id",
+        "at",
+        "owner",
+        "commodity",
+        "commodity_description",
+        "quantity",
+        "quantity_scope",
+        "moisture_basis",
+        "irrigation",
+        "irrigation_description",
+        "costs",
+        "source_facts",
+        "conversion_record_id",
+        "evidence_ids"
+      ]
+    },
+    "herd": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "herd_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "species": {
+          "enum": [
+            "GOAT",
+            "SHEEP",
+            "CATTLE",
+            "BUFFALO",
+            "CAMEL",
+            "HORSE",
+            "OTHER",
+            "UNKNOWN"
+          ]
+        },
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "husbandry": {
+          "enum": [
+            "PUBLIC_GRAZING",
+            "STALL_FED",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "purpose": {
+          "enum": [
+            "BREEDING",
+            "RESALE",
+            "WORK",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "history": {
+          "$ref": "#/$defs/history"
+        },
+        "source_facts": {
+          "$ref": "#/$defs/source_facts"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "herd_id",
+        "at",
+        "owner",
+        "species",
+        "count",
+        "husbandry",
+        "purpose",
+        "history",
+        "source_facts",
+        "evidence_ids"
+      ]
+    },
+    "fishery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fishery_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "kind": {
+          "enum": [
+            "AQUACULTURE",
+            "CAPTURE",
+            "UNKNOWN"
+          ]
+        },
+        "event_scope": {
+          "enum": [
+            "SINGLE_HARVEST",
+            "CONTINUOUS",
+            "UNKNOWN"
+          ]
+        },
+        "yield_valuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/valuation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "costs": {
+          "$ref": "#/$defs/cost_set"
+        },
+        "source_facts": {
+          "$ref": "#/$defs/source_facts"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "fishery_id",
+        "at",
+        "owner",
+        "kind",
+        "event_scope",
+        "yield_valuation",
+        "costs",
+        "source_facts",
+        "evidence_ids"
+      ]
+    },
+    "mining": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mining_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "owner": {
+          "$ref": "#/$defs/owner"
+        },
+        "mineral_description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "rights_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "rights_status": {
+          "enum": [
+            "DOCUMENTED",
+            "DISPUTED",
+            "UNKNOWN"
+          ]
+        },
+        "output_valuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/valuation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "costs": {
+          "$ref": "#/$defs/cost_set"
+        },
+        "history": {
+          "$ref": "#/$defs/history"
+        },
+        "source_facts": {
+          "$ref": "#/$defs/source_facts"
+        }
+      },
+      "required": [
+        "mining_id",
+        "owner",
+        "mineral_description",
+        "rights_evidence_ids",
+        "rights_status",
+        "output_valuation",
+        "costs",
+        "history",
+        "source_facts"
+      ]
+    },
+    "business": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "business_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "activity": {
+          "enum": [
+            "TRADE",
+            "MANUFACTURING",
+            "BUSINESS_SERVICE",
+            "PERSONAL_SERVICE",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "activity_description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "segment_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+              },
+              "activity": {
+                "enum": [
+                  "TRADE",
+                  "MANUFACTURING",
+                  "BUSINESS_SERVICE",
+                  "UNKNOWN"
+                ]
+              },
+              "statement_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "segment_id",
+              "activity",
+              "statement_id"
+            ]
+          }
+        },
+        "statement_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_facts": {
+          "$ref": "#/$defs/source_facts"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "business_id",
+        "subject_id",
+        "activity",
+        "activity_description",
+        "segments",
+        "statement_id",
+        "source_facts",
+        "evidence_ids"
+      ]
+    },
+    "income_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kind": {
+          "enum": [
+            "SALARY",
+            "BONUS",
+            "THR",
+            "PROFESSIONAL_FEE",
+            "DIGITAL_INCOME",
+            "INTERNAL_TRANSFER",
+            "LOAN_PROCEED",
+            "OTHER",
+            "UNKNOWN"
+          ]
+        },
+        "amount_gross": {
+          "$ref": "#/$defs/money"
+        },
+        "source_description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "source_facts": {
+          "$ref": "#/$defs/source_facts"
+        },
+        "digital_activity_description": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "receipt_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "RECEIVED",
+                "EXPECTED",
+                "NOT_YET_RECEIVED",
+                "UNKNOWN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "previously_accounted_zakat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receipt_note": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "subject_id",
+        "received_at",
+        "kind",
+        "amount_gross",
+        "source_description",
+        "source_facts",
+        "evidence_ids"
+      ]
+    },
+    "income_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "reconciliation_purpose": {
+          "enum": [
+            "PERIOD_ASSESSMENT",
+            "WHAT_IF_ONLY"
+          ]
+        },
+        "khm_parameter_record_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calendar_difficulty_claim": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "calendar_difficulty_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "subject_id",
+        "period",
+        "reconciliation_purpose",
+        "khm_parameter_record_id",
+        "calendar_difficulty_claim",
+        "calendar_difficulty_evidence_ids"
+      ]
+    },
+    "found_object": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "found_object_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "found_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "context": {
+          "enum": [
+            "MODERN_LOST_ITEM",
+            "OLD_DEPOSIT",
+            "MINING_OUTPUT",
+            "UNKNOWN"
+          ]
+        },
+        "context_description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "heritage_suspected": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "legal_right_status": {
+          "enum": [
+            "DOCUMENTED",
+            "DISPUTED",
+            "UNKNOWN"
+          ]
+        },
+        "legal_right_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "legal_share_valuation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/valuation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "found_object_id",
+        "found_at",
+        "subject_id",
+        "context",
+        "context_description",
+        "heritage_suspected",
+        "legal_right_status",
+        "legal_right_evidence_ids",
+        "legal_share_valuation",
+        "evidence_ids"
+      ]
+    },
+    "event_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "link_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "from_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "to_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "kind": {
+          "enum": [
+            "INTERNAL_TRANSFER",
+            "FROM_INCOME",
+            "FROM_BUSINESS",
+            "SAME_ECONOMIC_ASSET",
+            "OTHER"
+          ]
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        }
+      },
+      "required": [
+        "link_id",
+        "from_id",
+        "to_id",
+        "kind",
+        "at",
+        "amount",
+        "evidence_ids"
+      ]
+    },
+    "completeness_declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scope_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "domain_hint": {
+          "enum": [
+            "FIT",
+            "MET",
+            "MON",
+            "TRD",
+            "AGR",
+            "LIV",
+            "FSH",
+            "MIN",
+            "IND",
+            "INC",
+            "RIK"
+          ]
+        },
+        "period": {
+          "$ref": "#/$defs/period"
+        },
+        "all_relevant_items_declared": {
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "SELF_REPORT",
+            "DOCUMENTED",
+            "TEST_FIXTURE"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "member_entity_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Explicit members covered by this declaration; all IDs resolve in the case. Proposed group generated by system and confirmed by reporter."
+        },
+        "scope_kind": {
+          "enum": [
+            "SINGLE_EVENT",
+            "HOMOGENEOUS_ASSET_GROUP",
+            "INCOME_PERIOD",
+            "HOUSEHOLD",
+            "BUSINESS_SEGMENT",
+            "OTHER",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "scope_id",
+        "subject_id",
+        "domain_hint",
+        "period",
+        "all_relevant_items_declared",
+        "basis",
+        "evidence_ids"
+      ]
+    },
+    "interval_minimum_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "interval_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scope_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+        },
+        "member_asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "minimum_balance": {
+          "$ref": "#/$defs/quantity"
+        },
+        "balance_coverage": {
+          "enum": [
+            "COMPLETE_INTERVAL",
+            "PARTIAL_INTERVAL",
+            "UNKNOWN"
+          ]
+        },
+        "maximum_threshold_record_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "boundary_convention": {
+          "const": "CLOSED_OPEN"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]{0,119}$"
+          }
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "interval_id",
+        "from",
+        "to",
+        "scope_id",
+        "member_asset_ids",
+        "minimum_balance",
+        "balance_coverage",
+        "maximum_threshold_record_id",
+        "boundary_convention",
+        "evidence_ids",
+        "description"
+      ]
+    },
+    "signed_money": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/signed_decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency": {
+          "const": "IDR"
+        }
+      },
+      "required": [
+        "value",
+        "currency"
+      ]
+    }
+  },
+  "description": "Schema valid does not mean religious criteria complete. Derived nisab_met, haul_met, obligation, rate and amount_due are forbidden from public input by additionalProperties:false. Engine generates them in scoped assessments. Interval temporal summaries must remain evidence, not an externally accepted haul conclusion."
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "TECH-JSONSCHEMA",
+    "title": "JSON Schema Validation Draft2020-12",
+    "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+    "locator": "6.1 type/enum,6.5 required;7 format-annotation versus format-assertion",
+    "retrieved_date": "2026-12-13",
+    "claim": "Schema validates structure; configure date/time FormatChecker explicitly. It does not verify zakat truth."
+  },
+  {
+    "id": "TECH-HTTP",
+    "title": "RFC9110 HTTP Semantics",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "locator": "If-Match §13.1.1;412 §15.5.13;422 §15.5.21",
+    "retrieved_date": "2026-12-13",
+    "claim": "ETag/If-Match used for optimistic concurrency. Application-defined Idempotency-Key contract is our design, not claimed as standard RFC9110."
+  },
+  {
+    "id": "TECH-FASTAPI",
+    "title": "FastAPI Request Body",
+    "url": "https://fastapi.tiangolo.com/tutorial/body/",
+    "locator": "Results; Automatic docs",
+    "retrieved_date": "2026-12-13",
+    "claim": "Models support body validation and schema documentation. Exact schema must be tested for parity with published JSON Schema."
+  },
+  {
+    "id": "TECH-PROV",
+    "title": "PROV-O W3C Recommendation",
+    "url": "https://www.w3.org/TR/prov-o/",
+    "locator": "Starting Point classes Entity,Activity,Agent; wasDerivedFrom,wasGeneratedBy,used",
+    "retrieved_date": "2026-12-13",
+    "claim": "Use provenance concepts to link case inputs, engine run and results. PROV graph alone does not prove rule fired."
+  }
+]

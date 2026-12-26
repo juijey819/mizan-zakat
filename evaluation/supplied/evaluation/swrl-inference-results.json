@@ -1,0 +1,878 @@
+{
+  "release": "1.3.2",
+  "environment": {
+    "gui": "Protégé 5.2.0",
+    "java": "1.8.0_40-b26",
+    "plugin": "Pellet Reasoner Plug-in 2.2.0",
+    "owlapi": "4.2.8.20170104-2310",
+    "platform": "Linux x64 / Xvfb",
+    "heap": "-Xmx1600M"
+  },
+  "sourceSha256": "cc293abafb4e0bd12d4ab59d84d1fceda55e4a35363c50eed63a1bdebc87e5e1",
+  "namespace": "https://example.org/ahaf/zakat#",
+  "gui": {
+    "main": {
+      "file": "zakat-integrated.owl",
+      "sha256": "dd4573cfd1f59d31f893419fac9cceab41a556c55c52b72ac4364fb15a72afcc",
+      "load": "PASS",
+      "consistent": true,
+      "unsatisfiableNamedClasses": [],
+      "rules": 40,
+      "reasonerMs": 25945,
+      "status": "PASS"
+    },
+    "test": {
+      "file": "zakat-integrated-test.owl",
+      "sha256": "2dc1130d6a5d3412380ee5cd301c65c3760798309c3416ea515651f4e137bbb1",
+      "load": "PASS",
+      "consistent": true,
+      "unsatisfiableNamedClasses": [],
+      "rules": 40,
+      "reasonerMs": 27833,
+      "status": "PASS"
+    }
+  },
+  "agriculture": [
+    {
+      "id": "SW_R035",
+      "subject": "CASE_AGR_RAINFED_001",
+      "property": "applicableRate",
+      "expected": [
+        "P10"
+      ],
+      "actual": [
+        "P10"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "guiActual": [
+        "P10"
+      ],
+      "isolation": "PASS",
+      "method": "rainFed",
+      "screenshot": "proof/CASE_AGR_RAINFED_001.png"
+    },
+    {
+      "id": "SW_R036",
+      "subject": "CASE_AGR_COSTIRRIGATION_001",
+      "property": "applicableRate",
+      "expected": [
+        "P11"
+      ],
+      "actual": [
+        "P11"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "guiActual": [
+        "P11"
+      ],
+      "isolation": "PASS",
+      "method": "costIrrigation",
+      "screenshot": "proof/CASE_AGR_COSTIRRIGATION_001.png"
+    },
+    {
+      "id": "NEG",
+      "subject": "CASE_AGR_UNKNOWN_001",
+      "property": "applicableRate",
+      "expected": [],
+      "actual": [],
+      "asserted": [],
+      "status": "PASS",
+      "guiActual": [],
+      "isolation": "PASS",
+      "method": null,
+      "screenshot": "proof/CASE_AGR_UNKNOWN_001.png"
+    }
+  ],
+  "positiveProbeResults": [
+    {
+      "id": "SW_CRITERION_FAIL",
+      "subject": "PROBE_SW_CRITERION_FAIL_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "notMet"
+      ],
+      "actual": [
+        "notMet"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-8bf36bddbb",
+        "S37-8bf36bddbb"
+      ]
+    },
+    {
+      "id": "SW_CRITERION_MET",
+      "subject": "PROBE_SW_CRITERION_MET_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "met"
+      ],
+      "actual": [
+        "met"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S01-bd3f1b23f8",
+        "S02-21d393d887",
+        "S02-bd3f1b23f8",
+        "S37-21d393d887"
+      ]
+    },
+    {
+      "id": "SW_CRITERION_NA",
+      "subject": "PROBE_SW_CRITERION_NA_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "notRequired"
+      ],
+      "actual": [
+        "notRequired"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-d1599ee738",
+        "S37-d1599ee738"
+      ]
+    },
+    {
+      "id": "SW_FIT_CLASS",
+      "subject": "PROBE_SW_FIT_CLASS_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "fitrah"
+      ],
+      "actual": [
+        "fitrah"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-2e15ff30cb",
+        "S21-2e15ff30cb"
+      ]
+    },
+    {
+      "id": "SW_MET_JEWELRY",
+      "subject": "PROBE_SW_MET_JEWELRY_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "gold"
+      ],
+      "actual": [
+        "gold"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-f5aaf4c159",
+        "S08-f5aaf4c159",
+        "S16-f5aaf4c159"
+      ]
+    },
+    {
+      "id": "SW_MIN_CANDIDATE",
+      "subject": "PROBE_SW_MIN_CANDIDATE_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "mining"
+      ],
+      "actual": [
+        "mining"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-451ff15c6e"
+      ]
+    },
+    {
+      "id": "SW_R002_LAWFUL",
+      "subject": "PROBE_SW_R002_LAWFUL_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "met"
+      ],
+      "actual": [
+        "met"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [
+        "greaterThan"
+      ],
+      "passages": [
+        "S02-21d393d887",
+        "S37-21d393d887"
+      ]
+    },
+    {
+      "id": "SW_R002_OWNERSHIP",
+      "subject": "PROBE_SW_R002_OWNERSHIP_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "met"
+      ],
+      "actual": [
+        "met"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [
+        "greaterThan"
+      ],
+      "passages": [
+        "S02-21d393d887",
+        "S37-21d393d887"
+      ]
+    },
+    {
+      "id": "SW_R004",
+      "subject": "PROBE_SW_R004_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "met"
+      ],
+      "actual": [
+        "met"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [
+        "greaterThanOrEqual"
+      ],
+      "passages": [
+        "S02-859f14a32a"
+      ]
+    },
+    {
+      "id": "SW_R005",
+      "subject": "PROBE_SW_R005_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "notMet"
+      ],
+      "actual": [
+        "notMet"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [
+        "lessThan"
+      ],
+      "passages": [
+        "S02-859f14a32a"
+      ]
+    },
+    {
+      "id": "SW_R006",
+      "subject": "PROBE_SW_R006_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "met"
+      ],
+      "actual": [
+        "met"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-8e5cfb5be6",
+        "S47-8e5cfb5be6",
+        "S48-8e5cfb5be6",
+        "S62-8e5cfb5be6"
+      ]
+    },
+    {
+      "id": "SW_R007",
+      "subject": "PROBE_SW_R007_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "notMet"
+      ],
+      "actual": [
+        "notMet"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-91f1b31903"
+      ]
+    },
+    {
+      "id": "SW_R008",
+      "subject": "PROBE_SW_R008_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "notRequired"
+      ],
+      "actual": [
+        "notRequired"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-d1599ee738",
+        "S37-d1599ee738"
+      ]
+    },
+    {
+      "id": "SW_R009_SET_1",
+      "subject": "PROBE_SW_R009_SET_1_var_a",
+      "property": "decisionStatus",
+      "expected": [
+        "decisionEstablished"
+      ],
+      "actual": [
+        "decisionEstablished"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df"
+      ]
+    },
+    {
+      "id": "SW_R009_SET_2",
+      "subject": "PROBE_SW_R009_SET_2_var_a",
+      "property": "decisionStatus",
+      "expected": [
+        "decisionEstablished"
+      ],
+      "actual": [
+        "decisionEstablished"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df"
+      ]
+    },
+    {
+      "id": "SW_R009_SET_3",
+      "subject": "PROBE_SW_R009_SET_3_var_a",
+      "property": "decisionStatus",
+      "expected": [
+        "decisionEstablished"
+      ],
+      "actual": [
+        "decisionEstablished"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df"
+      ]
+    },
+    {
+      "id": "SW_R009_SET_4",
+      "subject": "PROBE_SW_R009_SET_4_var_a",
+      "property": "decisionStatus",
+      "expected": [
+        "decisionEstablished"
+      ],
+      "actual": [
+        "decisionEstablished"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S01-82a08b48df",
+        "S02-82a08b48df",
+        "S02-ddecbddff0",
+        "S07-ddecbddff0",
+        "S28-82a08b48df",
+        "S31-82a08b48df",
+        "S32-82a08b48df",
+        "S37-82a08b48df",
+        "S40-ddecbddff0",
+        "S49-ddecbddff0",
+        "S50-ddecbddff0"
+      ]
+    },
+    {
+      "id": "SW_R010_REQUIRED_FAILURE",
+      "subject": "PROBE_SW_R010_REQUIRED_FAILURE_var_a",
+      "property": "decisionStatus",
+      "expected": [
+        "decisionNotEstablished"
+      ],
+      "actual": [
+        "decisionNotEstablished"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-8bf36bddbb",
+        "S37-8bf36bddbb"
+      ]
+    },
+    {
+      "id": "SW_R017",
+      "subject": "PROBE_SW_R017_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "gold"
+      ],
+      "actual": [
+        "gold"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-f5aaf4c159",
+        "S08-f5aaf4c159",
+        "S16-f5aaf4c159"
+      ]
+    },
+    {
+      "id": "SW_R018_OTHER",
+      "subject": "PROBE_SW_R018_OTHER_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "otherMetal"
+      ],
+      "actual": [
+        "otherMetal"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-5c2a330f9c",
+        "S08-5c2a330f9c"
+      ]
+    },
+    {
+      "id": "SW_R018_SILVER",
+      "subject": "PROBE_SW_R018_SILVER_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "silver"
+      ],
+      "actual": [
+        "silver"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-5c2a330f9c",
+        "S08-5c2a330f9c"
+      ]
+    },
+    {
+      "id": "SW_R024",
+      "subject": "PROBE_SW_R024_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "money"
+      ],
+      "actual": [
+        "money"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-5eed6a8a72",
+        "S17-5eed6a8a72"
+      ]
+    },
+    {
+      "id": "SW_R025",
+      "subject": "PROBE_SW_R025_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "securities"
+      ],
+      "actual": [
+        "securities"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-776747afa4"
+      ]
+    },
+    {
+      "id": "SW_R029",
+      "subject": "PROBE_SW_R029_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "trade"
+      ],
+      "actual": [
+        "trade"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S09-3c97ebb345"
+      ]
+    },
+    {
+      "id": "SW_R033",
+      "subject": "PROBE_SW_R033_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "agriculture"
+      ],
+      "actual": [
+        "agriculture"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-9787a8f581"
+      ]
+    },
+    {
+      "id": "SW_R035",
+      "subject": "PROBE_SW_R035_var_a",
+      "property": "applicableRate",
+      "expected": [
+        "P10"
+      ],
+      "actual": [
+        "P10"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-a71cdc69c4",
+        "S23-a71cdc69c4"
+      ]
+    },
+    {
+      "id": "SW_R036",
+      "subject": "PROBE_SW_R036_var_a",
+      "property": "applicableRate",
+      "expected": [
+        "P11"
+      ],
+      "actual": [
+        "P11"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-a71cdc69c4",
+        "S23-a71cdc69c4"
+      ]
+    },
+    {
+      "id": "SW_R039",
+      "subject": "PROBE_SW_R039_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "livestock"
+      ],
+      "actual": [
+        "livestock"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-fb66fedfe6",
+        "S03-fb66fedfe6"
+      ]
+    },
+    {
+      "id": "SW_R040",
+      "subject": "PROBE_SW_R040_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "trade"
+      ],
+      "actual": [
+        "trade"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-74f1e54c3a"
+      ]
+    },
+    {
+      "id": "SW_R044",
+      "subject": "PROBE_SW_R044_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "fishery"
+      ],
+      "actual": [
+        "fishery"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-8421e99656"
+      ]
+    },
+    {
+      "id": "SW_R047",
+      "subject": "PROBE_SW_R047_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "mining"
+      ],
+      "actual": [
+        "mining"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-451ff15c6e"
+      ]
+    },
+    {
+      "id": "SW_R050",
+      "subject": "PROBE_SW_R050_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "industrialGoods"
+      ],
+      "actual": [
+        "industrialGoods"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-a91bf724ed"
+      ]
+    },
+    {
+      "id": "SW_R051",
+      "subject": "PROBE_SW_R051_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "industrialService"
+      ],
+      "actual": [
+        "industrialService"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-a91bf724ed"
+      ]
+    },
+    {
+      "id": "SW_R055",
+      "subject": "PROBE_SW_R055_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "income"
+      ],
+      "actual": [
+        "income"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S05-ac0656bc48",
+        "S35-ac0656bc48",
+        "S36-ac0656bc48"
+      ]
+    },
+    {
+      "id": "SW_R062",
+      "subject": "PROBE_SW_R062_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "rikaz"
+      ],
+      "actual": [
+        "rikaz"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-cf5deb2a31",
+        "S14-cf5deb2a31"
+      ]
+    },
+    {
+      "id": "SW_R064_NISAB",
+      "subject": "PROBE_SW_R064_NISAB_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "notRequired"
+      ],
+      "actual": [
+        "notRequired"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-b2a95eabcc"
+      ]
+    },
+    {
+      "id": "SW_R100",
+      "subject": "PROBE_SW_R100_var_a",
+      "property": "coverageStatus",
+      "expected": [
+        "coverageConfirmedSameObligation"
+      ],
+      "actual": [
+        "coverageConfirmedSameObligation"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S42-62cfe667f5"
+      ]
+    },
+    {
+      "id": "SW_RIK_CANDIDATE",
+      "subject": "PROBE_SW_RIK_CANDIDATE_var_r",
+      "property": "proposedCategory",
+      "expected": [
+        "rikaz"
+      ],
+      "actual": [
+        "rikaz"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S02-cf5deb2a31",
+        "S14-cf5deb2a31"
+      ]
+    },
+    {
+      "id": "SW_SUBJECT_ENTITY",
+      "subject": "PROBE_SW_SUBJECT_ENTITY_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "met"
+      ],
+      "actual": [
+        "met"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S01-bd3f1b23f8",
+        "S02-bd3f1b23f8"
+      ]
+    },
+    {
+      "id": "SW_SUBJECT_PERSON",
+      "subject": "PROBE_SW_SUBJECT_PERSON_var_e",
+      "property": "criterionStatus",
+      "expected": [
+        "met"
+      ],
+      "actual": [
+        "met"
+      ],
+      "asserted": [],
+      "status": "PASS",
+      "builtins": [],
+      "passages": [
+        "S01-bd3f1b23f8",
+        "S02-bd3f1b23f8"
+      ]
+    }
+  ],
+  "additionalNegativeControls": [
+    {
+      "id": "CONTROL_INVALID_RAIN",
+      "subject": "CONTROL_INVALID_RAIN",
+      "property": "applicableRate",
+      "expected": [],
+      "actual": [],
+      "asserted": [],
+      "status": "PASS"
+    },
+    {
+      "id": "CONTROL_INVALID_COST",
+      "subject": "CONTROL_INVALID_COST",
+      "property": "applicableRate",
+      "expected": [],
+      "actual": [],
+      "asserted": [],
+      "status": "PASS"
+    },
+    {
+      "id": "CONTROL_OTHER_POLICY",
+      "subject": "CONTROL_OTHER_POLICY",
+      "property": "applicableRate",
+      "expected": [],
+      "actual": [],
+      "asserted": [],
+      "status": "PASS"
+    },
+    {
+      "id": "CONTROL_MIXED",
+      "subject": "CONTROL_MIXED",
+      "property": "applicableRate",
+      "expected": [],
+      "actual": [],
+      "asserted": [],
+      "status": "PASS"
+    }
+  ],
+  "scope": "Full rule set loaded. Expected heads for transient probes generated from rule structure. Head entailment does not establish unique proof attribution. No fiqh certification.",
+  "failed": [],
+  "notRun": [
+    "Windows/macOS",
+    "manual DL Query",
+    "backend & UI regression",
+    "expert fiqh review"
+  ]
+}

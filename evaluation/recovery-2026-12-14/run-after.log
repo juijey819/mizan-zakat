@@ -1,0 +1,1 @@
+Mizan memerlukan Python POSIX. Gunakan Linux atau distro WSL 2 dengan Bash, Python 3.12 dan JDK 8; Git Bash dengan Python Windows tidak didukung.

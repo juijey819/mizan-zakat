@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "ontology_sha256": "72919430522651c68b4f2c5a3aa3b727eeccd3c8d0941084caaf04c0e47965f7",
+  "web_api_same_snapshot": true,
+  "replayed_api_examples": 6,
+  "module_count": 11,
+  "swrl": 45,
+  "policies": 22,
+  "parameters": 43,
+  "livestock_bands": 33
+}

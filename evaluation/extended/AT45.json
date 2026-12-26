@@ -1,0 +1,207 @@
+{
+  "input": {
+    "kg": {
+      "schema_version": "1.0",
+      "case_id": "case-example",
+      "case_revision": 1,
+      "context": {
+        "assessment_at": "2026-03-21T08:00:00+07:00",
+        "timezone": "Asia/Jakarta",
+        "jurisdiction_id": "ID",
+        "institution_scope_id": null,
+        "requested_profile_id": "profile_ID_MAIN_v1",
+        "parameter_dataset_id": "ID-ACADEMIC-2026-v1",
+        "period": {
+          "start": "2026-03-20T00:00:00+07:00",
+          "end": "2026-03-22T00:00:00+07:00",
+          "calendar": "GREGORIAN",
+          "calendar_dataset_id": null,
+          "coverage_declared": "COMPLETE"
+        },
+        "mode": "SIMULATION",
+        "synthetic": true
+      },
+      "subjects": [
+        {
+          "subject_id": "subject-example",
+          "subject_type": "PERSON",
+          "muslim_status": "TRUE",
+          "business_muslim_ownership_fraction": null,
+          "age_role": "ADULT",
+          "guardian_subject_id": null,
+          "evidence_ids": [
+            "ev-example"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ev-example",
+          "kind": "TEST_FIXTURE",
+          "description": "Fakta hipotetis untuk uji.",
+          "source_id": null,
+          "passage_id": null,
+          "document_date": null,
+          "issuer": null
+        }
+      ],
+      "fitrah_requests": [
+        {
+          "fitrah_request_id": "fitrah-example",
+          "payer_subject_id": "subject-example",
+          "persons": [
+            {
+              "person_id": "subject-example",
+              "muslim_status": "TRUE",
+              "birth_event": "BEFORE_RAMADAN",
+              "birth_at": null,
+              "death_event": "NONE",
+              "death_at": null,
+              "supporter_subject_id": "subject-example",
+              "financial_independence": "TRUE",
+              "relationship_to_supporter": "SELF",
+              "evidence_ids": [
+                "ev-example"
+              ]
+            }
+          ],
+          "available_resources": {
+            "value": "500000",
+            "currency": "IDR"
+          },
+          "essential_needs": {
+            "value": "200000",
+            "currency": "IDR"
+          },
+          "needs_description": "Kebutuhan pokok malam dan hari raya.",
+          "requested_unit": "KG_FOOD",
+          "food_kind": "Beras",
+          "local_food_price_record_id": null,
+          "local_cutoff_record_id": null,
+          "local_tariff_record_id": null,
+          "local_cutoff_at": "2026-03-20T18:05:00+07:00",
+          "local_cutoff_evidence_id": "ev-example",
+          "available_staple": {
+            "value": "16",
+            "unit": "KG_FOOD"
+          },
+          "necessary_staple": {
+            "value": "10",
+            "unit": "KG_FOOD"
+          }
+        }
+      ]
+    },
+    "liter": {
+      "schema_version": "1.0",
+      "case_id": "case-example",
+      "case_revision": 1,
+      "context": {
+        "assessment_at": "2026-03-21T08:00:00+07:00",
+        "timezone": "Asia/Jakarta",
+        "jurisdiction_id": "ID",
+        "institution_scope_id": null,
+        "requested_profile_id": "profile_ID_MAIN_v1",
+        "parameter_dataset_id": "ID-ACADEMIC-2026-v1",
+        "period": {
+          "start": "2026-03-20T00:00:00+07:00",
+          "end": "2026-03-22T00:00:00+07:00",
+          "calendar": "GREGORIAN",
+          "calendar_dataset_id": null,
+          "coverage_declared": "COMPLETE"
+        },
+        "mode": "SIMULATION",
+        "synthetic": true
+      },
+      "subjects": [
+        {
+          "subject_id": "subject-example",
+          "subject_type": "PERSON",
+          "muslim_status": "TRUE",
+          "business_muslim_ownership_fraction": null,
+          "age_role": "ADULT",
+          "guardian_subject_id": null,
+          "evidence_ids": [
+            "ev-example"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ev-example",
+          "kind": "TEST_FIXTURE",
+          "description": "Fakta hipotetis untuk uji.",
+          "source_id": null,
+          "passage_id": null,
+          "document_date": null,
+          "issuer": null
+        }
+      ],
+      "fitrah_requests": [
+        {
+          "fitrah_request_id": "fitrah-example",
+          "payer_subject_id": "subject-example",
+          "persons": [
+            {
+              "person_id": "subject-example",
+              "muslim_status": "TRUE",
+              "birth_event": "BEFORE_RAMADAN",
+              "birth_at": null,
+              "death_event": "NONE",
+              "death_at": null,
+              "supporter_subject_id": "subject-example",
+              "financial_independence": "TRUE",
+              "relationship_to_supporter": "SELF",
+              "evidence_ids": [
+                "ev-example"
+              ]
+            }
+          ],
+          "available_resources": {
+            "value": "500000",
+            "currency": "IDR"
+          },
+          "essential_needs": {
+            "value": "200000",
+            "currency": "IDR"
+          },
+          "needs_description": "Kebutuhan pokok malam dan hari raya.",
+          "requested_unit": "L_FOOD",
+          "food_kind": "Beras",
+          "local_food_price_record_id": null,
+          "local_cutoff_record_id": null,
+          "local_tariff_record_id": null,
+          "local_cutoff_at": "2026-03-20T18:05:00+07:00",
+          "local_cutoff_evidence_id": "ev-example",
+          "available_staple": {
+            "value": "16",
+            "unit": "L_FOOD"
+          },
+          "necessary_staple": {
+            "value": "10",
+            "unit": "L_FOOD"
+          }
+        }
+      ]
+    }
+  },
+  "result": {
+    "comparisons": [
+      {
+        "comparison_id": "comparison-1",
+        "baseline_assessment_id": "assessment-1",
+        "alternative_assessment_id": "assessment-1",
+        "comparable": false,
+        "comparison_kind": "FACT_CHANGE",
+        "delta": null,
+        "change_summary": "fitrah → fitrah",
+        "baseline_statement": "Kewajiban terbukti dalam lingkup penilaian.",
+        "alternative_statement": "Kewajiban terbukti dalam lingkup penilaian.",
+        "reason_codes": [
+          "INCOMPARABLE_UNITS"
+        ],
+        "reasoning_step_ids": []
+      }
+    ]
+  }
+}

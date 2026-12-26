@@ -1,0 +1,239 @@
+Requirement already satisfied: fastapi==0.141.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 2)) (0.141.1)
+Requirement already satisfied: uvicorn==0.52.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 3)) (0.52.1)
+Requirement already satisfied: jsonschema==4.26.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 4)) (4.26.0)
+Requirement already satisfied: hijridate==2.5.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 5)) (2.5.0)
+Requirement already satisfied: rdflib==7.6.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 6)) (7.6.0)
+Requirement already satisfied: owlrl==7.1.4 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 7)) (7.1.4)
+Requirement already satisfied: pyshacl==0.30.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 8)) (0.30.1)
+Requirement already satisfied: tzdata==2026.6 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements.txt (line 9)) (2026.6)
+Requirement already satisfied: httpx==0.28.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements-test.txt (line 2)) (0.28.1)
+Requirement already satisfied: playwright==1.62.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from -r requirements-test.txt (line 3)) (1.62.0)
+Requirement already satisfied: starlette>=0.46.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (1.10.0)
+Requirement already satisfied: pydantic>=2.9.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (2.14.4)
+Requirement already satisfied: typing-extensions>=4.8.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (4.16.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (0.4.5)
+Requirement already satisfied: annotated-doc>=0.0.2 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from fastapi==0.141.1->-r requirements.txt (line 2)) (0.0.7)
+Requirement already satisfied: click>=7.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from uvicorn==0.52.1->-r requirements.txt (line 3)) (8.5.1)
+Requirement already satisfied: h11>=0.8 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from uvicorn==0.52.1->-r requirements.txt (line 3)) (0.16.0)
+Requirement already satisfied: attrs>=22.2.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (26.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from jsonschema==4.26.0->-r requirements.txt (line 4)) (2026.9.1)
+Requirement already satisfied: pyparsing<4,>=2.1.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from rdflib==7.6.0->-r requirements.txt (line 6)) (3.3.3)
+Requirement already satisfied: packaging>=21.3 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pyshacl==0.30.1->-r requirements.txt (line 8)) (26.4)
+Requirement already satisfied: prettytable>=3.7.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pyshacl==0.30.1->-r requirements.txt (line 8)) (3.19.0)
+Requirement already satisfied: anyio in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from httpx==0.28.1->-r requirements-test.txt (line 2)) (4.16.0)
+Requirement already satisfied: certifi in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from httpx==0.28.1->-r requirements-test.txt (line 2)) (2026.11.20)
+Requirement already satisfied: httpcore==1.* in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from httpx==0.28.1->-r requirements-test.txt (line 2)) (1.0.9)
+Requirement already satisfied: idna in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from httpx==0.28.1->-r requirements-test.txt (line 2)) (3.22)
+Requirement already satisfied: pyee<14,>=13 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from playwright==1.62.0->-r requirements-test.txt (line 3)) (13.0.1)
+Requirement already satisfied: greenlet<4.0.0,>=3.1.1 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from playwright==1.62.0->-r requirements-test.txt (line 3)) (3.5.6)
+Requirement already satisfied: wcwidth>=0.3.5 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from prettytable>=3.7.0->pyshacl==0.30.1->-r requirements.txt (line 8)) (0.9.6)
+Requirement already satisfied: annotated-types>=0.6.0 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pydantic>=2.9.0->fastapi==0.141.1->-r requirements.txt (line 2)) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from pydantic>=2.9.0->fastapi==0.141.1->-r requirements.txt (line 2)) (2.50.5)
+Requirement already satisfied: html5rdf<2,>=1.2 in c:\users\ahaf\downloads\mizan-zakat-v1.3.2-handoff\mizan\.venv-win\lib\site-packages (from rdflib[html]!=7.1.2,<8.0,>=7.1.1->pyshacl==0.30.1->-r requirements.txt (line 8)) (1.2.1)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.998s
+
+OK
+profile: true 0 0
+PASS M0 {'coreAxioms': 22135, 'coreDL': True, 'violations': [], 'java': '1.8.0_514', 'engine': 'Pellet', 'consistent': True, 'rules': 45, 'unsatisfiable': '[]', 'CashAsset_subclass_MoneyAsset': True, 'imports': 0}
+C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\.venv-win\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS agr-at-threshold
+PASS fit-mass
+PASS fit-volume
+PASS met-gold
+PASS met-silver
+PASS mon-group
+PASS mon-share-trading
+PASS trd-net
+PASS liv-goat
+PASS fsh-event
+PASS min-rights
+PASS ind-goods
+PASS ind-services
+PASS inc-2026-month
+PASS rik-no-nisab
+PASS liv-goat-301
+PASS liv-goat-399
+PASS liv-goat-400
+PASS agr-paid
+PASS agr-below
+PASS agr-missing
+PASS agr-mixed-irrigation
+PASS agr-coffee
+PASS fit-money-held
+PASS fit-partial
+PASS fit-birth-after
+PASS fit-no-surplus-proof
+PASS met-haul-missing
+PASS met-just-acquired
+PASS met-low-mass-short-circuit
+PASS met-daily-jewelry
+PASS mon-extrema-not-simultaneous
+PASS mon-incomplete
+PASS mon-price-missing
+PASS mon-price-conflict
+PASS trd-negative-basis
+PASS trd-cycle-missing
+PASS liv-39-goat
+PASS liv-cattle-120
+PASS fsh-cost-conflict
+PASS min-rights-disputed
+PASS ind-below
+PASS inc-jan-unavailable
+PASS inc-digital
+PASS rik-heritage
+PASS rik-no-proof
+PASS subject-unknown
+PASS negative-value
+PASS json-number
+PASS derived-field
+PASS unknown-owner
+PASS fixture-public
+PASS ownership-fraction
+PASS unknown-group-member
+PASS dataset-injection
+PASS policy-comparison
+PASS issuer-coverage
+PASS split-harvest
+PASS duplicates
+PASS scenarios
+PASS local-api
+PASS mon-mixed-policy-guard
+PASS mon-economic-overlap
+AGR ESTABLISHED [] [{'value': '65.3', 'unit': 'KG_PADDY', 'species': None, 'qualifier': None}]
+FIT ESTABLISHED [] [{'value': '2.5', 'unit': 'KG_FOOD', 'species': None, 'qualifier': None}]
+INC ESTABLISHED [] [{'value': '250000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+MET ESTABLISHED [] [{'value': '2.125', 'unit': 'G_GOLD', 'species': None, 'qualifier': None}]
+MON ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+TRD ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+IND ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+LIV ESTABLISHED [] [{'value': '1', 'unit': 'HEAD', 'species': 'GOAT', 'qualifier': 'LB30/1.0.0; umur tidak disebutkan pada baris; jenis kelamin tidak disebutkan pada baris'}]
+FSH ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+MIN ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+RIK ESTABLISHED [] [{'value': '20000000.0', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+SHARE ESTABLISHED [] [{'value': '2500000.000', 'unit': 'IDR', 'species': None, 'qualifier': None}]
+C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\.venv-win\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+T1 executed
+T2 executed
+T3 executed
+T4 executed
+incomplete executed
+conflict executed
+PASS ['T1', 'T2', 'T3', 'T4', 'incomplete', 'conflict'] operator SPARQL history scope
+PASS independent Pellet rates {('assessment-2', 'P11'), ('assessment-1', 'P10')}
+PASS purpose
+PASS owner
+PASS income link
+C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\.venv-win\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS AT12
+PASS AT13
+PASS AT23
+PASS AT35
+PASS AT46
+PASS AT49
+PASS AT66
+ABLATION SW_MET_RESALE_TO_TRADE,SW_R029 (ABL_RES_GOLD_RESALE proposedCategory trade): with_rule=true without_rule=false
+ABLATION SW_SHARE_TRADING_METHOD (ABL_RES_SHARE_TRD proposedCategoryPolicy policy_SHARE_MUI_TRADING_PLAIN_securities_v1): with_rule=true without_rule=false
+ABLATION SW_SHARE_LONGTERM_METHOD (ABL_RES_SHARE_LT proposedCategoryPolicy policy_SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE_securities_v1): with_rule=true without_rule=false
+ABLATION SW_CUSTODY_OWNERSHIP_FAIL (ABL_EVAL_CUSTODY criterionStatus notMet): with_rule=true without_rule=false
+ABLATION SW_INTERNAL_TRANSFER_EXCLUDED (ABL_RES_TRANSFER proposedDisposition dispositionInternalTransfer): with_rule=true without_rule=false
+ABLATION SW_R004 (ABL_EVAL_NISAB criterionStatus met): with_rule=true without_rule=false
+PASS ALL ABLATIONS (6 rules)
+C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\.venv-win\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS income regressions (SK 15/2026, SK 13/2025, AT40, AT41, AT62, AT63)
+PASS Master Case + all 10 counterfactuals
+PASS extended acceptance (37 AT ids): ['AT03', 'AT04', 'AT11', 'AT12', 'AT13', 'AT14', 'AT15', 'AT17', 'AT18', 'AT19', 'AT21', 'AT23', 'AT24', 'AT26', 'AT27', 'AT30', 'AT32', 'AT35', 'AT36', 'AT39', 'AT40', 'AT41', 'AT42', 'AT43', 'AT44', 'AT45', 'AT46', 'AT47', 'AT48', 'AT49', 'AT50', 'AT55', 'AT61', 'AT62', 'AT63', 'AT64', 'AT66']
+PASS MASTER AND ACCEPTANCE SUITE
+
+added 15 packages, and audited 16 packages in 24s
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.25.5 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+
+2 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> mizan@1.0.0 test
+> tsc
+
+
+> mizan@1.0.0 build
+> tsc && node build.mjs
+
+C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\.venv-win\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS web assets, evidence parity, catalog, CORS
+Coverage 45 71 []
+PASS 45 rules 549 fixture triples
+
+AUDIT axioms=22180 -> 22180 added=0 SWRL_logical_equal=true
+AUDIT axioms=22180 -> 22288 added=68 SWRL_logical_equal=true
+AUDIT consistent=true pelletRules=45 normalized=45
+ISOLATION CASE_AGR_RAINFED_001 singletonIdentities=true uniqueContextSubjectPeriodHarvest=true methodsExact=true
+RESULT SW_R035 CASE_AGR_RAINFED_001 applicableRate P10 P10 PASS
+ISOLATION CASE_AGR_COSTIRRIGATION_001 singletonIdentities=true uniqueContextSubjectPeriodHarvest=true methodsExact=true
+RESULT SW_R036 CASE_AGR_COSTIRRIGATION_001 applicableRate P11 P11 PASS
+ISOLATION CASE_AGR_UNKNOWN_001 singletonIdentities=true uniqueContextSubjectPeriodHarvest=true methodsExact=true
+RESULT NEG CASE_AGR_UNKNOWN_001 applicableRate - - PASS
+AUDIT axioms=22180 -> 22180 added=0 SWRL_logical_equal=true
+AUDIT axioms=22180 -> 22288 added=68 SWRL_logical_equal=true
+AUDIT consistent=true pelletRules=45 normalized=45
+RESULT SW_CRITERION_FAIL PROBE_SW_CRITERION_FAIL_var_e criterionStatus notMet notMet PASS
+RESULT SW_CRITERION_MET PROBE_SW_CRITERION_MET_var_e criterionStatus met met PASS
+RESULT SW_CRITERION_NA PROBE_SW_CRITERION_NA_var_e criterionStatus notRequired notRequired PASS
+RESULT SW_CUSTODY_OWNERSHIP_FAIL PROBE_SW_CUSTODY_OWNERSHIP_FAIL_var_e criterionStatus notMet notMet PASS
+RESULT SW_FIT_CLASS PROBE_SW_FIT_CLASS_var_r proposedCategory fitrah fitrah PASS
+RESULT SW_INTERNAL_TRANSFER_EXCLUDED PROBE_SW_INTERNAL_TRANSFER_EXCLUDED_var_r proposedDisposition dispositionInternalTransfer dispositionInternalTransfer PASS
+RESULT SW_MET_JEWELRY PROBE_SW_MET_JEWELRY_var_r proposedCategory gold gold PASS
+RESULT SW_MET_RESALE_TO_TRADE PROBE_SW_MET_RESALE_TO_TRADE_var_r proposedCategory trade trade PASS
+RESULT SW_MIN_CANDIDATE PROBE_SW_MIN_CANDIDATE_var_r proposedCategory mining mining PASS
+RESULT SW_R002_LAWFUL PROBE_SW_R002_LAWFUL_var_e criterionStatus met met PASS
+RESULT SW_R002_OWNERSHIP PROBE_SW_R002_OWNERSHIP_var_e criterionStatus met met PASS
+RESULT SW_R004 PROBE_SW_R004_var_e criterionStatus met met PASS
+RESULT SW_R005 PROBE_SW_R005_var_e criterionStatus notMet notMet PASS
+RESULT SW_R006 PROBE_SW_R006_var_e criterionStatus met met PASS
+RESULT SW_R007 PROBE_SW_R007_var_e criterionStatus notMet notMet PASS
+RESULT SW_R008 PROBE_SW_R008_var_e criterionStatus notRequired notRequired PASS
+RESULT SW_R009_SET_1 PROBE_SW_R009_SET_1_var_a decisionStatus decisionEstablished decisionEstablished PASS
+RESULT SW_R009_SET_2 PROBE_SW_R009_SET_2_var_a decisionStatus decisionEstablished decisionEstablished PASS
+RESULT SW_R009_SET_3 PROBE_SW_R009_SET_3_var_a decisionStatus decisionEstablished decisionEstablished PASS
+RESULT SW_R009_SET_4 PROBE_SW_R009_SET_4_var_a decisionStatus decisionEstablished decisionEstablished PASS
+RESULT SW_R010_REQUIRED_FAILURE PROBE_SW_R010_REQUIRED_FAILURE_var_a decisionStatus decisionNotEstablished decisionNotEstablished PASS
+RESULT SW_R017 PROBE_SW_R017_var_r proposedCategory gold gold PASS
+RESULT SW_R018_OTHER PROBE_SW_R018_OTHER_var_r proposedCategory otherMetal otherMetal PASS
+RESULT SW_R018_SILVER PROBE_SW_R018_SILVER_var_r proposedCategory silver silver PASS
+RESULT SW_R024 PROBE_SW_R024_var_r proposedCategory money money PASS
+RESULT SW_R025 PROBE_SW_R025_var_r proposedCategory securities securities PASS
+RESULT SW_R029 PROBE_SW_R029_var_r proposedCategory trade trade PASS
+RESULT SW_R033 PROBE_SW_R033_var_r proposedCategory agriculture agriculture PASS
+RESULT SW_R035 PROBE_SW_R035_var_a applicableRate P10 P10 PASS
+RESULT SW_R036 PROBE_SW_R036_var_a applicableRate P11 P11 PASS
+RESULT SW_R039 PROBE_SW_R039_var_r proposedCategory livestock livestock PASS
+RESULT SW_R040 PROBE_SW_R040_var_r proposedCategory trade trade PASS
+RESULT SW_R044 PROBE_SW_R044_var_r proposedCategory fishery fishery PASS
+RESULT SW_R047 PROBE_SW_R047_var_r proposedCategory mining mining PASS
+RESULT SW_R050 PROBE_SW_R050_var_r proposedCategory industrialGoods industrialGoods PASS
+RESULT SW_R051 PROBE_SW_R051_var_r proposedCategory industrialService industrialService PASS
+RESULT SW_R055 PROBE_SW_R055_var_r proposedCategory income income PASS
+RESULT SW_R062 PROBE_SW_R062_var_r proposedCategory rikaz rikaz PASS
+RESULT SW_R064_NISAB PROBE_SW_R064_NISAB_var_e criterionStatus notRequired notRequired PASS
+RESULT SW_R100 PROBE_SW_R100_var_a coverageStatus coverageConfirmedSameObligation coverageConfirmedSameObligation PASS
+RESULT SW_RIK_CANDIDATE PROBE_SW_RIK_CANDIDATE_var_r proposedCategory rikaz rikaz PASS
+RESULT SW_SHARE_LONGTERM_METHOD PROBE_SW_SHARE_LONGTERM_METHOD_var_r proposedCategoryPolicy policy_SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE_securities_v1 policy_SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE_securities_v1 PASS
+RESULT SW_SHARE_TRADING_METHOD PROBE_SW_SHARE_TRADING_METHOD_var_r proposedCategoryPolicy policy_SHARE_MUI_TRADING_PLAIN_securities_v1 policy_SHARE_MUI_TRADING_PLAIN_securities_v1 PASS
+RESULT SW_SUBJECT_ENTITY PROBE_SW_SUBJECT_ENTITY_var_e criterionStatus met met PASS
+RESULT SW_SUBJECT_PERSON PROBE_SW_SUBJECT_PERSON_var_e criterionStatus met met PASS
+RESULT CONTROL_INVALID_RAIN CONTROL_INVALID_RAIN applicableRate - - PASS
+RESULT CONTROL_INVALID_COST CONTROL_INVALID_COST applicableRate - - PASS
+RESULT CONTROL_OTHER_POLICY CONTROL_OTHER_POLICY applicableRate - - PASS
+RESULT CONTROL_MIXED CONTROL_MIXED applicableRate - - PASS

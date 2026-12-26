@@ -1,0 +1,2781 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix z: <https://example.org/ahaf/zakat#> .
+
+z:AcceptableCriterionEvaluation a owl:Class ;
+    rdfs:label "AcceptableCriterionEvaluation" ;
+    rdfs:comment "Defined class: criterionStatus value met OR notRequired; bukan hasil closure data kurang."@id ;
+    rdfs:subClassOf z:CriterionEvaluation ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( z:CriterionEvaluation [ a owl:Class ;
+                        owl:unionOf ( [ a owl:Restriction ;
+                                    owl:hasValue z:met ;
+                                    owl:onProperty z:criterionStatus ] [ a owl:Restriction ;
+                                    owl:hasValue z:notRequired ;
+                                    owl:onProperty z:criterionStatus ] ) ] ) ] .
+
+z:CalculationPermittedAssessment a owl:Class ;
+    rdfs:label "CalculationPermittedAssessment" ;
+    rdfs:comment "Defined class: berbasis ObligationAssessment established dan readiness executable pada konteks sama; gate teknis juga harus lolos."@id ;
+    rdfs:subClassOf z:CalculationAssessment ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( z:CalculationAssessment [ a owl:Restriction ;
+                        owl:onProperty z:basedOnObligation ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:intersectionOf ( z:ObligationAssessment [ a owl:Restriction ;
+                                            owl:hasValue z:decisionEstablished ;
+                                            owl:onProperty z:decisionStatus ] ) ] ] [ a owl:Restriction ;
+                        owl:hasValue z:readinessExecutable ;
+                        owl:onProperty z:readinessStatus ] ) ] .
+
+z:CamelHerd a owl:Class ;
+    rdfs:label "CamelHerd" ;
+    rdfs:comment "Kelompok unta"@id ;
+    rdfs:subClassOf z:LivestockAsset ;
+    z:knowledgeId "LIV04" .
+
+z:CashAsset a owl:Class ;
+    rdfs:label "CashAsset" ;
+    rdfs:comment "Uang tunai"@id ;
+    rdfs:subClassOf z:MoneyAsset ;
+    z:knowledgeId "MON01" .
+
+z:CattleHerd a owl:Class ;
+    rdfs:label "CattleHerd" ;
+    rdfs:comment "Kelompok sapi/kerbau"@id ;
+    rdfs:subClassOf z:LivestockAsset ;
+    z:knowledgeId "LIV02" .
+
+z:CaughtFishOutput a owl:Class ;
+    rdfs:label "CaughtFishOutput" ;
+    rdfs:comment "Tangkapan"@id ;
+    rdfs:subClassOf z:FisheryOutput ;
+    z:knowledgeId "FSH01" .
+
+z:CulturalHeritageSuspect a owl:Class ;
+    rdfs:label "CulturalHeritageSuspect" ;
+    rdfs:comment "Dugaan cagar budaya; belum ditetapkan"@id ;
+    rdfs:subClassOf z:FoundObject ;
+    z:knowledgeId "RIK06" .
+
+z:CulturedFishOutput a owl:Class ;
+    rdfs:label "CulturedFishOutput" ;
+    rdfs:comment "Budidaya"@id ;
+    rdfs:subClassOf z:FisheryOutput ;
+    z:knowledgeId "FSH01" .
+
+z:DepositAsset a owl:Class ;
+    rdfs:label "DepositAsset" ;
+    rdfs:comment "Deposito"@id ;
+    rdfs:subClassOf z:MoneyAsset ;
+    z:knowledgeId "MON01" .
+
+z:DigitalBalance a owl:Class ;
+    rdfs:label "DigitalBalance" ;
+    rdfs:comment "Saldo dompet digital"@id ;
+    rdfs:subClassOf z:MoneyAsset ;
+    z:knowledgeId "MON01" .
+
+z:DigitalIncomeEvent a owl:Class ;
+    rdfs:label "DigitalIncomeEvent" ;
+    rdfs:comment "Ekonomi kreatif digital"@id ;
+    rdfs:subClassOf z:IncomeEvent ;
+    z:knowledgeId "INC08" .
+
+z:FailedCriterionEvaluation a owl:Class ;
+    rdfs:label "FailedCriterionEvaluation" ;
+    rdfs:comment "Defined class: criterionStatus value notMet; kegagalan harus positif eksplisit."@id ;
+    rdfs:subClassOf z:CriterionEvaluation ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( z:CriterionEvaluation [ a owl:Restriction ;
+                        owl:hasValue z:notMet ;
+                        owl:onProperty z:criterionStatus ] ) ] .
+
+z:FitrahParameter a owl:Class ;
+    rdfs:label "FitrahParameter" ;
+    rdfs:comment "Besaran per jiwa"@id ;
+    rdfs:subClassOf z:ZakatParameter ;
+    z:knowledgeId "FIT03" .
+
+z:FixedUseSnapshot a owl:Class ;
+    rdfs:label "FixedUseSnapshot" ;
+    rdfs:comment "Peran penggunaan tetap pada snapshot; perubahan tujuan tidak mengubah jenis fisik aset secara global."@id ;
+    rdfs:subClassOf z:AssetSnapshot ;
+    z:knowledgeId "TRD02" .
+
+z:ForestryOutput a owl:Class ;
+    rdfs:label "ForestryOutput" ;
+    rdfs:comment "Hasil kehutanan"@id ;
+    rdfs:subClassOf z:AgriculturalOutput ;
+    z:knowledgeId "AGR01" .
+
+z:FundAsset a owl:Class ;
+    rdfs:label "FundAsset" ;
+    rdfs:comment "Reksadana"@id ;
+    rdfs:subClassOf z:SecurityAsset ;
+    z:knowledgeId "MON08" .
+
+z:GoatHerd a owl:Class ;
+    rdfs:label "GoatHerd" ;
+    rdfs:comment "Kelompok kambing"@id ;
+    rdfs:subClassOf z:LivestockAsset ;
+    z:knowledgeId "LIV05" .
+
+z:GoldAsset a owl:Class ;
+    rdfs:label "GoldAsset" ;
+    rdfs:comment "Emas"@id ;
+    rdfs:subClassOf z:MetalAsset ;
+    z:knowledgeId "MET02" .
+
+z:HorseHerd a owl:Class ;
+    rdfs:label "HorseHerd" ;
+    rdfs:comment "Kelompok kuda"@id ;
+    rdfs:subClassOf z:LivestockAsset ;
+    z:knowledgeId "LIV02" .
+
+z:InputFact a owl:Class ;
+    rdfs:label "InputFact" ;
+    rdfs:comment "Fakta yang dilaporkan atau diperoleh dari sumber data sebelum reasoning."@id ;
+    rdfs:subClassOf z:FactAssertion .
+
+z:InventorySnapshot a owl:Class ;
+    rdfs:label "InventorySnapshot" ;
+    rdfs:comment "Peran stok untuk dijual pada snapshot tertentu; bahan fisik aset tetap dimodelkan pada Asset."@id ;
+    rdfs:subClassOf z:AssetSnapshot ;
+    z:knowledgeId "TRD04" .
+
+z:LuqatahCandidate a owl:Class ;
+    rdfs:label "LuqatahCandidate" ;
+    rdfs:comment "Temuan dengan pemilik potensial; bukan rikaz otomatis"@id ;
+    rdfs:subClassOf z:FoundObject ;
+    z:knowledgeId "RIK05" .
+
+z:MiningOutput a owl:Class ;
+    rdfs:label "MiningOutput" ;
+    rdfs:comment "Hasil tambang"@id ;
+    rdfs:subClassOf z:Asset ;
+    z:knowledgeId "MIN01" .
+
+z:NisabParameter a owl:Class ;
+    rdfs:label "NisabParameter" ;
+    rdfs:comment "Batas nisab"@id ;
+    rdfs:subClassOf z:ZakatParameter ;
+    z:knowledgeId "GEN04" .
+
+z:OtherMetalAsset a owl:Class ;
+    rdfs:label "OtherMetalAsset" ;
+    rdfs:comment "Logam mulia lain"@id ;
+    rdfs:subClassOf z:MetalAsset ;
+    z:knowledgeId "MET04" .
+
+z:OwnershipClaim a owl:Class ;
+    rdfs:label "OwnershipClaim" ;
+    rdfs:comment "Hak yang belum terbukti; tidak langsung menjadi milik penuh"@id ;
+    rdfs:subClassOf z:OwnershipRecord ;
+    z:knowledgeId "GEN14" .
+
+z:PlantationOutput a owl:Class ;
+    rdfs:label "PlantationOutput" ;
+    rdfs:comment "Hasil perkebunan"@id ;
+    rdfs:subClassOf z:AgriculturalOutput ;
+    z:knowledgeId "AGR01" .
+
+z:PriceParameter a owl:Class ;
+    rdfs:label "PriceParameter" ;
+    rdfs:comment "Harga untuk kesetaraan nilai"@id ;
+    rdfs:subClassOf z:ZakatParameter ;
+    z:knowledgeId "MON09" .
+
+z:ProfessionalIncomeEvent a owl:Class ;
+    rdfs:label "ProfessionalIncomeEvent" ;
+    rdfs:comment "Honor/jasa"@id ;
+    rdfs:subClassOf z:IncomeEvent ;
+    z:knowledgeId "INC01" .
+
+z:ReceivableAsset a owl:Class ;
+    rdfs:label "ReceivableAsset" ;
+    rdfs:comment "Piutang"@id ;
+    rdfs:subClassOf z:Asset ;
+    z:knowledgeId "TRD04" .
+
+z:RikazAsset a owl:Class ;
+    rdfs:label "RikazAsset" ;
+    rdfs:comment "Temuan dengan kriteria rikaz"@id ;
+    rdfs:subClassOf z:FoundObject ;
+    z:knowledgeId "RIK01" .
+
+z:SalaryEvent a owl:Class ;
+    rdfs:label "SalaryEvent" ;
+    rdfs:comment "Penerimaan gaji"@id ;
+    rdfs:subClassOf z:IncomeEvent ;
+    z:knowledgeId "INC01" .
+
+z:SavingsAsset a owl:Class ;
+    rdfs:label "SavingsAsset" ;
+    rdfs:comment "Tabungan"@id ;
+    rdfs:subClassOf z:MoneyAsset ;
+    z:knowledgeId "MON01" .
+
+z:SilverAsset a owl:Class ;
+    rdfs:label "SilverAsset" ;
+    rdfs:comment "Perak"@id ;
+    rdfs:subClassOf z:MetalAsset ;
+    z:knowledgeId "MET03" .
+
+z:allDataValid a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Gate validasi structural/unit/scope; false/unknown tidak menetapkan NOT_ESTABLISHED."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:boolean .
+
+z:allowsNotRequiredCriterion a owl:ObjectProperty ;
+    rdfs:comment "Pengecualian eksplisit kriteria pada profil; tidak memakai threshold0."@id ;
+    rdfs:domain z:CategoryPolicy ;
+    rdfs:range z:Criterion .
+
+z:alternative a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "one alternative"@id ;
+    rdfs:domain z:ScenarioComparison ;
+    rdfs:range z:ZakatAssessment .
+
+z:amountDue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "No zero substitution for unknown"@id ;
+    rdfs:domain z:CalculationResult ;
+    rdfs:range xsd:decimal .
+
+z:animalCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment ">=0; one species/group"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range xsd:integer .
+
+z:animalDueAgeRequirement a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Exact source-backed age requirement, not inferred from count."@id ;
+    rdfs:domain z:AnimalDueItem ;
+    rdfs:range xsd:string .
+
+z:animalDueCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Nonnegative count; exact according to band/policy."@id ;
+    rdfs:domain z:AnimalDueItem ;
+    rdfs:range xsd:integer .
+
+z:animalDueQualityRequirement a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Other source-backed quality constraints."@id ;
+    rdfs:domain z:AnimalDueItem ;
+    rdfs:range xsd:string .
+
+z:animalDueSpecies a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Controlled code; include source species and output species separately."@id ;
+    rdfs:domain z:AnimalDueItem ;
+    rdfs:range xsd:string .
+
+z:applicableRate a owl:ObjectProperty ;
+    rdfs:comment "one only if resolved"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:RateParameter .
+
+z:assessesCategory a owl:ObjectProperty ;
+    rdfs:comment "one category per atomic assessment"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:ZakatCategory .
+
+z:assessmentDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Case date"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:dateTime .
+
+z:assessmentHarvest a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Panen tunggal yang sedang dinilai."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:HarvestEvent .
+
+z:assessmentRun a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1 pada assessment yang dikeluarkan dari run."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:ReasoningRun .
+
+z:assessmentSubjectSnapshot a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Fakta subjek yang dinilai; konteks harus sama."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:SubjectSnapshot .
+
+z:assetID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Stable unique within case"@id ;
+    rdfs:domain z:Asset ;
+    rdfs:range xsd:string .
+
+z:assetValueIDR a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment ">=0, valuation date required"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range xsd:decimal .
+
+z:availableResources a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Nilai sumber pada record periode yang sama dengan needsAmount dan needsUnit."@id ;
+    rdfs:domain z:EssentialNeedsRecord ;
+    rdfs:range xsd:decimal .
+
+z:bandDueItem a owl:ObjectProperty ;
+    rdfs:comment "Paket keluaran parameter band, instantiated/copy by backend for result."@id ;
+    rdfs:domain z:LivestockBand ;
+    rdfs:range z:AnimalDueItem .
+
+z:bandLower a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Inclusive; explicit rows only"@id ;
+    rdfs:domain z:LivestockBand ;
+    rdfs:range xsd:integer .
+
+z:bandUpper a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Inclusive if present"@id ;
+    rdfs:domain z:LivestockBand ;
+    rdfs:range xsd:integer .
+
+z:baseline a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "one baseline"@id ;
+    rdfs:domain z:ScenarioComparison ;
+    rdfs:range z:ZakatAssessment .
+
+z:basisComplete a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Closure teknis menyatakan semua komponen scope hadir; tidak menyatakan nisab terpenuhi."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:boolean .
+
+z:basisUnit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Satuan basis; harus cocok dengan thresholdUnit untuk perbandingan."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:Unit .
+
+z:basisValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Normalized basis in explicit unit"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:decimal .
+
+z:birthAt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Waktu lahir jika relevan, data minimal/sintetis"@id ;
+    rdfs:domain z:Person ;
+    rdfs:range xsd:dateTime .
+
+z:blockingIssueCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Jumlah blocker relevan dari validation/control, bukan keputusan fiqh baru."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:integer .
+
+z:broaderCategory a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:comment "transitive on category individuals; no cardinality"@id ;
+    rdfs:domain z:ZakatCategory ;
+    rdfs:range z:ZakatCategory .
+
+z:bundleIncludesStep a owl:ObjectProperty ;
+    rdfs:comment "Langkah yang benar-benar mendukung."@id ;
+    rdfs:domain z:EvidenceBundle ;
+    rdfs:range z:ReasoningStep .
+
+z:businessActivityCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Raw code GOODS_PRODUCTION/SERVICE_PRODUCTION/TRADE/PERSONAL_PROFESSIONAL/UNKNOWN."@id ;
+    rdfs:domain z:SubjectSnapshot ;
+    rdfs:range xsd:string .
+
+z:classificationClosureComplete a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Semua rule kandidat yang applicable telah dievaluasi terhadap input lengkap."@id ;
+    rdfs:domain z:ClassificationResult ;
+    rdfs:range xsd:boolean .
+
+z:classificationID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Stable result identifier within run."@id ;
+    rdfs:domain z:ClassificationResult ;
+    rdfs:range xsd:string .
+
+z:classificationStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1 pada hasil selesai."@id ;
+    rdfs:domain z:ClassificationResult ;
+    rdfs:range z:ClassificationStatus .
+
+z:classificationSubjectSnapshot a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Fakta subjek/aktivitas untuk klasifikasi income/business."@id ;
+    rdfs:domain z:ClassificationResult ;
+    rdfs:range z:SubjectSnapshot .
+
+z:classifiedIncome a owl:ObjectProperty ;
+    rdfs:comment "IncomeEvent yang diklasifikasikan."@id ;
+    rdfs:domain z:ClassificationResult ;
+    rdfs:range z:IncomeEvent .
+
+z:classifiedSnapshot a owl:ObjectProperty ;
+    rdfs:comment "Snapshot yang diklasifikasikan."@id ;
+    rdfs:domain z:ClassificationResult ;
+    rdfs:range z:AssetSnapshot .
+
+z:commodityName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Product and form documented"@id ;
+    rdfs:domain z:HarvestEvent ;
+    rdfs:range xsd:string .
+
+z:comparableBasisConfirmed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Set only after unit/scope validation"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:boolean .
+
+z:completeFactsConfirmed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "External validation positive gate"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:boolean .
+
+z:completenessStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "COMPLETE/PARTIAL terhadap scope permintaan, bukan mutu fiqh."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range z:CompletenessStatus .
+
+z:componentDisposition a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "INCLUDE/EXCLUDE/UNRESOLVED."@id ;
+    rdfs:domain z:BasisComponent ;
+    rdfs:range xsd:string .
+
+z:componentIncome a owl:ObjectProperty ;
+    rdfs:comment "Penerimaan pembentuk basis."@id ;
+    rdfs:domain z:BasisComponent ;
+    rdfs:range z:IncomeEvent .
+
+z:componentLiability a owl:ObjectProperty ;
+    rdfs:comment "Utang pengurang yang diperbolehkan policy."@id ;
+    rdfs:domain z:BasisComponent ;
+    rdfs:range z:Liability .
+
+z:componentReasonCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Stable explainable inclusion/exclusion reason."@id ;
+    rdfs:domain z:BasisComponent ;
+    rdfs:range xsd:string .
+
+z:componentSnapshot a owl:ObjectProperty ;
+    rdfs:comment "Snapshot pembentuk basis."@id ;
+    rdfs:domain z:BasisComponent ;
+    rdfs:range z:AssetSnapshot .
+
+z:componentValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Signed only where policy permits liability subtraction; raw inputs nonnegative."@id ;
+    rdfs:domain z:BasisComponent ;
+    rdfs:range xsd:decimal .
+
+z:contextHousehold a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Household adalah konteks kumpulan jiwa, bukan muzaki wajib secara otomatis."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:Household .
+
+z:contextID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Opaque ID; unique by application, not OWL unique-name assumption."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range xsd:string .
+
+z:contextIncludesDiscovery a owl:ObjectProperty ;
+    rdfs:comment "Input peristiwa temuan."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:DiscoveryEvent .
+
+z:contextIncludesHarvest a owl:ObjectProperty ;
+    rdfs:comment "Input panen yang masuk scope."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:HarvestEvent .
+
+z:contextIncludesIncome a owl:ObjectProperty ;
+    rdfs:comment "Input penerimaan diisolasi per context."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:IncomeEvent .
+
+z:contextIncludesOwnership a owl:ObjectProperty ;
+    rdfs:comment "Record hak yang relevan pada interval."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:OwnershipRecord .
+
+z:contextIncludesSnapshot a owl:ObjectProperty ;
+    rdfs:comment "Input snapshot diisolasi per context."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:AssetSnapshot .
+
+z:contextIncludesStatement a owl:ObjectProperty ;
+    rdfs:comment "Neraca/statement yang digunakan."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:FinancialStatement .
+
+z:contextInputVersion a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Immutable input revision."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range xsd:string .
+
+z:contextJurisdiction a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Region/institution code relevant to parameter scope."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range xsd:string .
+
+z:contextSubjectSnapshot a owl:ObjectProperty ;
+    rdfs:comment "Snapshot fakta subjek untuk context."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:SubjectSnapshot .
+
+z:coverageAsset a owl:ObjectProperty ;
+    rdfs:comment "Saham yang tercakup."@id ;
+    rdfs:domain z:ShareZakatCoverage ;
+    rdfs:range z:ShareAsset .
+
+z:coverageEnd a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Akhir periode bukti cakupan"@id ;
+    rdfs:domain z:ShareZakatCoverage ;
+    rdfs:range xsd:dateTime .
+
+z:coverageEvidenceRef a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "ID dokumen pendukung, bukan data publik sensitif"@id ;
+    rdfs:domain z:ShareZakatCoverage ;
+    rdfs:range xsd:string .
+
+z:coverageIssuer a owl:ObjectProperty ;
+    rdfs:comment "Penerbit yang menyatakan cakupan."@id ;
+    rdfs:domain z:ShareZakatCoverage ;
+    rdfs:range z:Issuer .
+
+z:coverageMatched a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Semua asset,subject,period,issuer,jenis kewajiban match evidence; bukan sekadar klaim sudah bayar."@id ;
+    rdfs:domain z:ObligationAssessment ;
+    rdfs:range xsd:boolean .
+
+z:coverageStart a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Awal periode bukti cakupan"@id ;
+    rdfs:domain z:ShareZakatCoverage ;
+    rdfs:range xsd:dateTime .
+
+z:coverageStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Terpisah dari decisionStatus; khusus bukti cakupan yang sama."@id ;
+    rdfs:domain z:ObligationAssessment ;
+    rdfs:range z:CoverageStatus .
+
+z:coverageSubject a owl:ObjectProperty ;
+    rdfs:comment "Pemegang/beneficiary tepat."@id ;
+    rdfs:domain z:ShareZakatCoverage ;
+    rdfs:range z:Subject .
+
+z:coverageVerificationStatus a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "CONFIRMED/UNVERIFIED/REJECTED by evidence check, not merely user claimed."@id ;
+    rdfs:domain z:ShareZakatCoverage ;
+    rdfs:range xsd:string .
+
+z:criterionEvaluationOfRun a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1; jejak evaluasi immutable."@id ;
+    rdfs:domain z:CriterionEvaluation ;
+    rdfs:range z:ReasoningRun .
+
+z:criterionSetKey a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "SHA256 of canonical sorted requires_met array; compiler verifies list/hash equality. Not a precomputed obligation decision."@id ;
+    rdfs:domain z:CategoryPolicy ;
+    rdfs:range xsd:string .
+
+z:deathAt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Waktu meninggal jika relevan"@id ;
+    rdfs:domain z:Person ;
+    rdfs:range xsd:dateTime .
+
+z:dependentPerson a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Jiwa yang dinilai."@id ;
+    rdfs:domain z:ResponsibilityRecord ;
+    rdfs:range z:Person .
+
+z:deprecatedInVersion a owl:AnnotationProperty .
+
+z:eligiblePersonCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Unique confirmed count >=0"@id ;
+    rdfs:domain z:CalculationAssessment ;
+    rdfs:range xsd:integer .
+
+z:evaluatesCriterion a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "one criterion"@id ;
+    rdfs:domain z:CriterionEvaluation ;
+    rdfs:range z:Criterion .
+
+z:executionStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1 pada run selesai; NOT_RUN untuk rencana."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range z:ExecutionStatus .
+
+z:extractionRightsConfirmed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Fakta bukti hak ekstraksi; bukan otomatis status izin dari lokasi."@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range xsd:boolean .
+
+z:factContext a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1 untuk fakta kasus; fakta referensi ontology di graph standar."@id ;
+    rdfs:domain z:FactAssertion ;
+    rdfs:range z:AssessmentContext .
+
+z:factID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Unique within run and provenance graph."@id ;
+    rdfs:domain z:FactAssertion ;
+    rdfs:range xsd:string .
+
+z:factObservedAt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Observation time if applicable."@id ;
+    rdfs:domain z:FactAssertion ;
+    rdfs:range xsd:dateTime .
+
+z:factOrigin a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "USER/REFERENCE/DERIVED/SYNTHETIC_TEST."@id ;
+    rdfs:domain z:FactAssertion ;
+    rdfs:range xsd:string .
+
+z:factPayload a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Canonical JSON or N-Triples statement; hashes checked."@id ;
+    rdfs:domain z:FactAssertion ;
+    rdfs:range xsd:string .
+
+z:foundObjectKindCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "MODERN_LOST/RIKAZ_DOCUMENTED/HERITAGE_SUSPECT/UNKNOWN; documented code harus punya bukti."@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range xsd:string .
+
+z:fullOwnedComponentCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Jumlah komponen dengan evidence kepemilikan penuh eksplisit; belum kesimpulan keseluruhan."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:integer .
+
+z:fullOwnershipConfirmed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Explicit confirmed fact, not from missing"@id ;
+    rdfs:domain z:OwnershipRecord ;
+    rdfs:range xsd:boolean .
+
+z:harvestDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Event date"@id ;
+    rdfs:domain z:HarvestEvent ;
+    rdfs:range xsd:dateTime .
+
+z:harvestQuantityKg a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment ">=0; commodity and condition required"@id ;
+    rdfs:domain z:HarvestEvent ;
+    rdfs:range xsd:decimal .
+
+z:hasAnimalDueItem a owl:ObjectProperty ;
+    rdfs:comment "Keluaran paket ternak; bukan amountDue scalar tunggal."@id ;
+    rdfs:domain z:CalculationResult ;
+    rdfs:range z:AnimalDueItem .
+
+z:hasBalanceObservation a owl:ObjectProperty ;
+    rdfs:comment "Histori pada grup, bukan satu saldo akhir"@id ;
+    rdfs:domain z:AssessmentGroup ;
+    rdfs:range z:BalanceObservation .
+
+z:hasBasisComponent a owl:ObjectProperty ;
+    rdfs:comment "Jejak setiap komponen yang disertakan/dikecualikan."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:BasisComponent .
+
+z:hasCalculationResult a owl:ObjectProperty ;
+    rdfs:comment "per calculation"@id ;
+    rdfs:domain z:CalculationAssessment ;
+    rdfs:range z:CalculationResult .
+
+z:hasClassificationResult a owl:ObjectProperty ;
+    rdfs:comment "Hasil T1 terpisah dari asset type."@id ;
+    rdfs:domain z:ClassificationAssessment ;
+    rdfs:range z:ClassificationResult .
+
+z:hasConflict a owl:ObjectProperty ;
+    rdfs:comment "review gate"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:ConflictRecord .
+
+z:hasCoverage a owl:ObjectProperty ;
+    rdfs:comment "Bukti cakupan periode dan saham"@id ;
+    rdfs:domain z:ShareHolding ;
+    rdfs:range z:ShareZakatCoverage .
+
+z:hasCurrentAsset a owl:ObjectProperty ;
+    rdfs:comment "current asset components"@id ;
+    rdfs:domain z:FinancialStatement ;
+    rdfs:range z:AssetSnapshot .
+
+z:hasCurrentLiability a owl:ObjectProperty ;
+    rdfs:comment "current liabilities only"@id ;
+    rdfs:domain z:FinancialStatement ;
+    rdfs:range z:CurrentLiability .
+
+z:hasEvaluation a owl:ObjectProperty ;
+    rdfs:comment "multiple"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:CriterionEvaluation ;
+    owl:inverseOf z:evaluationOfAssessment .
+
+z:hasEvidenceBundle a owl:ObjectProperty ;
+    rdfs:comment "Paket bukti hasil."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:EvidenceBundle .
+
+z:hasEvidenceSource a owl:ObjectProperty ;
+    rdfs:comment "property chain usesRule o citesPassage o passageOf; non-simple"@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range z:KnowledgeSource ;
+    owl:propertyChainAxiom ( z:stepUsesPolicy z:policyEvidence z:passageOf ),
+        ( z:usesRule z:citesPassage z:passageOf ) .
+
+z:hasFinancialStatement a owl:ObjectProperty ;
+    rdfs:comment "date-scoped"@id ;
+    rdfs:domain z:BusinessEntity ;
+    rdfs:range z:FinancialStatement .
+
+z:hasFoundObject a owl:ObjectProperty ;
+    rdfs:comment "classification candidate"@id ;
+    rdfs:domain z:DiscoveryEvent ;
+    rdfs:range z:FoundObject .
+
+z:hasGroup a owl:ObjectProperty ;
+    rdfs:comment "group basis"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:AssessmentGroup .
+
+z:hasHarvestOutput a owl:ObjectProperty ;
+    rdfs:comment "output link"@id ;
+    rdfs:domain z:HarvestEvent ;
+    rdfs:range z:Asset .
+
+z:hasHusbandryMethod a owl:ObjectProperty ;
+    rdfs:comment "Karakteristik pada snapshot; cek snapshotOf LivestockAsset pada rule. Bukan atribut permanen."@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range z:HusbandryMethod .
+
+z:hasIncomeEvent a owl:ObjectProperty ;
+    rdfs:comment "per receipt"@id ;
+    rdfs:domain z:Subject ;
+    rdfs:range z:IncomeEvent .
+
+z:hasIncomeLedger a owl:ObjectProperty ;
+    rdfs:comment "Daftar penerimaan per periode"@id ;
+    rdfs:domain z:Subject ;
+    rdfs:range z:IncomeLedger .
+
+z:hasIndustrySegment a owl:ObjectProperty ;
+    rdfs:comment "Pemisahan sektor dan basis"@id ;
+    rdfs:domain z:BusinessEntity ;
+    rdfs:range z:IndustrySegment .
+
+z:hasInputIssue a owl:ObjectProperty ;
+    rdfs:comment "Status data/konflik"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:InputIssue .
+
+z:hasIrrigationMethod a owl:ObjectProperty ;
+    rdfs:comment "Metode pengairan terkait panen yang sedang dinilai, bukan tipe fisik hasil sepanjang masa."@id ;
+    rdfs:domain z:HarvestEvent ;
+    rdfs:range z:IrrigationMethod .
+
+z:hasJustification a owl:ObjectProperty ;
+    rdfs:comment "Dukungan logis terverifikasi; bukan klaim event engine."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range z:InferenceJustification .
+
+z:hasLegalReferral a owl:ObjectProperty ;
+    rdfs:comment "Rujukan, bukan penetapan hak"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:LegalReferral .
+
+z:hasMember a owl:ObjectProperty ;
+    rdfs:comment "membership, not automatically obligation"@id ;
+    rdfs:domain z:Household ;
+    rdfs:range z:Person .
+
+z:hasNeedsRecord a owl:ObjectProperty ;
+    rdfs:comment "Beban kebutuhan aktual, bukan putusan hukum"@id ;
+    rdfs:domain z:Subject ;
+    rdfs:range z:EssentialNeedsRecord .
+
+z:hasOpinion a owl:ObjectProperty ;
+    rdfs:comment "multiple, do not merge"@id ;
+    rdfs:domain z:ConflictRecord ;
+    rdfs:range z:FiqhOpinion .
+
+z:hasOwnershipRecord a owl:ObjectProperty ;
+    rdfs:comment "many; temporal"@id ;
+    rdfs:domain z:Asset ;
+    rdfs:range z:OwnershipRecord .
+
+z:hasPledgeRecord a owl:ObjectProperty ;
+    rdfs:comment "PledgeRecord bukan OwnershipRecord; pemegang barang tidak menjadi pemilik."@id ;
+    rdfs:domain z:Asset ;
+    rdfs:range z:PledgeRecord .
+
+z:hasPolicyDecision a owl:ObjectProperty ;
+    rdfs:comment "Kebijakan pemilihan dan alternatif"@id ;
+    rdfs:domain z:StandardProfile ;
+    rdfs:range z:PolicyDecision .
+
+z:hasPurpose a owl:ObjectProperty ;
+    rdfs:comment "can have multiple historical purposes, snapshot scoped"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range z:AssetPurpose .
+
+z:hasReasoningStep a owl:ObjectProperty ;
+    rdfs:comment "actual execution, ordered by step index"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:ReasoningStep .
+
+z:hasResponsibilityRecord a owl:ObjectProperty ;
+    rdfs:comment "Hubungan nafkah mempunyai periode, pihak dan bukti; bukan Person→Person global."@id ;
+    rdfs:domain z:SubjectSnapshot ;
+    rdfs:range z:ResponsibilityRecord .
+
+z:hasValidationReport a owl:ObjectProperty ;
+    rdfs:comment "Laporan pemeriksaan terkait versi input."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:ValidationReport .
+
+z:hasValuation a owl:ObjectProperty ;
+    rdfs:comment "Nilai dengan provenance"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range z:ValuationObservation .
+
+z:includedComponentCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Jumlah komponen basis yang berbeda setelah scope/dedup."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:integer .
+
+z:includesSnapshot a owl:ObjectProperty ;
+    rdfs:comment "unique per scope, checked externally"@id ;
+    rdfs:domain z:AssessmentGroup ;
+    rdfs:range z:AssetSnapshot .
+
+z:incomeAmountIDR a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Gross receipt known; net policy separate"@id ;
+    rdfs:domain z:IncomeEvent ;
+    rdfs:range xsd:decimal .
+
+z:incomeEventID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Deduplication"@id ;
+    rdfs:domain z:IncomeEvent ;
+    rdfs:range xsd:string .
+
+z:incomeKindCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "SALARY/HONOR/PROFESSIONAL/DIGITAL_CREATIVE; fakta klasifikasi."@id ;
+    rdfs:domain z:IncomeEvent ;
+    rdfs:range xsd:string .
+
+z:incomeReceivedAt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Receipt date"@id ;
+    rdfs:domain z:IncomeEvent ;
+    rdfs:range xsd:dateTime .
+
+z:inputStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1 pada snapshot input tervalidasi."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:InputStatus .
+
+z:isEconomicallyIndependent a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Fakta kemandirian pada context, bukan karakter permanen Person."@id ;
+    rdfs:domain z:SubjectSnapshot ;
+    rdfs:range xsd:boolean .
+
+z:issueCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Kode data kurang/konflik/invalid"@id ;
+    rdfs:domain z:InputIssue ;
+    rdfs:range xsd:string .
+
+z:issuedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Issuer yang memiliki sektor"@id ;
+    rdfs:domain z:ShareHolding ;
+    rdfs:range z:Issuer .
+
+z:issuerSector a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Sektor terverifikasi dan versi klasifikasi"@id ;
+    rdfs:domain z:Issuer ;
+    rdfs:range xsd:string .
+
+z:issuerSectorCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Sektor pada snapshot periode, bukan issuerSector global historis."@id ;
+    rdfs:domain z:ShareHolding ;
+    rdfs:range xsd:string .
+
+z:jurisdictionCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Scope, e.g. ID or local institution"@id ;
+    rdfs:domain z:StandardProfile ;
+    rdfs:range xsd:string .
+
+z:justificationMethod a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Engine justification or verified ground-rule witness; must be labelled honestly."@id ;
+    rdfs:domain z:InferenceJustification ;
+    rdfs:range xsd:string .
+
+z:justificationVerified a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "True only after checking all premises and conclusion."@id ;
+    rdfs:domain z:InferenceJustification ;
+    rdfs:range xsd:boolean .
+
+z:knowledgeId a owl:AnnotationProperty .
+
+z:knownLawfulComponentCount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Jumlah komponen dengan asal halal eksplisit; komponen haram/unknown diperlakukan sesuai policy."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:integer .
+
+z:lawfulOriginConfirmed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Explicit; unknown omitted/marked"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range xsd:boolean .
+
+z:ledgerIncludesIncome a owl:ObjectProperty ;
+    rdfs:comment "Set event unik"@id ;
+    rdfs:domain z:IncomeLedger ;
+    rdfs:range z:IncomeEvent .
+
+z:liabilityAmountIDR a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment ">=0; same statement date"@id ;
+    rdfs:domain z:CurrentLiability ;
+    rdfs:range xsd:decimal .
+
+z:muslimOwnedEntityConfirmed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Fakta pada context tertentu; badan campuran tetap memerlukan policy."@id ;
+    rdfs:domain z:SubjectSnapshot ;
+    rdfs:range xsd:boolean .
+
+z:muslimSubject a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Fakta untuk context/tanggal tertentu; UNKNOWN tidak ditulis sebagai false."@id ;
+    rdfs:domain z:SubjectSnapshot ;
+    rdfs:range xsd:boolean .
+
+z:needsAmount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Gabung dengan needsAmount; satu nilai kebutuhan, unit dan periode eksplisit."@id ;
+    rdfs:domain z:EssentialNeedsRecord ;
+    rdfs:range xsd:decimal .
+
+z:needsPeriod a owl:ObjectProperty ;
+    rdfs:comment "Periode kebutuhan."@id ;
+    rdfs:domain z:EssentialNeedsRecord ;
+    rdfs:range z:AssessmentPeriod .
+
+z:needsUnit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Unit untuk needsAmount."@id ;
+    rdfs:domain z:EssentialNeedsRecord ;
+    rdfs:range z:Unit .
+
+z:observationAt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Tanggal waktu observasi"@id ;
+    rdfs:domain z:BalanceObservation ;
+    rdfs:range xsd:dateTime .
+
+z:observedThresholdIDR a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Ambang historis dengan sumber harga"@id ;
+    rdfs:domain z:BalanceObservation ;
+    rdfs:range xsd:decimal .
+
+z:observedValueIDR a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Nilai grup saat observasi"@id ;
+    rdfs:domain z:BalanceObservation ;
+    rdfs:range xsd:decimal .
+
+z:opinionEvidence a owl:ObjectProperty ;
+    rdfs:comment "multiple"@id ;
+    rdfs:domain z:FiqhOpinion ;
+    rdfs:range z:SourcePassage .
+
+z:originatesFromIncome a owl:ObjectProperty ;
+    rdfs:comment "potential overlap, not exemption"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range z:IncomeEvent .
+
+z:ownershipEnd a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Optional; cannot infer continued ownership from absence alone"@id ;
+    rdfs:domain z:OwnershipRecord ;
+    rdfs:range xsd:dateTime .
+
+z:ownershipShare a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "0..1; missing distinct from zero"@id ;
+    rdfs:domain z:OwnershipRecord ;
+    rdfs:range xsd:decimal .
+
+z:ownershipStart a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Start known if relevant"@id ;
+    rdfs:domain z:OwnershipRecord ;
+    rdfs:range xsd:dateTime .
+
+z:parameterEvidence a owl:ObjectProperty ;
+    rdfs:comment "parameter provenance"@id ;
+    rdfs:domain z:ZakatParameter ;
+    rdfs:range z:SourcePassage .
+
+z:parameterJurisdiction a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Exact institution/region applicable."@id ;
+    rdfs:domain z:ZakatParameter ;
+    rdfs:range xsd:string .
+
+z:parameterQuality a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Purity/commodity form/price type where applicable."@id ;
+    rdfs:domain z:ZakatParameter ;
+    rdfs:range xsd:string .
+
+z:parameterRole a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "nisab/rate/price/fitrah_quantity; no parameter cross-role reuse."@id ;
+    rdfs:domain z:ZakatParameter ;
+    rdfs:range xsd:string .
+
+z:parameterUnit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Mencegah domain parameter mengklasifikasikan semua objek bersatuan menjadi parameter."@id ;
+    rdfs:domain z:ZakatParameter ;
+    rdfs:range z:Unit .
+
+z:parameterValidFrom a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Version date; not guessed"@id ;
+    rdfs:domain z:ZakatParameter ;
+    rdfs:range xsd:dateTime .
+
+z:parameterValidUntil a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Exclusive end when specified"@id ;
+    rdfs:domain z:ZakatParameter ;
+    rdfs:range xsd:dateTime .
+
+z:parameterValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Value + unit + scope; percent as decimal"@id ;
+    rdfs:domain z:ZakatParameter ;
+    rdfs:range xsd:decimal .
+
+z:parameterVersion a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Immutable version"@id ;
+    rdfs:domain z:ZakatParameter ;
+    rdfs:range xsd:string .
+
+z:passageRepresentation a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "QUOTE/PARAPHRASE."@id ;
+    rdfs:domain z:SourcePassage ;
+    rdfs:range xsd:string .
+
+z:passageText a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Short permitted excerpt or faithful paraphrase with quote/paraphrase flag."@id ;
+    rdfs:domain z:SourcePassage ;
+    rdfs:range xsd:string .
+
+z:periodCalendarCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "gregorian/hijri_official with source and algorithm version."@id ;
+    rdfs:domain z:AssessmentPeriod ;
+    rdfs:range xsd:string .
+
+z:periodCalendarEvidence a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Document/version or official dates used."@id ;
+    rdfs:domain z:AssessmentPeriod ;
+    rdfs:range xsd:string .
+
+z:periodEnd a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Exclusive upper bound for ledger; haul boundary relation separately specified."@id ;
+    rdfs:domain z:AssessmentPeriod ;
+    rdfs:range xsd:dateTime .
+
+z:periodKind a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "snapshot/event/month/year/haul/fitrah-cutoff."@id ;
+    rdfs:domain z:AssessmentPeriod ;
+    rdfs:range xsd:string .
+
+z:periodStart a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Inclusive lower bound except event profile explicitly declares otherwise."@id ;
+    rdfs:domain z:AssessmentPeriod ;
+    rdfs:range xsd:dateTime .
+
+z:periodTimeZone a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "IANA zone, e.g. Asia/Jakarta."@id ;
+    rdfs:domain z:AssessmentPeriod ;
+    rdfs:range xsd:string .
+
+z:pledgeEnd a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Optional end; absence alone does not establish continuing legal state."@id ;
+    rdfs:domain z:PledgeRecord ;
+    rdfs:range xsd:dateTime .
+
+z:pledgeOwnershipRecord a owl:ObjectProperty ;
+    rdfs:comment "Record hak yang dipakai, tidak mengubah kepemilikan otomatis."@id ;
+    rdfs:domain z:PledgeRecord ;
+    rdfs:range z:OwnershipRecord .
+
+z:pledgeStart a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Effective start."@id ;
+    rdfs:domain z:PledgeRecord ;
+    rdfs:range xsd:dateTime .
+
+z:pledgedAsset a owl:ObjectProperty ;
+    rdfs:comment "Aset jaminan."@id ;
+    rdfs:domain z:PledgeRecord ;
+    rdfs:range z:Asset .
+
+z:pledgee a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Pemegang jaminan, bukan pemilik secara otomatis"@id ;
+    rdfs:domain z:PledgeRecord ;
+    rdfs:range z:Subject .
+
+z:pledgor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Pemberi gadai; perlu bukti hak yang terpisah."@id ;
+    rdfs:domain z:PledgeRecord ;
+    rdfs:range z:Subject .
+
+z:policyAllowsRule a owl:ObjectProperty ;
+    rdfs:comment "Aturan yang diizinkan dalam versi policy."@id ;
+    rdfs:domain z:CategoryPolicy ;
+    rdfs:range z:KnowledgeRule .
+
+z:policyID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Immutable semantic policy identifier."@id ;
+    rdfs:domain z:CategoryPolicy ;
+    rdfs:range xsd:string .
+
+z:policyStatus a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Default akademik / alternatif / review"@id ;
+    rdfs:domain z:PolicyDecision ;
+    rdfs:range xsd:string .
+
+z:policyUsesParameter a owl:ObjectProperty ;
+    rdfs:comment "Parameter yang diizinkan; parameter terpilih tetap dicatat pada assessment."@id ;
+    rdfs:domain z:CategoryPolicy ;
+    rdfs:range z:ZakatParameter .
+
+z:policyVersion a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Pinned category policy version."@id ;
+    rdfs:domain z:CategoryPolicy ;
+    rdfs:range xsd:string .
+
+z:proposedCategory a owl:ObjectProperty ;
+    rdfs:comment "Kandidat tersimpan pada hasil klasifikasi berkonteks/profile; bukan AssetSnapshot global."@id ;
+    rdfs:domain z:ClassificationResult ;
+    rdfs:range z:ZakatCategory .
+
+z:recordAsset a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "one asset per record"@id ;
+    rdfs:domain z:OwnershipRecord ;
+    rdfs:range z:Asset .
+
+z:recordOwner a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "one recorded owner per record"@id ;
+    rdfs:domain z:OwnershipRecord ;
+    rdfs:range z:Subject .
+
+z:replacedBy a owl:AnnotationProperty .
+
+z:requiredCriteriaClosed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Semua evaluasi yang diwajibkan policy tersedia persis satu; tidak menyatakan semuanya lolos."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:boolean .
+
+z:requiresCriterion a owl:ObjectProperty ;
+    rdfs:comment "Kriteria berada pada kebijakan kategori berprofil, bukan kategori universal."@id ;
+    rdfs:domain z:CategoryPolicy ;
+    rdfs:range z:Criterion .
+
+z:responsibilityConfirmed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Explicit relation evidence; absence is unknown."@id ;
+    rdfs:domain z:ResponsibilityRecord ;
+    rdfs:range xsd:boolean .
+
+z:responsibilityEvidenceRef a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Pseudonymous reference to supporting record."@id ;
+    rdfs:domain z:ResponsibilityRecord ;
+    rdfs:range xsd:string .
+
+z:responsibilityPeriod a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Interval nafkah eksplisit."@id ;
+    rdfs:domain z:ResponsibilityRecord ;
+    rdfs:range z:AssessmentPeriod .
+
+z:responsiblePerson a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Penanggung sesuai bukti dalam record."@id ;
+    rdfs:domain z:ResponsibilityRecord ;
+    rdfs:range z:Person .
+
+z:resultOfAssessment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1."@id ;
+    rdfs:domain z:CalculationResult ;
+    rdfs:range z:CalculationAssessment .
+
+z:resultUnit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "one unit"@id ;
+    rdfs:domain z:CalculationResult ;
+    rdfs:range z:Unit .
+
+z:ruleActivationMode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "EXECUTE/IMPLEMENT_CONTROL/HOLD_FORMULA/ALTERNATIVE_ONLY/RETIRED."@id ;
+    rdfs:domain z:KnowledgeRule ;
+    rdfs:range xsd:string .
+
+z:ruleEnabled a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Aktif pada registry immutable; guard yang mengeluarkan review tetap true."@id ;
+    rdfs:domain z:KnowledgeRule ;
+    rdfs:range xsd:boolean .
+
+z:ruleID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Immutable identifier"@id ;
+    rdfs:domain z:KnowledgeRule ;
+    rdfs:range xsd:string .
+
+z:ruleKind a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "OWL_AXIOM/SWRL/BACKEND/VALIDATION/CONTROL."@id ;
+    rdfs:domain z:KnowledgeRule ;
+    rdfs:range xsd:string .
+
+z:ruleReviewStatus a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Literature draft vs expert-approved"@id ;
+    rdfs:domain z:KnowledgeRule ;
+    rdfs:range xsd:string .
+
+z:ruleVersion a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Version"@id ;
+    rdfs:domain z:KnowledgeRule ;
+    rdfs:range xsd:string .
+
+z:runContext a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1; run tidak memutasi context."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range z:AssessmentContext .
+
+z:runEndedAt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Timezone required; >= startedAt."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range xsd:dateTime .
+
+z:runID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Unique execution ID."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range xsd:string .
+
+z:runInputDigest a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Hash of canonical input."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range xsd:string .
+
+z:runOntologyDigest a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Hash ontology bundle."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range xsd:string .
+
+z:runParameterDigest a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Hash selected reference values."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range xsd:string .
+
+z:runProducesAssessment a owl:ObjectProperty ;
+    rdfs:comment "Aktivitas/hasil yang diproduksi."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range z:ZakatAssessment .
+
+z:runRuleDigest a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Hash active rule set."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range xsd:string .
+
+z:runSoftwareManifest a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Digest/reference to actual locked runtime manifest."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range xsd:string .
+
+z:runStartedAt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Timezone required."@id ;
+    rdfs:domain z:ReasoningRun ;
+    rdfs:range xsd:dateTime .
+
+z:scenarioAssessment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "separate graph"@id ;
+    rdfs:domain z:Scenario ;
+    rdfs:range z:ScenarioAssessment .
+
+z:selectedBand a owl:ObjectProperty ;
+    rdfs:comment "one only if unambiguous"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:LivestockBand .
+
+z:selectedCategory a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Maksimum1; diperlukan hanya UNIQUE."@id ;
+    rdfs:domain z:ClassificationResult ;
+    rdfs:range z:ZakatCategory .
+
+z:selectedCategoryPolicy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Satu untuk T2/T3; terikat profil context dan kategori assessment."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:CategoryPolicy .
+
+z:snapshotDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Date/time with timezone"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range xsd:dateTime .
+
+z:snapshotOwner a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "owner-specific normalized snapshot"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range z:Subject .
+
+z:sourceDigest a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "SHA256 only when source bytes obtained; missing is explicit."@id ;
+    rdfs:domain z:KnowledgeSource ;
+    rdfs:range xsd:string .
+
+z:sourceEvidenceStatus a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "FULLTEXT_VERIFIED/PARTIAL/SECONDARY/UNRESOLVED; no expert approval inference."@id ;
+    rdfs:domain z:KnowledgeSource ;
+    rdfs:range xsd:string .
+
+z:sourceId a owl:AnnotationProperty .
+
+z:sourceLocator a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Pasal, ayat, hadis, page"@id ;
+    rdfs:domain z:SourcePassage ;
+    rdfs:range xsd:string .
+
+z:sourceRetrievedAt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Retrieval timestamp."@id ;
+    rdfs:domain z:KnowledgeSource ;
+    rdfs:range xsd:dateTime .
+
+z:sourceTitle a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Document title"@id ;
+    rdfs:domain z:KnowledgeSource ;
+    rdfs:range xsd:string .
+
+z:sourceURL a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Stable citation link"@id ;
+    rdfs:domain z:KnowledgeSource ;
+    rdfs:range xsd:anyURI .
+
+z:sourceVersion a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Version/date of exact document."@id ;
+    rdfs:domain z:KnowledgeSource ;
+    rdfs:range xsd:string .
+
+z:specDecision a owl:AnnotationProperty .
+
+z:standardVersion a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Pinned standard"@id ;
+    rdfs:domain z:StandardProfile ;
+    rdfs:range xsd:string .
+
+z:statementDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "As of haul"@id ;
+    rdfs:domain z:FinancialStatement ;
+    rdfs:range xsd:dateTime .
+
+z:stepBindings a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Canonical bindings JSON; literals retain datatype/unit."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range xsd:string .
+
+z:stepConclusion a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Exact output triples or result JSON fragment."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range xsd:string .
+
+z:stepEngine a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Actual engine/version or deterministic operation name."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range xsd:string .
+
+z:stepEvidenceDigest a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Digest of rule version, bindings and evidence."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range xsd:string .
+
+z:stepIndex a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Ordered trace"@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range xsd:integer .
+
+z:stepKind a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "OWL_ENTAILMENT/SWRL_SUPPORT_WITNESS/RULE_FIRING/CALCULATION/VALIDATION."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range xsd:string .
+
+z:stepOutcome a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "SUPPORTED/PASS/FAIL/BLOCKED."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range xsd:string .
+
+z:stepProducesFact a owl:ObjectProperty ;
+    rdfs:comment "Fakta keluaran spesifik."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range z:DerivedFact .
+
+z:stepUsesFact a owl:ObjectProperty ;
+    rdfs:comment "Fakta masukan/derived spesifik yang digunakan."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range z:FactAssertion .
+
+z:stepUsesParameter a owl:ObjectProperty ;
+    rdfs:comment "Versi parameter aktual, bukan seluruh registry."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range z:ZakatParameter .
+
+z:subjectID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Pseudonymous; no real ID in prototype"@id ;
+    rdfs:domain z:Subject ;
+    rdfs:range xsd:string .
+
+z:subjectSnapshotContext a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1."@id ;
+    rdfs:domain z:SubjectSnapshot ;
+    rdfs:range z:AssessmentContext .
+
+z:subjectSnapshotOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1."@id ;
+    rdfs:domain z:SubjectSnapshot ;
+    rdfs:range z:Subject .
+
+z:surplusConfirmed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Hasil turunan khusus konteks fitrah; tidak diisi oleh user sebagai keputusan hukum."@id ;
+    rdfs:domain z:FitrahPersonAssessment ;
+    rdfs:range xsd:boolean .
+
+z:temporalEvaluationCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "MET/NOT_MET/UNKNOWN/NOT_REQUIRED dari kalender dan observasi; metode/log harus disimpan."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:string .
+
+z:thresholdUnit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Satuan threshold; tidak menggabungkan emas/gabah/IDR otomatis."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:Unit .
+
+z:thresholdValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Same unit as basis; resolved parameter"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range xsd:decimal .
+
+z:transferFrom a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Sumber transfer"@id ;
+    rdfs:domain z:TransferEvent ;
+    rdfs:range z:Asset .
+
+z:transferID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "ID transaksi internal"@id ;
+    rdfs:domain z:TransferEvent ;
+    rdfs:range xsd:string .
+
+z:transferTo a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Tujuan transfer"@id ;
+    rdfs:domain z:TransferEvent ;
+    rdfs:range z:Asset .
+
+z:transferValueIDR a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Nominal yang berpindah"@id ;
+    rdfs:domain z:TransferEvent ;
+    rdfs:range xsd:decimal .
+
+z:usesParameter a owl:ObjectProperty ;
+    rdfs:comment "multiple, type/time scoped"@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:ZakatParameter .
+
+z:validationConforms a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Actual validation result for specified graph and shape bundle."@id ;
+    rdfs:domain z:ValidationReport ;
+    rdfs:range xsd:boolean .
+
+z:validationResults a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Canonical JSON of path, severity, code and requested correction."@id ;
+    rdfs:domain z:ValidationReport ;
+    rdfs:range xsd:string .
+
+z:validationShapeDigest a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Hash of shapes."@id ;
+    rdfs:domain z:ValidationReport ;
+    rdfs:range xsd:string .
+
+z:valuationAt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Waktu valuasi"@id ;
+    rdfs:domain z:ValuationObservation ;
+    rdfs:range xsd:dateTime .
+
+z:valuationUnit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Unit dan denominator kualitas di metadata."@id ;
+    rdfs:domain z:ValuationObservation ;
+    rdfs:range z:Unit .
+
+z:valuationValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Nilai observasi dalam unit terkait"@id ;
+    rdfs:domain z:ValuationObservation ;
+    rdfs:range xsd:decimal .
+
+<https://example.org/ahaf/zakat/core> a owl:Ontology ;
+    rdfs:comment "Design reference schema: vocabulary plus selected structural axioms. Not complete production knowledge base. SWRL rules are specified separately and not included in OWL2DL profile claim."@en ;
+    owl:versionIRI <https://example.org/ahaf/zakat/core/spec-1.0> .
+
+z:AgricultureCategory a owl:Class ;
+    rdfs:label "AgricultureCategory" ;
+    rdfs:comment "Pertanian/perkebunan/kehutanan"@id ;
+    rdfs:subClassOf z:MaalCategory ;
+    z:knowledgeId "AGR01" .
+
+z:ClassificationAssessment a owl:Class ;
+    rdfs:label "ClassificationAssessment" ;
+    rdfs:comment "Aktivitas T1 yang menghasilkan ClassificationResult; dapat berakhir ambigu atau belum terklasifikasi."@id ;
+    rdfs:subClassOf z:ZakatAssessment ;
+    z:knowledgeId "GEN02" .
+
+z:DerivedFact a owl:Class ;
+    rdfs:label "DerivedFact" ;
+    rdfs:comment "Fakta yang dihasilkan oleh entailment, rule, validasi atau perhitungan yang tercatat."@id ;
+    rdfs:subClassOf z:FactAssertion .
+
+z:FisheryCategory a owl:Class ;
+    rdfs:label "FisheryCategory" ;
+    rdfs:comment "Perikanan"@id ;
+    rdfs:subClassOf z:LivestockFisheryCategory ;
+    z:knowledgeId "FSH01" .
+
+z:FitrahCategory a owl:Class ;
+    rdfs:label "FitrahCategory" ;
+    rdfs:comment "Kategori zakat jiwa"@id ;
+    rdfs:subClassOf z:ZakatCategory ;
+    owl:disjointWith z:MaalCategory ;
+    z:knowledgeId "FIT01" .
+
+z:FitrahPersonAssessment a owl:Class ;
+    rdfs:label "FitrahPersonAssessment" ;
+    rdfs:comment "Penilaian T2 satu jiwa pada cutoff dan hubungan nafkah eksplisit."@id ;
+    rdfs:subClassOf z:ObligationAssessment .
+
+z:FitrahSurplusCriterion a owl:Class ;
+    rdfs:label "FitrahSurplusCriterion" ;
+    rdfs:comment "Kelebihan kebutuhan pokok"@id ;
+    rdfs:subClassOf z:Criterion ;
+    z:knowledgeId "FIT02" .
+
+z:FitrahTimeCriterion a owl:Class ;
+    rdfs:label "FitrahTimeCriterion" ;
+    rdfs:comment "Kehidupan pada batas Ramadan/Syawal sesuai profil."@id ;
+    rdfs:subClassOf z:Criterion .
+
+z:GoldCategory a owl:Class ;
+    rdfs:label "GoldCategory" ;
+    rdfs:comment "Emas"@id ;
+    rdfs:subClassOf z:MetalCategory ;
+    z:knowledgeId "MET02" .
+
+z:HaulCriterion a owl:Class ;
+    rdfs:label "HaulCriterion" ;
+    rdfs:comment "Periode kepemilikan"@id ;
+    rdfs:subClassOf z:Criterion ;
+    z:knowledgeId "GEN05" .
+
+z:IDR a owl:NamedIndividual,
+        z:Unit ;
+    rdfs:label "Rupiah"@id .
+
+z:IncomeCategory a owl:Class ;
+    rdfs:label "IncomeCategory" ;
+    rdfs:comment "Pendapatan/jasa"@id ;
+    rdfs:subClassOf z:MaalCategory ;
+    z:knowledgeId "INC01" .
+
+z:IndustrialGoodsCategory a owl:Class ;
+    rdfs:label "IndustrialGoodsCategory" ;
+    rdfs:comment "Produksi barang"@id ;
+    rdfs:subClassOf z:IndustrialCategory ;
+    z:knowledgeId "IND02" .
+
+z:IndustrialServiceCategory a owl:Class ;
+    rdfs:label "IndustrialServiceCategory" ;
+    rdfs:comment "Produksi jasa"@id ;
+    rdfs:subClassOf z:IndustrialCategory ;
+    z:knowledgeId "IND03" .
+
+z:IndustrySegment a owl:Class ;
+    rdfs:label "IndustrySegment" ;
+    rdfs:comment "Segmen barang/jasa dan komponen laporan yang terpisah"@id ;
+    z:knowledgeId "IND06" .
+
+z:LawfulnessCriterion a owl:Class ;
+    rdfs:label "LawfulnessCriterion" ;
+    rdfs:comment "Asal halal"@id ;
+    rdfs:subClassOf z:Criterion ;
+    z:knowledgeId "GEN03" .
+
+z:LegalReferral a owl:Class ;
+    rdfs:label "LegalReferral" ;
+    rdfs:comment "Kebutuhan rujukan otoritas untuk temuan/cagar budaya"@id ;
+    z:knowledgeId "RIK06" .
+
+z:LivestockCategory a owl:Class ;
+    rdfs:label "LivestockCategory" ;
+    rdfs:comment "Peternakan"@id ;
+    rdfs:subClassOf z:LivestockFisheryCategory ;
+    z:knowledgeId "LIV01" .
+
+z:MiningCategory a owl:Class ;
+    rdfs:label "MiningCategory" ;
+    rdfs:comment "Pertambangan"@id ;
+    rdfs:subClassOf z:MaalCategory ;
+    z:knowledgeId "MIN01" .
+
+z:MoneyCategory a owl:Class ;
+    rdfs:label "MoneyCategory" ;
+    rdfs:comment "Uang/simpanan"@id ;
+    rdfs:subClassOf z:MoneySecuritiesCategory ;
+    z:knowledgeId "MON02" .
+
+z:NisabCriterion a owl:Class ;
+    rdfs:label "NisabCriterion" ;
+    rdfs:comment "Ambang kategori"@id ;
+    rdfs:subClassOf z:Criterion ;
+    z:knowledgeId "GEN04" .
+
+z:OtherMetalCategory a owl:Class ;
+    rdfs:label "OtherMetalCategory" ;
+    rdfs:comment "Logam mulia lain"@id ;
+    rdfs:subClassOf z:MetalCategory ;
+    z:knowledgeId "MET04" .
+
+z:OwnershipCriterion a owl:Class ;
+    rdfs:label "OwnershipCriterion" ;
+    rdfs:comment "Milik penuh"@id ;
+    rdfs:subClassOf z:Criterion ;
+    z:knowledgeId "GEN03" .
+
+z:RateParameter a owl:Class ;
+    rdfs:label "RateParameter" ;
+    rdfs:comment "Kadar atau tarif"@id ;
+    rdfs:subClassOf z:ZakatParameter ;
+    z:knowledgeId "MET02" .
+
+z:ResponsibilityCriterion a owl:Class ;
+    rdfs:label "ResponsibilityCriterion" ;
+    rdfs:comment "Hubungan penanggung dan jiwa pada konteks fitrah."@id ;
+    rdfs:subClassOf z:Criterion .
+
+z:RikazCategory a owl:Class ;
+    rdfs:label "RikazCategory" ;
+    rdfs:comment "Rikaz"@id ;
+    rdfs:subClassOf z:MaalCategory ;
+    z:knowledgeId "RIK01" .
+
+z:Scenario a owl:Class ;
+    rdfs:label "Scenario" ;
+    rdfs:comment "Perubahan hipotesis"@id ;
+    z:knowledgeId "XAS04" .
+
+z:ScenarioAssessment a owl:Class ;
+    rdfs:label "ScenarioAssessment" ;
+    rdfs:comment "Aktivitas T4 pada konteks skenario yang terpisah dari konteks baseline."@id ;
+    rdfs:subClassOf z:ZakatAssessment ;
+    z:knowledgeId "XAS04" .
+
+z:SecuritiesCategory a owl:Class ;
+    rdfs:label "SecuritiesCategory" ;
+    rdfs:comment "Surat berharga"@id ;
+    rdfs:subClassOf z:MoneySecuritiesCategory ;
+    z:knowledgeId "MON03" .
+
+z:ShareAsset a owl:Class ;
+    rdfs:label "ShareAsset" ;
+    rdfs:comment "Saham"@id ;
+    rdfs:subClassOf z:SecurityAsset ;
+    z:knowledgeId "MON07" .
+
+z:SilverCategory a owl:Class ;
+    rdfs:label "SilverCategory" ;
+    rdfs:comment "Perak"@id ;
+    rdfs:subClassOf z:MetalCategory ;
+    z:knowledgeId "MET03" .
+
+z:SubjectEligibilityCriterion a owl:Class ;
+    rdfs:label "SubjectEligibilityCriterion" ;
+    rdfs:comment "Kelayakan subjek untuk kategori dan periode tersebut."@id ;
+    rdfs:subClassOf z:Criterion .
+
+z:TradeCategory a owl:Class ;
+    rdfs:label "TradeCategory" ;
+    rdfs:comment "Perniagaan"@id ;
+    rdfs:subClassOf z:MaalCategory ;
+    z:knowledgeId "TRD01" .
+
+z:agriculture a owl:NamedIndividual,
+        z:AgricultureCategory ;
+    rdfs:label "Pertanian dan sejenis"@id ;
+    z:broaderCategory z:maal .
+
+z:assessmentContext a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1 pada setiap assessment."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:AssessmentContext .
+
+z:contextPeriod a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1; batas dan kalender tidak di-hard-code."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:AssessmentPeriod .
+
+z:contextStandard a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Satu profil immutable per context; alternatif profil dibuat pada context lain."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:StandardProfile .
+
+z:contextSubject a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Subjek disimpan sekali pada konteks; pemeriksaan output menelusuri assessmentContext."@id ;
+    rdfs:domain z:AssessmentContext ;
+    rdfs:range z:Subject .
+
+z:costIrrigation a owl:NamedIndividual,
+        z:IrrigationMethod ;
+    rdfs:label "Irigasi/perawatan berbiaya (profil kandidat)"@id .
+
+z:decisionStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Status campuran dipecah; input, eksekusi, readiness, cakupan dan referral memakai properti terpisah."@id ;
+    rdfs:domain z:ObligationAssessment ;
+    rdfs:range z:DecisionStatus .
+
+z:fishery a owl:NamedIndividual,
+        z:FisheryCategory ;
+    rdfs:label "Perikanan"@id ;
+    z:broaderCategory z:maal .
+
+z:fitrah a owl:NamedIndividual,
+        z:FitrahCategory ;
+    rdfs:label "Kategori operasional"@id .
+
+z:fitrahSurplusCriterion a owl:NamedIndividual,
+        z:FitrahSurplusCriterion ;
+    rdfs:label "Kelebihan kebutuhan fitrah"@id .
+
+z:fitrahTimeCriterion a owl:NamedIndividual,
+        z:FitrahTimeCriterion ;
+    rdfs:label "fitrahTimeCriterion"@id .
+
+z:gold a owl:NamedIndividual,
+        z:GoldCategory ;
+    rdfs:label "Kategori emas"@id ;
+    z:broaderCategory z:metalGroup .
+
+z:gram a owl:NamedIndividual,
+        z:Unit ;
+    rdfs:label "Gram"@id .
+
+z:hasSnapshot a owl:ObjectProperty ;
+    rdfs:comment "one or more snapshots"@id ;
+    rdfs:domain z:Asset ;
+    rdfs:range z:AssetSnapshot ;
+    owl:inverseOf z:snapshotOf .
+
+z:haulCriterion a owl:NamedIndividual,
+        z:HaulCriterion ;
+    rdfs:label "Haul"@id .
+
+z:head a owl:NamedIndividual,
+        z:Unit ;
+    rdfs:label "Ekor"@id .
+
+z:income a owl:NamedIndividual,
+        z:IncomeCategory ;
+    rdfs:label "Pendapatan/jasa"@id ;
+    z:broaderCategory z:maal .
+
+z:industrialGoods a owl:NamedIndividual,
+        z:IndustrialGoodsCategory ;
+    rdfs:label "Industri barang"@id ;
+    z:broaderCategory z:maal .
+
+z:industrialService a owl:NamedIndividual,
+        z:IndustrialServiceCategory ;
+    rdfs:label "Industri jasa"@id ;
+    z:broaderCategory z:maal .
+
+z:investment a owl:NamedIndividual,
+        z:AssetPurpose ;
+    rdfs:label "Investasi/simpanan"@id .
+
+z:kg a owl:NamedIndividual,
+        z:Unit ;
+    rdfs:label "Kilogram"@id .
+
+z:lawfulnessCriterion a owl:NamedIndividual,
+        z:LawfulnessCriterion ;
+    rdfs:label "Asal halal"@id .
+
+z:liter a owl:NamedIndividual,
+        z:Unit ;
+    rdfs:label "Liter"@id .
+
+z:livestock a owl:NamedIndividual,
+        z:LivestockCategory ;
+    rdfs:label "Peternakan"@id ;
+    z:broaderCategory z:maal .
+
+z:lunarMonth a owl:NamedIndividual,
+        z:Unit ;
+    rdfs:label "Bulan qamariyah"@id .
+
+z:metalMassGram a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment ">=0; physical weight"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range xsd:decimal .
+
+z:mining a owl:NamedIndividual,
+        z:MiningCategory ;
+    rdfs:label "Pertambangan"@id ;
+    z:broaderCategory z:maal .
+
+z:mixedHusbandry a owl:NamedIndividual,
+        z:HusbandryMethod ;
+    rdfs:label "Campuran, perlu review"@id .
+
+z:mixedIrrigation a owl:NamedIndividual,
+        z:IrrigationMethod ;
+    rdfs:label "Campuran, perlu review"@id .
+
+z:money a owl:NamedIndividual,
+        z:MoneyCategory ;
+    rdfs:label "Kategori uang"@id ;
+    z:broaderCategory z:moneyGroup .
+
+z:nisabCriterion a owl:NamedIndividual,
+        z:NisabCriterion ;
+    rdfs:label "Nisab"@id .
+
+z:otherMetal a owl:NamedIndividual,
+        z:OtherMetalCategory ;
+    rdfs:label "Kategori logam lain"@id ;
+    z:broaderCategory z:metalGroup .
+
+z:ownershipCriterion a owl:NamedIndividual,
+        z:OwnershipCriterion ;
+    rdfs:label "Kepemilikan"@id .
+
+z:personCount a owl:NamedIndividual,
+        z:Unit ;
+    rdfs:label "Jiwa"@id .
+
+z:personalUse a owl:NamedIndividual,
+        z:AssetPurpose ;
+    rdfs:label "Pemakaian pribadi"@id .
+
+z:policyCategory a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1."@id ;
+    rdfs:domain z:CategoryPolicy ;
+    rdfs:range z:ZakatCategory .
+
+z:policyEvidence a owl:ObjectProperty ;
+    rdfs:comment "Source passage that supports criterion applicability for this policy."@id ;
+    rdfs:domain z:CategoryPolicy ;
+    rdfs:range z:SourcePassage .
+
+z:policyOfProfile a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1."@id ;
+    rdfs:domain z:CategoryPolicy ;
+    rdfs:range z:StandardProfile .
+
+z:publicGrazing a owl:NamedIndividual,
+        z:HusbandryMethod ;
+    rdfs:label "Penggembalaan umum"@id .
+
+z:purityFraction a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "0..1; technical conversion requires policy"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range xsd:decimal .
+
+z:rainFed a owl:NamedIndividual,
+        z:IrrigationMethod ;
+    rdfs:label "Tadah hujan"@id .
+
+z:ratio a owl:NamedIndividual,
+        z:Unit ;
+    rdfs:label "Rasio desimal"@id .
+
+z:readinessStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1 pada output."@id ;
+    rdfs:domain z:ZakatAssessment ;
+    rdfs:range z:ReadinessStatus .
+
+z:responsibilityCriterion a owl:NamedIndividual,
+        z:ResponsibilityCriterion ;
+    rdfs:label "responsibilityCriterion"@id .
+
+z:resultContext a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1; sama dengan konteks aktivitas pembuat."@id ;
+    rdfs:domain z:ClassificationResult ;
+    rdfs:range z:AssessmentContext .
+
+z:rikaz a owl:NamedIndividual,
+        z:RikazCategory ;
+    rdfs:label "Rikaz"@id ;
+    z:broaderCategory z:maal .
+
+z:securities a owl:NamedIndividual,
+        z:SecuritiesCategory ;
+    rdfs:label "Kategori surat berharga"@id ;
+    z:broaderCategory z:moneyGroup .
+
+z:silver a owl:NamedIndividual,
+        z:SilverCategory ;
+    rdfs:label "Kategori perak"@id ;
+    z:broaderCategory z:metalGroup .
+
+z:stallFed a owl:NamedIndividual,
+        z:HusbandryMethod ;
+    rdfs:label "Kandang"@id .
+
+z:stepUsesPolicy a owl:ObjectProperty ;
+    rdfs:comment "Actual selected category policy, not all alternatives."@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range z:CategoryPolicy .
+
+z:subjectCriterion a owl:NamedIndividual,
+        z:SubjectEligibilityCriterion ;
+    rdfs:label "subjectCriterion"@id .
+
+z:trade a owl:NamedIndividual,
+        z:TradeCategory ;
+    rdfs:label "Perniagaan"@id ;
+    z:broaderCategory z:maal .
+
+z:tradePurpose a owl:NamedIndividual,
+        z:AssetPurpose ;
+    rdfs:label "Jual kembali/laba"@id .
+
+z:usesRule a owl:ObjectProperty ;
+    rdfs:comment "link to immutable version"@id ;
+    rdfs:domain z:ReasoningStep ;
+    rdfs:range z:KnowledgeRule .
+
+z:AgriculturalOutput a owl:Class ;
+    rdfs:label "AgriculturalOutput" ;
+    rdfs:comment "Hasil pertanian"@id ;
+    rdfs:subClassOf z:Asset ;
+    z:knowledgeId "AGR01" .
+
+z:ConflictRecord a owl:Class ;
+    rdfs:label "ConflictRecord" ;
+    rdfs:comment "Ketidaksesuaian sumber"@id ;
+    z:knowledgeId "LIV06",
+        "MON07" .
+
+z:CurrentLiability a owl:Class ;
+    rdfs:label "CurrentLiability" ;
+    rdfs:comment "Kewajiban jangka pendek"@id ;
+    rdfs:subClassOf z:Liability ;
+    z:knowledgeId "GEN09" .
+
+z:DiscoveryEvent a owl:Class ;
+    rdfs:label "DiscoveryEvent" ;
+    rdfs:comment "Peristiwa temuan"@id ;
+    z:knowledgeId "RIK03" .
+
+z:EvidenceBundle a owl:Class ;
+    rdfs:label "EvidenceBundle" ;
+    rdfs:comment "Paket alasan hasil dengan fakta, parameter, aturan/aksioma dan passage yang benar-benar mendukung."@id .
+
+z:FiqhOpinion a owl:Class ;
+    rdfs:label "FiqhOpinion" ;
+    rdfs:comment "Pendapat dan ruang lingkup"@id ;
+    z:knowledgeId "MET08" .
+
+z:FisheryOutput a owl:Class ;
+    rdfs:label "FisheryOutput" ;
+    rdfs:comment "Hasil perikanan"@id ;
+    rdfs:subClassOf z:Asset ;
+    z:knowledgeId "FSH01" .
+
+z:Household a owl:Class ;
+    rdfs:label "Household" ;
+    rdfs:comment "Kelompok jiwa untuk asesmen fitrah"@id ;
+    z:knowledgeId "FIT06" .
+
+z:IncomeLedger a owl:Class ;
+    rdfs:label "IncomeLedger" ;
+    rdfs:comment "Kumpulan penerimaan unik selama periode penilaian"@id ;
+    z:knowledgeId "INC17" .
+
+z:IndustrialCategory a owl:Class ;
+    rdfs:label "IndustrialCategory" ;
+    rdfs:comment "Perindustrian"@id ;
+    rdfs:subClassOf z:MaalCategory ;
+    z:knowledgeId "IND01" .
+
+z:InputIssue a owl:Class ;
+    rdfs:label "InputIssue" ;
+    rdfs:comment "Temuan kelengkapan, konflik, tipe data atau referensi"@id ;
+    z:knowledgeId "XAS16" .
+
+z:Liability a owl:Class ;
+    rdfs:label "Liability" ;
+    rdfs:comment "Kewajiban keuangan"@id ;
+    z:knowledgeId "GEN09" .
+
+z:LivestockFisheryCategory a owl:Class ;
+    rdfs:label "LivestockFisheryCategory" ;
+    rdfs:comment "Kelompok peternakan/perikanan"@id ;
+    rdfs:subClassOf z:MaalCategory ;
+    z:knowledgeId "FSH01",
+        "LIV02" .
+
+z:PolicyDecision a owl:Class ;
+    rdfs:label "PolicyDecision" ;
+    rdfs:comment "Pemilihan default akademik, alternatif, status konflik"@id ;
+    z:knowledgeId "GEN18",
+        "XAS15" .
+
+z:ScenarioComparison a owl:Class ;
+    rdfs:label "ScenarioComparison" ;
+    rdfs:comment "Pembandingan hasil terpisah"@id ;
+    z:knowledgeId "XAS04" .
+
+z:SecurityAsset a owl:Class ;
+    rdfs:label "SecurityAsset" ;
+    rdfs:comment "Surat berharga"@id ;
+    rdfs:subClassOf z:Asset ;
+    z:knowledgeId "MON03" .
+
+z:basedOnObligation a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1; context,category,policy,group harus sama."@id ;
+    rdfs:domain z:CalculationAssessment ;
+    rdfs:range z:ObligationAssessment .
+
+z:citesPassage a owl:ObjectProperty ;
+    rdfs:comment "multiple"@id ;
+    rdfs:domain z:KnowledgeRule ;
+    rdfs:range z:SourcePassage .
+
+z:classificationAmbiguous a owl:NamedIndividual,
+        z:ClassificationStatus ;
+    rdfs:label "AMBIGUOUS"@id .
+
+z:classificationUnclassified a owl:NamedIndividual,
+        z:ClassificationStatus ;
+    rdfs:label "UNCLASSIFIED"@id .
+
+z:classificationUnique a owl:NamedIndividual,
+        z:ClassificationStatus ;
+    rdfs:label "UNIQUE"@id .
+
+z:completenessComplete a owl:NamedIndividual,
+        z:CompletenessStatus ;
+    rdfs:label "COMPLETE"@id .
+
+z:completenessPartial a owl:NamedIndividual,
+        z:CompletenessStatus ;
+    rdfs:label "PARTIAL"@id .
+
+z:coverageConfirmedSameObligation a owl:NamedIndividual,
+        z:CoverageStatus ;
+    rdfs:label "Kewajiban saham telah dicakup perusahaan"@id .
+
+z:coverageNone a owl:NamedIndividual,
+        z:CoverageStatus ;
+    rdfs:label "NONE"@id .
+
+z:coverageNotApplicable a owl:NamedIndividual,
+        z:CoverageStatus ;
+    rdfs:label "NOT_APPLICABLE"@id .
+
+z:coverageUnverified a owl:NamedIndividual,
+        z:CoverageStatus ;
+    rdfs:label "UNVERIFIED"@id .
+
+z:criterionConflict a owl:NamedIndividual,
+        z:CriterionStatus ;
+    rdfs:label "Bukti kriteria bertentangan; tidak otomatis false"@id .
+
+z:decisionNotEstablished a owl:NamedIndividual,
+        z:DecisionStatus ;
+    rdfs:label "Syarat eksplisit gagal; bukan unknown"@id .
+
+z:decisionUndetermined a owl:NamedIndividual,
+        z:DecisionStatus ;
+    rdfs:label "UNDETERMINED"@id .
+
+z:evaluationOfAssessment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Exactly1; mencegah reuse evaluasi lintas profil."@id ;
+    rdfs:domain z:CriterionEvaluation ;
+    rdfs:range z:ZakatAssessment .
+
+z:executionFailed a owl:NamedIndividual,
+        z:ExecutionStatus ;
+    rdfs:label "FAILED"@id .
+
+z:executionNotRun a owl:NamedIndividual,
+        z:ExecutionStatus ;
+    rdfs:label "NOT_RUN"@id .
+
+z:executionSuccess a owl:NamedIndividual,
+        z:ExecutionStatus ;
+    rdfs:label "SUCCESS"@id .
+
+z:inputIncomplete a owl:NamedIndividual,
+        z:InputStatus ;
+    rdfs:label "Fakta kurang"@id .
+
+z:inputInvalid a owl:NamedIndividual,
+        z:InputStatus ;
+    rdfs:label "Data tidak valid"@id .
+
+z:inputValid a owl:NamedIndividual,
+        z:InputStatus ;
+    rdfs:label "VALID"@id .
+
+z:readinessReviewRequired a owl:NamedIndividual,
+        z:ReadinessStatus ;
+    rdfs:label "Konflik/kasus luar cakupan"@id .
+
+z:readinessUnsupported a owl:NamedIndividual,
+        z:ReadinessStatus ;
+    rdfs:label "UNSUPPORTED"@id .
+
+z:snapshotOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "inverse hasSnapshot"@id ;
+    rdfs:domain z:AssetSnapshot ;
+    rdfs:range z:Asset ;
+    owl:inverseOf z:hasSnapshot .
+
+z:unknown a owl:NamedIndividual,
+        z:CriterionStatus ;
+    rdfs:label "Belum diketahui"@id .
+
+z:AssessmentGroup a owl:Class ;
+    rdfs:label "AssessmentGroup" ;
+    rdfs:comment "Basis kelompok aset per subjek dan scope"@id ;
+    z:knowledgeId "XAS01",
+        "XAS02" .
+
+z:InferenceJustification a owl:Class ;
+    rdfs:label "InferenceJustification" ;
+    rdfs:comment "Dukungan logis yang diverifikasi bagi suatu entailment; dibedakan dari event rule firing."@id .
+
+z:Issuer a owl:Class ;
+    rdfs:label "Issuer" ;
+    rdfs:comment "Emiten saham, sektor dan cakupan zakat perusahaan"@id ;
+    rdfs:subClassOf z:BusinessEntity ;
+    z:knowledgeId "MON14",
+        "MON16" .
+
+z:MetalAsset a owl:Class ;
+    rdfs:label "MetalAsset" ;
+    rdfs:comment "Logam mulia"@id ;
+    rdfs:subClassOf z:Asset ;
+    z:knowledgeId "MET01" .
+
+z:MoneySecuritiesCategory a owl:Class ;
+    rdfs:label "MoneySecuritiesCategory" ;
+    rdfs:comment "Kelompok uang dan efek"@id ;
+    rdfs:subClassOf z:MaalCategory ;
+    z:knowledgeId "MON04" .
+
+z:ShareHolding a owl:Class ;
+    rdfs:label "ShareHolding" ;
+    rdfs:comment "Snapshot kepemilikan saham dengan tujuan dan sektor"@id ;
+    rdfs:subClassOf z:AssetSnapshot ;
+    z:knowledgeId "MON11",
+        "MON12",
+        "MON13" .
+
+z:decisionEstablished a owl:NamedIndividual,
+        z:DecisionStatus ;
+    rdfs:label "Wajib menurut profil, fakta dan aturan lengkap"@id .
+
+z:met a owl:NamedIndividual,
+        z:CriterionStatus ;
+    rdfs:label "Terpenuhi"@id .
+
+z:moneyGroup a owl:NamedIndividual,
+        z:MoneySecuritiesCategory ;
+    rdfs:label "Kelompok agregasi uang/efek"@id ;
+    z:broaderCategory z:maal .
+
+z:notMet a owl:NamedIndividual,
+        z:CriterionStatus ;
+    rdfs:label "Tidak terpenuhi"@id .
+
+z:notRequired a owl:NamedIndividual,
+        z:CriterionStatus ;
+    rdfs:label "Tidak disyaratkan"@id .
+
+z:passageOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "one source version"@id ;
+    rdfs:domain z:SourcePassage ;
+    rdfs:range z:KnowledgeSource .
+
+z:readinessExecutable a owl:NamedIndividual,
+        z:ReadinessStatus ;
+    rdfs:label "EXECUTABLE"@id .
+
+z:AssetPurpose a owl:Class ;
+    rdfs:label "AssetPurpose" ;
+    rdfs:comment "Tujuan penggunaan aset"@id ;
+    z:knowledgeId "MET08",
+        "TRD01" .
+
+z:BalanceObservation a owl:Class ;
+    rdfs:label "BalanceObservation" ;
+    rdfs:comment "Observasi nilai kelompok aset pada suatu waktu; tidak diwajibkan menunjuk tepat satu Asset."@id ;
+    z:knowledgeId "GEN15",
+        "GEN16" .
+
+z:BusinessEntity a owl:Class ;
+    rdfs:label "BusinessEntity" ;
+    rdfs:comment "Badan usaha"@id ;
+    rdfs:subClassOf z:Subject ;
+    z:knowledgeId "GEN01" .
+
+z:CompletenessStatus a owl:Class ;
+    rdfs:label "CompletenessStatus" ;
+    rdfs:comment "Dimensi cakupan laporan: complete/partial."@id ;
+    rdfs:subClassOf z:AssessmentStatus ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( z:completenessComplete z:completenessPartial ) ] .
+
+z:FoundObject a owl:Class ;
+    rdfs:label "FoundObject" ;
+    rdfs:comment "Temuan yang belum diklasifikasikan"@id ;
+    rdfs:subClassOf z:Asset ;
+    z:knowledgeId "RIK01" .
+
+z:HusbandryMethod a owl:Class ;
+    rdfs:label "HusbandryMethod" ;
+    rdfs:comment "Cara pemeliharaan ternak"@id ;
+    z:knowledgeId "LIV01" .
+
+z:IrrigationMethod a owl:Class ;
+    rdfs:label "IrrigationMethod" ;
+    rdfs:comment "Cara pengairan"@id ;
+    z:knowledgeId "AGR03" .
+
+z:LivestockAsset a owl:Class ;
+    rdfs:label "LivestockAsset" ;
+    rdfs:comment "Kelompok ternak"@id ;
+    rdfs:subClassOf z:Asset ;
+    z:knowledgeId "LIV01" .
+
+z:LivestockBand a owl:Class ;
+    rdfs:label "LivestockBand" ;
+    rdfs:comment "Rentang ternak dan paket keluaran"@id ;
+    rdfs:subClassOf z:ZakatParameter ;
+    z:knowledgeId "LIV04",
+        "LIV05" .
+
+z:MetalCategory a owl:Class ;
+    rdfs:label "MetalCategory" ;
+    rdfs:comment "Kelompok logam mulia"@id ;
+    rdfs:subClassOf z:MaalCategory ;
+    z:knowledgeId "MET01" .
+
+z:MoneyAsset a owl:Class ;
+    rdfs:label "MoneyAsset" ;
+    rdfs:comment "Uang atau simpanan"@id ;
+    rdfs:subClassOf z:Asset ;
+    z:knowledgeId "MON01" .
+
+z:TransferEvent a owl:Class ;
+    rdfs:label "TransferEvent" ;
+    rdfs:comment "Arus internal aset; sumber/tujuan dan identitas event"@id ;
+    z:knowledgeId "XAS09" .
+
+z:ValidationReport a owl:Class ;
+    rdfs:label "ValidationReport" ;
+    rdfs:comment "Hasil pemeriksaan input atau output terhadap shape/kontrak yang dipin."@id .
+
+z:ValuationObservation a owl:Class ;
+    rdfs:label "ValuationObservation" ;
+    rdfs:comment "Nilai, unit, kualitas, tanggal dan sumber harga"@id ;
+    z:knowledgeId "GEN17" .
+
+z:criterionStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "functional on finalized evaluation"@id ;
+    rdfs:domain z:CriterionEvaluation ;
+    rdfs:range z:CriterionStatus .
+
+z:metalGroup a owl:NamedIndividual,
+        z:MetalCategory ;
+    rdfs:label "Kelompok agregasi logam"@id ;
+    z:broaderCategory z:maal .
+
+z:CalculationResult a owl:Class ;
+    rdfs:label "CalculationResult" ;
+    rdfs:comment "Basis, nilai hasil, satuan"@id ;
+    z:knowledgeId "XAS06" .
+
+z:ClassificationStatus a owl:Class ;
+    rdfs:label "ClassificationStatus" ;
+    rdfs:comment "Dimensi hasil klasifikasi: unique/ambiguous/unclassified."@id ;
+    rdfs:subClassOf z:AssessmentStatus ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( z:classificationUnique z:classificationAmbiguous z:classificationUnclassified ) ] .
+
+z:DecisionStatus a owl:Class ;
+    rdfs:label "DecisionStatus" ;
+    rdfs:comment "Dimensi keputusan kewajiban: established/notEstablished/undetermined."@id ;
+    rdfs:subClassOf z:AssessmentStatus ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( z:decisionEstablished z:decisionNotEstablished z:decisionUndetermined ) ] .
+
+z:EssentialNeedsRecord a owl:Class ;
+    rdfs:label "EssentialNeedsRecord" ;
+    rdfs:comment "Kebutuhan pokok penanggung, periode dan sumber nilai"@id ;
+    z:knowledgeId "FIT14",
+        "INC11" .
+
+z:ExecutionStatus a owl:Class ;
+    rdfs:label "ExecutionStatus" ;
+    rdfs:comment "Dimensi eksekusi: success/failed/notRun."@id ;
+    rdfs:subClassOf z:AssessmentStatus ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( z:executionSuccess z:executionFailed z:executionNotRun ) ] .
+
+z:FinancialStatement a owl:Class ;
+    rdfs:label "FinancialStatement" ;
+    rdfs:comment "Neraca pada tanggal haul"@id ;
+    z:knowledgeId "TRD02" .
+
+z:InputStatus a owl:Class ;
+    rdfs:label "InputStatus" ;
+    rdfs:comment "Dimensi mutu input: valid/incomplete/invalid."@id ;
+    rdfs:subClassOf z:AssessmentStatus ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( z:inputIncomplete z:inputInvalid z:inputValid ) ] .
+
+z:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:comment "Orang; tidak otomatis muzaki wajib"@id ;
+    rdfs:subClassOf z:Subject ;
+    owl:disjointWith z:BusinessEntity ;
+    z:knowledgeId "GEN01" .
+
+z:ReadinessStatus a owl:Class ;
+    rdfs:label "ReadinessStatus" ;
+    rdfs:comment "Dimensi dukungan automation: executable/reviewRequired/unsupported."@id ;
+    rdfs:subClassOf z:AssessmentStatus ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( z:readinessReviewRequired z:readinessExecutable z:readinessUnsupported ) ] .
+
+z:AnimalDueItem a owl:Class ;
+    rdfs:label "AnimalDueItem" ;
+    rdfs:comment "Satu komponen keluaran ternak: spesies, jumlah, umur/kualitas; tidak dijumlah sebagai uang tanpa valuasi."@id .
+
+z:CalculationAssessment a owl:Class ;
+    rdfs:label "CalculationAssessment" ;
+    rdfs:comment "Aktivitas T3 menggunakan hasil T2 dan parameter terpilih yang cocok."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass z:ObligationAssessment ;
+            owl:onProperty z:basedOnObligation ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        z:ZakatAssessment ;
+    z:knowledgeId "TRD02" .
+
+z:CoverageStatus a owl:Class ;
+    rdfs:label "CoverageStatus" ;
+    rdfs:comment "Dimensi bukti cakupan kewajiban yang sama oleh perusahaan."@id ;
+    rdfs:subClassOf z:AssessmentStatus ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( z:coverageConfirmedSameObligation z:coverageNone z:coverageUnverified z:coverageNotApplicable ) ] .
+
+z:ResponsibilityRecord a owl:Class ;
+    rdfs:label "ResponsibilityRecord" ;
+    rdfs:comment "Pernyataan hubungan nafkah untuk penanggung, jiwa, periode dan bukti tertentu."@id .
+
+z:AssessmentStatus a owl:Class ;
+    rdfs:label "AssessmentStatus" ;
+    rdfs:comment "Superclass abstrak vocabulary status multidimensi; tidak dipakai sebagai satu status campuran."@id ;
+    z:knowledgeId "XAS05" .
+
+z:BasisComponent a owl:Class ;
+    rdfs:label "BasisComponent" ;
+    rdfs:comment "Keikutsertaan satu snapshot/event/liability dalam basis kategori dengan tanda include/exclude dan alasan."@id .
+
+z:CriterionStatus a owl:Class ;
+    rdfs:label "CriterionStatus" ;
+    rdfs:comment "Vocabulary status syarat"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( z:met z:notMet z:notRequired z:unknown z:criterionConflict ) ] ;
+    z:knowledgeId "XAS05" .
+
+z:HarvestEvent a owl:Class ;
+    rdfs:label "HarvestEvent" ;
+    rdfs:comment "Kejadian panen"@id ;
+    z:knowledgeId "AGR01",
+        "FSH03" .
+
+z:ObligationAssessment a owl:Class ;
+    rdfs:label "ObligationAssessment" ;
+    rdfs:comment "Aktivitas T2 terhadap satu kategori dan CategoryPolicy dalam konteks yang tetap."@id ;
+    rdfs:subClassOf z:ZakatAssessment ;
+    z:knowledgeId "GEN03" .
+
+z:PledgeRecord a owl:Class ;
+    rdfs:label "PledgeRecord" ;
+    rdfs:comment "Catatan akad gadai dengan pemberi gadai, pemegang, aset dan interval; bukan jenis catatan kepemilikan."@id ;
+    z:knowledgeId "GEN12",
+        "GEN13" .
+
+z:StandardProfile a owl:Class ;
+    rdfs:label "StandardProfile" ;
+    rdfs:comment "Versi, metode, yurisdiksi"@id ;
+    z:knowledgeId "GEN10",
+        "GEN11" .
+
+z:FactAssertion a owl:Class ;
+    rdfs:label "FactAssertion" ;
+    rdfs:comment "Pernyataan fakta dengan identitas, payload atau triple, asal dan scope; bukan klaim benar karena hanya dicatat."@id .
+
+z:ShareZakatCoverage a owl:Class ;
+    rdfs:label "ShareZakatCoverage" ;
+    rdfs:comment "Bukti cakupan kewajiban saham tertentu oleh emiten pada periode tertentu; bukan validasi pembayaran umum."@id ;
+    z:knowledgeId "MON14",
+        "XAS11" .
+
+z:CriterionEvaluation a owl:Class ;
+    rdfs:label "CriterionEvaluation" ;
+    rdfs:comment "Evaluasi satu Criterion pada satu assessment dan run; menyimpan met/notMet/notRequired/unknown."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass z:ZakatAssessment ;
+            owl:onProperty z:evaluationOfAssessment ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass z:CriterionStatus ;
+            owl:onProperty z:criterionStatus ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    z:knowledgeId "GEN03",
+        "GEN04",
+        "GEN05" .
+
+z:KnowledgeRule a owl:Class ;
+    rdfs:label "KnowledgeRule" ;
+    rdfs:comment "Versi immutable definisi aturan domain atau kontrol teknis beserta jenis, status dan passage/sumber desain."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty z:citesPassage ;
+            owl:someValuesFrom z:SourcePassage ] ;
+    z:knowledgeId "XAS06" .
+
+z:KnowledgeSource a owl:Class ;
+    rdfs:label "KnowledgeSource" ;
+    rdfs:comment "Versi immutable dokumen sumber dengan penerbit, judul, URL, tanggal, cakupan, dan digest bila byte tersedia."@id ;
+    z:knowledgeId "GEN07",
+        "XAS06" .
+
+z:SourcePassage a owl:Class ;
+    rdfs:label "SourcePassage" ;
+    rdfs:comment "Lokasi dalil, pasal, halaman"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass z:KnowledgeSource ;
+            owl:onProperty z:passageOf ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    z:knowledgeId "XAS06" .
+
+z:ZakatCategory a owl:Class ;
+    rdfs:label "ZakatCategory" ;
+    rdfs:comment "Taksonomi kategori zakat"@id ;
+    z:knowledgeId "GEN02" .
+
+z:AssessmentPeriod a owl:Class ;
+    rdfs:label "AssessmentPeriod" ;
+    rdfs:comment "Batas awal/akhir, jenis kalender, zona waktu dan basis kejadian/periode penilaian."@id .
+
+z:ClassificationResult a owl:Class ;
+    rdfs:label "ClassificationResult" ;
+    rdfs:comment "Hasil T1 berkonteks: kandidat, kategori terpilih, ambiguitas dan sumber alasan."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass z:AssessmentContext ;
+            owl:onProperty z:resultContext ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+z:OwnershipRecord a owl:Class ;
+    rdfs:label "OwnershipRecord" ;
+    rdfs:comment "Pernyataan hak pada pemilik, aset, bagian dan interval tertentu; kepastian dan bukti eksplisit terpisah."@id ;
+    z:knowledgeId "GEN03",
+        "XAS02" .
+
+z:SubjectSnapshot a owl:Class ;
+    rdfs:label "SubjectSnapshot" ;
+    rdfs:comment "Fakta subjek yang berlaku pada konteks/tanggal penilaian; status agama dan kemandirian bukan fakta global sepanjang masa."@id .
+
+z:Criterion a owl:Class ;
+    rdfs:label "Criterion" ;
+    rdfs:comment "Syarat zakat"@id ;
+    z:knowledgeId "GEN03" .
+
+z:MaalCategory a owl:Class ;
+    rdfs:label "MaalCategory" ;
+    rdfs:comment "Kategori zakat harta"@id ;
+    rdfs:subClassOf z:ZakatCategory ;
+    z:knowledgeId "GEN02" .
+
+z:CategoryPolicy a owl:Class ;
+    rdfs:label "CategoryPolicy" ;
+    rdfs:comment "Aturan kategori yang dimiliki tepat satu StandardProfile; berisi kriteria, basis, metode dan dukungan."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass z:StandardProfile ;
+            owl:onProperty z:policyOfProfile ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass z:ZakatCategory ;
+            owl:onProperty z:policyCategory ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+z:maal a owl:NamedIndividual,
+        z:MaalCategory ;
+    rdfs:label "Kelompok umum"@id .
+
+z:IncomeEvent a owl:Class ;
+    rdfs:label "IncomeEvent" ;
+    rdfs:comment "Penerimaan penghasilan sebagai arus, bukan saldo"@id ;
+    owl:disjointWith z:Asset ;
+    z:knowledgeId "INC01",
+        "XAS03" .
+
+z:ReasoningRun a owl:Class ;
+    rdfs:label "ReasoningRun" ;
+    rdfs:comment "Satu eksekusi terhadap context, ontology, aturan, parameter dan engine yang dipin versinya."@id .
+
+z:Subject a owl:Class ;
+    rdfs:label "Subject" ;
+    rdfs:comment "Subjek asesmen"@id ;
+    owl:disjointWith z:Asset ;
+    z:knowledgeId "GEN01" .
+
+z:Unit a owl:Class ;
+    rdfs:label "Unit" ;
+    rdfs:comment "Satuan terkontrol"@id ;
+    z:knowledgeId "FIT03",
+        "XAS02" .
+
+z:ReasoningStep a owl:Class ;
+    rdfs:label "ReasoningStep" ;
+    rdfs:comment "Fakta dan aturan yang digunakan"@id ;
+    z:knowledgeId "XAS06" .
+
+z:ZakatParameter a owl:Class ;
+    rdfs:label "ZakatParameter" ;
+    rdfs:comment "Nilai acuan berunit dan berversi"@id ;
+    z:knowledgeId "GEN10",
+        "GEN11" .
+
+z:AssessmentContext a owl:Class ;
+    rdfs:label "AssessmentContext" ;
+    rdfs:comment "Subjek, periode, profil, snapshot dan versi input yang dipakai bersama dalam satu evaluasi."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass z:StandardProfile ;
+            owl:onProperty z:contextStandard ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass z:AssessmentPeriod ;
+            owl:onProperty z:contextPeriod ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass z:Subject ;
+            owl:onProperty z:contextSubject ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+z:Asset a owl:Class ;
+    rdfs:label "Asset" ;
+    rdfs:comment "Harta yang dapat dinilai"@id ;
+    z:knowledgeId "GEN03" .
+
+z:AssetSnapshot a owl:Class ;
+    rdfs:label "AssetSnapshot" ;
+    rdfs:comment "Keadaan aset pada tanggal tertentu"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom [ a rdfs:Datatype ;
+                    owl:onDatatype xsd:decimal ;
+                    owl:withRestrictions ( [ xsd:minInclusive 0.0 ] [ xsd:maxInclusive 1.0 ] ) ] ;
+            owl:onProperty z:purityFraction ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a rdfs:Datatype ;
+                    owl:onDatatype xsd:decimal ;
+                    owl:withRestrictions ( [ xsd:minInclusive 0.0 ] ) ] ;
+            owl:onProperty z:metalMassGram ],
+        [ a owl:Restriction ;
+            owl:onClass z:Asset ;
+            owl:onProperty z:snapshotOf ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:disjointWith z:Asset ;
+    z:knowledgeId "XAS02",
+        "XAS04" .
+
+z:ZakatAssessment a owl:Class ;
+    rdfs:label "ZakatAssessment" ;
+    rdfs:comment "Unit evaluasi pada satu AssessmentContext; kategori terpilih wajib hanya untuk penilaian kewajiban/perhitungan."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass z:AssessmentContext ;
+            owl:onProperty z:assessmentContext ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    z:knowledgeId "XAS06" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( z:DecisionStatus z:InputStatus z:ReadinessStatus z:ExecutionStatus z:CompletenessStatus z:CoverageStatus z:ClassificationStatus ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( z:fitrah z:maal z:gold z:silver z:otherMetal z:metalGroup z:money z:securities z:moneyGroup z:trade z:agriculture z:livestock z:fishery z:mining z:industrialGoods z:industrialService z:income z:rikaz z:decisionEstablished z:decisionNotEstablished z:inputIncomplete z:readinessReviewRequired z:met z:notMet z:notRequired z:unknown z:investment z:personalUse z:tradePurpose z:rainFed z:costIrrigation z:mixedIrrigation z:publicGrazing z:stallFed z:mixedHusbandry z:IDR z:gram z:kg z:liter z:head z:ratio z:personCount z:lunarMonth z:inputInvalid z:coverageConfirmedSameObligation z:decisionUndetermined z:inputValid z:readinessExecutable z:readinessUnsupported z:executionSuccess z:executionFailed z:executionNotRun z:completenessComplete z:completenessPartial z:coverageNone z:coverageUnverified z:coverageNotApplicable z:classificationUnique z:classificationAmbiguous z:classificationUnclassified z:ownershipCriterion z:lawfulnessCriterion z:nisabCriterion z:haulCriterion z:fitrahSurplusCriterion z:subjectCriterion z:fitrahTimeCriterion z:responsibilityCriterion z:criterionConflict ) .
+

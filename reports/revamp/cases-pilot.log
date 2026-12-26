@@ -1,0 +1,63 @@
+Traceback (most recent call last):
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\evaluation\test_consultation.py", line 36, in check
+    assert assertion(result) is not False
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\evaluation\test_consultation.py", line 47, in <lambda>
+    check("benchmark", items, lambda r: verify_example(r, example["expected"]))
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\evaluation\test_consultation.py", line 10, in verify_example
+    assert [c["selected_category_id"] for c in r["classifications"]] == expected["classifications"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+FAIL benchmark
+PASS recovery-unknown
+PASS recovery-recent
+PASS no-document
+PASS one-history-two-accounts
+Traceback (most recent call last):
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\evaluation\test_consultation.py", line 35, in check
+    record = {"task": task, "input": request, "status": "FAIL"}
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\zakat\service.py", line 96, in execute_task
+    result = evaluate(case, task=task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\zakat\reasoner.py", line 850, in evaluate
+    return _evaluate(case, run_id=run_id, scenario_id=scenario_id, task=task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\zakat\reasoner.py", line 870, in _evaluate
+    scopes = [] if task == "T1" else build_scopes(case, items, classes, ids, conflicts, trace)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\zakat\reasoner.py", line 257, in build_scopes
+    prepare(scope)
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\zakat\methods.py", line 1549, in prepare
+    )
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\zakat\methods.py", line 1126, in gross_income
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\zakat\methods.py", line 137, in flag
+    issue = self.trace.issue(code, message, tasks, self.citations, self.pointers, severity, policy)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\zakat\trace.py", line 139, in issue
+    candidates = GUARD_POLICIES[code]
+                 ~~~~~~~~~~~~~~^^^^^^
+KeyError: 'INCOME_DATE_REQUIRED'
+
+FAIL missing-date
+PASS missing-purpose
+PASS three-payments
+Traceback (most recent call last):
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\evaluation\test_consultation.py", line 36, in check
+    try:
+         
+AssertionError
+
+FAIL harvest-ton
+PASS industrial-components
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\evaluation\test_consultation.py", line 85, in <module>
+    
+  File "C:\Users\Ahaf\Downloads\Mizan-Zakat-v1.3.2-handoff\Mizan\evaluation\test_consultation.py", line 81, in run
+    lambda r: Decimal(r["assessments"][0]["calculations"][0]["raw_result"]["value"]) == 6250000)
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['benchmark', 'missing-date', 'harvest-ton']

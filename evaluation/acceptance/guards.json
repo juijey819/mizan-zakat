@@ -1,0 +1,12 @@
+{
+  "executed": [
+    "three-harvests",
+    "unknown-age",
+    "purpose",
+    "owner",
+    "from-income"
+  ],
+  "status": "PASS",
+  "backend_policies": 22,
+  "rules": 55
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "tasks": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "incomplete",
+    "conflict"
+  ],
+  "other": [
+    "operator",
+    "SPARQL",
+    "history",
+    "scope",
+    "injection"
+  ]
+}

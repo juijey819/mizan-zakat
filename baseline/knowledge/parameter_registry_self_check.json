@@ -1,0 +1,29 @@
+{
+  "check_type": "REGISTRY_STRUCTURE_ONLY",
+  "parameter_count": 41,
+  "livestock_records": 33,
+  "activation_counts": {
+    "STATIC": 29,
+    "CONDITIONAL_REVIEW": 6,
+    "HISTORICAL_ONLY": 2,
+    "LIVE_REQUIRED": 4
+  },
+  "livestock_activation_counts": {
+    "ACTIVE_WITH_POLICY_GUARDS": 14,
+    "BLOCKED_INTERPRETATION": 2,
+    "BLOCKED_NORMATIVE_OR_TABLE_CONFLICT": 16,
+    "ACTIVE_ACADEMIC_INTERPRETATION": 1
+  },
+  "passed": [
+    "uniqueIDs",
+    "decimalstringvalues",
+    "effectivityvsreportingperiodseparated",
+    "activebandnonoverlap",
+    "livepricesremainnull"
+  ],
+  "not_run": [
+    "OWLprofile",
+    "reasoner",
+    "publicexpertvalidation"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "command": ".\\test.cmd",
+  "exit_code": 0,
+  "status": "PASS",
+  "runtime_cases": 61,
+  "direct_probes": 47,
+  "extended_acceptance": [
+    "AT12",
+    "AT13",
+    "AT23",
+    "AT35",
+    "AT46",
+    "AT49",
+    "AT66"
+  ],
+  "parity": {
+    "status": "PASS",
+    "ontology_sha256": "dd4573cfd1f59d31f893419fac9cceab41a556c55c52b72ac4364fb15a72afcc",
+    "web_api_same_snapshot": true,
+    "replayed_api_examples": 6,
+    "module_count": 11,
+    "swrl": 40,
+    "policies": 22,
+    "parameters": 41,
+    "livestock_bands": 33
+  },
+  "acceptance_not_run": [
+    "AT48",
+    "AT45",
+    "AT55"
+  ]
+}

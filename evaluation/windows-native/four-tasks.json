@@ -1,0 +1,147 @@
+{
+  "T1": {
+    "input": {
+      "guided": {
+        "synthetic": true,
+        "date": "2026-12-13",
+        "muslim": "TRUE",
+        "age": "ADULT",
+        "items": [
+          {
+            "module": "AGR",
+            "amount": "653",
+            "owner": "OWN",
+            "lawful": "LAWFUL",
+            "costs": "NONE",
+            "complete": "TRUE",
+            "kind": "PADDY",
+            "quality": "TRUE",
+            "irrigation": "NATURAL_ONLY"
+          }
+        ]
+      }
+    },
+    "evidence": "evaluation/acceptance/T1.json",
+    "kind": "assessment"
+  },
+  "T2": {
+    "input": {
+      "guided": {
+        "synthetic": true,
+        "date": "2026-12-13",
+        "muslim": "TRUE",
+        "age": "ADULT",
+        "items": [
+          {
+            "module": "AGR",
+            "amount": "653",
+            "owner": "OWN",
+            "lawful": "LAWFUL",
+            "costs": "NONE",
+            "complete": "TRUE",
+            "kind": "PADDY",
+            "quality": "TRUE",
+            "irrigation": "NATURAL_ONLY"
+          }
+        ]
+      }
+    },
+    "evidence": "evaluation/acceptance/T2.json",
+    "kind": "assessment"
+  },
+  "T3": {
+    "input": {
+      "guided": {
+        "synthetic": true,
+        "date": "2026-12-13",
+        "muslim": "TRUE",
+        "age": "ADULT",
+        "items": [
+          {
+            "module": "AGR",
+            "amount": "653",
+            "owner": "OWN",
+            "lawful": "LAWFUL",
+            "costs": "NONE",
+            "complete": "TRUE",
+            "kind": "PADDY",
+            "quality": "TRUE",
+            "irrigation": "NATURAL_ONLY"
+          }
+        ]
+      }
+    },
+    "evidence": "evaluation/acceptance/T3.json",
+    "kind": "assessment"
+  },
+  "T4": {
+    "input": {
+      "guided": {
+        "synthetic": true,
+        "date": "2026-12-13",
+        "muslim": "TRUE",
+        "age": "ADULT",
+        "items": [
+          {
+            "module": "AGR",
+            "amount": "653",
+            "owner": "OWN",
+            "lawful": "LAWFUL",
+            "costs": "NONE",
+            "complete": "TRUE",
+            "kind": "PADDY",
+            "quality": "TRUE",
+            "irrigation": "NATURAL_ONLY"
+          },
+          {
+            "module": "MET",
+            "amount": "85",
+            "owner": "OWN",
+            "lawful": "LAWFUL",
+            "held": "2024-01-01",
+            "continuous": "TRUE",
+            "complete": "TRUE",
+            "document": "Contoh sintetis. Rujukan untuk uji formulir.",
+            "kind": "GOLD",
+            "purity": "1",
+            "purpose": "SAVING"
+          }
+        ]
+      },
+      "alternative": {
+        "synthetic": true,
+        "date": "2026-12-13",
+        "muslim": "TRUE",
+        "age": "ADULT",
+        "items": [
+          {
+            "module": "AGR",
+            "amount": "652",
+            "owner": "OWN",
+            "lawful": "LAWFUL",
+            "costs": "NONE",
+            "complete": "TRUE",
+            "kind": "PADDY",
+            "quality": "TRUE",
+            "irrigation": "NATURAL_ONLY"
+          },
+          {
+            "module": "MET",
+            "amount": "85",
+            "owner": "OWN",
+            "lawful": "LAWFUL",
+            "held": "2024-01-01",
+            "continuous": "TRUE",
+            "complete": "TRUE",
+            "document": "Contoh sintetis. Rujukan untuk uji formulir.",
+            "kind": "GOLD",
+            "purity": "1",
+            "purpose": "SAVING"
+          }
+        ]
+      }
+    },
+    "evidence": "evaluation/acceptance/T4.json",
+    "kind": "scenario"
+  }
+}

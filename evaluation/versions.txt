@@ -1,0 +1,56 @@
+Python 3.12.16
+No broken requirements found.
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+certifi==2026.11.20
+click==8.5.1
+fastapi==0.141.1
+greenlet==3.5.6
+h11==0.16.0
+hijridate==2.5.0
+html5rdf==1.2.1
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.22
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+owlrl==7.1.4
+packaging==26.4
+playwright==1.62.0
+prettytable==3.19.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+pyee==13.0.1
+pyparsing==3.3.3
+pyshacl==0.30.1
+rdflib==7.6.0
+referencing==0.37.0
+rpds-py==2026.9.1
+starlette==1.10.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+uvicorn==0.52.1
+wcwidth==0.9.6
+openjdk version "1.8.0_514"
+OpenJDK Runtime Environment (Zulu 8.98.0.201-CA-linux64) (build 1.8.0_514-b01)
+OpenJDK 64-Bit Server VM (Zulu 8.98.0.201-CA-linux64) (build 25.514-b01, mixed mode)
+javac 1.8.0_514
+Bundle-Version: 4.2.8
+Bundle-Version: 2.2.0
+v24.24.0
+11.21.3
+mizan@1.0.0 ./web
+├── @fontsource-variable/plus-jakarta-sans@5.3.1
+├── @fontsource-variable/source-serif-4@5.3.2
+├── @types/react-dom@18.3.7
+├── @types/react@18.3.32
+├── esbuild@0.25.5
+├── lucide-react@0.511.0
+├── react-dom@18.3.1
+├── react@18.3.1
+└── typescript@5.8.3
+
+2dc1130d6a5d3412380ee5cd301c65c3760798309c3416ea515651f4e137bbb1  ontology/zakat-integrated-test.owl
+dd4573cfd1f59d31f893419fac9cceab41a556c55c52b72ac4364fb15a72afcc  ontology/zakat-integrated.owl

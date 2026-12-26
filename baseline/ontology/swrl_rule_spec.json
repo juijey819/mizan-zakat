@@ -1,0 +1,521 @@
+{
+  "namespace": "https://example.org/ahaf/zakat#",
+  "status": "FORMAL_DESIGN_NOT_ENGINE_VALIDATED",
+  "builtin_allowlist": [
+    "swrlb:greaterThan",
+    "swrlb:greaterThanOrEqual",
+    "swrlb:lessThan"
+  ],
+  "finite_domain_policy": "Only named individuals present in validated immutable run graph. Every head variable bound by positive body atoms. No existential head, no web calls, no negation-as-failure. This operational restriction is not a claim that arbitrary OWL class guards prove formal DL-safety.",
+  "rules": [
+    {
+      "id": "SW_R017",
+      "source_rule_ids": [
+        "R017"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, gold) ^ policyAllowsRule(?cp, R017_v1) ^ ruleEnabled(R017_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ GoldAsset(?asset) ^ hasPurpose(?s, investment)",
+      "head": "proposedCategory(?r, gold)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, gold) ^ policyAllowsRule(?cp, R017_v1) ^ ruleEnabled(R017_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ GoldAsset(?asset) ^ hasPurpose(?s, investment) -> proposedCategory(?r, gold)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "gold investment/savings; personal jewelry handled by control; trade purpose independently produces trade candidate.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R018_SILVER",
+      "source_rule_ids": [
+        "R018"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, silver) ^ policyAllowsRule(?cp, R018_v1) ^ ruleEnabled(R018_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ SilverAsset(?asset)",
+      "head": "proposedCategory(?r, silver)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, silver) ^ policyAllowsRule(?cp, R018_v1) ^ ruleEnabled(R018_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ SilverAsset(?asset) -> proposedCategory(?r, silver)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Origin R018 split into two precise heads.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R018_OTHER",
+      "source_rule_ids": [
+        "R018"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, otherMetal) ^ policyAllowsRule(?cp, R018_v1) ^ ruleEnabled(R018_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ OtherMetalAsset(?asset)",
+      "head": "proposedCategory(?r, otherMetal)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, otherMetal) ^ policyAllowsRule(?cp, R018_v1) ^ ruleEnabled(R018_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ OtherMetalAsset(?asset) -> proposedCategory(?r, otherMetal)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Candidate other metal; value conversion outside SWRL.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R024",
+      "source_rule_ids": [
+        "R024"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, money) ^ policyAllowsRule(?cp, R024_v1) ^ ruleEnabled(R024_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ MoneyAsset(?asset)",
+      "head": "proposedCategory(?r, money)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, money) ^ policyAllowsRule(?cp, R024_v1) ^ ruleEnabled(R024_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ MoneyAsset(?asset) -> proposedCategory(?r, money)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Classification only; not ownership or obligation.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R025",
+      "source_rule_ids": [
+        "R025"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, securities) ^ policyAllowsRule(?cp, R025_v1) ^ ruleEnabled(R025_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ SecurityAsset(?asset)",
+      "head": "proposedCategory(?r, securities)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, securities) ^ policyAllowsRule(?cp, R025_v1) ^ ruleEnabled(R025_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ SecurityAsset(?asset) -> proposedCategory(?r, securities)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Candidate general security; policy resolves basis/instrument.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R029",
+      "source_rule_ids": [
+        "R029"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, trade) ^ policyAllowsRule(?cp, R029_v1) ^ ruleEnabled(R029_v1, true) ^ classifiedSnapshot(?r, ?s) ^ hasPurpose(?s, tradePurpose)",
+      "head": "proposedCategory(?r, trade)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, trade) ^ policyAllowsRule(?cp, R029_v1) ^ ruleEnabled(R029_v1, true) ^ classifiedSnapshot(?r, ?s) ^ hasPurpose(?s, tradePurpose) -> proposedCategory(?r, trade)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Purpose is snapshot-specific; gold can remain GoldAsset physically.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R033",
+      "source_rule_ids": [
+        "R033"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, agriculture) ^ policyAllowsRule(?cp, R033_v1) ^ ruleEnabled(R033_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ AgriculturalOutput(?asset)",
+      "head": "proposedCategory(?r, agriculture)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, agriculture) ^ policyAllowsRule(?cp, R033_v1) ^ ruleEnabled(R033_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ AgriculturalOutput(?asset) -> proposedCategory(?r, agriculture)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "HarvestEvent link and quantity required later, not inferred from category.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R039",
+      "source_rule_ids": [
+        "R039"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, livestock) ^ policyAllowsRule(?cp, R039_v1) ^ ruleEnabled(R039_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ LivestockAsset(?asset) ^ hasHusbandryMethod(?s, publicGrazing)",
+      "head": "proposedCategory(?r, livestock)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, livestock) ^ policyAllowsRule(?cp, R039_v1) ^ ruleEnabled(R039_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ LivestockAsset(?asset) ^ hasHusbandryMethod(?s, publicGrazing) -> proposedCategory(?r, livestock)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Species and legal scope control next; candidate is not final taxability.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R040",
+      "source_rule_ids": [
+        "R040"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, trade) ^ policyAllowsRule(?cp, R040_v1) ^ ruleEnabled(R040_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ LivestockAsset(?asset) ^ hasHusbandryMethod(?s, stallFed)",
+      "head": "proposedCategory(?r, trade)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, trade) ^ policyAllowsRule(?cp, R040_v1) ^ ruleEnabled(R040_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ LivestockAsset(?asset) ^ hasHusbandryMethod(?s, stallFed) -> proposedCategory(?r, trade)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "PMA routing candidate; pets/private use cannot become obligatory without business facts and other criteria.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R044",
+      "source_rule_ids": [
+        "R044"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, fishery) ^ policyAllowsRule(?cp, R044_v1) ^ ruleEnabled(R044_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ FisheryOutput(?asset)",
+      "head": "proposedCategory(?r, fishery)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, fishery) ^ policyAllowsRule(?cp, R044_v1) ^ ruleEnabled(R044_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ FisheryOutput(?asset) -> proposedCategory(?r, fishery)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Does not classify fisheries equipment as output.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R047",
+      "source_rule_ids": [
+        "R047"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, mining) ^ policyAllowsRule(?cp, R047_v1) ^ ruleEnabled(R047_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ MiningOutput(?asset) ^ extractionRightsConfirmed(?s, true)",
+      "head": "proposedCategory(?r, mining)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, mining) ^ policyAllowsRule(?cp, R047_v1) ^ ruleEnabled(R047_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ MiningOutput(?asset) ^ extractionRightsConfirmed(?s, true) -> proposedCategory(?r, mining)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Facts need evidence; no inference of lawful rights from location.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R050",
+      "source_rule_ids": [
+        "R050"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, industrialGoods) ^ policyAllowsRule(?cp, R050_v1) ^ ruleEnabled(R050_v1, true) ^ classificationSubjectSnapshot(?r, ?ss) ^ businessActivityCode(?ss, \"GOODS_PRODUCTION\")",
+      "head": "proposedCategory(?r, industrialGoods)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, industrialGoods) ^ policyAllowsRule(?cp, R050_v1) ^ ruleEnabled(R050_v1, true) ^ classificationSubjectSnapshot(?r, ?ss) ^ businessActivityCode(?ss, \"GOODS_PRODUCTION\") -> proposedCategory(?r, industrialGoods)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Entity facts and financial scope validated; raw activity not user-assigned zakat category.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R051",
+      "source_rule_ids": [
+        "R051"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, industrialService) ^ policyAllowsRule(?cp, R051_v1) ^ ruleEnabled(R051_v1, true) ^ classificationSubjectSnapshot(?r, ?ss) ^ businessActivityCode(?ss, \"SERVICE_PRODUCTION\")",
+      "head": "proposedCategory(?r, industrialService)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, industrialService) ^ policyAllowsRule(?cp, R051_v1) ^ ruleEnabled(R051_v1, true) ^ classificationSubjectSnapshot(?r, ?ss) ^ businessActivityCode(?ss, \"SERVICE_PRODUCTION\") -> proposedCategory(?r, industrialService)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Personal professional income has separate activity code.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R055",
+      "source_rule_ids": [
+        "R055"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, income) ^ policyAllowsRule(?cp, R055_v1) ^ ruleEnabled(R055_v1, true) ^ classifiedIncome(?r, ?income) ^ IncomeEvent(?income)",
+      "head": "proposedCategory(?r, income)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, income) ^ policyAllowsRule(?cp, R055_v1) ^ ruleEnabled(R055_v1, true) ^ classifiedIncome(?r, ?income) ^ IncomeEvent(?income) -> proposedCategory(?r, income)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Lawfulness and timing assessed separately; raw salary/professional subtype entailed by OWL.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R062",
+      "source_rule_ids": [
+        "R062"
+      ],
+      "body": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, rikaz) ^ policyAllowsRule(?cp, R062_v1) ^ ruleEnabled(R062_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ FoundObject(?asset) ^ foundObjectKindCode(?s, \"RIKAZ_DOCUMENTED\")",
+      "head": "proposedCategory(?r, rikaz)",
+      "swrl": "ClassificationResult(?r) ^ resultContext(?r, ?ctx) ^ contextStandard(?ctx, ?p) ^ CategoryPolicy(?cp) ^ policyOfProfile(?cp, ?p) ^ policyCategory(?cp, rikaz) ^ policyAllowsRule(?cp, R062_v1) ^ ruleEnabled(R062_v1, true) ^ classifiedSnapshot(?r, ?s) ^ snapshotOf(?s, ?asset) ^ FoundObject(?asset) ^ foundObjectKindCode(?s, \"RIKAZ_DOCUMENTED\") -> proposedCategory(?r, rikaz)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Only documented classification evidence; legal-right check still required.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R002_OWNERSHIP",
+      "source_rule_ids": [
+        "R002"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R002_v1) ^ ruleEnabled(R002_v1, true) ^ allDataValid(?a, true) ^ includedComponentCount(?a, ?n) ^ swrlb:greaterThan(?n, 0) ^ fullOwnedComponentCount(?a, ?n) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, ownershipCriterion)",
+      "head": "criterionStatus(?e, met)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R002_v1) ^ ruleEnabled(R002_v1, true) ^ allDataValid(?a, true) ^ includedComponentCount(?a, ?n) ^ swrlb:greaterThan(?n, 0) ^ fullOwnedComponentCount(?a, ?n) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, ownershipCriterion) -> criterionStatus(?e, met)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Positive finite count equality; any unresolved component prevents count certificate. Counts must reflect complete named group; does not decide input completeness itself.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R002_LAWFUL",
+      "source_rule_ids": [
+        "R002"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R002_v1) ^ ruleEnabled(R002_v1, true) ^ allDataValid(?a, true) ^ includedComponentCount(?a, ?n) ^ swrlb:greaterThan(?n, 0) ^ knownLawfulComponentCount(?a, ?n) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, lawfulnessCriterion)",
+      "head": "criterionStatus(?e, met)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R002_v1) ^ ruleEnabled(R002_v1, true) ^ allDataValid(?a, true) ^ includedComponentCount(?a, ?n) ^ swrlb:greaterThan(?n, 0) ^ knownLawfulComponentCount(?a, ?n) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, lawfulnessCriterion) -> criterionStatus(?e, met)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Excluded components tracked separately; count equality is from known explicit facts, not absence of unlawfulness.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R004",
+      "source_rule_ids": [
+        "R004"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R004_v1) ^ ruleEnabled(R004_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, nisabCriterion) ^ basisComplete(?a, true) ^ comparableBasisConfirmed(?a, true) ^ basisValue(?a, ?basis) ^ thresholdValue(?a, ?limit) ^ basisUnit(?a, ?unit) ^ thresholdUnit(?a, ?unit) ^ swrlb:greaterThanOrEqual(?basis, ?limit) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, nisabCriterion)",
+      "head": "criterionStatus(?e, met)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R004_v1) ^ ruleEnabled(R004_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, nisabCriterion) ^ basisComplete(?a, true) ^ comparableBasisConfirmed(?a, true) ^ basisValue(?a, ?basis) ^ thresholdValue(?a, ?limit) ^ basisUnit(?a, ?unit) ^ thresholdUnit(?a, ?unit) ^ swrlb:greaterThanOrEqual(?basis, ?limit) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, nisabCriterion) -> criterionStatus(?e, met)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Decimal operands must be bound before comparison. Currency/quality/date/profile matching certified externally. Equality meets threshold; no numerical tolerance widening.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R005",
+      "source_rule_ids": [
+        "R005"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R005_v1) ^ ruleEnabled(R005_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, nisabCriterion) ^ basisComplete(?a, true) ^ comparableBasisConfirmed(?a, true) ^ basisValue(?a, ?basis) ^ thresholdValue(?a, ?limit) ^ basisUnit(?a, ?unit) ^ thresholdUnit(?a, ?unit) ^ swrlb:lessThan(?basis, ?limit) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, nisabCriterion)",
+      "head": "criterionStatus(?e, notMet)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R005_v1) ^ ruleEnabled(R005_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, nisabCriterion) ^ basisComplete(?a, true) ^ comparableBasisConfirmed(?a, true) ^ basisValue(?a, ?basis) ^ thresholdValue(?a, ?limit) ^ basisUnit(?a, ?unit) ^ thresholdUnit(?a, ?unit) ^ swrlb:lessThan(?basis, ?limit) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, nisabCriterion) -> criterionStatus(?e, notMet)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Decimal operands must be bound before comparison. Currency/quality/date/profile matching certified externally. Equality meets threshold; no numerical tolerance widening.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R006",
+      "source_rule_ids": [
+        "R006"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R006_v1) ^ ruleEnabled(R006_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, haulCriterion) ^ temporalEvaluationCode(?a, \"MET\") ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, haulCriterion)",
+      "head": "criterionStatus(?e, met)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R006_v1) ^ ruleEnabled(R006_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, haulCriterion) ^ temporalEvaluationCode(?a, \"MET\") ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, haulCriterion) -> criterionStatus(?e, met)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Calendar algorithm and continuity evidence computed/logged outside SWRL; no hard-coded365days.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R007",
+      "source_rule_ids": [
+        "R007"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R007_v1) ^ ruleEnabled(R007_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, haulCriterion) ^ temporalEvaluationCode(?a, \"NOT_MET\") ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, haulCriterion)",
+      "head": "criterionStatus(?e, notMet)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R007_v1) ^ ruleEnabled(R007_v1, true) ^ allDataValid(?a, true) ^ requiresCriterion(?cp, haulCriterion) ^ temporalEvaluationCode(?a, \"NOT_MET\") ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, haulCriterion) -> criterionStatus(?e, notMet)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Calendar algorithm and continuity evidence computed/logged outside SWRL; no hard-coded365days.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R008",
+      "source_rule_ids": [
+        "R008"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R008_v1) ^ ruleEnabled(R008_v1, true) ^ allDataValid(?a, true) ^ allowsNotRequiredCriterion(?cp, haulCriterion) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, haulCriterion)",
+      "head": "criterionStatus(?e, notRequired)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R008_v1) ^ ruleEnabled(R008_v1, true) ^ allDataValid(?a, true) ^ allowsNotRequiredCriterion(?cp, haulCriterion) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, haulCriterion) -> criterionStatus(?e, notRequired)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Exception is policy-specific asserted knowledge; notRequired distinct from met.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R064_NISAB",
+      "source_rule_ids": [
+        "R064"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R064_v1) ^ ruleEnabled(R064_v1, true) ^ allDataValid(?a, true) ^ allowsNotRequiredCriterion(?cp, nisabCriterion) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, nisabCriterion)",
+      "head": "criterionStatus(?e, notRequired)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R064_v1) ^ ruleEnabled(R064_v1, true) ^ allDataValid(?a, true) ^ allowsNotRequiredCriterion(?cp, nisabCriterion) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, nisabCriterion) -> criterionStatus(?e, notRequired)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Rikaz-specific policy; threshold zero must not be manufactured.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R035",
+      "source_rule_ids": [
+        "R035"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R035_v1) ^ ruleEnabled(R035_v1, true) ^ allDataValid(?a, true) ^ policyCategory(?cp, agriculture) ^ assessmentHarvest(?a, ?harvest) ^ hasIrrigationMethod(?harvest, rainFed) ^ policyUsesParameter(?cp, ?rate) ^ RateParameter(?rate) ^ parameterRole(?rate, \"rate_rainFed\")",
+      "head": "applicableRate(?a, ?rate)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R035_v1) ^ ruleEnabled(R035_v1, true) ^ allDataValid(?a, true) ^ policyCategory(?cp, agriculture) ^ assessmentHarvest(?a, ?harvest) ^ hasIrrigationMethod(?harvest, rainFed) ^ policyUsesParameter(?cp, ?rate) ^ RateParameter(?rate) ^ parameterRole(?rate, \"rate_rainFed\") -> applicableRate(?a, ?rate)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Mixed/ambiguous methods blocked before rule; exactly one compatible rate selection required by SHACL. No invented7.5%.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R036",
+      "source_rule_ids": [
+        "R036"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R036_v1) ^ ruleEnabled(R036_v1, true) ^ allDataValid(?a, true) ^ policyCategory(?cp, agriculture) ^ assessmentHarvest(?a, ?harvest) ^ hasIrrigationMethod(?harvest, costIrrigation) ^ policyUsesParameter(?cp, ?rate) ^ RateParameter(?rate) ^ parameterRole(?rate, \"rate_costIrrigation\")",
+      "head": "applicableRate(?a, ?rate)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R036_v1) ^ ruleEnabled(R036_v1, true) ^ allDataValid(?a, true) ^ policyCategory(?cp, agriculture) ^ assessmentHarvest(?a, ?harvest) ^ hasIrrigationMethod(?harvest, costIrrigation) ^ policyUsesParameter(?cp, ?rate) ^ RateParameter(?rate) ^ parameterRole(?rate, \"rate_costIrrigation\") -> applicableRate(?a, ?rate)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Mixed/ambiguous methods blocked before rule; exactly one compatible rate selection required by SHACL. No invented7.5%.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_R100",
+      "source_rule_ids": [
+        "R100"
+      ],
+      "body": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R100_v1) ^ ruleEnabled(R100_v1, true) ^ allDataValid(?a, true) ^ ObligationAssessment(?a) ^ coverageMatched(?a, true)",
+      "head": "coverageStatus(?a, coverageConfirmedSameObligation)",
+      "swrl": "ZakatAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R100_v1) ^ ruleEnabled(R100_v1, true) ^ allDataValid(?a, true) ^ ObligationAssessment(?a) ^ coverageMatched(?a, true) -> coverageStatus(?a, coverageConfirmedSameObligation)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Coverage tuple match performed on asset+holder+issuer+period+obligation+evidence; this does not assert NOT_ESTABLISHED.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_SUBJECT_PERSON",
+      "source_rule_ids": [
+        "R001"
+      ],
+      "body": "ObligationAssessment(?a) ^ assessmentSubjectSnapshot(?a, ?ss) ^ subjectSnapshotOf(?ss, ?subject) ^ Person(?subject) ^ muslimSubject(?ss, true) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, subjectCriterion) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R001_v1) ^ ruleEnabled(R001_v1, true)",
+      "head": "criterionStatus(?e, met)",
+      "swrl": "ObligationAssessment(?a) ^ assessmentSubjectSnapshot(?a, ?ss) ^ subjectSnapshotOf(?ss, ?subject) ^ Person(?subject) ^ muslimSubject(?ss, true) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, subjectCriterion) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R001_v1) ^ ruleEnabled(R001_v1, true) -> criterionStatus(?e, met)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Technical refinement of R001 candidate eligibility into a subject criterion only. Person/body facts scoped to context; never infer complete obligation from this rule.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    },
+    {
+      "id": "SW_SUBJECT_ENTITY",
+      "source_rule_ids": [
+        "R001"
+      ],
+      "body": "ObligationAssessment(?a) ^ assessmentSubjectSnapshot(?a, ?ss) ^ subjectSnapshotOf(?ss, ?subject) ^ BusinessEntity(?subject) ^ muslimOwnedEntityConfirmed(?ss, true) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, subjectCriterion) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R001_v1) ^ ruleEnabled(R001_v1, true)",
+      "head": "criterionStatus(?e, met)",
+      "swrl": "ObligationAssessment(?a) ^ assessmentSubjectSnapshot(?a, ?ss) ^ subjectSnapshotOf(?ss, ?subject) ^ BusinessEntity(?subject) ^ muslimOwnedEntityConfirmed(?ss, true) ^ hasEvaluation(?a, ?e) ^ evaluatesCriterion(?e, subjectCriterion) ^ selectedCategoryPolicy(?a, ?cp) ^ policyAllowsRule(?cp, R001_v1) ^ ruleEnabled(R001_v1, true) -> criterionStatus(?e, met)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "preconditions": "Technical refinement of candidate subject only. Mixed ownership cannot become true by string sector or implied ratio.",
+      "execution_profile": "finite_named_individuals_whitelisted_builtins",
+      "postcondition_trace": "actual firing if instrumented; otherwise verified support witness labelled explicitly"
+    }
+  ],
+  "families": [
+    {
+      "family_id": "SW_R009_POLICY_CONJUNCTION",
+      "source_rule_ids": [
+        "R009",
+        "R012"
+      ],
+      "generator": "Group policies by exactly identical sorted requires_met list. Emit one positive conjunction per distinct set, guarded by verified criterionSetKey, actual policyAllowsRule, data/closure/blocker gates. Each required criterion still needs its own met premise. Current14branches collapse to4sets.",
+      "template_body": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, EXACT_SET_SHA256) ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ {for each required criterion: hasEvaluation/evaluatesCriterion/criterionStatus met/AcceptableCriterionEvaluation}",
+      "template_head": "decisionStatus(?a, decisionEstablished)",
+      "validation": "Generated rule and policy requirement set must match exactly. An empty list is rejected. Different evaluations must refer to the same assessment/run; no cross-context join."
+    },
+    {
+      "family_id": "SW_R010_EXPLICIT_FAILURE",
+      "source_rule_ids": [
+        "R010"
+      ],
+      "generator": "Emit one generic explicit failure rule using requiresCriterion(selectedPolicy,criterion) and FailedCriterionEvaluation; do not generate duplicate rules per category or criterion.",
+      "template_body": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ requiresCriterion(?cp, ?criterion) ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R010_v1) ^ ruleEnabled(R010_v1, true) ^ hasEvaluation(?a, ?failed) ^ evaluatesCriterion(?failed, ?criterion) ^ FailedCriterionEvaluation(?failed)",
+      "template_head": "decisionStatus(?a, decisionNotEstablished)",
+      "validation": "Incomplete/context ambiguity gate prevents premature failure verdict; optional criteria do not generate failure rules."
+    }
+  ],
+  "compiled_policy_rules": [
+    {
+      "id": "SW_R009_SET_1",
+      "source_rule_ids": [
+        "R009"
+      ],
+      "criterion_set_key": "3f10d4d1027ed1cc8cc748712298d67ca07ebf072dbf86f858d5cedccb9e8168",
+      "policy_branches": [
+        "RIK_PMA_LAWFUL_SHARE"
+      ],
+      "required_criteria": [
+        "lawfulnessCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "body": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, \"3f10d4d1027ed1cc8cc748712298d67ca07ebf072dbf86f858d5cedccb9e8168\") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, lawfulnessCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, ownershipCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, subjectCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2)",
+      "head": "decisionStatus(?a, decisionEstablished)",
+      "swrl": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, \"3f10d4d1027ed1cc8cc748712298d67ca07ebf072dbf86f858d5cedccb9e8168\") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, lawfulnessCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, ownershipCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, subjectCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) -> decisionStatus(?a, decisionEstablished)",
+      "status": "GENERATED_FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "source_evidence": "Resolve actual selected CategoryPolicy policyEvidence; do not display union of all branches as if all used.",
+      "support_gate": "List-key equality + full same-context evaluations + domain method support verified; no required criterion pre-decided by closure flag."
+    },
+    {
+      "id": "SW_R009_SET_2",
+      "source_rule_ids": [
+        "R009"
+      ],
+      "criterion_set_key": "a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83",
+      "policy_branches": [
+        "MET_PMA_PLAIN",
+        "MON_PMA_COMPATIBLE_CAPITAL",
+        "SHARE_MUI_TRADING_PLAIN",
+        "SHARE_MUI_LONGTERM_INDUSTRY_SERVICE_EXTRACTIVE",
+        "TRD_PMA_NET_CURRENT",
+        "LIV_PMA_SUPPORTED_BAND",
+        "MIN_PMA_UNAMBIGUOUS_OUTPUT_BASE",
+        "IND_GOODS_PMA",
+        "IND_SERVICES_PMA"
+      ],
+      "required_criteria": [
+        "haulCriterion",
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "body": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, \"a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83\") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, haulCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, lawfulnessCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, nisabCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) ^ hasEvaluation(?a, ?e3) ^ evaluatesCriterion(?e3, ownershipCriterion) ^ criterionStatus(?e3, met) ^ AcceptableCriterionEvaluation(?e3) ^ hasEvaluation(?a, ?e4) ^ evaluatesCriterion(?e4, subjectCriterion) ^ criterionStatus(?e4, met) ^ AcceptableCriterionEvaluation(?e4)",
+      "head": "decisionStatus(?a, decisionEstablished)",
+      "swrl": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, \"a06fd5a73e1ae0547405b3724db138c5ff6ca5a1956680e428a4383348a20b83\") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, haulCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, lawfulnessCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, nisabCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) ^ hasEvaluation(?a, ?e3) ^ evaluatesCriterion(?e3, ownershipCriterion) ^ criterionStatus(?e3, met) ^ AcceptableCriterionEvaluation(?e3) ^ hasEvaluation(?a, ?e4) ^ evaluatesCriterion(?e4, subjectCriterion) ^ criterionStatus(?e4, met) ^ AcceptableCriterionEvaluation(?e4) -> decisionStatus(?a, decisionEstablished)",
+      "status": "GENERATED_FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "source_evidence": "Resolve actual selected CategoryPolicy policyEvidence; do not display union of all branches as if all used.",
+      "support_gate": "List-key equality + full same-context evaluations + domain method support verified; no required criterion pre-decided by closure flag."
+    },
+    {
+      "id": "SW_R009_SET_3",
+      "source_rule_ids": [
+        "R009"
+      ],
+      "criterion_set_key": "c4a28a9681fe2a95cd40d240876743358af1b24824dc3c78c9178c6784e812ef",
+      "policy_branches": [
+        "AGR_PMA_PADDY_EXPLICIT_IRRIGATION",
+        "FSH_PMA_UNAMBIGUOUS_EVENT_BASE",
+        "INC_BAZNAS_2026_GROSS"
+      ],
+      "required_criteria": [
+        "lawfulnessCriterion",
+        "nisabCriterion",
+        "ownershipCriterion",
+        "subjectCriterion"
+      ],
+      "body": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, \"c4a28a9681fe2a95cd40d240876743358af1b24824dc3c78c9178c6784e812ef\") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, lawfulnessCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, nisabCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, ownershipCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) ^ hasEvaluation(?a, ?e3) ^ evaluatesCriterion(?e3, subjectCriterion) ^ criterionStatus(?e3, met) ^ AcceptableCriterionEvaluation(?e3)",
+      "head": "decisionStatus(?a, decisionEstablished)",
+      "swrl": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, \"c4a28a9681fe2a95cd40d240876743358af1b24824dc3c78c9178c6784e812ef\") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, lawfulnessCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, nisabCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, ownershipCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) ^ hasEvaluation(?a, ?e3) ^ evaluatesCriterion(?e3, subjectCriterion) ^ criterionStatus(?e3, met) ^ AcceptableCriterionEvaluation(?e3) -> decisionStatus(?a, decisionEstablished)",
+      "status": "GENERATED_FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "source_evidence": "Resolve actual selected CategoryPolicy policyEvidence; do not display union of all branches as if all used.",
+      "support_gate": "List-key equality + full same-context evaluations + domain method support verified; no required criterion pre-decided by closure flag."
+    },
+    {
+      "id": "SW_R009_SET_4",
+      "source_rule_ids": [
+        "R009",
+        "R012"
+      ],
+      "criterion_set_key": "ecb6ffc29a51f4f4b766aff64b09174a6810cb02adf63c53ab65ba46b46c7f26",
+      "policy_branches": [
+        "FIT_PMA_MAIN"
+      ],
+      "required_criteria": [
+        "fitrahSurplusCriterion",
+        "fitrahTimeCriterion",
+        "responsibilityCriterion",
+        "subjectCriterion"
+      ],
+      "body": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, \"ecb6ffc29a51f4f4b766aff64b09174a6810cb02adf63c53ab65ba46b46c7f26\") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, fitrahSurplusCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, fitrahTimeCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, responsibilityCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) ^ hasEvaluation(?a, ?e3) ^ evaluatesCriterion(?e3, subjectCriterion) ^ criterionStatus(?e3, met) ^ AcceptableCriterionEvaluation(?e3)",
+      "head": "decisionStatus(?a, decisionEstablished)",
+      "swrl": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ criterionSetKey(?cp, \"ecb6ffc29a51f4f4b766aff64b09174a6810cb02adf63c53ab65ba46b46c7f26\") ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R009_v1) ^ ruleEnabled(R009_v1, true) ^ hasEvaluation(?a, ?e0) ^ evaluatesCriterion(?e0, fitrahSurplusCriterion) ^ criterionStatus(?e0, met) ^ AcceptableCriterionEvaluation(?e0) ^ hasEvaluation(?a, ?e1) ^ evaluatesCriterion(?e1, fitrahTimeCriterion) ^ criterionStatus(?e1, met) ^ AcceptableCriterionEvaluation(?e1) ^ hasEvaluation(?a, ?e2) ^ evaluatesCriterion(?e2, responsibilityCriterion) ^ criterionStatus(?e2, met) ^ AcceptableCriterionEvaluation(?e2) ^ hasEvaluation(?a, ?e3) ^ evaluatesCriterion(?e3, subjectCriterion) ^ criterionStatus(?e3, met) ^ AcceptableCriterionEvaluation(?e3) -> decisionStatus(?a, decisionEstablished)",
+      "status": "GENERATED_FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "source_evidence": "Resolve actual selected CategoryPolicy policyEvidence; do not display union of all branches as if all used.",
+      "support_gate": "List-key equality + full same-context evaluations + domain method support verified; no required criterion pre-decided by closure flag."
+    },
+    {
+      "id": "SW_R010_REQUIRED_FAILURE",
+      "source_rule_ids": [
+        "R010"
+      ],
+      "body": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ requiresCriterion(?cp, ?criterion) ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R010_v1) ^ ruleEnabled(R010_v1, true) ^ hasEvaluation(?a, ?failed) ^ evaluatesCriterion(?failed, ?criterion) ^ FailedCriterionEvaluation(?failed)",
+      "head": "decisionStatus(?a, decisionNotEstablished)",
+      "swrl": "ObligationAssessment(?a) ^ selectedCategoryPolicy(?a, ?cp) ^ requiresCriterion(?cp, ?criterion) ^ requiredCriteriaClosed(?a, true) ^ allDataValid(?a, true) ^ blockingIssueCount(?a, 0) ^ policyAllowsRule(?cp, R010_v1) ^ ruleEnabled(R010_v1, true) ^ hasEvaluation(?a, ?failed) ^ evaluatesCriterion(?failed, ?criterion) ^ FailedCriterionEvaluation(?failed) -> decisionStatus(?a, decisionNotEstablished)",
+      "status": "FORMAL_SPEC_NOT_ENGINE_EXECUTED",
+      "source_evidence": "Actual selected policy requirement and explicit failed evaluation.",
+      "support_gate": "Only required criteria; missing facts cannot cause this branch. If established and notEstablished both derived, stop and report inconsistency."
+    }
+  ],
+  "policy_family_source": "../knowledge/category_policy_requirements.json",
+  "counts": {
+    "direct_rules": 28,
+    "template_families": 2,
+    "compiled_policy_rules": 5,
+    "total_concrete_rules": 33,
+    "policy_branches": 14,
+    "distinct_requirement_sets": 4
+  }
+}

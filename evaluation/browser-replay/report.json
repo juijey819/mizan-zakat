@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "browser": "Chromium",
+  "version": "158.0.8127.110",
+  "widths": [
+    1366,
+    390
+  ],
+  "checks": [
+    "Saham trading 78,43% dan 14 hari, tujuan belum diketahui tanpa asumsi trading",
+    "beranda dual entry points (menyeluruh + langsung)",
+    "65.3 kg gabah + SW_R035 + audit Pellet + T4 delta -65.3 kg",
+    "tanpa horizontal overflow pada 1366 dan 390",
+    "default konteks Muslim dewasa + override menjadi UNKNOWN -> UNDETERMINED",
+    "penghasilan SK 15/2026 tanggal 2026-12-14 langsung Rp250.000",
+    "bulan tertutup belum lengkap menampilkan peringatan terarah & tombol perbaikan",
+    "Studi Kasus Utama 8 entri -> hasil parsial Rp250.000 + follow-up + relasi + counterfactual bonus -> Rp1.000.000 (selisih Rp750.000)",
+    "inspektor Matriks Kompetensi (CQ-MET-01) pada halaman Referensi"
+  ]
+}
