@@ -7,6 +7,71 @@ from tempfile import TemporaryDirectory
 from fastapi.testclient import TestClient
 
 from zakat import api
+from scripts.sync_vercel import sync_backend_url
+
+
+def test_sync_vercel():
+    calls = []
+
+    def fake_global_ok(url, token, method="GET", payload=None):
+        calls.append((method, url, payload))
+        return 200, {}
+
+    ok, msg = sync_backend_url(
+        "https://abc.trycloudflare.com",
+        env={
+            "VERCEL_TOKEN": "tok",
+            "VERCEL_EDGE_CONFIG_ID": "ecfg_1",
+            "VERCEL_PROJECT_ID": "prj_1",
+            "VERCEL_TEAM_ID": "team_1",
+        },
+        request_fn=fake_global_ok,
+        sleep_fn=lambda _: None,
+    )
+    assert ok and "SYNC_OK global-config" in msg and len(calls) == 1
+    assert calls[0][0] == "PATCH" and "ecfg_1/items" in calls[0][1]
+
+    # Fallback when vcp_* project-scoped token lacks Global Config write permission (403)
+    calls.clear()
+
+    def fake_project_fallback(url, token, method="GET", payload=None):
+        calls.append((method, url, payload))
+        if "/v1/edge-config/" in url:
+            return 403, {"error": {"code": "forbidden"}}
+        if "/v10/projects/" in url:
+            return 200, {"key": "BACKEND_URL"}
+        if "/v6/deployments" in url:
+            return 200, {
+                "deployments": [
+                    {
+                        "meta": {
+                            "githubOrg": "juijey819",
+                            "githubRepo": "mizan-zakat",
+                            "githubCommitRef": "main",
+                            "githubCommitSha": "deadbeef",
+                        }
+                    }
+                ]
+            }
+        if "/v13/deployments" in url:
+            return 201, {"id": "dpl_new123"}
+        raise AssertionError(url)
+
+    ok2, msg2 = sync_backend_url(
+        "https://xyz.trycloudflare.com",
+        env={
+            "VERCEL_TOKEN": "vcp_proj",
+            "VERCEL_EDGE_CONFIG_ID": "ecfg_1",
+            "VERCEL_PROJECT_ID": "prj_1",
+            "VERCEL_PROJECT_NAME": "mizan-zakat",
+            "VERCEL_TEAM_ID": "team_1",
+        },
+        request_fn=fake_project_fallback,
+        sleep_fn=lambda _: None,
+    )
+    assert ok2 and "SYNC_OK project-env" in msg2 and "dpl_new123" in msg2
+    assert calls[1][2]["value"] == "https://xyz.trycloudflare.com"
+    assert calls[3][2]["gitSource"]["sha"] == "deadbeef"
 
 
 def run():
@@ -48,7 +113,8 @@ def run():
         else:
             os.environ["MIZAN_PROXY_SECRET"] = old_secret
 
-    print("PASS proxy secret guard & forwarded-proto cookie")
+    test_sync_vercel()
+    print("PASS proxy secret guard, forwarded-proto cookie, & vercel sync")
 
 
 if __name__ == "__main__":

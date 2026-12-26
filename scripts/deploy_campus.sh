@@ -22,6 +22,8 @@ mkdir -p "$ENV_DIR" "$LOG_DIR" "$DATA_DIR" "$(dirname "$CLOUDFLARED_DEFAULT")"
 # Preserve previous secret / Vercel sync settings when re-running deploy.
 CLI_VERCEL_TOKEN="${VERCEL_TOKEN:-}"
 CLI_VERCEL_EDGE_CONFIG_ID="${VERCEL_EDGE_CONFIG_ID:-}"
+CLI_VERCEL_PROJECT_ID="${VERCEL_PROJECT_ID:-}"
+CLI_VERCEL_PROJECT_NAME="${VERCEL_PROJECT_NAME:-}"
 CLI_VERCEL_TEAM_ID="${VERCEL_TEAM_ID:-}"
 CLI_ZAKAT_ORIGINS="${ZAKAT_ORIGINS:-}"
 CLI_PROXY_SECRET="${MIZAN_PROXY_SECRET:-}"
@@ -36,6 +38,8 @@ fi
 
 VERCEL_TOKEN="${CLI_VERCEL_TOKEN:-${VERCEL_TOKEN:-}}"
 VERCEL_EDGE_CONFIG_ID="${CLI_VERCEL_EDGE_CONFIG_ID:-${VERCEL_EDGE_CONFIG_ID:-}}"
+VERCEL_PROJECT_ID="${CLI_VERCEL_PROJECT_ID:-${VERCEL_PROJECT_ID:-prj_NWnXTUdGVRQKSHdrKdqqLixb1dIE}}"
+VERCEL_PROJECT_NAME="${CLI_VERCEL_PROJECT_NAME:-${VERCEL_PROJECT_NAME:-mizan-zakat}}"
 VERCEL_TEAM_ID="${CLI_VERCEL_TEAM_ID:-${VERCEL_TEAM_ID:-}}"
 ZAKAT_ORIGINS="${CLI_ZAKAT_ORIGINS:-${ZAKAT_ORIGINS:-https://zakat-ahaf-132.ahaf-co-6219.chatgpt.site}}"
 GLOBAL_CONFIG_BACKEND_KEY="${CLI_CONFIG_KEY:-${GLOBAL_CONFIG_BACKEND_KEY:-mizan_backend_url}}"
@@ -150,6 +154,8 @@ CLOUDFLARED_BIN=${CLOUDFLARED_BIN}
 GLOBAL_CONFIG_BACKEND_KEY=${GLOBAL_CONFIG_BACKEND_KEY}
 VERCEL_TOKEN=${VERCEL_TOKEN}
 VERCEL_EDGE_CONFIG_ID=${VERCEL_EDGE_CONFIG_ID}
+VERCEL_PROJECT_ID=${VERCEL_PROJECT_ID}
+VERCEL_PROJECT_NAME=${VERCEL_PROJECT_NAME}
 VERCEL_TEAM_ID=${VERCEL_TEAM_ID}
 EOF
 chmod 600 "$ENV_FILE"
@@ -265,12 +271,16 @@ for _ in $(seq 1 15); do
   sleep 1
 done
 
-SYNC_STATUS="Manual (VERCEL_TOKEN / VERCEL_EDGE_CONFIG_ID belum diisi)"
-if [[ -n "$VERCEL_TOKEN" && -n "$VERCEL_EDGE_CONFIG_ID" ]]; then
-  sleep 2
-  if grep -q "SYNC_OK .*${BACKEND_URL}" "$LOG_DIR/tunnel.log" 2>/dev/null; then
-    SYNC_STATUS="Otomatis tersinkron ke Vercel Global Config ($VERCEL_EDGE_CONFIG_ID -> $GLOBAL_CONFIG_BACKEND_KEY)"
-  else
+SYNC_STATUS="Manual (VERCEL_TOKEN belum diisi)"
+if [[ -n "$VERCEL_TOKEN" && ( -n "$VERCEL_EDGE_CONFIG_ID" || -n "$VERCEL_PROJECT_ID" ) ]]; then
+  for _ in $(seq 1 8); do
+    if grep -q "SYNC_OK .*${BACKEND_URL}" "$LOG_DIR/tunnel.log" 2>/dev/null; then
+      SYNC_STATUS="$(grep "SYNC_OK .*${BACKEND_URL}" "$LOG_DIR/tunnel.log" | tail -n1)"
+      break
+    fi
+    sleep 1
+  done
+  if [[ "$SYNC_STATUS" == Manual* ]]; then
     SYNC_STATUS="Dicek di log ($LOG_DIR/tunnel.log)"
   fi
 fi
