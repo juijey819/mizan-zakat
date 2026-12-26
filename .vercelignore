@@ -22,3 +22,7 @@ scripts
 *.sqlite*
 *.zip
 SHA256SUMS
+requirements*.txt
+constraints.txt
+Dockerfile
+.dockerignore
