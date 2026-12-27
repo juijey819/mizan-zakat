@@ -26,9 +26,9 @@
     "artifact_kind": "ENGINE_RESULT",
     "case_id": "case-form",
     "case_revision": 1,
-    "run_id": "run-4d8efb2c2a6a4e27a8c7",
+    "run_id": "run-e1094672f6c846ff8fe7",
     "execution_status": "SUCCESS",
-    "generated_at": "2026-12-26T18:00:59.898730+00:00",
+    "generated_at": "2026-12-27T00:48:29.380542+00:00",
     "ontology_version": "sha256:7d03be856d0257b85da2c2ac2a3641709ac5327df6a4d94a0f95d7a9d53019c7",
     "ruleset_version": "sha256:dc0619f03aa135951a4cdb72df0207c31c0d11e6f8904e6e51dd4bca3258c862",
     "parameter_dataset_ids": [
@@ -41,7 +41,7 @@
     "synthetic": false,
     "contexts": [
       {
-        "assessment_context_id": "context-run-4d8efb2c2a6a4e27a8c7-1",
+        "assessment_context_id": "context-run-e1094672f6c846ff8fe7-1",
         "subject_id": "subject-form",
         "profile_id": "profile_ID_BAZNAS_LIVESTOCK_v1",
         "profile_version": "1.0.0",
@@ -55,7 +55,7 @@
     "classifications": [
       {
         "classification_id": "classification-1",
-        "assessment_context_id": "context-run-4d8efb2c2a6a4e27a8c7-1",
+        "assessment_context_id": "context-run-e1094672f6c846ff8fe7-1",
         "classified_entity_ids": [
           "item-1"
         ],
@@ -112,7 +112,7 @@
     "assessments": [
       {
         "assessment_id": "assessment-1",
-        "assessment_context_id": "context-run-4d8efb2c2a6a4e27a8c7-1",
+        "assessment_context_id": "context-run-e1094672f6c846ff8fe7-1",
         "category_id": "livestock",
         "category_policy_id": "policy_LIV_BAZNAS_FIQH_livestock_v1",
         "group_member_ids": [
@@ -655,7 +655,7 @@
         "parameter_ids": [],
         "source_passage_ids": [],
         "evidence_basis": "VERIFIED_ENTAILMENT",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": null
       },
       {
@@ -674,7 +674,7 @@
         "parameter_ids": [],
         "source_passage_ids": [],
         "evidence_basis": "VERIFIED_ENTAILMENT",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": null
       },
       {
@@ -723,13 +723,13 @@
           "S03-fb66fedfe6"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_R039",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
             "r": "classification-1",
-            "ctx": "context-run-4d8efb2c2a6a4e27a8c7-1",
+            "ctx": "context-run-e1094672f6c846ff8fe7-1",
             "p": "profile_ID_BAZNAS_LIVESTOCK_v1",
             "s": "classification-1-snapshot",
             "asset": "classification-1-object",
@@ -738,8 +738,8 @@
           "antecedent_fact_ids": [
             "fact-46bfe3cf7182a7c5b05b",
             "fact-16b2105deea5de59f153",
-            "fact-a91571b5eae52e5ead98",
-            "fact-4422f0002a3f44c6ecaa",
+            "fact-acf32a9aa21da78c663a",
+            "fact-875f1b8e785ce39b8072",
             "fact-2394aedf984a3ac7f848",
             "fact-5e25fb75470116b86c12",
             "fact-ecbcf3c4e77f26a3e5a9",
@@ -752,7 +752,7 @@
           "head_assertion_ids": [
             "fact-57b6682ed9c915a6ccf4"
           ],
-          "checked_at": "2026-12-26T18:00:57.878154+00:00",
+          "checked_at": "2026-12-27T00:48:26.716780+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -887,23 +887,23 @@
           "S02-bd3f1b23f8"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_SUBJECT_PERSON",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
-            "subject": "context-run-4d8efb2c2a6a4e27a8c7-1-subject",
-            "ss": "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap",
+            "subject": "context-run-e1094672f6c846ff8fe7-1-subject",
+            "ss": "context-run-e1094672f6c846ff8fe7-1-subject-snap",
             "a": "assessment-1",
             "cp": "policy_LIV_BAZNAS_FIQH_livestock_v1",
             "e": "assessment-1-criterion-1"
           },
           "antecedent_fact_ids": [
             "fact-0cc8371ea3f22d8cae56",
-            "fact-c79a81b38bbd25b69091",
-            "fact-61b6c6d59b731961ca4c",
-            "fact-f9616e79023ba6fa7772",
-            "fact-b5e4a5a3da4bc982cc7e",
+            "fact-337fa39eb0e27748c000",
+            "fact-0e7d5b17f35db945d1ef",
+            "fact-051bb25504f8d3e18bce",
+            "fact-adeb6f85364023cd98d0",
             "fact-04dbaa9a4c5d1a76924c",
             "fact-ceab579e2baee733bf96",
             "fact-08e2f4311a870151684c",
@@ -913,7 +913,7 @@
           "head_assertion_ids": [
             "fact-129366809b5a5dd68da3"
           ],
-          "checked_at": "2026-12-26T18:00:59.898730+00:00",
+          "checked_at": "2026-12-27T00:48:29.380542+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -946,10 +946,10 @@
           "S37-21d393d887"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_R002_OWNERSHIP",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
             "a": "assessment-1",
             "n": "i:1",
@@ -970,7 +970,7 @@
           "head_assertion_ids": [
             "fact-bb82624c215f2d079007"
           ],
-          "checked_at": "2026-12-26T18:00:59.898730+00:00",
+          "checked_at": "2026-12-27T00:48:29.380542+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1003,10 +1003,10 @@
           "S37-21d393d887"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_R002_LAWFUL",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
             "a": "assessment-1",
             "n": "i:1",
@@ -1027,7 +1027,7 @@
           "head_assertion_ids": [
             "fact-0f05a17450e4e6f2d6df"
           ],
-          "checked_at": "2026-12-26T18:00:59.898730+00:00",
+          "checked_at": "2026-12-27T00:48:29.380542+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1059,10 +1059,10 @@
           "S02-859f14a32a"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_R004",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
             "a": "assessment-1",
             "unit": "head",
@@ -1090,7 +1090,7 @@
           "head_assertion_ids": [
             "fact-4404b0709a6e064b5bdd"
           ],
-          "checked_at": "2026-12-26T18:00:59.898730+00:00",
+          "checked_at": "2026-12-27T00:48:29.380542+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1125,10 +1125,10 @@
           "S62-8e5cfb5be6"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_R006",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
             "a": "assessment-1",
             "cp": "policy_LIV_BAZNAS_FIQH_livestock_v1",
@@ -1148,7 +1148,7 @@
           "head_assertion_ids": [
             "fact-c7df3e0cdeafa047d27d"
           ],
-          "checked_at": "2026-12-26T18:00:59.898730+00:00",
+          "checked_at": "2026-12-27T00:48:29.380542+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1181,10 +1181,10 @@
           "S37-d1599ee738"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_NA",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-6"
@@ -1197,7 +1197,7 @@
           "head_assertion_ids": [
             "fact-f3d67edff1ea92f41dcb"
           ],
-          "checked_at": "2026-12-26T18:00:59.898730+00:00",
+          "checked_at": "2026-12-27T00:48:29.380542+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1230,10 +1230,10 @@
           "S37-d1599ee738"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_NA",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-7"
@@ -1246,7 +1246,7 @@
           "head_assertion_ids": [
             "fact-fff17f9614403dd6821d"
           ],
-          "checked_at": "2026-12-26T18:00:59.898730+00:00",
+          "checked_at": "2026-12-27T00:48:29.380542+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1279,10 +1279,10 @@
           "S37-d1599ee738"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_CRITERION_NA",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
             "a": "assessment-1",
             "e": "assessment-1-criterion-8"
@@ -1295,7 +1295,7 @@
           "head_assertion_ids": [
             "fact-dc46c185ebb539477255"
           ],
-          "checked_at": "2026-12-26T18:00:59.898730+00:00",
+          "checked_at": "2026-12-27T00:48:29.380542+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1336,10 +1336,10 @@
           "S37-82a08b48df"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_R009_SET_2",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
             "a": "assessment-1",
             "cp": "policy_LIV_BAZNAS_FIQH_livestock_v1",
@@ -1377,7 +1377,7 @@
           "head_assertion_ids": [
             "fact-a581add7a0993b1a6edb"
           ],
-          "checked_at": "2026-12-26T18:00:59.898730+00:00",
+          "checked_at": "2026-12-27T00:48:29.380542+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -1407,10 +1407,10 @@
           "S10-68d628e9f3"
         ],
         "evidence_basis": "SWRL_SUPPORT_WITNESS",
-        "engine_evidence_ref": "run-4d8efb2c2a6a4e27a8c7:Pellet",
+        "engine_evidence_ref": "run-e1094672f6c846ff8fe7:Pellet",
         "witness": {
           "rule_id": "SW_LIV_INDONESIA_BAND_MATCH",
-          "run_id": "run-4d8efb2c2a6a4e27a8c7",
+          "run_id": "run-e1094672f6c846ff8fe7",
           "variable_bindings": {
             "a": "assessment-1",
             "cp": "policy_LIV_BAZNAS_FIQH_livestock_v1",
@@ -1435,7 +1435,7 @@
           "head_assertion_ids": [
             "fact-8441ba24b8a687eebc41"
           ],
-          "checked_at": "2026-12-26T18:00:59.898730+00:00",
+          "checked_at": "2026-12-27T00:48:29.380542+00:00",
           "checker_version": "1.3.2",
           "interpretation": "Verified supporting rule match; not chronological firing claim"
         }
@@ -2022,7 +2022,7 @@
             [
               "classification-1",
               "resultContext",
-              "context-run-4d8efb2c2a6a4e27a8c7-1"
+              "context-run-e1094672f6c846ff8fe7-1"
             ],
             [
               "classification-1",
@@ -2047,7 +2047,7 @@
             [
               "classification-1-right",
               "recordOwner",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject"
+              "context-run-e1094672f6c846ff8fe7-1-subject"
             ],
             [
               "classification-1-snapshot",
@@ -2062,22 +2062,22 @@
             [
               "classification-1-snapshot",
               "snapshotOwner",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject"
+              "context-run-e1094672f6c846ff8fe7-1-subject"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "contextIncludesOwnership",
               "classification-1-right"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "contextStandard",
               "profile_ID_BAZNAS_LIVESTOCK_v1"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "contextSubject",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject"
+              "context-run-e1094672f6c846ff8fe7-1-subject"
             ],
             [
               "profile_ID_BAZNAS_LIVESTOCK_v1",
@@ -2197,7 +2197,7 @@
               "livestock"
             ]
           ],
-          "milliseconds": 187
+          "milliseconds": 300
         },
         {
           "phase": "T2_criteria_swrl",
@@ -2210,7 +2210,7 @@
             [
               "assessment-1",
               "assessmentContext",
-              "context-run-4d8efb2c2a6a4e27a8c7-1"
+              "context-run-e1094672f6c846ff8fe7-1"
             ],
             [
               "assessment-1",
@@ -2220,7 +2220,7 @@
             [
               "assessment-1",
               "assessmentSubjectSnapshot",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap"
+              "context-run-e1094672f6c846ff8fe7-1-subject-snap"
             ],
             [
               "assessment-1",
@@ -2383,42 +2383,42 @@
               "fitrahSurplusCriterion"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "contextPeriod",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-period"
+              "context-run-e1094672f6c846ff8fe7-1-period"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "contextStandard",
               "profile_ID_BAZNAS_LIVESTOCK_v1"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "contextSubject",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject"
+              "context-run-e1094672f6c846ff8fe7-1-subject"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "type",
               "AssessmentContext"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject",
+              "context-run-e1094672f6c846ff8fe7-1-subject",
               "type",
               "Person"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap",
+              "context-run-e1094672f6c846ff8fe7-1-subject-snap",
               "muslimSubject",
               "b:true"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap",
+              "context-run-e1094672f6c846ff8fe7-1-subject-snap",
               "subjectSnapshotOf",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject"
+              "context-run-e1094672f6c846ff8fe7-1-subject"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap",
+              "context-run-e1094672f6c846ff8fe7-1-subject-snap",
               "type",
               "SubjectSnapshot"
             ]
@@ -2600,492 +2600,7 @@
               "LB48"
             ]
           ],
-          "milliseconds": 1573
-        },
-        {
-          "phase": "T2_criteria_T3_parameters",
-          "assertions": [
-            [
-              "assessment-1",
-              "allDataValid",
-              "b:true"
-            ],
-            [
-              "assessment-1",
-              "assessmentContext",
-              "context-run-4d8efb2c2a6a4e27a8c7-1"
-            ],
-            [
-              "assessment-1",
-              "assessmentSpeciesCode",
-              "s:SHEEP"
-            ],
-            [
-              "assessment-1",
-              "assessmentSubjectSnapshot",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap"
-            ],
-            [
-              "assessment-1",
-              "basisComplete",
-              "b:true"
-            ],
-            [
-              "assessment-1",
-              "basisUnit",
-              "head"
-            ],
-            [
-              "assessment-1",
-              "basisValue",
-              "d:45"
-            ],
-            [
-              "assessment-1",
-              "blockingIssueCount",
-              "i:0"
-            ],
-            [
-              "assessment-1",
-              "comparableBasisConfirmed",
-              "b:true"
-            ],
-            [
-              "assessment-1",
-              "fullOwnedComponentCount",
-              "i:1"
-            ],
-            [
-              "assessment-1",
-              "hasEvaluation",
-              "assessment-1-criterion-1"
-            ],
-            [
-              "assessment-1",
-              "hasEvaluation",
-              "assessment-1-criterion-2"
-            ],
-            [
-              "assessment-1",
-              "hasEvaluation",
-              "assessment-1-criterion-3"
-            ],
-            [
-              "assessment-1",
-              "hasEvaluation",
-              "assessment-1-criterion-4"
-            ],
-            [
-              "assessment-1",
-              "hasEvaluation",
-              "assessment-1-criterion-5"
-            ],
-            [
-              "assessment-1",
-              "hasEvaluation",
-              "assessment-1-criterion-6"
-            ],
-            [
-              "assessment-1",
-              "hasEvaluation",
-              "assessment-1-criterion-7"
-            ],
-            [
-              "assessment-1",
-              "hasEvaluation",
-              "assessment-1-criterion-8"
-            ],
-            [
-              "assessment-1",
-              "includedComponentCount",
-              "i:1"
-            ],
-            [
-              "assessment-1",
-              "knownLawfulComponentCount",
-              "i:1"
-            ],
-            [
-              "assessment-1",
-              "livestockHeadCount",
-              "i:45"
-            ],
-            [
-              "assessment-1",
-              "requiredCriteriaClosed",
-              "b:true"
-            ],
-            [
-              "assessment-1",
-              "selectedCategoryPolicy",
-              "policy_LIV_BAZNAS_FIQH_livestock_v1"
-            ],
-            [
-              "assessment-1",
-              "temporalEvaluationCode",
-              "s:MET"
-            ],
-            [
-              "assessment-1",
-              "thresholdUnit",
-              "head"
-            ],
-            [
-              "assessment-1",
-              "thresholdValue",
-              "d:40"
-            ],
-            [
-              "assessment-1",
-              "type",
-              "ObligationAssessment"
-            ],
-            [
-              "assessment-1",
-              "type",
-              "ZakatAssessment"
-            ],
-            [
-              "assessment-1-criterion-1",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-1",
-              "evaluatesCriterion",
-              "subjectCriterion"
-            ],
-            [
-              "assessment-1-criterion-2",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-2",
-              "evaluatesCriterion",
-              "ownershipCriterion"
-            ],
-            [
-              "assessment-1-criterion-3",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-3",
-              "evaluatesCriterion",
-              "lawfulnessCriterion"
-            ],
-            [
-              "assessment-1-criterion-4",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-4",
-              "evaluatesCriterion",
-              "nisabCriterion"
-            ],
-            [
-              "assessment-1-criterion-5",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-5",
-              "evaluatesCriterion",
-              "haulCriterion"
-            ],
-            [
-              "assessment-1-criterion-6",
-              "evaluatesCriterion",
-              "fitrahTimeCriterion"
-            ],
-            [
-              "assessment-1-criterion-6",
-              "reportedCriterion",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-7",
-              "evaluatesCriterion",
-              "responsibilityCriterion"
-            ],
-            [
-              "assessment-1-criterion-7",
-              "reportedCriterion",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-8",
-              "evaluatesCriterion",
-              "fitrahSurplusCriterion"
-            ],
-            [
-              "assessment-1-criterion-8",
-              "reportedCriterion",
-              "notRequired"
-            ],
-            [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
-              "contextPeriod",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-period"
-            ],
-            [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
-              "contextStandard",
-              "profile_ID_BAZNAS_LIVESTOCK_v1"
-            ],
-            [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
-              "contextSubject",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject"
-            ],
-            [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
-              "type",
-              "AssessmentContext"
-            ],
-            [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject",
-              "type",
-              "Person"
-            ],
-            [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap",
-              "muslimSubject",
-              "b:true"
-            ],
-            [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap",
-              "subjectSnapshotOf",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject"
-            ],
-            [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap",
-              "type",
-              "SubjectSnapshot"
-            ]
-          ],
-          "queries": [
-            [
-              "assessment-1-criterion-1",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-1",
-              "criterionStatus",
-              "notMet"
-            ],
-            [
-              "assessment-1-criterion-1",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-2",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-2",
-              "criterionStatus",
-              "notMet"
-            ],
-            [
-              "assessment-1-criterion-2",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-3",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-3",
-              "criterionStatus",
-              "notMet"
-            ],
-            [
-              "assessment-1-criterion-3",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-4",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-4",
-              "criterionStatus",
-              "notMet"
-            ],
-            [
-              "assessment-1-criterion-4",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-5",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-5",
-              "criterionStatus",
-              "notMet"
-            ],
-            [
-              "assessment-1-criterion-5",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-6",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-6",
-              "criterionStatus",
-              "notMet"
-            ],
-            [
-              "assessment-1-criterion-6",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-7",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-7",
-              "criterionStatus",
-              "notMet"
-            ],
-            [
-              "assessment-1-criterion-7",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-8",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-8",
-              "criterionStatus",
-              "notMet"
-            ],
-            [
-              "assessment-1-criterion-8",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1",
-              "selectedLivestockBand",
-              "LB48"
-            ],
-            [
-              "assessment-1",
-              "selectedLivestockBand",
-              "LB49"
-            ],
-            [
-              "assessment-1",
-              "selectedLivestockBand",
-              "LB50"
-            ],
-            [
-              "assessment-1",
-              "selectedLivestockBand",
-              "LB51"
-            ]
-          ],
-          "consistent": true,
-          "rules": 55,
-          "engine": "Pellet",
-          "observed": [
-            [
-              "assessment-1-criterion-1",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-2",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-3",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-4",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-5",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-6",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-7",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-8",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1",
-              "selectedLivestockBand",
-              "LB48"
-            ]
-          ],
-          "milliseconds": 208,
-          "materialized_from_previous_phase": [
-            [
-              "assessment-1-criterion-1",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-2",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-3",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-4",
-              "criterionStatus",
-              "met"
-            ],
-            [
-              "assessment-1-criterion-5",
-              "criterionStatus",
-              "met"
-            ]
-          ]
+          "milliseconds": 2281
         },
         {
           "phase": "T2_decision",
@@ -3098,7 +2613,7 @@
             [
               "assessment-1",
               "assessmentContext",
-              "context-run-4d8efb2c2a6a4e27a8c7-1"
+              "context-run-e1094672f6c846ff8fe7-1"
             ],
             [
               "assessment-1",
@@ -3108,7 +2623,7 @@
             [
               "assessment-1",
               "assessmentSubjectSnapshot",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap"
+              "context-run-e1094672f6c846ff8fe7-1-subject-snap"
             ],
             [
               "assessment-1",
@@ -3282,22 +2797,12 @@
             ],
             [
               "assessment-1-criterion-6",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-6",
               "evaluatesCriterion",
               "fitrahTimeCriterion"
             ],
             [
               "assessment-1-criterion-6",
               "reportedCriterion",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-7",
-              "criterionStatus",
               "notRequired"
             ],
             [
@@ -3312,11 +2817,6 @@
             ],
             [
               "assessment-1-criterion-8",
-              "criterionStatus",
-              "notRequired"
-            ],
-            [
-              "assessment-1-criterion-8",
               "evaluatesCriterion",
               "fitrahSurplusCriterion"
             ],
@@ -3326,47 +2826,187 @@
               "notRequired"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "contextPeriod",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-period"
+              "context-run-e1094672f6c846ff8fe7-1-period"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "contextStandard",
               "profile_ID_BAZNAS_LIVESTOCK_v1"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "contextSubject",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject"
+              "context-run-e1094672f6c846ff8fe7-1-subject"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1",
+              "context-run-e1094672f6c846ff8fe7-1",
               "type",
               "AssessmentContext"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject",
+              "context-run-e1094672f6c846ff8fe7-1-subject",
               "type",
               "Person"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap",
+              "context-run-e1094672f6c846ff8fe7-1-subject-snap",
               "muslimSubject",
               "b:true"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap",
+              "context-run-e1094672f6c846ff8fe7-1-subject-snap",
               "subjectSnapshotOf",
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject"
+              "context-run-e1094672f6c846ff8fe7-1-subject"
             ],
             [
-              "context-run-4d8efb2c2a6a4e27a8c7-1-subject-snap",
+              "context-run-e1094672f6c846ff8fe7-1-subject-snap",
               "type",
               "SubjectSnapshot"
             ]
           ],
           "queries": [
+            [
+              "assessment-1-criterion-1",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-1",
+              "criterionStatus",
+              "notMet"
+            ],
+            [
+              "assessment-1-criterion-1",
+              "criterionStatus",
+              "notRequired"
+            ],
+            [
+              "assessment-1-criterion-2",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-2",
+              "criterionStatus",
+              "notMet"
+            ],
+            [
+              "assessment-1-criterion-2",
+              "criterionStatus",
+              "notRequired"
+            ],
+            [
+              "assessment-1-criterion-3",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-3",
+              "criterionStatus",
+              "notMet"
+            ],
+            [
+              "assessment-1-criterion-3",
+              "criterionStatus",
+              "notRequired"
+            ],
+            [
+              "assessment-1-criterion-4",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-4",
+              "criterionStatus",
+              "notMet"
+            ],
+            [
+              "assessment-1-criterion-4",
+              "criterionStatus",
+              "notRequired"
+            ],
+            [
+              "assessment-1-criterion-5",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-5",
+              "criterionStatus",
+              "notMet"
+            ],
+            [
+              "assessment-1-criterion-5",
+              "criterionStatus",
+              "notRequired"
+            ],
+            [
+              "assessment-1-criterion-6",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-6",
+              "criterionStatus",
+              "notMet"
+            ],
+            [
+              "assessment-1-criterion-6",
+              "criterionStatus",
+              "notRequired"
+            ],
+            [
+              "assessment-1-criterion-7",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-7",
+              "criterionStatus",
+              "notMet"
+            ],
+            [
+              "assessment-1-criterion-7",
+              "criterionStatus",
+              "notRequired"
+            ],
+            [
+              "assessment-1-criterion-8",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-8",
+              "criterionStatus",
+              "notMet"
+            ],
+            [
+              "assessment-1-criterion-8",
+              "criterionStatus",
+              "notRequired"
+            ],
+            [
+              "assessment-1",
+              "selectedLivestockBand",
+              "LB48"
+            ],
+            [
+              "assessment-1",
+              "selectedLivestockBand",
+              "LB49"
+            ],
+            [
+              "assessment-1",
+              "selectedLivestockBand",
+              "LB50"
+            ],
+            [
+              "assessment-1",
+              "selectedLivestockBand",
+              "LB51"
+            ],
             [
               "assessment-1",
               "decisionStatus",
@@ -3383,14 +3023,6 @@
           "engine": "Pellet",
           "observed": [
             [
-              "assessment-1",
-              "decisionStatus",
-              "decisionEstablished"
-            ]
-          ],
-          "milliseconds": 217,
-          "materialized_from_previous_phase": [
-            [
               "assessment-1-criterion-1",
               "criterionStatus",
               "met"
@@ -3429,6 +3061,44 @@
               "assessment-1-criterion-8",
               "criterionStatus",
               "notRequired"
+            ],
+            [
+              "assessment-1",
+              "selectedLivestockBand",
+              "LB48"
+            ],
+            [
+              "assessment-1",
+              "decisionStatus",
+              "decisionEstablished"
+            ]
+          ],
+          "milliseconds": 336,
+          "materialized_from_previous_phase": [
+            [
+              "assessment-1-criterion-1",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-2",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-3",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-4",
+              "criterionStatus",
+              "met"
+            ],
+            [
+              "assessment-1-criterion-5",
+              "criterionStatus",
+              "met"
             ]
           ]
         }

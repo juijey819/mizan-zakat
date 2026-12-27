@@ -1,5 +1,21 @@
 # Handoff pengembangan Mizan · Zakat Expert System v2.1.0
 
+## QA Bugfix Round · B1–B7 & U1–U5 · 27 Desember 2026
+
+- **Perhitungan & Konten ([web/app.tsx](web/app.tsx), [zakat/forms.py](zakat/forms.py), [zakat/reasoner.py](zakat/reasoner.py)):**
+  - **Pembulatan angka besar (`B1`):** Menambahkan penjumlahan desimal eksak `BigInt` (`addDecimalStrings`) di `buildMonetarySummary` / `ObligationSummary` sehingga nominal IDR murni (mis. `999.999.999.999.999 × 2,5%`) identik antara total dan rincian kartu: `Rp24.999.999.999.999,975`.
+  - **Estimasi Rupiah instan & `#referensi` tanpa kedip muat (`B2`):** `Result` memakai fallback `livePrices` yang cocok tanggal/wilayah sambil tetap menyegarkan `/v1/prices/current`, sehingga taksiran Emas/Gabah langsung muncul sejak frame pertama; `MarketReference` juga menginisialisasi `quote` dari `livePrices`.
+  - **Pertanian Beras (`B3`):** Memperbaiki satuan `AGR` non-gabah (`KG_FOOD` alih-alih `KG_PADDY`), memetakan nama komoditas ke Bahasa Indonesia (`"Panen beras"`, `"500 kg beras"`), dan memperjelas `CardPrice` bahwa `653 kg gabah` adalah acuan nisab yang memerlukan konversi `P41` (batas `PADDY_CONVERSION_REVIEW` tetap jujur, tidak mengarang faktor konversi tanpa sumber).
+  - **Pesan `TRACE_INCOMPLETE` (`B4`):** Kasus `IND` tidak mereproduksi `TRACE_INCOMPLETE` pada 24 varian uji lokal & live; pesan `TRACE_INCOMPLETE` di [zakat/reasoner.py](zakat/reasoner.py) dibersihkan dari istilah internal (`"di engine Pellet"`) sambil mempertahankan kode & kontrak bukti.
+  - **Label, placeholder & validasi input (`B5`–`B7`):** Label `FSH` menjadi `"Jenis usaha perikanan"`, placeholder `fraction`/`share_fraction` menjadi `"Misal: 1 atau 0,7"`, opsi `CORP` dipersingkat agar tidak terpotong; kolom angka non-IDR menyaring huruf, kolom IDR menandai `aria-invalid` sambil tetap menerima singkatan `"10 jt"` / `"-10.000.000"`, catatan bruto/akumulasi tahunan (`Rp91.681.728`) ditambahkan di *Rincian lanjutan (penghasilan)*, serta penjelasan dinamis perbedaan nisab Penghasilan (`SK BAZNAS 15/2026`) vs Maal (`85 g emas` pasar aktif) ditambahkan di `ObligationSummary`.
+- **UI/UX, Responsivitas, Aksesibilitas & Latensi (`U1`–`U5`, [web/style.css](web/style.css), [web/app.tsx](web/app.tsx), [zakat/rules.py](zakat/rules.py)):**
+  - `U1`: `.sheet .split h3` diberi `flex-wrap: wrap` + `svg { flex: none; }` agar judul `"Emas"` pada mobile `375×812` tetap 1 baris.
+  - `U2`: `select` diperkuat dengan `-webkit-appearance: none; -moz-appearance: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;` serta `select::-ms-expand, select::picker-icon { display: none; }`.
+  - `U3`: `.tabs` membungkus rapi (`flex-wrap: wrap; overflow-x: visible;`) tanpa scrollbar horizontal pada `#referensi` dan `#panduan` di `375×812`.
+  - `U4`: `<textarea>` dan `<input type="file">` mode JSON diberi `<label>` & `aria-label` aksesibel.
+  - `U5`: Menggabungkan fase resolusi `reportedCriterion` (`notRequired`) dan `T2_decision` dalam satu sesi Pellet di [zakat/rules.py](zakat/rules.py) (tetap menjaga fase 1 `T2_criteria_swrl` murni untuk keamanan `swrlb` numerik Pellet 2.2.0), memangkas 1 putaran JVM penuh (`~420–700 ms`) per lingkup non-fitrah (terbukti `55/55` probe, `6/6` ablasi, `22/22` reasoning, `20/20` browser, dan `test_qa_round` lulus penuh). Host dengan RAM ≥4 GB dapat menyetel `ZAKAT_PELLET_WORKERS=4` secara opsional.
+- **Regresi Baru:** [evaluation/test_qa_round.py](evaluation/test_qa_round.py) terintegrasi ke [scripts/test_native.py](scripts/test_native.py).
+
 ## Final Round · Audit Produk, Desain Editorial & Perbaikan Logika · 27 Desember 2026
 
 - **Checkpoint & Rollback Aman:** Tag dan cabang Git `checkpoint/pre-final-round-20261226` dibuat pada commit `6dc509f34754acdc5a57868d298d75ad6fdcadb5` (tag sudah dipush ke `origin`) sebelum perubahan Final Round. Rollback kapan saja: `git reset --hard checkpoint/pre-final-round-20261226` (atau buat branch dari tag tersebut).

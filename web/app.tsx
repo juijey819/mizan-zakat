@@ -261,6 +261,31 @@ const LIVESTOCK_PRICE_COMMODITIES: Record<string,string> = {
   CATTLE: "CATTLE", BUFFALO: "CATTLE", GOAT: "GOAT_SHEEP", SHEEP: "GOAT_SHEEP",
 };
 
+function addDecimalStrings(a: string, b: string): string {
+  const parse = (raw: string) => {
+    const clean = String(raw || "0").trim() || "0";
+    const neg = clean.startsWith("-");
+    const body = neg ? clean.slice(1) : clean;
+    const [w = "0", f = ""] = body.split(".");
+    return { neg, w: w || "0", f };
+  };
+  const pa = parse(a);
+  const pb = parse(b);
+  const scale = Math.max(pa.f.length, pb.f.length);
+  const toScaled = (p: { neg: boolean; w: string; f: string }) => {
+    const digits = (p.w + p.f.padEnd(scale, "0")).replace(/^0+(?=\d)/, "") || "0";
+    return BigInt((p.neg ? "-" : "") + digits);
+  };
+  const sum = toScaled(pa) + toScaled(pb);
+  if (sum === 0n) return "0";
+  const neg = sum < 0n;
+  const abs = (neg ? -sum : sum).toString().padStart(scale + 1, "0");
+  if (scale === 0) return (neg ? "-" : "") + abs;
+  const whole = abs.slice(0, -scale);
+  const frac = abs.slice(-scale).replace(/0+$/, "");
+  return (neg ? "-" : "") + whole + (frac ? "." + frac : "");
+}
+
 function estimateCalculationIdr(a: any, c: any, r: any, pricesObj: any) {
   if (!c || !["ASSESSED_AMOUNT", "IN_KIND_DUE"].includes(c.kind)) return null;
   const raw = c.raw_result;
@@ -269,22 +294,25 @@ function estimateCalculationIdr(a: any, c: any, r: any, pricesObj: any) {
   if (!Number.isFinite(qty) || qty <= 0) return null;
   const unit = raw.unit;
   if (unit === "IDR") {
-    const net =
+    const netRaw =
       c.remaining_payable?.unit === "IDR"
-        ? Number(c.remaining_payable.value)
-        : qty;
-    const paid =
+        ? String(c.remaining_payable.value)
+        : String(raw.value);
+    const paidRaw =
       c.previously_accounted?.unit === "IDR"
-        ? Number(c.previously_accounted.value)
-        : 0;
+        ? String(c.previously_accounted.value)
+        : "0";
     return {
       isConverted: false,
       grossIdr: qty,
-      netIdr: net,
-      priorPaid: paid,
-      day7Idr: net,
-      day7LowIdr: net,
-      day7HighIdr: net,
+      netIdr: Number(netRaw),
+      priorPaid: Number(paidRaw),
+      grossExact: String(raw.value),
+      netExact: netRaw,
+      priorExact: paidRaw,
+      day7Idr: Number(netRaw),
+      day7LowIdr: Number(netRaw),
+      day7HighIdr: Number(netRaw),
       day7Date: undefined,
       detailLabel: measure(c.display_result),
       sourceLabel: "Penilaian langsung (Rupiah)",
@@ -412,6 +440,9 @@ function buildMonetarySummary(r: any, pricesObj: any) {
   let grossTotal = 0;
   let netDueTotal = 0;
   let priorPaid = 0;
+  let grossExact = "0";
+  let netDueExact = "0";
+  let priorPaidExact = "0";
   let day7Total = 0;
   let day7Low = 0;
   let day7High = 0;
@@ -426,7 +457,7 @@ function buildMonetarySummary(r: any, pricesObj: any) {
     }
     for (const c of a.calculations || []) {
       if (!["ASSESSED_AMOUNT", "IN_KIND_DUE"].includes(c.kind)) continue;
-      const est = estimateCalculationIdr(a, c, r, pricesObj);
+      const est: any = estimateCalculationIdr(a, c, r, pricesObj);
       if (!est) {
         unconverted.push({ category: names[a.category_id] || a.category_id, display: measure(c.display_result) });
         continue;
@@ -434,6 +465,11 @@ function buildMonetarySummary(r: any, pricesObj: any) {
       grossTotal += est.grossIdr;
       netDueTotal += est.netIdr;
       priorPaid += est.priorPaid;
+      if (!est.isConverted && est.grossExact !== undefined && est.netExact !== undefined && est.priorExact !== undefined) {
+        grossExact = addDecimalStrings(grossExact, est.grossExact);
+        netDueExact = addDecimalStrings(netDueExact, est.netExact);
+        priorPaidExact = addDecimalStrings(priorPaidExact, est.priorExact);
+      }
       day7Total += est.day7Idr;
       day7Low += est.day7LowIdr;
       day7High += est.day7HighIdr;
@@ -457,6 +493,9 @@ function buildMonetarySummary(r: any, pricesObj: any) {
     grossTotal,
     netDueTotal,
     priorPaid,
+    grossExact,
+    netDueExact,
+    priorPaidExact,
     day7Total,
     day7Low,
     day7High,
@@ -932,8 +971,15 @@ function Field({ def, d, change, useAdminPrice = true }: any) {
   });
   function onChange(e:any) {
     const input = e.currentTarget;
-    const raw = input.value;
-    if (!group || e.nativeEvent.isComposing) return change(def.key,raw);
+    let raw = input.value;
+    if (e.nativeEvent.isComposing) return change(def.key, raw);
+    const allowCurrencyShorthand = CURRENCY_KEYS.has(def.key) ||
+      (def.key === "amount" && ["INC", "MON", "TRD", "FSH", "MIN", "IND", "RIK", "CORP"].includes(d.module || "")) ||
+      (def.key === "amount" && d.module === "MET" && d.kind === "OTHER_PRECIOUS_METAL");
+    if (["decimal", "integer"].includes(def.type) && !group && !allowCurrencyShorthand) {
+      raw = raw.replace(/[^0-9.,-]/g, "");
+    }
+    if (!group) return change(def.key, raw);
     const formatted = groupDigits(raw, value);
     if (raw !== formatted) {
       const before = raw.slice(0,input.selectionStart).replace(/\./g,"").length;
@@ -990,6 +1036,7 @@ function Field({ def, d, change, useAdminPrice = true }: any) {
             if (e.key==="Delete" && el.value[pos]===".") el.setSelectionRange(pos,pos+2);
           }}
           type={["decimal", "integer"].includes(def.type) ? "text" : def.type}
+          aria-invalid={!validNum ? true : undefined}
           inputMode={
             def.type === "decimal"
               ? "decimal"
@@ -1001,17 +1048,19 @@ function Field({ def, d, change, useAdminPrice = true }: any) {
             def.type === "decimal"
               ? def.key === "purity"
                 ? "Misal: 1 (24K) atau 0.75 (18K)"
-                : def.key === "price"
-                  ? "Misal: 2.000.000"
-                  : def.key === "paddy"
-                    ? "Misal: 8.000"
-                    : def.key === "amount" && d.module === "MET" && d.kind !== "OTHER_PRECIOUS_METAL"
-                      ? "Misal: 85 atau 100"
-                      : def.key === "amount" && d.module === "AGR"
-                        ? d.harvest_unit === "TON" ? "Misal: 1.5" : "Misal: 1000"
-                        : def.key === "amount" && d.module === "INC"
-                          ? "Misal: 10.000.000 atau 10 jt"
-                          : "Misal: 10.000.000 atau 10000000"
+                : ["fraction", "share_fraction"].includes(def.key)
+                  ? "Misal: 1 atau 0,7"
+                  : def.key === "price"
+                    ? "Misal: 2.000.000"
+                    : def.key === "paddy"
+                      ? "Misal: 8.000"
+                      : def.key === "amount" && d.module === "MET" && d.kind !== "OTHER_PRECIOUS_METAL"
+                        ? "Misal: 85 atau 100"
+                        : def.key === "amount" && d.module === "AGR"
+                          ? d.harvest_unit === "TON" ? "Misal: 1.5" : "Misal: 1000"
+                          : def.key === "amount" && d.module === "INC"
+                            ? "Misal: 10.000.000 atau 10 jt"
+                            : "Misal: 10.000.000 atau 10000000"
               : def.type === "integer"
                 ? def.key === "amount" && d.module === "LIV"
                   ? "Misal: 40"
@@ -1328,9 +1377,12 @@ function CardPrice({ row, enabled, at, region }: any) {
   if (!price || manual) return null;
   const conversionOnly = ["AGR", "LIV"].includes(row.module) ||
     (row.module === "MET" && row.kind !== "OTHER_PRECIOUS_METAL" && row.purpose !== "RESALE");
+  const agrConversionNote = row.module === "AGR" && row.kind && !["PADDY", "CORN"].includes(row.kind);
   return <p className="card-price">
     <strong>{COMMODITY_SHORT_LABELS[code] || code} · Rp{format(price.value_idr)}{COMMODITY_UNIT_SHORT[price.unit] || ""}</strong>
-    {" · "}{conversionOnly ? "Acuan taksiran rupiah" : "Acuan aktif jika kolom harga dikosongkan"}
+    {" · "}{agrConversionNote
+      ? "Acuan nisab pertanian (653 kg gabah) · komoditas ini memerlukan catatan konversi setara gabah (P41)"
+      : conversionOnly ? "Acuan taksiran rupiah" : "Acuan aktif jika kolom harga dikosongkan"}
     {price.source_name && " · " + price.source_name}
   </p>;
 }
@@ -1534,6 +1586,13 @@ function InputForm({ d, set, add, remove, task }: any) {
                     />
                   ))}
                 </div>
+                {m.key === "INC" && (
+                  <p>
+                    <small>
+                      SK Ketua BAZNAS No. 15 Tahun 2026 menilai zakat penghasilan dari penerimaan bruto (tanpa pengurang kebutuhan pokok). Untuk pengecekan akumulasi setahun penuh (nisab Rp{format(db.parameters?.P25?.value_decimal || "91681728")}), jumlahkan penerimaan 12 bulan atau gunakan periode tahunan pada mode JSON.
+                    </small>
+                  </p>
+                )}
               </details>
             )}
             {emptyPrimaryAmount && (
@@ -1993,19 +2052,27 @@ function Assessment({ initial, done, config, prior, comprehensive = false, initi
                   <code>input</code> untuk kontrak lengkap atau{" "}
                   <code>guided</code> untuk formulir.
                 </p>
-                <textarea
-                  rows={18}
-                  value={raw}
-                  onChange={(e) => edit(e.target.value)}
-                />
-                <input
-                  type="file"
-                  accept=".json"
-                  onChange={async (e) => {
-                    const file = e.target.files?.[0];
-                    if (file) edit(await file.text());
-                  }}
-                />
+                <label>
+                  Payload JSON input terstruktur
+                  <textarea
+                    aria-label="Payload JSON input terstruktur"
+                    rows={18}
+                    value={raw}
+                    onChange={(e) => edit(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Unggah berkas JSON
+                  <input
+                    aria-label="Unggah berkas JSON"
+                    type="file"
+                    accept=".json"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (file) edit(await file.text());
+                    }}
+                  />
+                </label>
               </section>
             ) : (
               <InputForm
@@ -2342,10 +2409,18 @@ function Basis({a,r}:any) {
         <strong>{val != null && pur != null ? format(String(Number((Number(val)*Number(pur)).toFixed(4))))+" g murni" : "Berat murni belum diketahui"}</strong>
       </div>;
     })}
-    {harvests.map(h=><div className="row" key={h.harvest_id}>
-      <span>Panen {h.commodity === "PADDY" ? "gabah" : h.commodity.toLowerCase()} · {h.irrigation === "NATURAL_ONLY" ? "tadah hujan (10%)" : h.irrigation === "PAID_ONLY" ? "irigasi berbiaya (5%)" : "perlu telaah irigasi"}</span>
-      <strong>{measure(h.quantity)}</strong>
-    </div>)}
+    {harvests.map(h=>{
+      const cropLabel = ({ PADDY: "gabah", RICE: "beras", COFFEE: "kopi", OTHER: "komoditas lain" } as Record<string, string>)[h.commodity] || h.commodity.toLowerCase();
+      const qtyLabel = h.commodity === "PADDY"
+        ? measure(h.quantity)
+        : h.quantity?.value != null
+          ? `${format(h.quantity.value)} kg${h.commodity === "RICE" ? " beras" : h.commodity === "COFFEE" ? " kopi" : ""}`
+          : "—";
+      return <div className="row" key={h.harvest_id}>
+        <span>Panen {cropLabel} · {h.irrigation === "NATURAL_ONLY" ? "tadah hujan (10%)" : h.irrigation === "PAID_ONLY" ? "irigasi berbiaya (5%)" : "perlu telaah irigasi"}</span>
+        <strong>{qtyLabel}</strong>
+      </div>;
+    })}
     {herds.map(h=>(
       <div className="row" key={h.herd_id}>
         <span>{SPECIES_NAMES[h.species] || h.species} · {h.husbandry === "PUBLIC_GRAZING" ? (a.category_policy_id === "policy_LIV_BAZNAS_FIQH_livestock_v1" ? "gembala bebas (Panduan BAZNAS & Hadis 30/40)" : "gembala bebas (tabel PMA 69/2015)") : h.husbandry}</span>
@@ -2695,13 +2770,13 @@ function ObligationSummary({ title, assessments, r, prices }: any) {
                 ? "Taksiran setara rupiah"
                 : "Besaran dalam rupiah"}
           </small>
-          <strong className="money-total-figure">{money.hasConverted ? "≈ " : ""}Rp{format(String(Math.round(money.netDueTotal)))}</strong>
-          {money.priorPaid > 0 && <small>Sisa setelah Rp{format(String(Math.round(money.priorPaid)))} yang tercatat dibayar. Besaran awal Rp{format(String(Math.round(money.grossTotal)))}.</small>}
+          <strong className="money-total-figure">{money.hasConverted ? "≈ Rp" + format(String(Math.round(money.netDueTotal))) : "Rp" + format(money.netDueExact)}</strong>
+          {money.priorPaid > 0 && <small>Sisa setelah Rp{money.hasConverted ? format(String(Math.round(money.priorPaid))) : format(money.priorPaidExact)} yang tercatat dibayar. Besaran awal Rp{money.hasConverted ? format(String(Math.round(money.grossTotal))) : format(money.grossExact)}.</small>}
         </div></div>
         <ul className="money-breakdown">
           {money.entries.map(entry => <li key={entry.id}>
             <span>{entry.category}{entry.est.isConverted ? " (" + entry.original + ")" : ""}</span>
-            <strong>{entry.est.isConverted ? "≈ " : ""}Rp{format(String(Math.round(entry.est.netIdr)))}</strong>
+            <strong>{entry.est.isConverted ? "≈ Rp" + format(String(Math.round(entry.est.netIdr))) : "Rp" + format(entry.est.netExact)}</strong>
           </li>)}
         </ul>
         {money.hasDay7Diff && money.day7Date && <p className="money-projection">
@@ -2712,6 +2787,21 @@ function ObligationSummary({ title, assessments, r, prices }: any) {
         {money.unconverted.length > 0 && <small className="money-note">Acuan konversi belum tersedia untuk {money.unconverted.map(u => u.category + " (" + u.display + ")").join(", ")}.</small>}
       </div>
     )}
+    {(() => {
+      const hasInc = assessments.some(a => a.category_id === "income");
+      const hasMaal = assessments.some(a => ["money", "gold", "silver", "trade", "industrialGoods", "corporate"].includes(a.category_id));
+      if (!hasInc || !hasMaal) return null;
+      const incM = db.parameters?.P26?.value_decimal || "7640144";
+      const incY = db.parameters?.P25?.value_decimal || "91681728";
+      const goldM = findCommodityMarket("GOLD_MAAL", r, prices);
+      const maalText = goldM ? `Rp${format(String(Math.round(goldM.spot * 85)))}` : "85 g emas pada harga pasar aktif";
+      return <p className="notice">
+        <span>
+          <strong>Mengapa batas nisab penghasilan berbeda dari harta simpanan?</strong>{" "}
+          Nisab penghasilan (Rp{format(incM)}/bulan · Rp{format(incY)}/tahun) mengikuti ketetapan resmi SK Ketua BAZNAS No. 15 Tahun 2026, sedangkan nisab harta maal (tabungan, emas, niaga, usaha) dihitung dari 85 g emas pada harga pasar aktif ({maalText}). Perbedaan ini sesuai regulasi, bukan kekeliruan hitung.
+        </span>
+      </p>;
+    })()}
     {totals.length > 0 && !(money.entries.length > 0 && money.unconverted.length === 0 && !money.hasConverted && totals.length === 1 && totals[0]?.amount?.unit === "IDR") && <div className="totals-box">
       {totals.map(t => <div key={t.total_id} className="amount">
         <small>{labels[t.kind] || t.kind}</small><strong>{measure(t.amount)}</strong>
@@ -2737,7 +2827,18 @@ function Result({ result, example, reuse, simulate }: any) {
   const resultDate = String(audit?.raw?.context?.assessment_at || form?.date || "").slice(0, 10);
   const resultRegion = audit?.raw?.context?.region_code || form?.region_code || "";
   const resultQuoteKey = r.run_id + "/" + resultDate + "/" + resultRegion;
-  const prices = form?.use_admin_price !== false && resultQuotes?.key === resultQuoteKey ? resultQuotes.payload : null;
+  const fallbackQuotes =
+    livePrices?.prices?.length &&
+    livePrices.requestDate === resultDate &&
+    (livePrices.requestRegion || "") === resultRegion
+      ? livePrices
+      : null;
+  const prices =
+    form?.use_admin_price === false
+      ? null
+      : resultQuotes?.key === resultQuoteKey
+        ? resultQuotes.payload
+        : fallbackQuotes;
   useEffect(() => {
     if (!connected() || example || form?.use_admin_price === false) return;
     const qs = new URLSearchParams();
@@ -3535,15 +3636,23 @@ function Panduan({ topic = "" }: { topic?: string }) {
 }
 function MarketReference() {
   const [date, setDate] = useState(todayWib);
-  const [quote, setQuote] = useState<any>(null);
+  const [quote, setQuote] = useState<any>(() =>
+    livePrices?.prices?.length && livePrices.requestDate === todayWib() && !livePrices.requestRegion
+      ? livePrices
+      : null,
+  );
   const ready = connected();
   useEffect(() => {
     if (!ready || !date) return;
     let active = true;
-    setQuote(null);
+    if (livePrices?.prices?.length && livePrices.requestDate === date && !livePrices.requestRegion) {
+      setQuote(livePrices);
+    } else {
+      setQuote(null);
+    }
     api("prices/current?at=" + encodeURIComponent(date))
       .then(value => { if (active) setQuote(value); })
-      .catch(() => { if (active) setQuote({ prices: [] }); });
+      .catch(() => { if (active) setQuote((prev: any) => prev || { prices: [] }); });
     return () => { active = false; };
   }, [ready, date]);
   return <section className="sheet market-reference">

@@ -1,5 +1,11 @@
 # Status tugas Mizan v2.1.0 (Integrasi KBR v2.1.0)
 
+## QA Bugfix Round · B1–B7 & U1–U5 · 27 Desember 2026
+
+- [x] **Perhitungan, Konten & Boundary (`B1`–`B7`):** Desimal eksak `BigInt` di ringkasan total (`Rp24.999.999.999.999,975`), fallback `livePrices` instan pada `Result` & `MarketReference`, label/unit/banner Beras (`KG_FOOD`, `"Panen beras"`, `"500 kg beras"`, batas `P41` jujur), pembersihan pesan internal `TRACE_INCOMPLETE`, perbaikan label `FSH` / placeholder `fraction` / opsi `CORP`, filter huruf non-IDR + `aria-invalid` + catatan bruto/tahunan `INC`, serta catatan dinamis perbedaan nisab Penghasilan vs Maal.
+- [x] **Mobile, Select, A11y & Latensi Pellet (`U1`–`U5`):** Perbaikan wrap `Emas` mobile `375×812`, CSS `select` lintas browser (`-webkit-`, `-moz-`, `::-ms-expand`, `::picker-icon`, `nowrap`), `.tabs` wrap tanpa scrollbar horizontal di `#referensi` & `#panduan`, label aksesibel mode JSON, serta penggabungan fase `reportedCriterion` + `T2_decision` di [zakat/rules.py](zakat/rules.py) (menghemat 1 sesi JVM per lingkup).
+- [x] **Verifikasi penuh & suite regresi ([evaluation/test_qa_round.py](evaluation/test_qa_round.py)):** `test_qa_round`, `m0`, `55` SWRL / `651` probe triples, `6/6` ablasi, `14` suite backend, `test_final_round`, `npm test && npm run build`, `test_web`, `Coverage 55 71 []`, `browser_e2e`, `35/35` `browser_reasoning`, `22/22` `test_uat_reasoning`, `20/20` `test_uat_browser`, dan `tests/test_proxy.mjs` lulus penuh.
+
 ## Final Round · Audit Produk, Desain Editorial & Perbaikan Logika · 27 Desember 2026
 
 - [x] **Checkpoint Git & Audit Baseline Nyata:** Tag & cabang `checkpoint/pre-final-round-20261226` dibuat di `6dc509f34754acdc5a57868d298d75ad6fdcadb5` dan dipush; dogfooding 16 tangkapan layar pada situs produksi dilakukan sebelum suntingan (`DEF-21`..`DEF-27`).

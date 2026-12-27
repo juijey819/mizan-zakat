@@ -156,7 +156,7 @@
   "result": {
     "http_status": 422,
     "detail": {
-      "error_id": "error-e3e9496ca01d418e944a5e4662525de6",
+      "error_id": "error-4783cebf65484548a8c4a6285ee7fe95",
       "code": "STATEMENT_MODE_CONFLICT",
       "message": "Pilih Total atau Komponen aktiva, hanya satu mode.",
       "field_pointers": [

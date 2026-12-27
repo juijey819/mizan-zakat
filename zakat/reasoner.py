@@ -593,7 +593,7 @@ def assessment(scope, proof, evaluations, calculate=True):
             )
     elif coverage == "MATCHED_FIXTURE":
         coverage = "UNVERIFIED"
-        scope.flag("TRACE_INCOMPLETE", "Status cakupan emiten belum teramati di engine.", ("T3", "T4"))
+        scope.flag("TRACE_INCOMPLETE", "Status cakupan zakat emiten belum terkonfirmasi otomatis pada pemeriksaan ini.", ("T3", "T4"))
     if scope.admin_price:
         obs = f"{scope.id}-admin-price-obs"
         ap = scope.admin_price
@@ -613,7 +613,7 @@ def assessment(scope, proof, evaluations, calculate=True):
                 trace.witness(exp_h, proof[exp_h], ["/context/assessment_at"], [(src_id, ap["source_name"])], scope.steps)
             )
         elif ap["is_valid_window"] or scope.operands.get("admin_price_expired"):
-            scope.flag("TRACE_INCOMPLETE", "Validasi harga resmi Admin tidak teramati di engine Pellet.", ("T2", "T3"))
+            scope.flag("TRACE_INCOMPLETE", "Validasi masa berlaku harga acuan resmi belum terkonfirmasi otomatis. Periksa tanggal dan harga acuan sebelum menggunakan nominal.", ("T2", "T3"))
     if scope.fitrah_expected_tariff_id:
         tf_head = (scope.id, "selectedFitrahTariff", scope.fitrah_expected_tariff_id)
         if tf_head in proof:
@@ -621,7 +621,7 @@ def assessment(scope, proof, evaluations, calculate=True):
                 trace.witness(tf_head, proof[tf_head], ctx_pointers, scope.citations, scope.steps)
             )
         else:
-            scope.flag("TRACE_INCOMPLETE", "Pemilihan tarif fitrah daerah tidak teramati di engine Pellet.", ("T3",))
+            scope.flag("TRACE_INCOMPLETE", "Pemilihan tarif fitrah daerah belum terkonfirmasi otomatis pada pemeriksaan ini.", ("T3",))
     calculations = compute(scope, proof, decision, decision_step) if calculate else []
     if calculate and decision == "ESTABLISHED" and not calculations and not scope.t3_issue:
         scope.flag("T3_FACTS_REQUIRED", notice, ("T3",), "MISSING")
@@ -692,7 +692,7 @@ def compute(scope, proof, decision, decision_step):
             scope.flag("CONFLICT", "Pellet menghasilkan beberapa tarif pada satu asesmen.", ("T3",))
             return []
         if not selected:
-            scope.flag("TRACE_INCOMPLETE", "Pemilihan kadar tidak teramati di engine.", ("T3",))
+            scope.flag("TRACE_INCOMPLETE", "Penentuan kadar pengairan belum terkonfirmasi otomatis pada pemeriksaan ini.", ("T3",))
             return []
         (rate_head,) = selected
         scope.rate_id = rate_head[2]
@@ -711,7 +711,7 @@ def compute(scope, proof, decision, decision_step):
                     scope.trace.witness(band_head, proof[band_head], scope.pointers, scope.citations, scope.steps)
                 )
             else:
-                scope.flag("TRACE_INCOMPLETE", "Pemilihan band ternak Indonesia tidak teramati di engine Pellet.", ("T3",))
+                scope.flag("TRACE_INCOMPLETE", "Pemilihan baris tabel zakat ternak belum terkonfirmasi otomatis pada pemeriksaan ini.", ("T3",))
                 return []
         for item in scope.animal:
             age = (

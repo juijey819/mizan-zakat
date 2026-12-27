@@ -426,7 +426,7 @@ module(
     "Perikanan",
     "Budidaya dan tangkapan",
     [
-        sel("kind", "Satu kali panen", "CAPTURE=Tangkapan|AQUACULTURE=Budidaya|UNKNOWN=Belum diketahui"),
+        sel("kind", "Jenis usaha perikanan", "CAPTURE=Tangkapan|AQUACULTURE=Budidaya|UNKNOWN=Belum diketahui"),
         money,
         own(),
         law,
@@ -490,7 +490,7 @@ module(
         sel(
             "kind",
             "Sektor & metode perhitungan BAZNAS",
-            "CORPORATE_TRADING_MANUFACTURING=Perdagangan, Manufaktur/Industri, Properti Jual, Keuangan/Investasi (Aktiva Lancar Neto)|CORPORATE_SERVICE_PROFIT=Jasa, Digital, Rumah Sakit, Properti Sewa (Laba Bersih / Al-Mustaghallat)",
+            "CORPORATE_TRADING_MANUFACTURING=Dagang, Manufaktur & Investasi (Aktiva Lancar Neto)|CORPORATE_SERVICE_PROFIT=Jasa, Digital & Sewa (Laba Bersih)",
             "Sesuai BAZNAS Zakat Perusahaan: dagang/manufaktur memakai neraca aktiva lancar dikurangi kewajiban jangka pendek & pajak; jasa/rumah sakit memakai laba bersih.",
         ),
         sel(
@@ -964,7 +964,7 @@ def convert(data):
                 owner=right,
                 commodity=kind,
                 commodity_description="Hasil panen.",
-                quantity=q(v, "KG_PADDY"),
+                quantity=q(v, "KG_PADDY" if kind == "PADDY" else "KG_FOOD"),
                 quantity_scope="OWNED_SHARE",
                 moisture_basis="KNOWN_COMPATIBLE" if get("quality") == "TRUE" else "UNSPECIFIED",
                 irrigation=get("irrigation"),

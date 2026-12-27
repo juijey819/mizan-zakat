@@ -444,15 +444,15 @@ nav a.active:after {
 .tabs {
   border-bottom: 1px solid var(--hair);
   display: flex;
-  gap: 1.8rem;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.5rem;
   margin: 1.5rem 0 2.25rem;
   max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  overflow-x: visible;
 }
 .tabs button {
   flex: 0 0 auto;
-  padding: 1rem 0.15rem;
+  padding: 0.85rem 0.15rem;
   white-space: nowrap;
   border-bottom: 3px solid transparent;
   font-size: 0.94rem;
@@ -543,6 +543,11 @@ nav a.active:after {
   margin: 0;
   min-width: 0;
   flex: 1;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+}
+.sheet .split h3 svg {
+  flex: none;
 }
 .sheet .split h3 small {
   display: inline-block;
@@ -620,8 +625,16 @@ input::placeholder {
 }
 select {
   appearance: none;
-  padding-right: 2.1rem;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 2.3rem;
+  white-space: nowrap;
+  overflow: hidden;
   text-overflow: ellipsis;
+}
+select::-ms-expand,
+select::picker-icon {
+  display: none;
 }
 textarea,
 pre,
@@ -1198,11 +1211,12 @@ footer {
     grid-template-columns: 1fr;
   }
   .tabs {
-    gap: 1.25rem;
+    gap: 0.1rem 1.05rem;
     margin: 1.35rem 0;
   }
   .tabs button {
     font-size: 0.875rem;
+    padding: 0.65rem 0.05rem;
   }
   .heading {
     margin-bottom: 1.55rem;

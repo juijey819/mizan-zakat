@@ -105,16 +105,18 @@ def reason(facts, rules, queries, trace, observed=None):
         if any(x[1] == "reportedCriterion" and x[0] not in settled for x in facts):
             filtered = [x for x in facts if not (x[1] == "reportedCriterion" and x[0] in settled)]
             reasserted = sorted(x for x in first if x[1] == "criterionStatus")
-            second = execute(filtered + reasserted, criteria, trace, "T2_criteria_T3_parameters")
-            if not set(reasserted) <= second:
+            # Merge reported-criterion resolution and final decisions into one Pellet session
+            # so non-fitrah scopes avoid a redundant third JVM round-trip while keeping phase 1 pure.
+            merged = execute(filtered + reasserted, criteria + decisions, trace, "T2_decision")
+            if not set(reasserted) <= merged:
                 raise EngineError("TRACE_INCOMPLETE: kriteria tidak bertahan")
-            observed = first | second
+            observed = first | merged
             trace.sessions[-1]["materialized_from_previous_phase"] = reasserted
         else:
             observed = set(first)
-        derived = sorted(x for x in observed if x[1] == "criterionStatus")
-        observed |= execute(list(facts) + derived, decisions, trace, "T2_decision")
-        trace.sessions[-1]["materialized_from_previous_phase"] = derived
+            derived = sorted(x for x in observed if x[1] == "criterionStatus")
+            observed |= execute(list(facts) + derived, decisions, trace, "T2_decision")
+            trace.sessions[-1]["materialized_from_previous_phase"] = derived
     observed = observed - asserted
     chain = {}
     ranked_rules = sorted(rules, key=lambda r: (-len(r["body"]), r["id"]))
