@@ -1,5 +1,12 @@
 # Status tugas Mizan v2.1.0 (Integrasi KBR v2.1.0)
 
+## Audit MZ-01..MZ-12 & Bug Baru UI/UX · 27 Desember 2026
+
+- [x] **Prioritas kritis & tinggi (`MZ-01`..`MZ-04`, `MZ-08`):** Nisab efektif per kelompok dibedakan dari harga pasar umum (`Basis` + `ObligationSummary`), satuan asli `.totals-box` didahulukan sebelum taksiran `≈ Rp` (duplikasi IDR murni dihilangkan, proyeksi 7 hari dilipat), tumpang tindih PT+Saham dikonsolidasikan tanpa frasa `"sudah/akan"`, efek bukti emiten (`ISSUER_COVERAGE_REVIEW`) diperjelas, dan menu keyboard mobile `390px` (`aria-expanded`, `Escape`, fokus) + target tab `44×44px` diperbaiki.
+- [x] **Prioritas sedang, rendah & bug baru (`MZ-05`..`MZ-07`, `MZ-09`..`MZ-12`, `NEW-1`..`NEW-5`, `NEW-7`):** CTA hero `"Mulai dari kondisi saya"`, kesiapan/asumsi sidebar, validasi inline `custody_amount > amount`, tautan `#evidence-<id>` + ringkasan `Penalaran`, penanda contoh sintetis persisten, judul pembeda `#riwayat`, status progres ramah awam, placeholder kg Fitrah, `padding-right` `<select>`, judul modal satu baris, paginasi `/v1/runs` + `DELETE` tanpa race, `period_mode` `MONTH`/`YEAR` pada `INC`, pemisahan aturan CSS `::-ms-expand` / `::picker-icon` + wrapper `.select` `Karat lainnya`.
+- [x] **Verifikasi terarah:** `npm test && npm run build`, `scripts.export`, [evaluation/test_mz_audit.py](evaluation/test_mz_audit.py), `evaluation.test_web`, `evaluation.test_qa_round`, `tests/test_proxy.mjs`, dan `evaluation.test_final_round` lulus penuh (OWL & `zakat/rules.py` tidak berubah).
+- [ ] **Menunggu sumber resmi (`NEW-6` / `P41` & `NEW-5` 2026):** Konversi otomatis Beras→Gabah tetap `PADDY_CONVERSION_REVIEW` hingga faktor konversi resmi Kemenag/BAZNAS tersedia; periode tahunan penuh 2026 (`INC`) tetap jujur menampilkan `CROSS_VERSION_PERIOD_APPLICABILITY_UNRESOLVED` karena SK 15/2026 mulai berlaku 21 Feb 2026.
+
 ## QA Bugfix Round · B1–B7 & U1–U5 · 27 Desember 2026
 
 - [x] **Perhitungan, Konten & Boundary (`B1`–`B7`):** Desimal eksak `BigInt` di ringkasan total (`Rp24.999.999.999.999,975`), fallback `livePrices` instan pada `Result` & `MarketReference`, label/unit/banner Beras (`KG_FOOD`, `"Panen beras"`, `"500 kg beras"`, batas `P41` jujur), pembersihan pesan internal `TRACE_INCOMPLETE`, perbaikan label `FSH` / placeholder `fraction` / opsi `CORP`, filter huruf non-IDR + `aria-invalid` + catatan bruto/tahunan `INC`, serta catatan dinamis perbedaan nisab Penghasilan vs Maal.

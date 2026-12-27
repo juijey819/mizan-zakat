@@ -452,7 +452,9 @@ nav a.active:after {
 }
 .tabs button {
   flex: 0 0 auto;
-  padding: 0.85rem 0.15rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.7rem 0.25rem;
   white-space: nowrap;
   border-bottom: 3px solid transparent;
   font-size: 0.94rem;
@@ -493,6 +495,17 @@ nav a.active:after {
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-top: 0.5rem;
+  align-items: center;
+}
+.purity-chips .select {
+  flex: 1 1 150px;
+  min-width: 150px;
+}
+.purity-chips .select select {
+  margin-top: 0;
+  min-height: 40px;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
 }
 .chip-btn {
   padding: 0.3rem 0.65rem;
@@ -627,12 +640,14 @@ select {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  padding-right: 2.3rem;
+  padding-right: 2.75rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-select::-ms-expand,
+select::-ms-expand {
+  display: none;
+}
 select::picker-icon {
   display: none;
 }
@@ -870,6 +885,14 @@ dialog .quit {
 dialog .picker {
   margin-top: 1.5rem;
 }
+dialog .picker > .split {
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+dialog .picker > .split h2 {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 footer {
   padding: 2.5rem 0;
   border-top: 1px solid var(--hair);
@@ -1041,9 +1064,18 @@ footer {
     font-size: 5.75vw;
   }
 }
+@media (min-width: 881px) {
+  .bar .brand { order: 1; }
+  .bar nav { order: 2; }
+  .bar .topTools { order: 3; }
+}
 @media (max-width: 880px) {
+  .bar {
+    flex-wrap: wrap;
+  }
   nav {
     display: none;
+    order: 3;
   }
   nav.open {
     display: flex;
@@ -1057,6 +1089,7 @@ footer {
     flex-wrap: wrap;
     border-bottom: 1px solid var(--hair);
     gap: 0.8rem 1.5rem;
+    z-index: 40;
   }
   .mobile {
     display: inline-flex;
@@ -1216,7 +1249,8 @@ footer {
   }
   .tabs button {
     font-size: 0.875rem;
-    padding: 0.65rem 0.05rem;
+    min-height: 44px;
+    padding: 0.65rem 0.2rem;
   }
   .heading {
     margin-bottom: 1.55rem;

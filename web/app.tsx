@@ -584,6 +584,8 @@ function Brand() {
 }
 function Header({ page, config }) {
   const [open, set] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
   const links = {
     beranda: "Beranda",
     panduan: "Panduan Zakat",
@@ -591,22 +593,27 @@ function Header({ page, config }) {
     riwayat: "Riwayat",
     referensi: "Referensi",
   };
+  useEffect(() => {
+    if (open) {
+      setTimeout(() => firstLinkRef.current?.focus(), 0);
+    }
+  }, [open]);
+  const closeMenu = (restoreFocus = false) => {
+    set(false);
+    if (restoreFocus) setTimeout(() => toggleRef.current?.focus(), 0);
+  };
   return (
     <header>
-      <div className="wrap bar">
+      <div
+        className="wrap bar"
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && open) {
+            e.preventDefault();
+            closeMenu(true);
+          }
+        }}
+      >
         <Brand />
-        <nav className={open ? "open" : ""}>
-          {Object.entries(links).map(([k, v]) => (
-            <a
-              key={k}
-              onClick={() => set(false)}
-              className={page === k ? "active" : ""}
-              href={"#" + k}
-            >
-              {v}
-            </a>
-          ))}
-        </nav>
         <div className="topTools">
           {hosted && (
             <button
@@ -619,13 +626,29 @@ function Header({ page, config }) {
             </button>
           )}
           <button
+            ref={toggleRef}
             aria-label="Menu"
+            aria-expanded={open}
+            aria-controls="main-nav"
             className="mobile plain"
             onClick={() => set(!open)}
           >
             {open ? <X /> : <Menu />}
           </button>
         </div>
+        <nav id="main-nav" className={open ? "open" : ""}>
+          {Object.entries(links).map(([k, v], idx) => (
+            <a
+              key={k}
+              ref={idx === 0 ? firstLinkRef : undefined}
+              onClick={() => closeMenu(false)}
+              className={page === k ? "active" : ""}
+              href={"#" + k}
+            >
+              {v}
+            </a>
+          ))}
+        </nav>
       </div>
     </header>
   );
@@ -716,14 +739,17 @@ function Home({ onStartSituations }: any) {
               berapa jumlahnya, dan apa yang masih perlu diperiksa.
             </p>
             <div className="actions">
-              <button className="btn" onClick={() => go("penilaian/menyeluruh")}>
-                <Layers /> Periksa seluruh harta saya
+              <button className="btn" onClick={() => document.getElementById("mulai-kondisi")?.scrollIntoView({ behavior: "smooth" })}>
+                <Layers /> Mulai dari kondisi saya
               </button>
-              <button className="btn line" onClick={() => document.getElementById("jenis")?.scrollIntoView()}>
+              <button className="btn line" onClick={() => document.getElementById("jenis")?.scrollIntoView({ behavior: "smooth" })}>
                 <Calculator /> Periksa satu jenis harta
               </button>
             </div>
             <div className="copy-aux">
+              <button className="plain" onClick={() => go("penilaian/menyeluruh")}>
+                <Layers size={16} /> Susun portofolio menyeluruh
+              </button>
               <button className="plain" onClick={() => go("penilaian/studi-kasus")}>
                 <FolderOpen size={16} /> Muat Studi Kasus Utama
               </button>
@@ -735,7 +761,7 @@ function Home({ onStartSituations }: any) {
         </div>
       </section>
       <main className="wrap home">
-        <section className="sheet triage-box" aria-label="Panduan situasi saya">
+        <section id="mulai-kondisi" className="sheet triage-box" aria-label="Panduan situasi saya">
           <div className="eyebrow">Mulai dari kondisi Anda</div>
           <h2>Tidak yakin mana yang perlu dizakati? Centang kondisi Anda.</h2>
           <p>Pilih satu atau beberapa keadaan keuangan Anda di bawah. Sistem menyiapkan formulir khusus tanpa istilah fikih yang membingungkan.</p>
@@ -1009,6 +1035,16 @@ function Field({ def, d, change, useAdminPrice = true }: any) {
     (CURRENCY_KEYS.has(def.key) ||
       (def.key === "amount" && ["INC", "MON", "TRD", "FSH", "MIN", "IND", "RIK", "CORP"].includes(d.module || "")) ||
       (def.key === "amount" && d.module === "MET" && d.kind === "OTHER_PRECIOUS_METAL"));
+  const custodyConflict = (() => {
+    if (def.key !== "custody_amount" || d.module !== "MON") return "";
+    const bal = Number(parseHumanNumber(d.amount || "", "amount", "MON", d.kind || ""));
+    const cus = Number(parseHumanNumber(rawVal, "custody_amount", "MON", d.kind || ""));
+    if (rawVal && d.amount && Number.isFinite(bal) && Number.isFinite(cus) && cus > bal && bal >= 0) {
+      return `Dana titipan (Rp${format(String(cus))}) melebihi saldo rekening (Rp${format(String(bal))}). Pastikan total saldo sudah mencakup porsi titipan.`;
+    }
+    return "";
+  })();
+  const custodyWarnId = custodyConflict ? `warn-custody-${d.module}-${def.key}` : undefined;
   return (
     <div className={"field-wrap" + (def.key === "purity" || (d.module === "MET" && def.key === "label") ? " field-wide" : "")}>
       <label>
@@ -1036,7 +1072,8 @@ function Field({ def, d, change, useAdminPrice = true }: any) {
             if (e.key==="Delete" && el.value[pos]===".") el.setSelectionRange(pos,pos+2);
           }}
           type={["decimal", "integer"].includes(def.type) ? "text" : def.type}
-          aria-invalid={!validNum ? true : undefined}
+          aria-invalid={!validNum || Boolean(custodyConflict) ? true : undefined}
+          aria-describedby={custodyWarnId}
           inputMode={
             def.type === "decimal"
               ? "decimal"
@@ -1050,17 +1087,21 @@ function Field({ def, d, change, useAdminPrice = true }: any) {
                 ? "Misal: 1 (24K) atau 0.75 (18K)"
                 : ["fraction", "share_fraction"].includes(def.key)
                   ? "Misal: 1 atau 0,7"
-                  : def.key === "price"
-                    ? "Misal: 2.000.000"
-                    : def.key === "paddy"
-                      ? "Misal: 8.000"
-                      : def.key === "amount" && d.module === "MET" && d.kind !== "OTHER_PRECIOUS_METAL"
-                        ? "Misal: 85 atau 100"
-                        : def.key === "amount" && d.module === "AGR"
-                          ? d.harvest_unit === "TON" ? "Misal: 1.5" : "Misal: 1000"
-                          : def.key === "amount" && d.module === "INC"
-                            ? "Misal: 10.000.000 atau 10 jt"
-                            : "Misal: 10.000.000 atau 10000000"
+                  : def.key === "stock" && d.module === "FIT"
+                    ? "Misal: 20"
+                    : def.key === "needs" && d.module === "FIT"
+                      ? "Misal: 10"
+                      : def.key === "price"
+                        ? "Misal: 2.000.000"
+                        : def.key === "paddy"
+                          ? "Misal: 8.000"
+                          : def.key === "amount" && d.module === "MET" && d.kind !== "OTHER_PRECIOUS_METAL"
+                            ? "Misal: 85 atau 100"
+                            : def.key === "amount" && d.module === "AGR"
+                              ? d.harvest_unit === "TON" ? "Misal: 1.5" : "Misal: 1000"
+                              : def.key === "amount" && d.module === "INC"
+                                ? "Misal: 10.000.000 atau 10 jt"
+                                : "Misal: 10.000.000 atau 10000000"
               : def.type === "integer"
                 ? def.key === "amount" && d.module === "LIV"
                   ? "Misal: 40"
@@ -1072,8 +1113,13 @@ function Field({ def, d, change, useAdminPrice = true }: any) {
         />
       )}
       {!validNum && (
-        <small className="input-warn">
+        <small className="input-warn" role="alert">
           {numCheck.message}
+        </small>
+      )}
+      {custodyConflict && (
+        <small id={custodyWarnId} className="input-warn" role="alert">
+          {custodyConflict}
         </small>
       )}
       {showIdrPreview && (
@@ -1138,12 +1184,15 @@ function Field({ def, d, change, useAdminPrice = true }: any) {
               {lbl}
             </button>
           ))}
-          <select aria-label="Pilih kadar emas dalam karat" value={
-            Array.from({length:24},(_,i)=>i+1).find(k=>Math.abs(Number(d.purity)-k/24)<1e-12) || ""
-          } onChange={e=>change("purity",e.target.value ? String(Number((Number(e.target.value)/24).toFixed(12))) : "")}>
-            <option value="">Karat lainnya</option>
-            {Array.from({length:24},(_,i)=><option key={i} value={i+1}>{i+1} karat</option>)}
-          </select>
+          <span className="select">
+            <select aria-label="Pilih kadar emas dalam karat" value={
+              Array.from({length:24},(_,i)=>i+1).find(k=>Math.abs(Number(d.purity)-k/24)<1e-12) || ""
+            } onChange={e=>change("purity",e.target.value ? String(Number((Number(e.target.value)/24).toFixed(12))) : "")}>
+              <option value="">Karat lainnya</option>
+              {Array.from({length:24},(_,i)=><option key={i} value={i+1}>{i+1} karat</option>)}
+            </select>
+            <ChevronDown />
+          </span>
         </span>
       )}
       {def.hint && <small>{def.hint}</small>}
@@ -1186,6 +1235,7 @@ function splitEntryFields(m: any, row: any, academic = false, singleIncome = tru
   const advancedKeys = new Set<string>(["document", "lawful", "personal_debt"]);
   if (m.key === "INC") {
     advancedKeys.add("month");
+    advancedKeys.add("period_mode");
     advancedKeys.add("previously_accounted");
     if (singleIncome) advancedKeys.add("complete");
   } else if (m.key === "MON" && !security) {
@@ -1793,10 +1843,19 @@ function Assessment({ initial, done, config, prior, comprehensive = false, initi
     [which, select] = useState(false),
     [msg, error] = useState(""),
     [busy, wait] = useState(false),
+    [slowBusy, setSlowBusy] = useState(false),
     [raw, edit] = useState(""),
     [advanced, toggle] = useState(false),
     [policy, choosePolicy] = useState(false);
   const currentData = which && alt ? alt : data;
+  useEffect(() => {
+    if (!busy) {
+      setSlowBusy(false);
+      return;
+    }
+    const timer = setTimeout(() => setSlowBusy(true), 8000);
+    return () => clearTimeout(timer);
+  }, [busy]);
   useEffect(() => {
     if (!connected()) return;
     const qs = new URLSearchParams();
@@ -2105,15 +2164,49 @@ function Assessment({ initial, done, config, prior, comprehensive = false, initi
             )}
             {!advanced && currentData.items.length > 0 && (
               <div className="summary-items">
-                {currentData.items.map((item, i) => (
+                {currentData.items.map((item, i) => {
+                  const notes: string[] = [];
+                  if (item.module === "FIT") {
+                    if (!item.location) notes.push("Lokasi belum dipilih");
+                    if (!item.surplus_declared) notes.push("Kecukupan belum dipilih");
+                    if (item.birth === "BEFORE_RAMADAN" && item.death === "NONE") {
+                      notes.push("Asumsi: Sebelum Ramadan · Masih hidup");
+                    }
+                  } else if (item.module === "MON") {
+                    if (!item.kind) notes.push("Instrumen belum dipilih");
+                    else if (!item.amount) notes.push("Nominal belum diisi");
+                    if (item.custody_amount && item.amount) {
+                      const b = Number(parseHumanNumber(item.amount, "amount", "MON", item.kind || ""));
+                      const c = Number(parseHumanNumber(item.custody_amount, "custody_amount", "MON", item.kind || ""));
+                      if (Number.isFinite(b) && Number.isFinite(c) && c > b) notes.push("Konflik: titipan > saldo");
+                    }
+                    if (!item.price && currentData.use_admin_price !== false && !["CUSTODY", "BORROWED"].includes(item.owner)) {
+                      notes.push("Harga otomatis");
+                    }
+                  } else if (item.module === "MET") {
+                    if (!item.amount) notes.push("Berat/nilai belum diisi");
+                    if (!item.purpose) notes.push("Tujuan belum dipilih");
+                    if (!item.price && currentData.use_admin_price !== false) notes.push("Harga otomatis");
+                  } else if (item.module === "AGR") {
+                    if (!item.amount) notes.push("Hasil panen belum diisi");
+                    if (!item.irrigation) notes.push("Pengairan belum dipilih");
+                  } else if (item.module === "INC") {
+                    if (!item.amount) notes.push("Nominal belum diisi");
+                  } else if (item.module === "LIV") {
+                    if (!item.kind) notes.push("Hewan belum dipilih");
+                    if (!item.amount) notes.push("Jumlah belum diisi");
+                  }
+                  return (
                   <div className="row" key={i}>
                     <span>
-                      <a href={"#"+location.hash.slice(1)} onClick={e=>{e.preventDefault(); document.getElementById("item-"+(i+1))?.scrollIntoView();}}>{item.label || moduleOf(item.module).title}{"\u00A0·\u00A0"}{i+1}</a>
+                      <a href={"#"+location.hash.slice(1)} onClick={e=>{e.preventDefault(); document.getElementById("item-"+(i+1))?.scrollIntoView({ behavior: "smooth", block: "center" });}}>{item.label || moduleOf(item.module).title}{"\u00A0·\u00A0"}{i+1}</a>
                       {item.label && <small>{moduleOf(item.module).title}</small>}
+                      {notes.length > 0 && <small>{notes.join(" · ")}</small>}
                     </span>
                     <strong>{summaryDisplay(item)}</strong>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             )}
             <div className="summary-footer">
@@ -2127,15 +2220,13 @@ function Assessment({ initial, done, config, prior, comprehensive = false, initi
                   {msg}
                 </p>
               )}
-              <button disabled={busy} className="btn full" onClick={submit}>
+              <button disabled={busy} className="btn full" onClick={submit} aria-live="polite">
                 {busy ? (
                   <>
                     <LoaderCircle className="spin" />
                     {task === "T4"
-                      ? "Membandingkan skenario dengan Pellet…"
-                      : currentData.items.length > 1
-                        ? `Menilai ${currentData.items.length} harta secara paralel di Pellet…`
-                        : "Menjalankan penalaran Pellet…"}
+                      ? "Sedang membandingkan skenario…"
+                      : `Sedang menilai ${currentData.items.length} entri harta…`}
                   </>
                 ) : connected() ? (
                   <>
@@ -2149,6 +2240,11 @@ function Assessment({ initial, done, config, prior, comprehensive = false, initi
                   </>
                 )}
               </button>
+              {busy && slowBusy && (
+                <small role="status" aria-live="polite">
+                  Proses masih berjalan, mohon tunggu tanpa menutup halaman.
+                </small>
+              )}
               <div className="summary-sec-links">
                 <button
                   className="plain"
@@ -2292,7 +2388,7 @@ function Evidence({ a, r }: any) {
   if(a.calculations.some(c=>c.rate)) add(a.category_id==="fitrah"?"Takaran per jiwa":"Kadar yang digunakan",refs.rate);
   if(a.category_id==="livestock" && a.calculations.some(c=>c.raw_result.species)) add("Tabel ternak",refs.method);
   const roles = {LEGAL_BASIS:"Peraturan",RELIGIOUS_BASIS:"Fatwa / ijtima",OPERATIONAL_GUIDANCE:"Panduan lembaga"};
-  return <details className="tech-details">
+  return <details className="tech-details" id={"evidence-" + a.assessment_id}>
     <summary>Dasar keputusan dan rujukan</summary>
     {r.passages.filter(p=>topics.has(p.passage_id)).map(p=><article className="source" key={p.passage_id}>
       <strong>{Array.from(topics.get(p.passage_id)!).join(" · ")}</strong>
@@ -2457,8 +2553,18 @@ function Basis({a,r}:any) {
       <strong>{a.category_id==="fitrah" ? format(s.basis)+" jiwa" : measure({value:s.basis,unit:s.unit})}</strong></div>}
     {s.threshold!=null ? <div className="basis-step">
       <strong>Batas minimum (nisab)</strong>
-      {o.price_source==="SELF_REPORT" && <small>Harga acuan dari pernyataan mandiri pada {dateText(raw.context.assessment_at)}. Harga ini belum diverifikasi terhadap pasar.</small>}
-      {o.price_source==="ADMIN_OFFICIAL" && <small>Harga resmi Admin ({o.admin_price_region || "Nasional"}): {o.admin_price_source_name} (berlaku s.d. {o.admin_price_valid_until}).</small>}
+      {conversion && ["G_GOLD","KG_PADDY"].includes(conversion.unit) && s.unit==="IDR" && (
+        <small>
+          Nisab {(names[a.category_id] || a.category_id).toLowerCase()} ini <strong>Rp{format(s.threshold)}</strong>, berdasarkan harga {conversion.unit==="G_GOLD"?"emas":"gabah"} Rp{format(conversion.price)}/{conversion.unit==="G_GOLD"?"g":"kg"}{" "}
+          {o.price_source==="SELF_REPORT"
+            ? `yang Anda isi (tanggal penilaian ${dateText(raw.context.assessment_at)}; belum diverifikasi terhadap pasar).`
+            : o.price_source==="ADMIN_OFFICIAL"
+              ? `dari harga resmi aktif (${o.admin_price_region || "Nasional"}: ${o.admin_price_source_name}, berlaku s.d. ${o.admin_price_valid_until}).`
+              : `(acuan kasus per ${dateText(raw.context.assessment_at)}).`}
+        </small>
+      )}
+      {!conversion && o.price_source==="SELF_REPORT" && <small>Harga acuan dari pernyataan mandiri pada {dateText(raw.context.assessment_at)}. Harga ini belum diverifikasi terhadap pasar.</small>}
+      {!conversion && o.price_source==="ADMIN_OFFICIAL" && <small>Harga resmi Admin ({o.admin_price_region || "Nasional"}): {o.admin_price_source_name} (berlaku s.d. {o.admin_price_valid_until}).</small>}
       {conversion && ["G_GOLD","KG_PADDY"].includes(conversion.unit) && s.unit==="IDR" ?
         <strong className="equation">{measure({value:conversion.quantity, unit:conversion.unit})} × Rp{format(conversion.price)}/{conversion.unit==="G_GOLD"?"gram":"kg"} = Rp{format(s.threshold)}</strong>
         : <strong className="equation">{measure({value:s.threshold,unit:s.unit})}</strong>}
@@ -2555,6 +2661,7 @@ function Decision({ a, form, r, reuse, prices }: any) {
   const classification = (r.classifications || []).filter(c =>
     c.classified_entity_ids?.some(id => a.group_member_ids.includes(id)));
   const method = a.evidence?.method || classification[0]?.explanation;
+  const issuerRev = issues.find((i: any) => i.code === "ISSUER_COVERAGE_REVIEW");
   const badgeText =
     a.decision_status === "ESTABLISHED"
       ? "Wajib"
@@ -2582,7 +2689,40 @@ function Decision({ a, form, r, reuse, prices }: any) {
       {attention.length > 0 && <div className="summary-narrative">
         {[...new Set<string>(attention.map(c => c.evidence?.reason).filter(Boolean))].map(reason => <p key={reason}>{reason}</p>)}
       </div>}
-      <NextSteps a={a} form={form} r={r} reuse={reuse} issues={issues} questions={questions}/>
+      {issuerRev && a.decision_status === "NOT_ESTABLISHED" && (
+        <p className="notice">
+          <span>
+            <strong>Catatan bukti emiten tidak menahan keputusan ini.</strong>{" "}
+            Status tetap <em>Belum wajib saat ini</em> karena dasar perhitungan belum mencapai nisab atau syarat utama belum terpenuhi. Lengkapi bukti cakupan &amp; periode zakat emiten hanya jika posisi berubah di atas nisab.
+          </span>
+        </p>
+      )}
+      {issuerRev && a.decision_status === "UNDETERMINED" && (
+        <p className="notice">
+          <span>
+            <strong>Catatan bukti emiten menahan keputusan ini.</strong>{" "}
+            Lengkapi bukti cakupan dan periode zakat emiten pada formulir saham untuk menutup penilaian.
+          </span>
+        </p>
+      )}
+      {a.evidence && (
+        <p>
+          <button
+            type="button"
+            className="plain"
+            onClick={() => {
+              const el = document.getElementById("evidence-" + a.assessment_id) as HTMLDetailsElement | null;
+              if (el) {
+                el.open = true;
+                el.scrollIntoView({ behavior: "smooth", block: "center" });
+              }
+            }}
+          >
+            Lihat fakta &amp; sumber bukti kelompok ini →
+          </button>
+        </p>
+      )}
+      <NextSteps a={a} form={form} r={r} reuse={reuse} issues={a.decision_status === "NOT_ESTABLISHED" ? issues.filter((i: any) => i.code !== "ISSUER_COVERAGE_REVIEW") : issues} questions={questions}/>
       {(() => {
         const critHelps = db.education?.contextual_help?.criteria || {};
         const helpFor = (cid: string) => critHelps[`${a.category_id}:${cid}`] || critHelps[cid];
@@ -2613,7 +2753,7 @@ function Decision({ a, form, r, reuse, prices }: any) {
         );
       })()}
       <Basis a={a} r={r} />
-      {a.status && a.status !== a.decision_status && a.status !== "UNKNOWN" && (
+      {a.status && a.status !== a.decision_status && a.status !== "UNKNOWN" && !(a.decision_status === "NOT_ESTABLISHED" && a.status === "REVIEW_REQUIRED" && issues.every((i: any) => i.code === "ISSUER_COVERAGE_REVIEW" || i.severity === "INFO")) && (
         <div className="flag">{labels[a.status] || a.status}</div>
       )}
       {!a.calculations.length && <p><strong>{r.audit?.task==="T2" ? "T2 hanya menilai kewajiban." :
@@ -2760,14 +2900,19 @@ function ObligationSummary({ title, assessments, r, prices }: any) {
       <div className="stat-pill"><small>Menunggu kelengkapan</small><strong>{pending} kelompok</strong></div>
     </div>
     {money.blockedByOverlap && <p className="notice">Sebagian harta memiliki catatan potensi tumpang tindih atau pemeriksaan lanjutan, sehingga tidak digabungkan ke dalam satu total akhir.</p>}
-    {money.entries.length > 0 && money.netDueTotal > 0 && (
+    {totals.length > 0 && <div className="totals-box">
+      {totals.map(t => <div key={t.total_id} className="amount">
+        <small>{labels[t.kind] || t.kind} (satuan asli)</small><strong>{measure(t.amount)}</strong>
+      </div>)}
+    </div>}
+    {money.entries.length > 0 && money.netDueTotal > 0 && !(totals.length === 1 && !money.hasConverted && money.unconverted.length === 0 && totals[0]?.amount?.unit === "IDR") && (
       <div className="money-total-card">
         <div className="money-total-head"><div>
           <small className="eyebrow">
             {money.blockedByOverlap
               ? "Kewajiban yang sudah dapat ditetapkan (terpisah dari potensi tumpang tindih)"
               : money.hasConverted
-                ? "Taksiran setara rupiah"
+                ? "Taksiran setara rupiah (estimasi konversi — bukan satuan asli)"
                 : "Besaran dalam rupiah"}
           </small>
           <strong className="money-total-figure">{money.hasConverted ? "≈ Rp" + format(String(Math.round(money.netDueTotal))) : "Rp" + format(money.netDueExact)}</strong>
@@ -2775,38 +2920,62 @@ function ObligationSummary({ title, assessments, r, prices }: any) {
         </div></div>
         <ul className="money-breakdown">
           {money.entries.map(entry => <li key={entry.id}>
-            <span>{entry.category}{entry.est.isConverted ? " (" + entry.original + ")" : ""}</span>
+            <span>{entry.category}{entry.est.isConverted ? " (" + entry.original + " · " + entry.est.detailLabel + ")" : ""}</span>
             <strong>{entry.est.isConverted ? "≈ Rp" + format(String(Math.round(entry.est.netIdr))) : "Rp" + format(entry.est.netExact)}</strong>
           </li>)}
         </ul>
-        {money.hasDay7Diff && money.day7Date && <p className="money-projection">
-          <strong>Proyeksi 7 hari ({dateText(money.day7Date)})</strong>{" · "}
-          ≈ Rp{format(String(Math.round(money.day7Total)))}{" "}
-          <span>(rentang Rp{format(String(Math.round(money.day7Low)))}–Rp{format(String(Math.round(money.day7High)))})</span>
-        </p>}
+        {money.hasDay7Diff && money.day7Date && (
+          <details className="tech-details">
+            <summary>Lihat proyeksi 7 hari ke depan ({dateText(money.day7Date)})</summary>
+            <p className="money-projection">
+              ≈ Rp{format(String(Math.round(money.day7Total)))}{" "}
+              <span>(rentang Rp{format(String(Math.round(money.day7Low)))}–Rp{format(String(Math.round(money.day7High)))})</span>
+              <small> · Simulasi tren statistik berbasis histori harga, bukan ketetapan resmi masa depan.</small>
+            </p>
+          </details>
+        )}
         {money.unconverted.length > 0 && <small className="money-note">Acuan konversi belum tersedia untuk {money.unconverted.map(u => u.category + " (" + u.display + ")").join(", ")}.</small>}
       </div>
     )}
     {(() => {
       const hasInc = assessments.some(a => a.category_id === "income");
-      const hasMaal = assessments.some(a => ["money", "gold", "silver", "trade", "industrialGoods", "corporate"].includes(a.category_id));
-      if (!hasInc || !hasMaal) return null;
+      const maalAssessments = assessments.filter(a => ["money", "gold", "silver", "trade", "industrialGoods", "corporate"].includes(a.category_id));
+      if (!hasInc || !maalAssessments.length) return null;
       const incM = db.parameters?.P26?.value_decimal || "7640144";
       const incY = db.parameters?.P25?.value_decimal || "91681728";
-      const goldM = findCommodityMarket("GOLD_MAAL", r, prices);
-      const maalText = goldM ? `Rp${format(String(Math.round(goldM.spot * 85)))}` : "85 g emas pada harga pasar aktif";
+      const scopeById = new Map<string, any>((r.audit?.scopes || []).map((s: any) => [s.assessment, s]));
+      const usedGoldLines: string[] = [];
+      for (const a of maalAssessments) {
+        const s = scopeById.get(a.assessment_id);
+        const conv = s?.operands?.threshold_conversion;
+        if (s?.threshold != null && conv?.unit === "G_GOLD") {
+          const srcTxt = s.operands?.price_source === "SELF_REPORT"
+            ? `harga emas Rp${format(conv.price)}/g yang Anda isi`
+            : s.operands?.price_source === "ADMIN_OFFICIAL"
+              ? `harga resmi aktif Rp${format(conv.price)}/g (${s.operands.admin_price_source_name || "Admin"})`
+              : `harga acuan Rp${format(conv.price)}/g`;
+          usedGoldLines.push(`Nisab ${(names[a.category_id] || a.category_id).toLowerCase()} ini Rp${format(s.threshold)}, berdasarkan ${srcTxt}.`);
+        }
+      }
+      const goldSpot = findCommodityMarket("GOLD_MAAL", r, prices);
+      const spotTotal = goldSpot ? Math.round(goldSpot.spot * 85) : null;
+      const spotDiffers = spotTotal != null && maalAssessments.some((a) => {
+        const s = scopeById.get(a.assessment_id);
+        return s?.operands?.threshold_conversion?.unit === "G_GOLD" && Math.round(Number(s.threshold)) !== spotTotal;
+      });
       return <p className="notice">
         <span>
-          <strong>Mengapa batas nisab penghasilan berbeda dari harta simpanan?</strong>{" "}
-          Nisab penghasilan (Rp{format(incM)}/bulan · Rp{format(incY)}/tahun) mengikuti ketetapan resmi SK Ketua BAZNAS No. 15 Tahun 2026, sedangkan nisab harta maal (tabungan, emas, niaga, usaha) dihitung dari 85 g emas pada harga pasar aktif ({maalText}). Perbedaan ini sesuai regulasi, bukan kekeliruan hitung.
+          <strong>Acuan nisab yang digunakan tiap kelompok:</strong>{" "}
+          Nisab penghasilan Rp{format(incM)}/bulan (Rp{format(incY)}/tahun) mengikuti ketetapan resmi SK Ketua BAZNAS No. 15 Tahun 2026.{" "}
+          {usedGoldLines.length > 0
+            ? usedGoldLines.join(" ")
+            : `Nisab harta maal dihitung dari 85 g emas (${spotTotal ? "Rp" + format(String(spotTotal)) : "pada harga pasar aktif"}).`}
+          {spotDiffers && goldSpot && spotTotal != null && (
+            <> Sebagai pembanding umum (bukan yang dipakai kartu manual), harga emas pasar aktif saat ini Rp{format(String(goldSpot.spot))}/g (setara Rp{format(String(spotTotal))}).</>
+          )}
         </span>
       </p>;
     })()}
-    {totals.length > 0 && !(money.entries.length > 0 && money.unconverted.length === 0 && !money.hasConverted && totals.length === 1 && totals[0]?.amount?.unit === "IDR") && <div className="totals-box">
-      {totals.map(t => <div key={t.total_id} className="amount">
-        <small>{labels[t.kind] || t.kind}</small><strong>{measure(t.amount)}</strong>
-      </div>)}
-    </div>}
     {!totals.length && issued.length > 0 && <p>Hasil per kelompok tertera pada kartu di bawah.</p>}
     {pending > 0 && <small className="money-note">{pending} kelompok masih perlu diperiksa. Lihat isian yang diminta pada kartu masing-masing.</small>}
   </section>;
@@ -2881,9 +3050,11 @@ function Result({ result, example, reuse, simulate }: any) {
         example
           ? "Contoh sintetis · hasil tersimpan"
           : r.synthetic
-            ? "Hasil simulasi sintetis"
+            ? "Contoh hasil simulasi sintetis"
             : "Hasil penilaian pakar",
-        audit.task === "T3" ? "Hasil penilaian Anda" : tasks[audit.task] || "Hasil Zakat",
+        example || r.synthetic
+          ? "Contoh hasil penilaian"
+          : audit.task === "T3" ? "Hasil penilaian Anda" : tasks[audit.task] || "Hasil Zakat",
       )}
       {example && (
         <>
@@ -3009,10 +3180,16 @@ function Result({ result, example, reuse, simulate }: any) {
           {tab === "Hasil" && (
             <>
               <section className="sheet executive-summary">
-                <div className="eyebrow">Ringkasan keputusan menyeluruh</div>
+                <div className="eyebrow">
+                  {example || r.synthetic
+                    ? "Ringkasan contoh hasil penilaian (bukan data pribadi)"
+                    : "Ringkasan keputusan menyeluruh"}
+                </div>
                 {assessments.some(a=>a.calculations.some(c=>c.previously_accounted?.value)) &&
                   <p>Jumlah di bawah adalah kewajiban sebelum pembayaran terdahulu. Lihat sisa pembayaran di rincian masing-masing.</p>}
-                {form && <p>Per {dateText(form.date)} · Berdasarkan data yang Anda masukkan.</p>}
+                {form
+                  ? <p>Per {dateText(form.date)} · {example || r.synthetic ? "Berdasarkan data contoh." : "Berdasarkan data yang Anda masukkan."}</p>
+                  : (example || r.synthetic) ? <p>Berdasarkan data contoh sintetis — bukan penilaian pribadi Anda.</p> : null}
                 {ungrouped.length>0 && <p className="notice">{ungrouped.length} catatan belum dapat dikelompokkan.
                   Hasil yang tersedia belum mencakup seluruh harta.</p>}
                 {form && form.items.map((item,i)=>item.module==="MET" && (!item.purpose || item.purpose==="UNKNOWN") ?
@@ -3043,12 +3220,36 @@ function Result({ result, example, reuse, simulate }: any) {
                     (x.criteria || []).some((c: any) => c.criterion_id === "ownership" && c.status === "SATISFIED"),
                 );
                 const showDhammul = belowMetal && belowMoney;
-                if (!relationships.some((rel) => rel.kind !== "EMBEDDED_CUSTODY_DEDUCTION") && !showDhammul) return null;
+                const dedupedRels = (() => {
+                  const rawRels = relationships.filter((rel: any) => rel.kind !== "EMBEDDED_CUSTODY_DEDUCTION");
+                  const seenPairs = new Map<string, any>();
+                  for (const rel of rawRels) {
+                    const pairKey = [...(rel.entity_ids || [])].sort().join("|");
+                    if (pairKey && seenPairs.has(pairKey)) {
+                      const prev = seenPairs.get(pairKey);
+                      // Prefer the more specific overlap/anti-double card when both describe the same pair.
+                      if (rel.kind === "ECONOMIC_ASSET_OVERLAP" && prev.kind === "ISSUER_EXCLUSION_REVIEW") {
+                        seenPairs.set(pairKey, {
+                          ...prev,
+                          summary: `${prev.summary} Keduanya juga ditautkan sebagai hak ekonomi yang sama sehingga ditahan dari penjumlahan ganda.`,
+                          kind: "ECONOMIC_ASSET_OVERLAP",
+                        });
+                      }
+                      continue;
+                    }
+                    seenPairs.set(pairKey || rel.relationship_id, rel);
+                  }
+                  return Array.from(seenPairs.values());
+                })();
+                if (!dedupedRels.length && !showDhammul) return null;
                 return (
                 <section className="sheet">
                   <div className="eyebrow">Hal yang perlu diperhatikan</div>
                   <h3>Hubungan &amp; interaksi antarharta</h3>
-                  {relationships.filter(rel=>rel.kind!=="EMBEDDED_CUSTODY_DEDUCTION").map((rel: any) => (
+                  {dedupedRels.map((rel: any) => {
+                    const targetItemId = (rel.entity_ids || []).find((id: string) => /^item-\d+$/.test(id));
+                    const targetField = rel.kind === "ISSUER_EXCLUSION_REVIEW" ? "entity_zakat_settled" : "link";
+                    return (
                     <div className="rel-card" key={rel.relationship_id}>
                       <div className="split">
                         <strong>{labels[rel.kind] || rel.kind}</strong>
@@ -3062,8 +3263,24 @@ function Result({ result, example, reuse, simulate }: any) {
                       </div>
                       <p>{rel.summary}</p>
                       {rel.causal_effect && <small>{rel.causal_effect}</small>}
+                      {form && targetItemId && ["ECONOMIC_ASSET_OVERLAP", "ISSUER_EXCLUSION_REVIEW"].includes(rel.kind) && (
+                        <button
+                          type="button"
+                          className="btn line"
+                          onClick={() => {
+                            const linkOwner = (rel.entity_ids || []).find((id: string) => {
+                              const idx = Number((/^item-(\d+)$/.exec(id) || [])[1]) - 1;
+                              return form.items?.[idx]?.link && form.items[idx].link !== "NONE";
+                            }) || targetItemId;
+                            reuse(form, "T3", linkOwner, linkOwner !== targetItemId ? "link" : targetField);
+                          }}
+                        >
+                          {rel.kind === "ISSUER_EXCLUSION_REVIEW" ? "Perbaiki cakupan / hubungan" : "Perbaiki hubungan entri"}
+                        </button>
+                      )}
                     </div>
-                  ))}
+                    );
+                  })}
                   {showDhammul && (
                     <div className="rel-card">
                       <strong>Pemisahan uji emas/perak &amp; tabungan (PMA 52/2014 vs dhammul-amwal)</strong>
@@ -3150,10 +3367,14 @@ function Result({ result, example, reuse, simulate }: any) {
                 dikembalikan Pellet. Urutan ini menunjukkan hubungan bukti,
                 bukan waktu aktivasi aturan.
               </p>
-              {visibleSteps.map((s: any) => (
+              {visibleSteps.map((s: any) => {
+                const snippet = String(s.output_statement || "").replace(/\s+/g, " ").trim();
+                const shortTitle = snippet.length > 70 ? snippet.slice(0, 67) + "…" : snippet;
+                return (
                 <details key={s.step_id}>
                   <summary>
-                    {labels[s.kind] || s.kind}{" "}
+                    {labels[s.kind] || s.kind}
+                    {shortTitle ? ` — ${shortTitle}` : ""}{" "}
                     <small>{s.rule_ids.join(" · ")}</small>
                   </summary>
                   <p>{s.output_statement}</p>
@@ -3178,7 +3399,8 @@ function Result({ result, example, reuse, simulate }: any) {
                     );
                   })}
                 </details>
-              ))}
+                );
+              })}
             </>
           )}
           {tab === "Sumber" && (
@@ -3816,19 +4038,42 @@ function Knowledge() {
 }
 function Runs({ config, done }) {
   const [rows, set] = useState<any[]>([]),
+    [hasMore, setHasMore] = useState(false),
     [loading, setLoading] = useState<boolean>(connected()),
     [msg, error] = useState("");
-  const reload = () => {
+  const reload = (offset = 0, append = false) => {
     setLoading(true);
-    return api("runs")
-      .then((res) => { set(Array.isArray(res) ? res : res?.runs || []); error(""); })
+    return api(`runs?limit=50&offset=${offset}`)
+      .then((res) => {
+        const list = Array.isArray(res) ? res : res?.runs || [];
+        set((cur) => (append ? [...cur, ...list] : list));
+        setHasMore(list.length === 50);
+        error("");
+      })
       .catch((e) => error(e.message))
       .finally(() => setLoading(false));
   };
   useEffect(() => {
-    if (connected()) reload();
+    if (connected()) reload(0, false);
     else setLoading(false);
   }, [current()]);
+  const formatRunTitle = (x: any) => {
+    const catNames = [...new Set<string>((x.categories || []).map((c: string) => names[c] || c))];
+    const mainName = x.primary_label || (catNames.length ? catNames.slice(0, 2).join(" & ") + (catNames.length > 2 ? ` (+${catNames.length - 2})` : "") : (x.task ? tasks[x.task] : x.state));
+    const datePart = x.assessment_date ? dateText(x.assessment_date) : "";
+    const statusPart = x.has_conflict
+      ? "Konflik fakta"
+      : x.statuses?.length
+        ? x.statuses.every((s: string) => s === "ESTABLISHED")
+          ? "Wajib ditetapkan"
+          : x.statuses.every((s: string) => s === "NOT_ESTABLISHED")
+            ? "Belum wajib"
+            : x.statuses.includes("UNDETERMINED")
+              ? "Menunggu kelengkapan"
+              : "Campuran"
+        : "";
+    return [mainName, datePart, statusPart].filter(Boolean).join(" · ");
+  };
   return (
     <main className="wrap page">
       {heading(
@@ -3838,7 +4083,7 @@ function Runs({ config, done }) {
       )}
       {!connected() && <Offline config={config} />}
       <p>{msg}</p>
-      {loading && (
+      {loading && !rows.length && (
         <section className="sheet">
           <p>Memuat riwayat penilaian…</p>
         </section>
@@ -3862,15 +4107,16 @@ function Runs({ config, done }) {
         <div className="row" key={x.run_id}>
           <div>
             <strong>
-              {x.task ? tasks[x.task] : x.state}
+              {formatRunTitle(x)}
               {x.task === "T4"
                 ? x.baseline
                   ? " · Alternatif"
                   : " · Awal"
-                : ""}{" "}
-              · {new Date(x.created_at).toLocaleString("id-ID")}
+                : ""}
             </strong>
-            <small>{x.run_id}</small>
+            <small>
+              {x.task ? tasks[x.task] : x.state} · {new Date(x.created_at).toLocaleString("id-ID")} · {x.run_id}
+            </small>
           </div>
           <div className="actions">
             <button
@@ -3898,9 +4144,12 @@ function Runs({ config, done }) {
               className="plain"
               aria-label="Hapus kasus"
               onClick={async () => {
-                if (confirm("Hapus kasus dan seluruh hasil terkait?")) {
+                if (!confirm("Hapus kasus dan seluruh hasil terkait?")) return;
+                try {
                   await api("cases/" + x.case_id, undefined, "", "DELETE");
-                  reload();
+                  set((cur) => cur.filter((item) => item.case_id !== x.case_id));
+                } catch (e: any) {
+                  error(e.message);
                 }
               }}
             >
@@ -3909,6 +4158,13 @@ function Runs({ config, done }) {
           </div>
         </div>
       ))}
+      {hasMore && (
+        <p>
+          <button className="btn line" disabled={loading} onClick={() => reload(rows.length, true)}>
+            {loading ? "Memuat…" : "Muat lebih banyak riwayat"}
+          </button>
+        </p>
+      )}
     </main>
   );
 }

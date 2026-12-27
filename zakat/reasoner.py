@@ -902,13 +902,23 @@ def _build_asset_relationships(case, scopes, classes, link_steps):
     corp_settled = [s for s in scopes if s.category == "corporate" and s.corporate_anti_double]
     share_scopes = [s for s in scopes if s.category == "securities"]
     if corp_settled and share_scopes:
+        corp_names = ", ".join(
+            i.row.get("activity_description") or "Perusahaan"
+            for s in corp_settled
+            for i in s.items
+        )
+        share_names = ", ".join(
+            i.row.get("asset_label") or "Saham terkait"
+            for s in share_scopes
+            for i in s.items
+        )
         rels.append(
             {
                 "relationship_id": "rel-corp-share-anti-double",
                 "kind": "ISSUER_EXCLUSION_REVIEW",
                 "entity_ids": [i.id for s in corp_settled for i in s.items] + [i.id for s in share_scopes for i in s.items],
-                "summary": "Perusahaan menunaikan zakat tingkat entitas sehingga porsi pemegang saham terlindungi dari zakat ganda.",
-                "causal_effect": "Zakat badan usaha tetap dihitung atas porsi Muslim di level entitas, sementara saham terkait tidak dipungut ulang bila cakupan periode sama.",
+                "summary": f"Anda menandai zakat sudah ditunaikan di tingkat entitas ({corp_names}) sekaligus mencatat {share_names}. Periksa apakah keduanya mencakup periode dan porsi hak yang sama.",
+                "causal_effect": "Zakat badan usaha tetap dihitung atas porsi Muslim di level entitas; saham terkait hanya dikecualikan bila bukti pembayaran zakat perusahaan pada periode yang sama sudah terkonfirmasi (bukan sekadar rencana).",
                 "source_ids": ["S43", "S01"],
                 "reasoning_step_ids": list(dict.fromkeys(step for s in corp_settled + share_scopes for step in s.steps)),
             }

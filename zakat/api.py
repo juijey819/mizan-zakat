@@ -170,15 +170,34 @@ def audit(con, event, resource):
 
 
 def job(row):
+    parsed = json.loads(row["result"]) if row["result"] else None
+    summary_cats = []
+    summary_statuses = []
+    assessment_date = None
+    if parsed:
+        summary_cats = [a.get("category_id") for a in parsed.get("assessments", []) if a.get("category_id")]
+        summary_statuses = [a.get("decision_status") for a in parsed.get("assessments", []) if a.get("decision_status")]
+        raw_ctx = (parsed.get("audit") or {}).get("raw", {}).get("context") or {}
+        if raw_ctx.get("assessment_at"):
+            assessment_date = str(raw_ctx["assessment_at"])[:10]
     return {
         "run_id": row["id"],
         "case_id": row["case_id"],
         "case_revision": row["revision"],
         "baseline": row["base_run"],
-        "task": json.loads(row["result"]).get("audit", {}).get("task") if row["result"] else None,
+        "task": parsed.get("audit", {}).get("task") if parsed else None,
         "state": row["state"],
         "created_at": row["created"],
         "issue": row["issue"],
+        "categories": summary_cats,
+        "statuses": summary_statuses,
+        "assessment_date": assessment_date,
+        "has_conflict": any(i.get("code") == "CONFLICT" for i in (parsed or {}).get("issues", [])),
+        "primary_label": (
+            ((parsed or {}).get("audit") or {}).get("submitted_form", {}).get("items", [{}])[0].get("label")
+            if (((parsed or {}).get("audit") or {}).get("submitted_form", {}).get("items"))
+            else None
+        ),
     }
 
 
@@ -511,10 +530,13 @@ def start(
 
 
 @APP.get("/v1/runs")
-def history(request: Request):
+def history(request: Request, limit: int = 50, offset: int = 0):
+    safe_limit = max(1, min(200, int(limit)))
+    safe_offset = max(0, int(offset))
     with database() as con:
         rows = con.execute(
-            "SELECT * FROM runs WHERE owner=? ORDER BY created DESC LIMIT 50", (request.state.owner,)
+            "SELECT * FROM runs WHERE owner=? ORDER BY created DESC LIMIT ? OFFSET ?",
+            (request.state.owner, safe_limit, safe_offset),
         ).fetchall()
     return [job(r) for r in rows]
 

@@ -402,7 +402,7 @@ def explain(items, classes, scopes, assessments, trace, task):
             if scope.operands.get("corporate_tax_deductible"):
                 assumptions.append("Catatan pengurang penghasilan kena pajak (UU No. 23/2011 Pasal 22) diaktifkan bila disalurkan melalui BAZNAS/LAZ resmi.")
             if scope.operands.get("entity_zakat_settled"):
-                assumptions.append("Zakat ditunaikan di tingkat entitas perusahaan untuk melindungi pemegang saham Muslim dari zakat ganda.")
+                assumptions.append("Pengguna menyatakan zakat sudah ditunaikan di tingkat entitas perusahaan pada periode ini; konfirmasikan bukti bayar sebelum mengecualikan saham terkait.")
             rec = scope.operands.get("corporate_reconciliation") or {}
             if Decimal(rec.get("non_halal_deduction", "0")) > 0:
                 assumptions.append(

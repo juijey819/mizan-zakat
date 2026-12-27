@@ -247,6 +247,12 @@ module(
             "Bonus atau gaji yang belum diterima tidak dihitung ke kewajiban bulan berjalan.",
         ),
         f("month", "Bulan laporan (opsional, diturunkan otomatis dari tanggal)", "month"),
+        sel(
+            "period_mode",
+            "Periode penilaian penghasilan",
+            "MONTH=Bulanan (default — SK BAZNAS 15/2026)|YEAR=Tahunan (akumulasi 12 bulan)",
+            "Mode tahunan menilai seluruh tahun kalender terhadap nisab tahunan (SK BAZNAS 15/2026 mulai 21 Feb 2026).",
+        ),
         f("received", "Tanggal diterima", "date"),
         dec(
             "Zakat penghasilan sudah disalurkan atas kejadian ini (Rp)",
@@ -523,7 +529,7 @@ module(
         f("due", "Tanggal jatuh tempo utama utang (opsional)", "date", hint="Kosongkan jika seluruh utang di atas jatuh tempo pada tahun buku berjalan."),
         f("cycle", "Akhir tahun buku / siklus operasi (opsional)", "date", hint="Kosongkan untuk otomatis memakai akhir tahun berjalan (31 Desember)."),
         dec("Porsi kepemilikan Muslim (0–1)", "fraction", "Isi 1 untuk 100% milik Muslim, atau misalnya 0.7 bila 70% saham milik Muslim (porsi non-Muslim otomatis dikecualikan)."),
-        truth("entity_zakat_settled", "Zakat sudah/akan ditunaikan di tingkat perusahaan (cegah zakat ganda pemegang saham)"),
+        truth("entity_zakat_settled", "Zakat sudah ditunaikan di tingkat perusahaan pada periode ini (cegah zakat ganda pemegang saham)"),
         truth("tax_deductible", "Catat pengurang PKP pajak resmi BAZNAS/LAZ (UU 23/2011 Pasal 22, opsional)"),
         own(),
         law,
@@ -637,7 +643,15 @@ def convert(data):
         # A single reporting month cannot cover both. Let the income scope
         # report the mismatch without preventing assessment of other assets.
         months = {str(day)[:7]}
-    if months:
+    inc_year_mode = any(r.get("module") == "INC" and r.get("period_mode") == "YEAR" for r in rows)
+    if inc_year_mode:
+        yr = (
+            int(next(r["received"][:4] for r in rows if r.get("module") == "INC" and r.get("received")))
+            if any(r.get("module") == "INC" and r.get("received") for r in rows)
+            else day.year
+        )
+        start, end = iso(f"{yr}-01-01"), iso(f"{yr + 1}-01-01")
+    elif months:
         a = date.fromisoformat(months.pop() + "-01")
         start, end = iso(str(a)), iso(str((a + timedelta(days=32)).replace(day=1)))
     for row in rows:

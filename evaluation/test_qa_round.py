@@ -178,8 +178,8 @@ def test_browser_qa_round():
             p.locator('#item-1 [data-field="amount"]').fill("999999999999999")
             with p.expect_response(lambda r: r.url.endswith("/v1/tasks/T3"), timeout=60000):
                 p.get_by_role("button", name="Jalankan penilaian").click()
-            p.locator(".money-total-figure").wait_for()
-            total_txt = p.locator(".money-total-figure").inner_text().strip()
+            p.locator(".totals-box .amount strong").first.wait_for()
+            total_txt = p.locator(".totals-box .amount strong").first.inner_text().strip()
             detail_txt = p.locator(".result .amount strong").first.inner_text().strip()
             assert total_txt == detail_txt == "Rp24.999.999.999.999,975", (
                 f"Rounding mismatch total={total_txt!r} vs detail={detail_txt!r}"

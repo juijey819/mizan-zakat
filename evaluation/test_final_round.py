@@ -156,12 +156,12 @@ def test_browser_ux_and_layout():
             delayed = []
             def hold_runs(route):
                 delayed.append(route)
-            p.route("**/v1/runs", hold_runs)
+            p.route("**/v1/runs*", hold_runs)
             p.goto(base_url + "/#riwayat")
             p.get_by_text("Memuat riwayat penilaian", exact=False).wait_for(timeout=5000)
             for rt in delayed:
                 rt.fulfill(status=200, content_type="application/json", body='[]')
-            p.unroute("**/v1/runs")
+            p.unroute("**/v1/runs*")
             p.get_by_text("Belum ada hasil", exact=False).wait_for(timeout=5000)
 
             # 5. CORP defaults to GREGORIAN without % bias in select option text

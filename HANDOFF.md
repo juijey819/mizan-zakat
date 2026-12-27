@@ -1,5 +1,20 @@
 # Handoff pengembangan Mizan · Zakat Expert System v2.1.0
 
+## Audit MZ-01..MZ-12 & Bug Baru UI/UX · 27 Desember 2026
+
+- **Ringkasan & Bukti Keputusan ([web/app.tsx](web/app.tsx), [zakat/forms.py](zakat/forms.py), [zakat/reasoner.py](zakat/reasoner.py), [zakat/explanations.py](zakat/explanations.py)):**
+  - **`MZ-01` (Nisab manual vs acuan pasar):** `Basis` dan `ObligationSummary` menampilkan nisab efektif tiap kelompok langsung dari `audit.scopes` (`threshold_conversion` + `price_source`), mis. harga manual `Rp1.500.000/g` → `"Nisab uang dan tabungan ini Rp127.500.000, berdasarkan harga emas Rp1.500.000/g yang Anda isi."`, dan melabeli harga spot aktif (`Rp207.570.000`) sebagai pembanding umum.
+  - **`MZ-02` (Satuan asli lebih dahulu):** `.totals-box` (`satuan asli`) selalu dirender sebelum `.money-total-card` (`≈ Rp` konversi); duplikasi `.money-total-card` dihilangkan untuk total IDR murni tunggal; proyeksi 7 hari dilipat dalam `<details>`.
+  - **`MZ-03` (Konsolidasi PT + Saham):** `relationships` dideduplikasi per pasangan, tombol diarahkan ke `link` / `entity_zakat_settled`, serta label dan narasi `entity_zakat_settled` tidak lagi mencampur `"sudah/akan"`.
+  - **`MZ-04` (Status bukti emiten):** Kartu saham menjelaskan apakah `ISSUER_COVERAGE_REVIEW` bersifat memblokir atau non-blocking, serta menyembunyikan flag `"Perlu penelaahan khusus"` dan item duplikat di `NextSteps` ketika keputusan `NOT_ESTABLISHED`.
+  - **`MZ-09` & `MZ-10`:** Tautan `"Lihat fakta & sumber bukti kelompok ini →"` membuka `#evidence-<id>`, `<summary>` langkah `Penalaran` memuat ringkasan singkat, dan contoh tersimpan/sintetis mempertahankan judul `"Contoh hasil penilaian"` serta `"Berdasarkan data contoh"`.
+- **Formulir, Aksesibilitas & Riwayat ([web/app.tsx](web/app.tsx), [web/style.css](web/style.css), [zakat/api.py](zakat/api.py)):**
+  - **`MZ-05`–`MZ-07`, `MZ-12`:** Tombol hero utama `"Mulai dari kondisi saya"` langsung menuju `#mulai-kondisi`; sidebar `.summary-items` menampilkan kesiapan & asumsi kunci per entri; `custody_amount > amount` memunculkan peringatan inline `role="alert"` (`aria-invalid`/`aria-describedby`) sebelum submit; pesan progres diganti `"Sedang menilai N entri harta…"` (`aria-live="polite"`) tanpa istilah `"Pellet"` + konfirmasi lanjutan setelah 8 detik.
+  - **`MZ-08` (Navigasi keyboard mobile `390px` & target tekan):** `aria-expanded`, `aria-controls="main-nav"`, urutan DOM `nav` setelah `.topTools`, fokus otomatis ke `#beranda` saat dibuka, `Escape` menutup dan mengembalikan fokus ke tombol `Menu`, serta `.tabs button` minimum `44×44px`.
+  - **Bug baru (`NEW-1`..`NEW-7`):** Placeholder `stock`/`needs` Fitrah diubah ke contoh kg (`"Misal: 20"` / `"Misal: 10"`); `select` diberi `padding-right: 2.75rem`; judul modal `"Tambahkan harta"` dijaga satu baris pada `1280×900`; `DELETE /v1/cases/...` memperbarui state lokal tanpa race `reload()` dan `GET /v1/runs` mendukung `limit`/`offset` (`"Muat lebih banyak riwayat"`); opsi `period_mode` (`MONTH`/`YEAR`) ditambahkan di *Rincian lanjutan* `INC` (tahun penuh 2026 tetap jujur memicu `CROSS_VERSION_PERIOD_APPLICABILITY_UNRESOLVED` karena SK 15/2026 berlaku mulai 21 Feb 2026); `select::-ms-expand` dan `select::picker-icon` dipisah serta `Karat lainnya` dibungkus `<span className="select">...<ChevronDown /></span>`.
+  - **Batas jujur `Beras` (`NEW-6` / `P41`):** Komoditas Beras 500/600 kg tetap dipertahankan pada `PADDY_CONVERSION_REVIEW` sesuai [AGENTS.md](AGENTS.md) karena belum ada faktor konversi gabah↔beras berrujukan resmi yang ditambahkan.
+- **Verifikasi Terarah:** `npm test` (`tsc`), `npm run build`, `scripts.export`, `evaluation.test_mz_audit`, `evaluation.test_web`, `evaluation.test_qa_round` (disesuaikan ke `.totals-box`), `tests/test_proxy.mjs`, dan `evaluation.test_final_round` (disesuaikan ke `**/v1/runs*`) lulus penuh. Tidak ada perubahan pada berkas OWL atau `zakat/rules.py`.
+
 ## QA Bugfix Round · B1–B7 & U1–U5 · 27 Desember 2026
 
 - **Perhitungan & Konten ([web/app.tsx](web/app.tsx), [zakat/forms.py](zakat/forms.py), [zakat/reasoner.py](zakat/reasoner.py)):**
