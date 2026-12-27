@@ -1,5 +1,11 @@
 # Catatan keputusan teknis
 
+## Konversi Beras Pertanian (`P41`) & Rujukan `SK 15/2026` · 27 Desember 2026
+
+- **AGR-RICE-01 — konversi resmi `RICE` ke `KG_PADDY` via `P41` (`zakat/forms.py`, `web/app.tsx`, `zakat/education.py`):** Verifikasi langsung teks arsip [PMA_52_2014.pdf](baseline/evidence/PMA_52_2014.pdf) menunjukkan **Pasal 14(1)** *(hlm. 5)* secara tekstual hanya menyebut `653 kg gabah`, sedangkan kesetaraan **`653 kg gabah = 524 kg beras`** tertulis di **Pasal 26(1)** *(hlm. 7, sebelum diubah PMA 31/2019)*. Di sisi lain, artikel resmi BAZNAS RI (`S61`, ID `1850`) membulatkan `±520 kg beras`, sementara **BPS Survei Konversi Gabah ke Beras (SKGB) 2018** *(baseline 2023–2024)* mencatat rendemen fisik **GKG → beras = `64,02%`** (`≈ 418 kg beras` setara `653 kg GKG`).
+  - **Keputusan pemilik proyek:** `RICE` pada formulir terpandu kini memakai `conversion_record` `P41` bawaan **`PMA_52_2014_524`** (`factor = 1.246183206107`, dibulatkan ke atas agar tepat `524 kg` ≥ `653 kg` gabah ekuivalen), disertai pilihan opsional **`BPS_SKGB_6402`** (`factor = 1.562011871291`) dan **`MANUAL_REVIEW`** di *Rincian lanjutan*. Komoditas non-padi/beras (`COFFEE`/`OTHER`, `AT33`) tetap bertahan pada `PADDY_CONVERSION_REVIEW`.
+- **INC-2026-01 — periode tahun penuh 2026:** Verifikasi sumber resmi menegaskan **SK Ketua BAZNAS No. 13 Tahun 2025** (`ROOT_SK13_2025`) berlaku `2025-01-01` s.d. `2026-02-20` dan **SK Ketua BAZNAS No. 15 Tahun 2026** berlaku mulai `2026-02-21`. Oleh karena itu, `CROSS_VERSION_PERIOD_APPLICABILITY_UNRESOLVED` tetap dipertahankan pada periode tahunan penuh 2026 tanpa prorata otomatis.
+
 ## Telaah penjelasan kasus · 15 Desember 2026
 
 - **EX-SHARE-01 — bukti pemilihan metode.** Pada saham senilai Rp100.000.000, tanggal perolehan 1 Desember 2026 dan harga emas Rp1.500.000/g, versi sebelumnya mengembalikan `SHARE_MUI_TRADING_PLAIN` juga saat tujuan kosong. Lihat [rekaman sebelum revisi](reports/explanations/before-UNKNOWN.json). Sekarang kategori surat berharga dan pemilihan metodenya diperiksa terpisah. Hanya satu usulan metode saham yang memiliki saksi Pellet pada run ini dapat menjadi kandidat. Bila tujuan kosong, `category_policy_id` bernilai null dan hanya tujuan ditanyakan. [Bukti sesudah revisi](reports/explanations/purpose.json).

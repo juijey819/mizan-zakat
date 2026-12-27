@@ -373,6 +373,12 @@ module(
     "Panen dan cara pengairan",
     [
         sel("kind", "Komoditas", "PADDY=Gabah|RICE=Beras|COFFEE=Kopi|OTHER=Lainnya"),
+        sel(
+            "rice_standard",
+            "Standar konversi beras ke gabah (P41)",
+            "PMA_52_2014_524=PMA 52/2014 — 524 kg beras = 653 kg gabah (bawaan)|BPS_SKGB_6402=BPS SKGB 2018 — rendemen fisik GKG 64,02% (≈418 kg beras)|MANUAL_REVIEW=Tahan untuk telaah dokumen khusus",
+            "Dipakai otomatis saat komoditas Beras dipilih. Pilih BPS SKGB 2018 jika ingin membandingkan dengan rendemen fisik penggilingan GKG.",
+        ),
         f("harvested_on", "Tanggal panen", "date", hint="Gunakan tanggal penilaian jika baru dipanen hari ini."),
         sel("harvest_unit", "Satuan hasil panen", "KG=Kilogram|TON=Ton"),
         dec("Porsi hasil panen (kg)", hint="Masukkan bagian Anda setelah pembagian hasil. Jangan masukkan hasil milik penggarap lain."),
@@ -589,6 +595,23 @@ FITRAH_CUTOFF_PRESETS = {
     "JKT_1447": (
         "2026-03-20T18:07",
         "Kemenag RI, 1 Syawal 1447 H pada 21 Maret 2026. Mimbar Jumat Istiqlal, 20 Maret 2026, hlm. 30, Magrib Jakarta 18.07 WIB.",
+    ),
+}
+
+RICE_CONVERSION_PRESETS = {
+    "PMA_52_2014_524": (
+        "1.246183206107",
+        "2014-11-28T00:00:00+07:00",
+        "PMA No. 52 Tahun 2014 Pasal 26(1): kesetaraan regulasi 653 kg gabah = 524 kg beras (dipakai sebagai rujukan P41 konversi beras ke gabah ekuivalen; Pasal 14(1) secara tekstual hanya menyebut 653 kg gabah).",
+        "conv-pma52-rice-524",
+        "ev-pma52-rice-524",
+    ),
+    "BPS_SKGB_6402": (
+        "1.562011871291",
+        "2018-01-01T00:00:00+07:00",
+        "BPS Survei Konversi Gabah ke Beras (SKGB) 2018 (acuan nasional 2023–2024): rendemen fisik GKG ke beras 64,02% (1 kg beras ≈ 1,562 kg GKG ekuivalen).",
+        "conv-bps-skgb-rice-6402",
+        "ev-bps-skgb-rice-6402",
     ),
 }
 
@@ -973,6 +996,27 @@ def convert(data):
         if mod == "AGR":
             if v is not None and row.get("harvest_unit") == "TON":
                 v = format(Decimal(v) * 1000, "f")
+            conv_id = None
+            if kind == "RICE":
+                rice_std = row.get("rice_standard") or "PMA_52_2014_524"
+                preset = RICE_CONVERSION_PRESETS.get(rice_std)
+                if preset:
+                    factor_s, valid_from_s, desc_s, conv_id, conv_ev_id = preset
+                    if not any(x["evidence_id"] == conv_ev_id for x in c["evidence"]):
+                        c["evidence"].append(evidence(conv_ev_id, "OFFICIAL_REGISTRY", desc_s))
+                    if not any(x["conversion_record_id"] == conv_id for x in c.get("conversion_records", [])):
+                        c.setdefault("conversion_records", []).append(
+                            dict(
+                                conversion_record_id=conv_id,
+                                source_commodity="RICE",
+                                source_unit="KG_FOOD",
+                                target_unit="KG_PADDY",
+                                factor=factor_s,
+                                valid_from=valid_from_s,
+                                valid_to="2099-12-31T23:59:59+07:00",
+                                evidence_ids=[conv_ev_id],
+                            )
+                        )
             obj = dict(
                 at=iso(row["harvested_on"]) if row.get("harvested_on") else at,
                 owner=right,
@@ -985,7 +1029,7 @@ def convert(data):
                 irrigation_description="Informasi pengairan pemilik.",
                 costs=costs,
                 source_facts=lawful,
-                conversion_record_id=None,
+                conversion_record_id=conv_id,
                 history=None,
                 evidence_ids=ev,
             )

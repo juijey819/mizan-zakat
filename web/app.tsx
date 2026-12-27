@@ -1275,7 +1275,7 @@ function splitEntryFields(m: any, row: any, academic = false, singleIncome = tru
     ["calendar_basis", "owner", "continuous", "lawful", "tax_deductible", "profit_definition", "cycle", ...extra]
       .forEach(k => advancedKeys.add(k));
   } else if (m.key === "AGR") {
-    ["group", "quality", "costs", "complete"].forEach((k) => advancedKeys.add(k));
+    ["rice_standard", "group", "quality", "costs", "complete"].forEach((k) => advancedKeys.add(k));
   } else if (m.key === "LIV") {
     ["continuous", "complete"].forEach((k) => advancedKeys.add(k));
   } else if (m.key === "FIT") {
@@ -1302,6 +1302,7 @@ function splitEntryFields(m: any, row: any, academic = false, singleIncome = tru
       if (x.key === "document") return Boolean(row.price || row.paddy || row.document) && !["FIT","RIK"].includes(m.key);
       if (x.key === "share_fraction" && row.owner !== "JOINT") return false;
       if (x.key === "cutoff" && row.location !== "MANUAL" && !row.cutoff) return false;
+      if (x.key === "rice_standard" && (m.key !== "AGR" || row.kind !== "RICE")) return false;
       if (x.key === "recovery_date" && row.balance_reset !== "DROPPED_BELOW") return false;
       if (["raw_materials", "finished_goods"].includes(x.key) && (m.key !== "IND" || !businessComp)) return false;
       if (m.key === "MON" && ["CUSTODY", "BORROWED"].includes(row.owner) &&
@@ -1427,12 +1428,20 @@ function CardPrice({ row, enabled, at, region }: any) {
   if (!price || manual) return null;
   const conversionOnly = ["AGR", "LIV"].includes(row.module) ||
     (row.module === "MET" && row.kind !== "OTHER_PRECIOUS_METAL" && row.purpose !== "RESALE");
-  const agrConversionNote = row.module === "AGR" && row.kind && !["PADDY", "CORN"].includes(row.kind);
+  const isRice = row.module === "AGR" && row.kind === "RICE";
+  const agrConversionNote = row.module === "AGR" && row.kind && !["PADDY", "CORN", "RICE"].includes(row.kind);
+  const riceNote = row.rice_standard === "BPS_SKGB_6402"
+    ? "Acuan Beras aktif (P41): BPS SKGB 2018 — rendemen fisik GKG 64,02% (≈418 kg beras setara 653 kg GKG)"
+    : row.rice_standard === "MANUAL_REVIEW"
+      ? "Acuan Beras ditahan untuk telaah dokumen khusus (P41)"
+      : "Acuan Beras aktif (P41): 524 kg beras = 653 kg gabah (PMA 52/2014 Pasal 26(1); dapat diganti ke BPS 64,02% di Rincian lanjutan)";
   return <p className="card-price">
     <strong>{COMMODITY_SHORT_LABELS[code] || code} · Rp{format(price.value_idr)}{COMMODITY_UNIT_SHORT[price.unit] || ""}</strong>
-    {" · "}{agrConversionNote
-      ? "Acuan nisab pertanian (653 kg gabah) · komoditas ini memerlukan catatan konversi setara gabah (P41)"
-      : conversionOnly ? "Acuan taksiran rupiah" : "Acuan aktif jika kolom harga dikosongkan"}
+    {" · "}{isRice
+      ? riceNote
+      : agrConversionNote
+        ? "Acuan nisab pertanian (653 kg gabah) · komoditas ini memerlukan catatan konversi setara gabah (P41)"
+        : conversionOnly ? "Acuan taksiran rupiah" : "Acuan aktif jika kolom harga dikosongkan"}
     {price.source_name && " · " + price.source_name}
   </p>;
 }
@@ -2512,8 +2521,25 @@ function Basis({a,r}:any) {
         : h.quantity?.value != null
           ? `${format(h.quantity.value)} kg${h.commodity === "RICE" ? " beras" : h.commodity === "COFFEE" ? " kopi" : ""}`
           : "—";
+      const conv = (o.p41_conversions || []).find((x: any) => x.source_commodity === h.commodity && x.conversion_record_id === h.conversion_record_id);
+      const convLabel = conv
+        ? conv.conversion_record_id === "conv-bps-skgb-rice-6402"
+          ? "BPS SKGB 2018 — rendemen fisik GKG 64,02%"
+          : conv.conversion_record_id === "conv-pma52-rice-524"
+            ? "PMA 52/2014 Pasal 26(1) — 524 kg beras = 653 kg gabah"
+            : conv.conversion_record_id
+        : "";
+      const dueRaw = a.calculations?.find((c: any) => ["ASSESSED_AMOUNT", "IN_KIND_DUE"].includes(c.kind))?.raw_result;
+      const riceEqDue = conv && h.commodity === "RICE" && dueRaw?.unit === "KG_PADDY" && Number(conv.factor) > 0 && Number(dueRaw.value) > 0
+        ? ` · setara zakat ≈ ${format(String(Number((Number(dueRaw.value) / Number(conv.factor)).toFixed(2))))} kg beras`
+        : "";
       return <div className="row" key={h.harvest_id}>
-        <span>Panen {cropLabel} · {h.irrigation === "NATURAL_ONLY" ? "tadah hujan (10%)" : h.irrigation === "PAID_ONLY" ? "irigasi berbiaya (5%)" : "perlu telaah irigasi"}</span>
+        <span>
+          Panen {cropLabel} · {h.irrigation === "NATURAL_ONLY" ? "tadah hujan (10%)" : h.irrigation === "PAID_ONLY" ? "irigasi berbiaya (5%)" : "perlu telaah irigasi"}
+          {conv && h.quantity?.value != null && (
+            <small>Konversi P41 ({convLabel}): {format(h.quantity.value)} kg → {format(String(Number((Number(h.quantity.value) * Number(conv.factor)).toFixed(2))))} kg gabah ekuivalen{riceEqDue}</small>
+          )}
+        </span>
         <strong>{qtyLabel}</strong>
       </div>;
     })}

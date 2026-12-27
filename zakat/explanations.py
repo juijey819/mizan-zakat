@@ -46,7 +46,10 @@ EFFECT = {
 
 
 def fmt(value, unit="IDR"):
-    number = format(Decimal(value), ",f")
+    dec_val = Decimal(value)
+    if unit in {"KG_PADDY", "KG_FOOD", "L_FOOD"} and dec_val != dec_val.quantize(Decimal("0.01")):
+        dec_val = dec_val.quantize(Decimal("0.01"))
+    number = format(dec_val, ",f")
     if "." in number:
         number = number.rstrip("0").rstrip(".")
     number = number.translate(str.maketrans(",.", ".,"))

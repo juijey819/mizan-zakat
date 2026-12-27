@@ -80,34 +80,48 @@ def test_backend_contracts_and_wording():
     for _val, lbl in corp_kind["options"]:
         assert len(lbl) <= 60, f"CORP option too long ({len(lbl)}): {lbl}"
 
-    # B3: AGR RICE uses KG_FOOD (not KG_PADDY) while keeping PADDY_CONVERSION_REVIEW boundary intact
-    res_rice = execute_task(
-        "T3",
-        {
-            "guided": {
-                "date": "2026-12-27",
-                "profile": "profile_ID_MAIN_v1",
-                "use_admin_price": True,
-                "items": [
-                    {
-                        "module": "AGR",
-                        "kind": "RICE",
-                        "amount": "500",
-                        "harvest_unit": "KG",
-                        "harvested_on": "2026-12-27",
-                        "irrigation": "NATURAL_ONLY",
-                        "owner": "OWN",
-                        "lawful": "LAWFUL",
-                        "quality": "TRUE",
-                        "complete": "TRUE",
-                    }
-                ],
-            }
-        },
-    )
+    # B3: AGR RICE uses KG_FOOD and P41 official conversion records (default PMA 52/2014 524 kg, opt-in BPS 64.02%, MANUAL_REVIEW keeps guard)
+    def _rice_case(amount_s, rice_std=None):
+        item = {
+            "module": "AGR",
+            "kind": "RICE",
+            "amount": amount_s,
+            "harvest_unit": "KG",
+            "harvested_on": "2026-12-27",
+            "irrigation": "NATURAL_ONLY",
+            "costs": "NONE",
+            "owner": "OWN",
+            "lawful": "LAWFUL",
+            "quality": "TRUE",
+            "complete": "TRUE",
+        }
+        if rice_std:
+            item["rice_standard"] = rice_std
+        return execute_task(
+            "T3",
+            {
+                "guided": {
+                    "date": "2026-12-27",
+                    "profile": "profile_ID_MAIN_v1",
+                    "use_admin_price": True,
+                    "items": [item],
+                }
+            },
+        )
+
+    res_rice = _rice_case("500")
     assert res_rice["audit"]["raw"]["harvests"][0]["quantity"]["unit"] == "KG_FOOD"
-    assert res_rice["assessments"][0]["decision_status"] == "UNDETERMINED"
-    assert any(i["code"] == "PADDY_CONVERSION_REVIEW" for i in res_rice["issues"])
+    assert res_rice["assessments"][0]["decision_status"] == "NOT_ESTABLISHED"
+    assert res_rice["audit"]["raw"]["conversion_records"][0]["conversion_record_id"] == "conv-pma52-rice-524"
+    res_rice_600 = _rice_case("600")
+    assert res_rice_600["assessments"][0]["decision_status"] == "ESTABLISHED"
+    assert Decimal(res_rice_600["assessments"][0]["calculations"][0]["basis"]["value"]) > Decimal("747")
+    res_rice_bps = _rice_case("500", "BPS_SKGB_6402")
+    assert res_rice_bps["assessments"][0]["decision_status"] == "ESTABLISHED"
+    assert Decimal(res_rice_bps["assessments"][0]["calculations"][0]["basis"]["value"]) > Decimal("780")
+    res_rice_manual = _rice_case("500", "MANUAL_REVIEW")
+    assert res_rice_manual["assessments"][0]["decision_status"] == "UNDETERMINED"
+    assert any(i["code"] == "PADDY_CONVERSION_REVIEW" for i in res_rice_manual["issues"])
 
     # U2 CSS hardening checks
     css_src = Path("web/style.css").read_text(encoding="utf-8")
@@ -221,8 +235,8 @@ def test_browser_qa_round():
             p.goto(url + "/#penilaian/AGR")
             p.locator('#item-1 [data-field="kind"]').select_option("RICE")
             card_price_txt = p.locator("#item-1 .card-price").inner_text()
-            assert "P41" in card_price_txt or "konversi" in card_price_txt.lower(), (
-                f"AGR RICE CardPrice should clarify conversion needed: {card_price_txt}"
+            assert "P41" in card_price_txt and "524" in card_price_txt, (
+                f"AGR RICE CardPrice should show active PMA 524 kg P41 note: {card_price_txt}"
             )
             p.locator('#item-1 [data-field="amount"]').fill("500")
             p.locator('#item-1 [data-field="harvested_on"]').fill("2026-12-27")
@@ -233,6 +247,7 @@ def test_browser_qa_round():
             rice_txt = p.locator("main").inner_text()
             assert "Panen beras" in rice_txt and "Panen rice" not in rice_txt, rice_txt[:400]
             assert "500 kg gabah" not in rice_txt and "500 kg beras" in rice_txt, rice_txt[:400]
+            assert "623,09" in rice_txt and "PMA 52/2014" in rice_txt, rice_txt[:800]
             if os.environ.get("QA_SHOTS"):
                 Path(os.environ["QA_SHOTS"]).mkdir(parents=True, exist_ok=True)
                 p.screenshot(path=str(Path(os.environ["QA_SHOTS"]) / "b3-beras-desktop.png"))
