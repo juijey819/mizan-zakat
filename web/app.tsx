@@ -2653,15 +2653,60 @@ function NextSteps({ a, form, r, reuse, issues, questions }: any) {
   };
   const incomplete = form && !actionable.length && !questions.length && issues.some(i => i.code === "CRITERIA_INCOMPLETE");
   if (!actionable.length && !questions.length && !incomplete) return null;
+  const seenTargets = new Set<string>();
+  const resolveTarget = (field: string, preferId?: string) => {
+    const memberIds = [preferId, ...a.group_member_ids].filter(Boolean);
+    for (const member of memberIds) {
+      const id = /^item-\d+/.exec(member)?.[0];
+      const row = form?.items[Number(id?.split("-")[1]) - 1];
+      if (id && row) return `${id}:${field || ""}`;
+    }
+    return `:${field || ""}`;
+  };
+  const renderFitrahOverlap = () => {
+    if (!form) return null;
+    const rawIds: string[] = operands.overlapping_fitrah_ids || a.group_member_ids || [];
+    const itemIds = [...new Set(rawIds.map((m: string) => /^item-\d+/.exec(m)?.[0]).filter(Boolean))] as string[];
+    if (!itemIds.length) return null;
+    return <div className="actions">
+      {itemIds.map((id) => {
+        const idx = Number(id.split("-")[1]);
+        return <button key={id} type="button" className="btn line" onClick={() => reuse(form, "T3", id)}>
+          Tinjau entri fitrah #{idx}
+        </button>;
+      })}
+    </div>;
+  };
   return <section className="decision-next">
     <h3>Yang perlu diperiksa</h3>
     {incomplete && renderEdit(missingField || "")}
-    {actionable.map(i => <div key={i.issue_id} className="decision-note">
-      <p>{i.message}</p>
-      {i.required_action && i.required_action !== i.message && <p>{i.required_action}</p>}
-      {(codes[i.code] || !questions.length) && renderEdit(codes[i.code] || "", i.code === "INCOME_AMOUNT_REQUIRED" ? operands.missing_amount_event_ids?.[0] : undefined)}
-    </div>)}
-    {questions.map(q => {
+    {actionable.map((i: any) => {
+      if (i.code === "FITRAH_SCOPE_OVERLAP") {
+        seenTargets.add(resolveTarget("unit"));
+        return <div key={i.issue_id} className="decision-note">
+          <p>{i.message}</p>
+          {renderFitrahOverlap()}
+        </div>;
+      }
+      const field = codes[i.code] || "";
+      const preferId = i.code === "INCOME_AMOUNT_REQUIRED" ? operands.missing_amount_event_ids?.[0] : undefined;
+      if (field) seenTargets.add(resolveTarget(field, preferId));
+      const msg = i.code === "INCOME_AMOUNT_REQUIRED"
+        ? "Nominal penghasilan belum diisi. Isi nominalnya atau hapus entri ini."
+        : i.message;
+      return <div key={i.issue_id} className="decision-note">
+        <p>{msg}</p>
+        {i.code !== "INCOME_AMOUNT_REQUIRED" && i.required_action && i.required_action !== i.message && <p>{i.required_action}</p>}
+        {(codes[i.code] || !questions.length) && renderEdit(field, preferId)}
+      </div>;
+    })}
+    {questions.filter((q: any) => {
+      const tail = q.field_path.split("/").pop();
+      const id = tail === "amount_gross" ? operands.missing_amount_event_ids?.[0] :
+        tail === "receipt_status" ? operands.expected_event_ids?.[0] : undefined;
+      const field = tail === "completeness_declarations" && a.category_id === "income" ? "complete" : paths[tail] || tail;
+      return !seenTargets.has(resolveTarget(field, id));
+    }).map((q: any) => {
       const tail = q.field_path.split("/").pop();
       const id = tail === "amount_gross" ? operands.missing_amount_event_ids?.[0] :
         tail === "receipt_status" ? operands.expected_event_ids?.[0] : undefined;
@@ -2712,9 +2757,22 @@ function Decision({ a, form, r, reuse, prices }: any) {
       </div>
       {method && <p className="decision-method">{method}</p>}
       {!a.evidence && <p>{a.summary}</p>}
-      {attention.length > 0 && <div className="summary-narrative">
-        {[...new Set<string>(attention.map(c => c.evidence?.reason).filter(Boolean))].map(reason => <p key={reason}>{reason}</p>)}
-      </div>}
+      {(() => {
+        const actionableMsgs = new Set<string>(
+          issues
+            .filter((i: any) => i.severity !== "INFO" && i.code !== "CRITERIA_INCOMPLETE")
+            .flatMap((i: any) => [
+              i.message,
+              i.code === "INCOME_AMOUNT_REQUIRED" ? "Nominal penghasilan belum diisi." : "",
+            ])
+            .filter(Boolean),
+        );
+        const reasons = [...new Set<string>(attention.map(c => c.evidence?.reason).filter((r: string) => r && !actionableMsgs.has(r)))];
+        if (!reasons.length || (issues.some((i: any) => i.code === "INCOME_AMOUNT_REQUIRED") && a.decision_status === "UNDETERMINED")) return null;
+        return <div className="summary-narrative">
+          {reasons.map(reason => <p key={reason}>{reason}</p>)}
+        </div>;
+      })()}
       {issuerRev && a.decision_status === "NOT_ESTABLISHED" && (
         <p className="notice">
           <span>

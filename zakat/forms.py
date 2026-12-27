@@ -535,7 +535,12 @@ module(
         f("due", "Tanggal jatuh tempo utama utang (opsional)", "date", hint="Kosongkan jika seluruh utang di atas jatuh tempo pada tahun buku berjalan."),
         f("cycle", "Akhir tahun buku / siklus operasi (opsional)", "date", hint="Kosongkan untuk otomatis memakai akhir tahun berjalan (31 Desember)."),
         dec("Porsi kepemilikan Muslim (0–1)", "fraction", "Isi 1 untuk 100% milik Muslim, atau misalnya 0.7 bila 70% saham milik Muslim (porsi non-Muslim otomatis dikecualikan)."),
-        truth("entity_zakat_settled", "Zakat sudah ditunaikan di tingkat perusahaan pada periode ini (cegah zakat ganda pemegang saham)"),
+        sel(
+            "entity_zakat_settled",
+            "Status pembayaran zakat di tingkat perusahaan",
+            "TRUE=Sudah dibayar pada periode ini|PLANNED=Direncanakan (belum dibayar)|FALSE=Tidak dibayar di tingkat perusahaan|UNKNOWN=Belum diketahui",
+            "Pilih 'Sudah dibayar' hanya jika pembayaran benar-benar telah terjadi; rencana bayar tidak mengecualikan zakat saham terkait.",
+        ),
         truth("tax_deductible", "Catat pengurang PKP pajak resmi BAZNAS/LAZ (UU 23/2011 Pasal 22, opsional)"),
         own(),
         law,
@@ -1131,7 +1136,8 @@ def convert(data):
                 if row.get("legal_form"):
                     biz_obj["corporate_legal_form"] = row["legal_form"]
                 if row.get("entity_zakat_settled"):
-                    biz_obj["entity_zakat_settled"] = row["entity_zakat_settled"]
+                    settled_raw = row["entity_zakat_settled"]
+                    biz_obj["entity_zakat_settled"] = "FALSE" if settled_raw == "PLANNED" else settled_raw
                 if row.get("tax_deductible"):
                     biz_obj["corporate_tax_deductible"] = row["tax_deductible"]
             put("businesses", biz_obj)

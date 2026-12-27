@@ -135,7 +135,12 @@ def threshold(scope, status, missing, derived, issues):
         derived["ratio_percent"] = f"{scope.basis * 100 / scope.limit:.2f}"
     if diff < 0:
         derived["shortfall"] = str(-diff)
-    ratio = " (" + derived["ratio_percent"].replace(".", ",") + "%)" if "ratio_percent" in derived else ""
+    ratio_str = derived.get("ratio_percent")
+    if diff != 0 and ratio_str == "100.00":
+        if diff < 0:
+            return f"Dasar {fmt(scope.basis, scope.unit)} masih {fmt(-diff, scope.unit)} di bawah nisab {fmt(scope.limit, scope.unit)}."
+        return f"Dasar {fmt(scope.basis, scope.unit)} melebihi nisab {fmt(scope.limit, scope.unit)} sebesar {fmt(diff, scope.unit)}."
+    ratio = " (" + ratio_str.replace(".", ",") + "%)" if ratio_str is not None else ""
     result = "tepat mencapai" if not diff else "melebihi" if diff > 0 else "di bawah"
     message = f"Dasar {fmt(scope.basis, scope.unit)} {result} nisab {fmt(scope.limit, scope.unit)}{ratio}."
     return message + (f" Kekurangannya {fmt(-diff, scope.unit)}." if diff < 0 else "")

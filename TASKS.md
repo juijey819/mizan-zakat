@@ -1,5 +1,7 @@
 # Status tugas Mizan v2.1.0 (Integrasi KBR v2.1.0)
 
+- [x] **Sisa Audit Fase 1 (27 Des 2026):** Hilangkan kontradiksi `(100,00%)` di batas nisab (`Rp127.499.999`), bedakan status `entity_zakat_settled` `TRUE` / `PLANNED` (`→ FALSE`) / `FALSE` / `UNKNOWN` + luruskan pesan `ISSUER_COVERED_FIXTURE`, tombol **"Tinjau entri fitrah #1 / #2"** untuk `FITRAH_SCOPE_OVERLAP`, serta deduplikasi pesan & tombol tunggal gaji kosong (`INCOME_AMOUNT_REQUIRED`).
+
 ## Audit MZ-01..MZ-12 & Bug Baru UI/UX · 27 Desember 2026
 
 - [x] **Prioritas kritis & tinggi (`MZ-01`..`MZ-04`, `MZ-08`):** Nisab efektif per kelompok dibedakan dari harga pasar umum (`Basis` + `ObligationSummary`), satuan asli `.totals-box` didahulukan sebelum taksiran `≈ Rp` (duplikasi IDR murni dihilangkan, proyeksi 7 hari dilipat), tumpang tindih PT+Saham dikonsolidasikan tanpa frasa `"sudah/akan"`, efek bukti emiten (`ISSUER_COVERAGE_REVIEW`) diperjelas, dan menu keyboard mobile `390px` (`aria-expanded`, `Escape`, fokus) + target tab `44×44px` diperbaiki.

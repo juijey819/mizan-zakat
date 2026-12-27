@@ -1,5 +1,12 @@
 # Handoff pengembangan Mizan · Zakat Expert System v2.1.0
 
+## Penyempurnaan Sisa Audit Fase 1 · 27 Desember 2026
+
+- **`zakat/explanations.py` (batas nisab tanpa `100,00%`):** Bila `diff != 0` namun pembulatan persentase menjadi `100.00`, narasi kini langsung menyebut selisih (mis. *"Dasar Rp127.499.999 masih Rp1 di bawah nisab Rp127.500.000."*).
+- **`zakat/forms.py` & `zakat/reasoner.py` (`CORP` `PLANNED` & `ISSUER_COVERED_FIXTURE`):** Dropdown `entity_zakat_settled` membedakan **`TRUE` (Sudah dibayar)**, **`PLANNED` (Direncanakan / belum dibayar)**, **`FALSE`**, dan **`UNKNOWN`**; `PLANNED` dipetakan jujur ke `"FALSE"` sehingga tidak diklaim sebagai pembayaran selesai, dan pesan `ISSUER_COVERED_FIXTURE` diluruskan menjadi deklarasi yang perlu verifikasi bukti.
+- **`zakat/reasoner.py` & `web/app.tsx` (`FITRAH_SCOPE_OVERLAP` & `NextSteps`):** Konflik fitrah ganda mencatat `overlapping_fitrah_ids` dan menampilkan tombol **"Tinjau entri fitrah #1 / #2"** (tidak lagi membuka dropdown satuan `kg/liter`); `INCOME_AMOUNT_REQUIRED` dideduplikasi menjadi satu pesan ringkas dan **1 tombol** `"Perbaiki Penerimaan bruto"`.
+- **Verifikasi:** `npm test && npm run build`, `scripts.export`, `evaluation.test_web`, `evaluation.test_mz_audit`, cek batas nisab `Rp127.499.999`, `CORP PLANNED -> FALSE`, `FITRAH_SCOPE_OVERLAP` UI buttons, dan deduplikasi gaji kosong lulus penuh.
+
 ## Audit MZ-01..MZ-12 & Bug Baru UI/UX · 27 Desember 2026
 
 - **Ringkasan & Bukti Keputusan ([web/app.tsx](web/app.tsx), [zakat/forms.py](zakat/forms.py), [zakat/reasoner.py](zakat/reasoner.py), [zakat/explanations.py](zakat/explanations.py)):**

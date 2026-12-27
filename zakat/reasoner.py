@@ -152,6 +152,7 @@ def build_scopes(case, items, classes, context_ids, conflicts, trace):
         for key in ("from_id", "to_id")
     }
     transfer_targets = {e["to_id"] for e in case.get("event_links", []) if e["kind"] == "INTERNAL_TRANSFER"}
+    fitrah_req_by_person: dict[str, list[str]] = {}
     for key, members in groups.items():
         if key[0] != "custody" and key[1] in {"money", "securities"}:
             monetary_scopes[key[0]].append((key, members))
@@ -161,6 +162,7 @@ def build_scopes(case, items, classes, context_ids, conflicts, trace):
             if item.collection == "fitrah_requests":
                 for pid in {p["person_id"] for p in item.row["persons"]}:
                     fitrah_owners[pid] += 1
+                    fitrah_req_by_person.setdefault(pid, []).append(item.id)
 
     # Detect genuine monetary/security mixing ambiguity (e.g., TRADING share or shared interval_minima)
     # without falsely blocking LONG_TERM productive al-mustaghallat shares coexisting with personal bank savings.
@@ -235,7 +237,19 @@ def build_scopes(case, items, classes, context_ids, conflicts, trace):
                 ("T2", "T3", "T4"),
             )
         if category == "fitrah" and any(fitrah_owners[p["person_id"]] > 1 for p in members[0].row["persons"]):
-            scope.flag("FITRAH_SCOPE_OVERLAP", "Satu jiwa muncul pada lebih dari satu permintaan fitrah.")
+            conflict_ids = sorted(
+                {
+                    fid
+                    for p in members[0].row["persons"]
+                    if fitrah_owners[p["person_id"]] > 1
+                    for fid in fitrah_req_by_person.get(p["person_id"], [])
+                }
+            )
+            scope.operands["overlapping_fitrah_ids"] = conflict_ids
+            scope.flag(
+                "FITRAH_SCOPE_OVERLAP",
+                "Jiwa yang sama tercantum pada lebih dari satu entri fitrah. Tinjau kedua entri lalu hapus atau gabungkan duplikatnya agar tidak terhitung ganda.",
+            )
         if category in {"gold", "silver", "otherMetal"} and key[0] != "custody" and any(
             (other[0] != "custody" and other[0] == subject and other[1] in {"gold", "silver", "otherMetal"} and other[1] != category)
             for other in groups
@@ -587,7 +601,7 @@ def assessment(scope, proof, evaluations, calculate=True):
         elif scope.category == "corporate":
             scope.flag(
                 "ISSUER_COVERED_FIXTURE",
-                "Perusahaan menyetorkan zakat di tingkat entitas sehingga porsi pemegang saham Muslim terlindungi dari zakat ganda.",
+                "Pembayaran zakat tingkat entitas ditandai sudah ditunaikan oleh pengguna; verifikasi bukti pembayaran dan kesamaan periode sebelum mengecualikan saham terkait.",
                 (),
                 "INFO",
             )
