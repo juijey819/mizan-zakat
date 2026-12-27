@@ -1372,10 +1372,9 @@ footer {
 .fields > .field-wide, .fields > .assumed {grid-column: 1 / -1}
 .academic-profile, .market-reference > label {display: block; max-width: 34rem; margin: .8rem 0}
 .card-price {padding: .65rem .8rem; background: #f3f7f2; border-radius: .45rem; font-size: .9rem}
-.obligation-groups {display: grid; gap: .85rem}
-.obligation-groups:has(> :nth-child(2)) {grid-template-columns: repeat(2,minmax(0,1fr))}
+.obligation-groups {display: grid; gap: 1rem}
 .obligation-summary {min-width: 0}
-.obligation-summary:has(> h3) {border: 1px solid var(--hair); padding: .9rem; border-radius: .5rem}
+.obligation-summary:has(> h3) {border: 1px solid var(--hair); padding: 1.05rem 1.15rem; border-radius: 8px}
 .decision-next {margin: 1rem 0; padding: .85rem 1rem; border: 1px solid #c9dcd0; border-radius: 8px; background: #f3f7f2}
 .copy-aux {display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.4rem; margin-top: 1.1rem; font-size: 0.92rem; color: var(--muted)}
 .copy-aux .plain {font-size: 0.9rem; color: var(--muted)}

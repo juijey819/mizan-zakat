@@ -3047,7 +3047,7 @@ function ObligationSummary({ title, assessments, r, prices }: any) {
       for (const a of maalAssessments) {
         const s = scopeById.get(a.assessment_id);
         const conv = s?.operands?.threshold_conversion;
-        if (s?.threshold != null && conv?.unit === "G_GOLD") {
+        if (s?.threshold != null && s?.unit === "IDR" && conv?.unit === "G_GOLD" && Number(conv.price) > 1) {
           const srcTxt = s.operands?.price_source === "SELF_REPORT"
             ? `harga emas Rp${format(conv.price)}/g yang Anda isi`
             : s.operands?.price_source === "ADMIN_OFFICIAL"
@@ -3060,7 +3060,8 @@ function ObligationSummary({ title, assessments, r, prices }: any) {
       const spotTotal = goldSpot ? Math.round(goldSpot.spot * 85) : null;
       const spotDiffers = spotTotal != null && maalAssessments.some((a) => {
         const s = scopeById.get(a.assessment_id);
-        return s?.operands?.threshold_conversion?.unit === "G_GOLD" && Math.round(Number(s.threshold)) !== spotTotal;
+        const conv = s?.operands?.threshold_conversion;
+        return s?.unit === "IDR" && conv?.unit === "G_GOLD" && Number(conv.price) > 1 && Math.round(Number(s.threshold)) !== spotTotal;
       });
       return <p className="notice">
         <span>
