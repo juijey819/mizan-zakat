@@ -1416,6 +1416,17 @@ function splitEntryFields(m: any, row: any, academic = false, singleIncome = tru
   return { primary, advanced, hasAdvancedValues };
 }
 
+const COMMODITY_LOWER_LABELS: Record<string, string> = {
+  GOLD_MAAL: "emas 24K",
+  SILVER_999: "perak 999",
+  PADDY: "gabah (GKP)",
+  CORN: "jagung pipilan",
+  RICE_MEDIUM: "beras medium",
+  RICE_PREMIUM: "beras premium",
+  CATTLE: "sapi/kerbau",
+  GOAT_SHEEP: "kambing/domba",
+};
+
 function CardPrice({ row, enabled, at, region }: any) {
   if (row.module === "MON" && ["CUSTODY", "BORROWED"].includes(row.owner)) return null;
   const code = row.module === "AGR" || row.kind === "BUSINESS_SERVICE" ? (row.kind === "CORN" ? "CORN" : "PADDY") :
@@ -1425,24 +1436,29 @@ function CardPrice({ row, enabled, at, region }: any) {
   const manual = row[code === "PADDY" ? "paddy" : "price"];
   const price = enabled && code && livePrices?.requestDate === at && livePrices?.requestRegion === region &&
     livePrices.prices?.find(p => p.commodity === code);
-  if (!price || manual) return null;
-  const conversionOnly = ["AGR", "LIV"].includes(row.module) ||
-    (row.module === "MET" && row.kind !== "OTHER_PRECIOUS_METAL" && row.purpose !== "RESALE");
+  const priceLine = price && !manual
+    ? `Acuan harga hari ini: Rp ${format(price.value_idr)}${COMMODITY_UNIT_SHORT[price.unit] || ""} untuk ${COMMODITY_LOWER_LABELS[code] || code}`
+    : "";
+  if (row.module === "FSH") {
+    return <p className="card-price">
+      Zakat perikanan dibayarkan dari keuntungan bersih saat panen (setelah ikan terjual), bukan saat ikan masih dipelihara/diternak, dengan nisab setara 85 gram emas.
+      {priceLine && <small>{priceLine}</small>}
+    </p>;
+  }
+  if (!priceLine) return null;
   const isRice = row.module === "AGR" && row.kind === "RICE";
   const agrConversionNote = row.module === "AGR" && row.kind && !["PADDY", "CORN", "RICE"].includes(row.kind);
-  const riceNote = row.rice_standard === "BPS_SKGB_6402"
-    ? "Acuan Beras aktif (P41): BPS SKGB 2018 — rendemen fisik GKG 64,02% (≈418 kg beras setara 653 kg GKG)"
-    : row.rice_standard === "MANUAL_REVIEW"
-      ? "Acuan Beras ditahan untuk telaah dokumen khusus (P41)"
-      : "Acuan Beras aktif (P41): 524 kg beras = 653 kg gabah (PMA 52/2014 Pasal 26(1); dapat diganti ke BPS 64,02% di Rincian lanjutan)";
+  const suffix = isRice
+    ? row.rice_standard === "BPS_SKGB_6402"
+      ? " · Konversi P41: BPS SKGB 2018 (64,02%)"
+      : row.rice_standard === "MANUAL_REVIEW"
+        ? " · Konversi P41: ditahan untuk telaah dokumen"
+        : " · Konversi P41: 524 kg beras = 653 kg gabah"
+    : agrConversionNote
+      ? " · Perlu konversi setara gabah (P41)"
+      : "";
   return <p className="card-price">
-    <strong>{COMMODITY_SHORT_LABELS[code] || code} · Rp{format(price.value_idr)}{COMMODITY_UNIT_SHORT[price.unit] || ""}</strong>
-    {" · "}{isRice
-      ? riceNote
-      : agrConversionNote
-        ? "Acuan nisab pertanian (653 kg gabah) · komoditas ini memerlukan catatan konversi setara gabah (P41)"
-        : conversionOnly ? "Acuan taksiran rupiah" : "Acuan aktif jika kolom harga dikosongkan"}
-    {price.source_name && " · " + price.source_name}
+    {priceLine}{suffix}
   </p>;
 }
 
@@ -1483,8 +1499,7 @@ function InputForm({ d, set, add, remove, task }: any) {
     <>
       <section className="sheet" id="assessment-date">
         <h3>Kapan harta dinilai?</h3>
-        <p>Gunakan tanggal yang sama untuk saldo dan harga acuan. Isi hanya data yang Anda ketahui.</p>
-        <p className="assumed">Untuk penilaian pribadi, konteks bawaan adalah Muslim dewasa.</p>
+        <p>Gunakan tanggal yang sama untuk saldo dan harga acuan.</p>
         <div className="fields">
           {db.common
             .filter((x) => x.key === "date")
@@ -1981,7 +1996,7 @@ function Assessment({ initial, done, config, prior, comprehensive = false, initi
         comprehensive ? "Susun portofolio harta Anda." : "Ceritakan kondisi Anda.",
         comprehensive
           ? "Tambahkan beberapa sumber penghasilan, simpanan, emas, atau saham untuk menilai interaksi antarharta sekaligus."
-          : "Isi fakta yang diketahui. Data yang belum lengkap tidak ditebak menjadi nol; sistem tetap menghitung bagian yang sudah cukup.",
+          : "Isi data yang Anda ketahui; bagian yang belum lengkap tetap dipisahkan.",
       )}
       {!connected() && <Offline config={config} />}
       <details className="form-details academic academic-whisper">

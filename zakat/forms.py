@@ -408,13 +408,11 @@ module(
             "kind",
             "Hewan",
             "GOAT=Kambing|CATTLE=Sapi|BUFFALO=Kerbau|SHEEP=Domba|CAMEL=Unta|HORSE=Kuda",
-            "Standar BAZNAS & Hadis 30/40 aktif otomatis untuk Sapi (30–129), Kerbau (30–89), Domba (40–400), Kambing (40+), dan Unta (5–129).",
         ),
         sel(
             "livestock_standard",
             "Standar jadwal ternak",
             "BAZNAS_FIQH=Panduan BAZNAS & Hadis 30/40 (Sapi, Kerbau, Domba aktif — bawaan)|PMA_69_2015=Lampiran Ketat PMA 69/2015 (Khusus studi banding teks regulasi)",
-            "Secara bawaan sistem memakai Panduan BAZNAS & Hadis 30/40 agar zakat Sapi, Kerbau, dan Domba di Indonesia langsung terhitung.",
         ),
         f("amount", "Jumlah (ekor)", "integer"),
         sel(
@@ -439,7 +437,7 @@ module(
     "Budidaya dan tangkapan",
     [
         sel("kind", "Jenis usaha perikanan", "CAPTURE=Tangkapan|AQUACULTURE=Budidaya|UNKNOWN=Belum diketahui"),
-        money,
+        dec("Keuntungan bersih saat panen (Rp)", "amount", "Diisi setelah ikan terjual, bukan taksiran ikan yang masih dipelihara."),
         own(),
         law,
         cost,

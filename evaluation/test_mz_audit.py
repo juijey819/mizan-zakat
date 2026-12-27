@@ -192,10 +192,12 @@ def test_targeted_browser():
             menu_btn.focus()
             pm.keyboard.press("Enter")
             assert menu_btn.get_attribute("aria-expanded") == "true"
+            pm.wait_for_function("() => document.activeElement?.getAttribute('href') === '#beranda'", timeout=3000)
             active_href = pm.evaluate("() => document.activeElement?.getAttribute('href')")
             assert active_href == "#beranda", f"Expected focus on #beranda after opening menu, got {active_href}"
             pm.keyboard.press("Escape")
             assert menu_btn.get_attribute("aria-expanded") == "false"
+            pm.wait_for_function("() => document.activeElement?.getAttribute('aria-label') === 'Menu'", timeout=3000)
             assert pm.evaluate("() => document.activeElement?.getAttribute('aria-label')") == "Menu"
             # Check Karat lainnya wrapped in .select
             assert pm.locator(".purity-chips .select select").count() == 1

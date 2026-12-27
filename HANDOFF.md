@@ -1,5 +1,11 @@
 # Handoff pengembangan Mizan · Zakat Expert System v2.1.0
 
+## Pembersihan Disclaimer, `CardPrice` & Penyesuaian Label Perikanan (`FSH`) · 27 Desember 2026
+
+- Menghapus disclaimer `"Untuk penilaian pribadi, konteks bawaan adalah Muslim dewasa."` di [web/app.tsx](web/app.tsx) dan hint `"Standar BAZNAS & Hadis 30/40..."` di [zakat/forms.py](zakat/forms.py) (`LIV`), serta merapikan subjudul halaman form.
+- Menyederhanakan `CardPrice` menjadi format `"Acuan harga hari ini: Rp 2.442.000/g untuk emas 24K"` (serupa untuk komoditas lain; `AGR → RICE` mempertahankan ringkasan pendek `Konversi P41`).
+- Mengganti catatan atas kartu **Perikanan (`FSH`)** menjadi *"Zakat perikanan dibayarkan dari keuntungan bersih saat panen (setelah ikan terjual), bukan saat ikan masih dipelihara/diternak, dengan nisab setara 85 gram emas."* dan memperjelas label nominal `FSH` menjadi `"Keuntungan bersih saat panen (Rp)"` (opsi `Biaya produksi` tetap tersedia di *Rincian lanjutan* untuk menjaga guard `PRODUCTION_COST_REVIEW`).
+
 ## Penyempurnaan Sisa Audit Fase 1 · 27 Desember 2026
 
 - **`zakat/explanations.py` (batas nisab tanpa `100,00%`):** Bila `diff != 0` namun pembulatan persentase menjadi `100.00`, narasi kini langsung menyebut selisih (mis. *"Dasar Rp127.499.999 masih Rp1 di bawah nisab Rp127.500.000."*).
